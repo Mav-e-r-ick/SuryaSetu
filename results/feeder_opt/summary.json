@@ -1,0 +1,1154 @@
+{
+ "git_commit": "a0a7ded2083909a9ee999812a1b998452b70fe1a",
+ "working_tree_dirty": true,
+ "coord_version": 3,
+ "scenarios": {
+  "three_dt_reference": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.9649,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 289.6012,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.58530000000002,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 289.6012,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "uc_heavy_light": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 298.5437,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 254.02339999999998,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 298.5437,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 288.63100000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.483,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 288.63100000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 260.441,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 227.54299999999998,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 260.441,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 263.0838,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 224.6416,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 263.0838,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 262.5125,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 224.53339999999997,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 262.5125,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "uc_head_constraint": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 3.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 3.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.9649,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 290.3551,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.1939,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.3551,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "s4b_head_tight": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 23.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 23.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 22.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 0.5,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 23.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 10.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 10.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 9.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.9649,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 9.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 290.3551,
+     "head_hours_above_limit": 9.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.1939,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.3551,
+     "head_hours_above_limit": 9.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "s4b_head_insufficient": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 51.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 5.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 56.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 46.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 4.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 50.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 52.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 53.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 51.5,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.9649,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 52.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 292.9697,
+     "head_hours_above_limit": 52.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.1939,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 292.9697,
+     "head_hours_above_limit": 54.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "s4b_local_binding": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 428.85980000000006,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 349.77600000000007,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 428.85980000000006,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 427.09169999999995,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 357.72040000000004,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 427.09169999999995,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 379.0917,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 311.5204,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 379.0917,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 385.4666,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 314.437,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 385.4666,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 384.837,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 311.0207,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 384.837,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "uc_density_mix": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 428.85980000000006,
+     "head_hours_above_limit": 3.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 349.77600000000007,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 428.85980000000006,
+     "head_hours_above_limit": 3.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 427.09169999999995,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 357.72040000000004,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 427.09169999999995,
+     "head_hours_above_limit": 1.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 379.0917,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 311.5204,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 379.0917,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 385.4666,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 314.437,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 385.4666,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 384.837,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 311.0207,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 384.837,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "uc_ev_mix": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 329.3878,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 269.28450000000004,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 329.3878,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 333.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 287.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 333.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 289.484,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 289.484,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 291.4121,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 240.2612,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 291.4121,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 292.1371,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.7214,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 292.1371,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "uc_pv_mix": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.7024,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 240.91619999999998,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.7024,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 290.60729999999995,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.4488,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.60729999999995,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "s4b_low_enrolment": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 23.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 23.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 316.0601,
+     "head_hours_above_limit": 22.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 263.0278,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 316.0601,
+     "head_hours_above_limit": 22.25,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 310.3986,
+     "head_hours_above_limit": 21.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 255.82780000000002,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 310.3986,
+     "head_hours_above_limit": 21.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 310.17530000000005,
+     "head_hours_above_limit": 21.5,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 256.5763,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 310.17530000000005,
+     "head_hours_above_limit": 21.5,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 307.02939999999995,
+     "head_hours_above_limit": 21.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 256.8983,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 307.02939999999995,
+     "head_hours_above_limit": 21.75,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  },
+  "s4b_branch_limit": {
+   "baseline": {
+    "stress": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 259.9558,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 318.74060000000003,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "tariff_diverse": {
+    "stress": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 275.337,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 321.0824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "static_guarded": {
+    "stress": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 239.937,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 286.2824,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "independent": {
+    "stress": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.9649,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.5117,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   },
+   "coordinated": {
+    "stress": {
+     "head_peak_kw": 290.6296,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    },
+    "ordinary": {
+     "head_peak_kw": 241.40700000000004,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": true,
+     "ev_readiness_pct": 100.0
+    },
+    "all": {
+     "head_peak_kw": 290.6296,
+     "head_hours_above_limit": 0.0,
+     "all_limits_met": false,
+     "ev_readiness_pct": 100.0
+    }
+   }
+  }
+ },
+ "families": {
+  "453688f74a21": [
+   "three_dt_reference",
+   "uc_head_constraint",
+   "s4b_head_tight",
+   "s4b_head_insufficient",
+   "s4b_branch_limit"
+  ],
+  "70af8cb7b991": [
+   "uc_heavy_light"
+  ],
+  "783495e79b81": [
+   "s4b_local_binding",
+   "uc_density_mix"
+  ],
+  "865fe0107631": [
+   "uc_ev_mix"
+  ],
+  "46a3342ce5e3": [
+   "uc_pv_mix"
+  ],
+  "6c21e6576766": [
+   "s4b_low_enrolment"
+  ]
+ }
+}

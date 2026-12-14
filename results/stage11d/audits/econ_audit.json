@@ -1,0 +1,6 @@
+{
+ "checks": 163,
+ "clean": true,
+ "findings": [],
+ "note": "independent recomputation from inputs; results are never modified by this audit"
+}

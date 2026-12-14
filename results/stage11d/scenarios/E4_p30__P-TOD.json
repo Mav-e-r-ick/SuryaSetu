@@ -1,0 +1,2177 @@
+{
+ "appraisal": {
+  "breakeven": {
+   "discom_days_per_year_to_recover_availability_cost": {
+    "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+    "status": "NO_FINITE_BREAKEVEN",
+    "value": null
+   },
+   "max_affordable_annual_cost_per_device_if_d_days": {
+    "120": 0.0,
+    "30": 0.0,
+    "365": 0.0,
+    "60": 0.0
+   },
+   "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+   "society_days_per_year_to_recover_resource_cost": {
+    "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+    "status": "NO_FINITE_BREAKEVEN",
+    "value": null
+   }
+  },
+  "capacity_deferral": {
+   "reason": "no reinforcement plan exists for the reference city (cities/reinforcement_plan.json absent)",
+   "status": "NOT_ASSESSED",
+   "value_inr": null
+  },
+  "gate": {
+   "metrics": [
+    "NPV",
+    "BCR",
+    "payback"
+   ],
+   "reasons": [
+    "only scenario-day (2020-06-20) flows exist; no representative-year cash flows (D9 deferred)",
+    "no reinforcement plan: capacity deferral NOT_ASSESSED, so no avoided-investment stream",
+    "programme costs are ASSUMED ranges (no Indian DR programme cost source)"
+   ],
+   "status": "NOT_COMPUTED"
+  }
+ },
+ "city_context": {
+  "disclaimer": "This is a Delhi-contextualised synthetic city simulation. It is not a validated digital twin of Delhi's or TPDDL's actual distribution network: substations, feeders, transformers, facilities and their connections are synthetic, and no TPDDL feeder name, rating, coordinate or asset connection is used or implied.",
+  "pack": "results/stage11d/context/delhi_context.json",
+  "phrase": "Delhi-contextualised synthetic city simulation"
+ },
+ "counterfactual": {
+  "id": "C1_p00"
+ },
+ "customer_ledger": {
+  "households": {
+   "customer_funded_devices": {
+    "annual_device_and_install_cost_per_enrolled_household_rs": {
+     "base": 961.3445,
+     "high": 3009.5728,
+     "low": 346.2032
+    }
+   },
+   "day_total_bill_change_rs": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   },
+   "distribution_basis": "bill change per home with flexible devices vs the unmanaged residential run (= C1_p00, bit-identical); every mean is shown with the count of homes that lose",
+   "distributions": {
+    "ASSUMED_base": {
+     "all_flex_homes": {
+      "better_off": 12,
+      "max": 4.8065,
+      "mean": 0.0672,
+      "median": 0.0,
+      "min": -1.9049,
+      "n": 234,
+      "p05": -0.0064,
+      "p95": 0.4111,
+      "unchanged": 177,
+      "worse_off": 45,
+      "worse_off_over_rs1": 6,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 12,
+        "max": 4.8065,
+        "mean": 0.2628,
+        "median": 0.0932,
+        "min": -1.9049,
+        "n": 59,
+        "p05": -0.6066,
+        "p95": 1.494,
+        "unchanged": 4,
+        "worse_off": 43,
+        "worse_off_over_rs1": 6,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.1621,
+        "mean": 0.0302,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.1282,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 3,
+        "max": 4.8065,
+        "mean": 0.4282,
+        "median": 0.1111,
+        "min": -0.0975,
+        "n": 30,
+        "p05": -0.0329,
+        "p95": 1.5288,
+        "unchanged": 6,
+        "worse_off": 21,
+        "worse_off_over_rs1": 4,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 1,
+        "max": 2.4666,
+        "mean": 0.3586,
+        "median": 0.0141,
+        "min": -0.2515,
+        "n": 13,
+        "p05": -0.1006,
+        "p95": 1.7311,
+        "unchanged": 5,
+        "worse_off": 7,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 3,
+        "max": 0.4401,
+        "mean": 0.0593,
+        "median": 0.0959,
+        "min": -0.7354,
+        "n": 10,
+        "p05": -0.5169,
+        "p95": 0.4315,
+        "unchanged": 1,
+        "worse_off": 6,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 5,
+        "max": 0.266,
+        "mean": -0.1403,
+        "median": 0.0492,
+        "min": -1.9049,
+        "n": 17,
+        "p05": -0.8722,
+        "p95": 0.1335,
+        "unchanged": 1,
+        "worse_off": 11,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 6,
+        "max": 2.4666,
+        "mean": 0.0399,
+        "median": 0.0,
+        "min": -0.6058,
+        "n": 115,
+        "p05": -0.0055,
+        "p95": 0.2804,
+        "unchanged": 94,
+        "worse_off": 15,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 3,
+        "max": 4.8065,
+        "mean": 0.1452,
+        "median": 0.0,
+        "min": -1.9049,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 1.1836,
+        "unchanged": 49,
+        "worse_off": 25,
+        "worse_off_over_rs1": 5,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 3,
+        "max": 0.4104,
+        "mean": -0.0011,
+        "median": 0.0,
+        "min": -0.614,
+        "n": 42,
+        "p05": -0.0202,
+        "p95": 0.0871,
+        "unchanged": 34,
+        "worse_off": 5,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "ASSUMED;S11-C01",
+     "tariff": "ASSUMED household ToD (base)"
+    },
+    "ASSUMED_high": {
+     "all_flex_homes": {
+      "better_off": 12,
+      "max": 6.2183,
+      "mean": 0.0663,
+      "median": 0.0,
+      "min": -4.4377,
+      "n": 234,
+      "p05": -0.0074,
+      "p95": 0.4692,
+      "unchanged": 177,
+      "worse_off": 45,
+      "worse_off_over_rs1": 6,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 12,
+        "max": 6.2183,
+        "mean": 0.2589,
+        "median": 0.1208,
+        "min": -4.4377,
+        "n": 59,
+        "p05": -1.354,
+        "p95": 1.9548,
+        "unchanged": 4,
+        "worse_off": 43,
+        "worse_off_over_rs1": 6,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.1871,
+        "mean": 0.0348,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.148,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 3,
+        "max": 6.2183,
+        "mean": 0.5463,
+        "median": 0.1486,
+        "min": -0.225,
+        "n": 30,
+        "p05": -0.0379,
+        "p95": 2.0411,
+        "unchanged": 6,
+        "worse_off": 21,
+        "worse_off_over_rs1": 4,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 1,
+        "max": 2.9248,
+        "mean": 0.4434,
+        "median": 0.0111,
+        "min": -0.2902,
+        "n": 13,
+        "p05": -0.1161,
+        "p95": 2.1738,
+        "unchanged": 5,
+        "worse_off": 7,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 3,
+        "max": 0.5079,
+        "mean": 0.0102,
+        "median": 0.1107,
+        "min": -1.3385,
+        "n": 10,
+        "p05": -0.8659,
+        "p95": 0.4893,
+        "unchanged": 1,
+        "worse_off": 6,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 5,
+        "max": 0.3069,
+        "mean": -0.3964,
+        "median": 0.0568,
+        "min": -4.4377,
+        "n": 17,
+        "p05": -2.236,
+        "p95": 0.1777,
+        "unchanged": 1,
+        "worse_off": 11,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 6,
+        "max": 2.9248,
+        "mean": 0.0385,
+        "median": 0.0,
+        "min": -1.6855,
+        "n": 115,
+        "p05": -0.0064,
+        "p95": 0.3341,
+        "unchanged": 94,
+        "worse_off": 15,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 3,
+        "max": 6.2183,
+        "mean": 0.1547,
+        "median": 0.0,
+        "min": -4.4377,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 1.5885,
+        "unchanged": 49,
+        "worse_off": 25,
+        "worse_off_over_rs1": 5,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 3,
+        "max": 0.4739,
+        "mean": -0.0196,
+        "median": 0.0,
+        "min": -1.4937,
+        "n": 42,
+        "p05": -0.0233,
+        "p95": 0.1005,
+        "unchanged": 34,
+        "worse_off": 5,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "ASSUMED;S11-C01",
+     "tariff": "ASSUMED household ToD (high)"
+    },
+    "ASSUMED_low": {
+     "all_flex_homes": {
+      "better_off": 7,
+      "max": 4.1249,
+      "mean": 0.0659,
+      "median": 0.0,
+      "min": -1.6118,
+      "n": 234,
+      "p05": 0.0,
+      "p95": 0.3588,
+      "unchanged": 180,
+      "worse_off": 47,
+      "worse_off_over_rs1": 5,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 7,
+        "max": 4.1249,
+        "mean": 0.2584,
+        "median": 0.1122,
+        "min": -1.6118,
+        "n": 59,
+        "p05": -0.3806,
+        "p95": 1.273,
+        "unchanged": 7,
+        "worse_off": 45,
+        "worse_off_over_rs1": 5,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.1372,
+        "mean": 0.0255,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.1085,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 1,
+        "max": 4.1249,
+        "mean": 0.3848,
+        "median": 0.1384,
+        "min": -0.0825,
+        "n": 30,
+        "p05": 0.0,
+        "p95": 1.3339,
+        "unchanged": 7,
+        "worse_off": 22,
+        "worse_off_over_rs1": 3,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 1,
+        "max": 2.1716,
+        "mean": 0.3369,
+        "median": 0.0849,
+        "min": -0.0521,
+        "n": 13,
+        "p05": -0.0208,
+        "p95": 1.4986,
+        "unchanged": 5,
+        "worse_off": 7,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 2,
+        "max": 0.4265,
+        "mean": 0.1049,
+        "median": 0.0705,
+        "min": -0.3693,
+        "n": 10,
+        "p05": -0.2258,
+        "p95": 0.3972,
+        "unchanged": 1,
+        "worse_off": 7,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 3,
+        "max": 0.2868,
+        "mean": -0.0909,
+        "median": 0.0476,
+        "min": -1.6118,
+        "n": 17,
+        "p05": -0.714,
+        "p95": 0.1602,
+        "unchanged": 3,
+        "worse_off": 11,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 4,
+        "max": 2.1716,
+        "mean": 0.0422,
+        "median": 0.0,
+        "min": -0.4896,
+        "n": 115,
+        "p05": 0.0,
+        "p95": 0.2827,
+        "unchanged": 95,
+        "worse_off": 16,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 2,
+        "max": 4.1249,
+        "mean": 0.1347,
+        "median": 0.0,
+        "min": -1.6118,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 1.0013,
+        "unchanged": 49,
+        "worse_off": 26,
+        "worse_off_over_rs1": 4,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 1,
+        "max": 0.3574,
+        "mean": 0.0048,
+        "median": 0.0,
+        "min": -0.4829,
+        "n": 42,
+        "p05": 0.0,
+        "p95": 0.0844,
+        "unchanged": 36,
+        "worse_off": 5,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "ASSUMED;S11-C01",
+     "tariff": "ASSUMED household ToD (low)"
+    },
+    "TPDDL_DOM_base": {
+     "all_flex_homes": {
+      "better_off": 0,
+      "max": 3.4113,
+      "mean": 0.0769,
+      "median": 0.0,
+      "min": -0.0,
+      "n": 234,
+      "p05": 0.0,
+      "p95": 0.3706,
+      "unchanged": 178,
+      "worse_off": 56,
+      "worse_off_over_rs1": 3,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 0,
+        "max": 3.4113,
+        "mean": 0.3024,
+        "median": 0.1232,
+        "min": -0.0,
+        "n": 59,
+        "p05": 0.0,
+        "p95": 0.9245,
+        "unchanged": 5,
+        "worse_off": 54,
+        "worse_off_over_rs1": 3,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.1268,
+        "mean": 0.0236,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.1003,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 0,
+        "max": 3.4113,
+        "mean": 0.3411,
+        "median": 0.1154,
+        "min": -0.0,
+        "n": 30,
+        "p05": 0.0,
+        "p95": 1.0957,
+        "unchanged": 7,
+        "worse_off": 23,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 0,
+        "max": 2.0326,
+        "mean": 0.3224,
+        "median": 0.1495,
+        "min": 0.0,
+        "n": 13,
+        "p05": 0.0,
+        "p95": 1.2972,
+        "unchanged": 5,
+        "worse_off": 8,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 0,
+        "max": 0.4444,
+        "mean": 0.1871,
+        "median": 0.1326,
+        "min": 0.0,
+        "n": 10,
+        "p05": 0.0103,
+        "p95": 0.4348,
+        "unchanged": 1,
+        "worse_off": 9,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 0,
+        "max": 0.3223,
+        "mean": 0.1006,
+        "median": 0.0655,
+        "min": 0.0,
+        "n": 17,
+        "p05": 0.0167,
+        "p95": 0.2545,
+        "unchanged": 1,
+        "worse_off": 16,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 0,
+        "max": 2.0326,
+        "mean": 0.0519,
+        "median": 0.0,
+        "min": -0.0,
+        "n": 115,
+        "p05": 0.0,
+        "p95": 0.2885,
+        "unchanged": 95,
+        "worse_off": 20,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 0,
+        "max": 3.4113,
+        "mean": 0.1443,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 0.7745,
+        "unchanged": 49,
+        "worse_off": 28,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 0,
+        "max": 0.3395,
+        "mean": 0.0222,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 42,
+        "p05": 0.0,
+        "p95": 0.123,
+        "unchanged": 34,
+        "worse_off": 8,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "S11-D11",
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges"
+    },
+    "TPDDL_DOM_high": {
+     "all_flex_homes": {
+      "better_off": 0,
+      "max": 4.9275,
+      "mean": 0.1111,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 234,
+      "p05": 0.0,
+      "p95": 0.5353,
+      "unchanged": 178,
+      "worse_off": 56,
+      "worse_off_over_rs1": 6,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 0,
+        "max": 4.9275,
+        "mean": 0.4367,
+        "median": 0.1779,
+        "min": 0.0,
+        "n": 59,
+        "p05": 0.0,
+        "p95": 1.3354,
+        "unchanged": 5,
+        "worse_off": 54,
+        "worse_off_over_rs1": 6,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.1832,
+        "mean": 0.0341,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.1449,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 0,
+        "max": 4.9275,
+        "mean": 0.4927,
+        "median": 0.1666,
+        "min": 0.0,
+        "n": 30,
+        "p05": 0.0,
+        "p95": 1.5826,
+        "unchanged": 7,
+        "worse_off": 23,
+        "worse_off_over_rs1": 4,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 0,
+        "max": 2.9359,
+        "mean": 0.4657,
+        "median": 0.2159,
+        "min": 0.0,
+        "n": 13,
+        "p05": 0.0,
+        "p95": 1.8737,
+        "unchanged": 5,
+        "worse_off": 8,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 0,
+        "max": 0.6419,
+        "mean": 0.2702,
+        "median": 0.1915,
+        "min": 0.0,
+        "n": 10,
+        "p05": 0.0149,
+        "p95": 0.628,
+        "unchanged": 1,
+        "worse_off": 9,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 0,
+        "max": 0.4655,
+        "mean": 0.1453,
+        "median": 0.0947,
+        "min": 0.0,
+        "n": 17,
+        "p05": 0.0241,
+        "p95": 0.3676,
+        "unchanged": 1,
+        "worse_off": 16,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 0,
+        "max": 2.9359,
+        "mean": 0.0749,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 115,
+        "p05": 0.0,
+        "p95": 0.4167,
+        "unchanged": 95,
+        "worse_off": 20,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 0,
+        "max": 4.9275,
+        "mean": 0.2084,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 1.1188,
+        "unchanged": 49,
+        "worse_off": 28,
+        "worse_off_over_rs1": 5,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 0,
+        "max": 0.4904,
+        "mean": 0.0321,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 42,
+        "p05": 0.0,
+        "p95": 0.1777,
+        "unchanged": 34,
+        "worse_off": 8,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "S11-D11",
+     "tariff": "TPDDL domestic slab high (DERC FY2020-21) + 13 % surcharges"
+    },
+    "TPDDL_DOM_low": {
+     "all_flex_homes": {
+      "better_off": 0,
+      "max": 2.2742,
+      "mean": 0.0513,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 234,
+      "p05": 0.0,
+      "p95": 0.2471,
+      "unchanged": 178,
+      "worse_off": 56,
+      "worse_off_over_rs1": 2,
+      "worse_off_over_rs10": 0
+     },
+     "cohorts": {
+      "participation": {
+       "accepted": {
+        "better_off": 0,
+        "max": 2.2742,
+        "mean": 0.2016,
+        "median": 0.0821,
+        "min": 0.0,
+        "n": 59,
+        "p05": 0.0,
+        "p95": 0.6164,
+        "unchanged": 5,
+        "worse_off": 54,
+        "worse_off_over_rs1": 2,
+        "worse_off_over_rs10": 0
+       },
+       "declined_or_not_offered": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 168,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 168,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "other (merged cohorts with n<5)": {
+        "better_off": 0,
+        "max": 0.0845,
+        "mean": 0.0157,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 7,
+        "p05": 0.0,
+        "p95": 0.0669,
+        "unchanged": 5,
+        "worse_off": 2,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "persona": {
+       "comfort_first": {
+        "better_off": 0,
+        "max": 2.2742,
+        "mean": 0.2274,
+        "median": 0.0769,
+        "min": 0.0,
+        "n": 30,
+        "p05": 0.0,
+        "p95": 0.7304,
+        "unchanged": 7,
+        "worse_off": 23,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "ev_dependent": {
+        "better_off": 0,
+        "max": 1.355,
+        "mean": 0.2149,
+        "median": 0.0997,
+        "min": 0.0,
+        "n": 13,
+        "p05": 0.0,
+        "p95": 0.8648,
+        "unchanged": 5,
+        "worse_off": 8,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "minimal_change": {
+        "better_off": 0,
+        "max": 0.2963,
+        "mean": 0.1247,
+        "median": 0.0884,
+        "min": 0.0,
+        "n": 10,
+        "p05": 0.0069,
+        "p95": 0.2898,
+        "unchanged": 1,
+        "worse_off": 9,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "non-participant": {
+        "better_off": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 164,
+        "p05": 0.0,
+        "p95": 0.0,
+        "unchanged": 164,
+        "worse_off": 0,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       },
+       "savings_first": {
+        "better_off": 0,
+        "max": 0.2148,
+        "mean": 0.0671,
+        "median": 0.0437,
+        "min": 0.0,
+        "n": 17,
+        "p05": 0.0111,
+        "p95": 0.1697,
+        "unchanged": 1,
+        "worse_off": 16,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      },
+      "transformer": {
+       "DT-01": {
+        "better_off": 0,
+        "max": 1.355,
+        "mean": 0.0346,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 115,
+        "p05": 0.0,
+        "p95": 0.1923,
+        "unchanged": 95,
+        "worse_off": 20,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-02": {
+        "better_off": 0,
+        "max": 2.2742,
+        "mean": 0.0962,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 77,
+        "p05": 0.0,
+        "p95": 0.5164,
+        "unchanged": 49,
+        "worse_off": 28,
+        "worse_off_over_rs1": 1,
+        "worse_off_over_rs10": 0
+       },
+       "DT-03": {
+        "better_off": 0,
+        "max": 0.2263,
+        "mean": 0.0148,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 42,
+        "p05": 0.0,
+        "p95": 0.082,
+        "unchanged": 34,
+        "worse_off": 8,
+        "worse_off_over_rs1": 0,
+        "worse_off_over_rs10": 0
+       }
+      }
+     },
+     "source": "S11-D11",
+     "tariff": "TPDDL domestic slab low (DERC FY2020-21) + 13 % surcharges"
+    }
+   },
+   "incentive_per_participating_household_rs": {
+    "base": 0.0,
+    "high": 100.0,
+    "low": 0.0
+   },
+   "incentive_total_rs": {
+    "base": 0.0,
+    "high": 5900.0,
+    "low": 0.0
+   },
+   "participating_households": 59,
+   "residential_identical_to_counterfactual": false
+  },
+  "sites": {
+   "bess_excluded": "BESS-1 is a utility asset, not a customer: its Stage 11C retail 'bill_rs' is excluded from every customer account",
+   "day_bill_change_by_site_rs": {
+    "COM-1": 0.0,
+    "DEP-1": 0.0,
+    "HOS-1": 0.0,
+    "IND-1": 0.0,
+    "WTR-1": 0.0
+   },
+   "day_total_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  "statement": "Customer economic benefit is reported as a distribution; a positive mean never hides the homes that lose."
+ },
+ "data_provenance": {
+  "inputs": [
+   "results/stage11d/inputs/C1_p30.json",
+   "results/stage11d/inputs/C1_p00.json"
+  ],
+  "parameters": "data/catalogue/ECONOMIC_PARAMETERS.csv",
+  "upstream_status": {
+   "stage11b": "CLOSURE-AUDITED, NOT FORMALLY ACCEPTED (inputs: PROVISIONAL - SCENARIO LEVEL)",
+   "stage11c": "INDEPENDENT REVIEW B (ACCEPT WITH CONDITIONS); FORMAL OWNER ACCEPTANCE NOT RECORDED"
+  }
+ },
+ "discom_ledger": {
+  "annualised_availability": {
+   "by_category": {
+    "communications": 25440.0,
+    "device_capex": 65342.7297,
+    "enrolment": 5357.2921,
+    "installation": 14340.2264,
+    "mv_settlement": 19800.0,
+    "platform": 150000.0
+   },
+   "daily_equivalent": {
+    "base": 767.8911,
+    "high": 2159.497,
+    "low": 266.6342
+   },
+   "net_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "note": "annual costs of availability, never summed with the scenario day without a break-even statement"
+  },
+  "capacity_deferral": {
+   "reason": "no reinforcement plan exists for the reference city (cities/reinforcement_plan.json absent)",
+   "status": "NOT_ASSESSED",
+   "value_inr": null
+  },
+  "network_physical": {
+   "dt_thermal_loss_of_life_h": {
+    "DT-01": {
+     "counterfactual_h": 1.0071,
+     "scenario_h": 1.0075
+    },
+    "DT-02": {
+     "counterfactual_h": 2.7612,
+     "scenario_h": 2.7445
+    },
+    "DT-03": {
+     "counterfactual_h": 0.8424,
+     "scenario_h": 0.8339
+    }
+   },
+   "nodes": {
+    "FDR-01:DT-01": {
+     "limit_kw": 200.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 147.289,
+     "peak_kw_counterfactual": 145.047
+    },
+    "FDR-01:DT-02": {
+     "limit_kw": 128.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 123.72,
+     "peak_kw_counterfactual": 126.16
+    },
+    "FDR-01:DT-03": {
+     "limit_kw": 80.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 60.61,
+     "peak_kw_counterfactual": 60.808
+    },
+    "FDR-01:head": {
+     "limit_kw": 265.2,
+     "overload_kwh": 89.826,
+     "overload_kwh_counterfactual": 93.315,
+     "peak_kw": 309.675,
+     "peak_kw_counterfactual": 315.428
+    },
+    "GRID-33": {
+     "limit_kw": null,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 1667.582,
+     "peak_kw_counterfactual": 1667.289
+    },
+    "PF-1": {
+     "limit_kw": 612.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 598.718,
+     "peak_kw_counterfactual": 598.688
+    },
+    "PF-2": {
+     "limit_kw": 990.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 676.155,
+     "peak_kw_counterfactual": 676.155
+    },
+    "PF-3": {
+     "limit_kw": 1080.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 806.981,
+     "peak_kw_counterfactual": 806.981
+    },
+    "SS-1": {
+     "limit_kw": 1665.0,
+     "overload_kwh": 0.836,
+     "overload_kwh_counterfactual": 0.756,
+     "peak_kw": 1667.582,
+     "peak_kw_counterfactual": 1667.289
+    }
+   },
+   "note": "active power only; no network losses, voltage or reactive power modelled; loss-of-life hours from the IEC 60076-7 model already in the repository (FDR-01 DTs only)"
+  },
+  "scenario_day": {
+   "by_category": {
+    "energy_procurement": 18.1645,
+    "incentive": 0.0,
+    "retail_bill": -15.717
+   },
+   "household_revenue_delta": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   },
+   "incentives": {
+    "base": 0.0,
+    "high": 5900.0,
+    "low": 0.0
+   },
+   "net_benefit": {
+    "base": -2.4475,
+    "high": -5898.0684,
+    "low": -7.1444
+   },
+   "net_cost": {
+    "base": 2.4475,
+    "high": 5898.0684,
+    "low": 7.1444
+   },
+   "procurement_delta": {
+    "base": 18.1645,
+    "high": 13.5846,
+    "low": 22.5705
+   },
+   "site_revenue_delta": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  }
+ },
+ "flows": [
+  {
+   "amount_rs": {
+    "base": 18.1645,
+    "high": 13.5846,
+    "low": 22.5705
+   },
+   "category": "energy_procurement",
+   "counterfactual": "C1_p00",
+   "evidence": "MODELLED",
+   "id": "procurement",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "P-TOD; exchange price as resource-cost proxy (includes producer surplus); no network losses modelled",
+   "parameters": [
+    "P_PROC_FLAT",
+    "P_PROC_TOD_SPREAD"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "city_import_kwh",
+    "quantity": 5.9802,
+    "shifted_kwh": 14.6192,
+    "source": "results/stage11d/inputs/C1_p30.json#nodes.GRID-33 vs results/stage11d/inputs/C1_p00.json",
+    "unit": "kWh net change"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   },
+   "category": "retail_bill",
+   "counterfactual": "C1_p00",
+   "evidence": "MODELLED",
+   "id": "household_bills",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "ASSUMED household tariff; fixed charges unchanged by shifting",
+   "parameters": [
+    "P_RES_NORMAL",
+    "P_RES_SOLAR_DISC",
+    "P_RES_PEAK_PREM"
+   ],
+   "payee": "DISCOM",
+   "payer": "CUSTOMER_HOUSEHOLDS",
+   "physical_basis": {
+    "key": "household_energy_charges",
+    "quantity": null,
+    "source": "results/stage11d/inputs/C1_p30.json#household_bills",
+    "unit": "INR (408 homes, aggregate)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "category": "retail_bill",
+   "counterfactual": "C1_p00",
+   "evidence": "MODELLED",
+   "id": "site_bills",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "ASSUMED C&I energy charges; demand/fixed charges not computed from one day",
+   "parameters": [
+    "P_CI_BASE",
+    "P_CI_SOLAR_DISC",
+    "P_CI_PEAK_PREM"
+   ],
+   "payee": "DISCOM",
+   "payer": "CUSTOMER_SITES",
+   "physical_basis": {
+    "key": "site_energy_charges",
+    "quantity": null,
+    "source": "results/stage11d/inputs/C1_p30.json#sites",
+    "unit": "INR (5 sites; BESS-1 excluded)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 5900.0,
+    "low": 0.0
+   },
+   "category": "incentive",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "incentive",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "base 0 (Stage 11C existing tariffs only); TPDDL BDR anchor Rs 50/100 per event",
+   "parameters": [
+    "P_INCENTIVE_EVENT"
+   ],
+   "payee": "CUSTOMER_HOUSEHOLDS",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "participating_households_event",
+    "quantity": 59,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "household-events"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 49108.5112,
+    "high": 153738.4752,
+    "low": 18637.1705
+   },
+   "category": "device_capex",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_device_capex",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_device_capex",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 14340.2264,
+    "high": 44893.3288,
+    "low": 4212.239
+   },
+   "category": "installation",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_installation",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_installation",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 5357.2921,
+    "high": 22361.96,
+    "low": 1311.3574
+   },
+   "category": "enrolment",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_enrolment",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_enrolment",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 16234.2186,
+    "high": 50822.6364,
+    "low": 5960.7155
+   },
+   "category": "device_capex",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_gateways",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_gateways",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 150000.0,
+    "high": 400000.0,
+    "low": 50000.0
+   },
+   "category": "platform",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_platform",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_platform",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 19800.0,
+    "high": 52800.0,
+    "low": 6600.0
+   },
+   "category": "mv_settlement",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_mv_settlement",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_mv_settlement",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  },
+  {
+   "amount_rs": {
+    "base": 25440.0,
+    "high": 63600.0,
+    "low": 10600.0
+   },
+   "category": "communications",
+   "counterfactual": "C1_p00",
+   "evidence": "HYPOTHETICAL",
+   "id": "programme_communications",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "ASSUMED; payer DISCOM (DISCOM-funded devices)",
+   "parameters": [
+    "P_DEV_*",
+    "P_INSTALL",
+    "P_ENROL",
+    "P_GATEWAY",
+    "P_PLATFORM_FIXED",
+    "P_MV_SETTLE",
+    "P_COMMS",
+    "P_DEV_LIFE",
+    "P_DISC_DISCOM"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "programme_communications",
+    "quantity": 106,
+    "source": "results/stage11d/inputs/C1_p30.json#counts",
+    "unit": "devices (annualised cost)"
+   },
+   "scenario": "E4_p30",
+   "temporal_basis": "ANNUALISED_COST"
+  }
+ ],
+ "labels": {
+  "city": "Delhi-contextualised synthetic city simulation",
+  "evidence": "MODELLED (physics) / HYPOTHETICAL (programme, incentives)",
+  "upstream": "PROVISIONAL reviewed scenario-level inputs"
+ },
+ "limitations": [
+  "Delhi-contextualised synthetic city simulation; not a validated model of TPDDL's network",
+  "scenario-day economics for 2020-06-20 only; nothing is annualised from the day",
+  "active power only; no network losses, voltage or reactive power",
+  "household behaviour is SYNTHETIC (personas), built on 84 Uttar Pradesh meters (2020)",
+  "retail tariffs ASSUMED (base) or TPDDL FY2020-21 schedule (currency in 2025-26 not verified)",
+  "programme costs are ASSUMED ranges; no Indian DR programme cost source",
+  "procurement: P-FLAT values timing at zero; P-TOD is an ASSUMED shape; P-IEX internal only",
+  "Stage 11B/11C are not formally accepted: inputs are provisional, reviewed scenario-level results"
+ ],
+ "metadata": {
+  "confidence": "LOW-MEDIUM: modelled physics on synthetic city; assumed tariffs and costs",
+  "internal_only": false,
+  "parameter_case": "base (low/high columns)",
+  "price": {
+   "classification": "SYNTHETIC / ASSUMED",
+   "internal_only": false,
+   "max": 5.4839,
+   "mean": 4.25,
+   "min": 3.2903,
+   "name": "P-TOD (spread 0.25)",
+   "notes": "ASSUMED shape, mean-preserving; scenario assumption",
+   "source_ids": "S11-D03;A11-50"
+  },
+  "price_basis": "P-TOD",
+  "run": {
+   "branch": "stage11d",
+   "commit": "cdd3368c4fe438f0083102ccc59be066567ffa8f",
+   "dirty": false,
+   "parameters_sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1",
+   "schema": "11D-1.0"
+  },
+  "schema_version": "11D-1.0",
+  "temporal_basis": "SCENARIO_DAY (2020-06-20) + ANNUALISED_COST (availability)"
+ },
+ "physical": {
+  "components": {
+   "bess_counterfactual": {
+    "charge_kwh": 217.9718,
+    "delta_soc_kwh": 0.0,
+    "discharge_kwh": 196.7196,
+    "losses_kwh": 21.2523
+   },
+   "bess_scenario": {
+    "charge_kwh": 217.9718,
+    "delta_soc_kwh": 0.0,
+    "discharge_kwh": 196.7196,
+    "losses_kwh": 21.2523
+   },
+   "by_party_kwh": {
+    "residential:ac": 3.7355,
+    "residential:ev": 0.7139,
+    "residential:own_load_minus_solar": 0.0,
+    "residential:pump": 1.5309,
+    "site:BESS-1": 0.0,
+    "site:COM-1": 0.0,
+    "site:DEP-1": 0.0,
+    "site:HOS-1": 0.0,
+    "site:IND-1": 0.0,
+    "site:WTR-1": 0.0
+   },
+   "losses": {
+    "bess_losses_kwh": 0.0,
+    "residential_storage_kwh": {
+     "ac": 1.7675,
+     "ev": 0.7139,
+     "pump": -0.0418
+    }
+   },
+   "net_change_kwh": 5.9802,
+   "unexplained_residual_kwh": 0.0
+  },
+  "decomposition": {
+   "decrease_kwh": 14.6192,
+   "end_of_day_inventory_change_kwh": 2.4396,
+   "increase_kwh": 20.5994,
+   "inventory_adjusted_net_change_kwh": 3.5407,
+   "inventory_detail": {
+    "bess_soc_kwh": 0.0,
+    "residential_kwh": {
+     "ac": 1.7675,
+     "ev": 0.7139,
+     "pump": -0.0418
+    },
+    "sites_kwh": {},
+    "total_kwh": 2.4396
+   },
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 5.9802,
+   "shifted_kwh": 14.6192
+  },
+  "emissions": {
+   "grid_tco2": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   },
+   "method": {
+    "base": "CEA v21 weighted average (attributional)",
+    "high": "CEA v21 operating margin (OM, marginal upper bound)",
+    "low": "CEA v21 build margin (BM)"
+   },
+   "net_change_kwh": 5.9802,
+   "note": "a flat annual factor values timing shifts at zero; only the net change moves CO2"
+  },
+  "energy_balance_max_abs_kw": 0.0,
+  "network": {
+   "dt_thermal_loss_of_life_h": {
+    "DT-01": {
+     "counterfactual_h": 1.0071,
+     "scenario_h": 1.0075
+    },
+    "DT-02": {
+     "counterfactual_h": 2.7612,
+     "scenario_h": 2.7445
+    },
+    "DT-03": {
+     "counterfactual_h": 0.8424,
+     "scenario_h": 0.8339
+    }
+   },
+   "nodes": {
+    "FDR-01:DT-01": {
+     "limit_kw": 200.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 147.289,
+     "peak_kw_counterfactual": 145.047
+    },
+    "FDR-01:DT-02": {
+     "limit_kw": 128.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 123.72,
+     "peak_kw_counterfactual": 126.16
+    },
+    "FDR-01:DT-03": {
+     "limit_kw": 80.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 60.61,
+     "peak_kw_counterfactual": 60.808
+    },
+    "FDR-01:head": {
+     "limit_kw": 265.2,
+     "overload_kwh": 89.826,
+     "overload_kwh_counterfactual": 93.315,
+     "peak_kw": 309.675,
+     "peak_kw_counterfactual": 315.428
+    },
+    "GRID-33": {
+     "limit_kw": null,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 1667.582,
+     "peak_kw_counterfactual": 1667.289
+    },
+    "PF-1": {
+     "limit_kw": 612.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 598.718,
+     "peak_kw_counterfactual": 598.688
+    },
+    "PF-2": {
+     "limit_kw": 990.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 676.155,
+     "peak_kw_counterfactual": 676.155
+    },
+    "PF-3": {
+     "limit_kw": 1080.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 806.981,
+     "peak_kw_counterfactual": 806.981
+    },
+    "SS-1": {
+     "limit_kw": 1665.0,
+     "overload_kwh": 0.836,
+     "overload_kwh_counterfactual": 0.756,
+     "peak_kw": 1667.582,
+     "peak_kw_counterfactual": 1667.289
+    }
+   },
+   "note": "active power only; no network losses, voltage or reactive power modelled; loss-of-life hours from the IEC 60076-7 model already in the repository (FDR-01 DTs only)"
+  },
+  "service": {
+   "comfort": {
+    "homes_over_10Kh_warmer": 6,
+    "homes_over_1Kh_warmer": 19,
+    "homes_warmer_than_unmanaged": 25,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 23.0244,
+    "max_home_k_hours": 23.0244,
+    "mean_dK_hours": 0.6773,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "ev_ready": "61/61",
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "site_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "source": "results/stage11c_final/C1_p30.json",
+   "withdrawn": {
+    "max_k_hours": 0.0852,
+    "max_start_debt_k": 0.4091,
+    "recovering_devices": 3,
+    "recovery_kwh": 0.09,
+    "withdrawn_ac": 3,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 1,
+    "withdrawn_households": 3
+   }
+  }
+ },
+ "reconciliation": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "detail": "one-sided: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "2 society ledger = RESOURCE flows only",
+   "detail": "transfer categories: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "3 DISCOM retail revenue = customer bills",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "4 procurement priced with a PROCUREMENT_PRICE (not a retail tariff)",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": "PROCUREMENT_PRICE"
+  },
+  {
+   "check": "5 a physical quantity is monetised once per ledger",
+   "detail": "duplicates: []",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "6 one grid emission factor per run (legacy 0.92 rejected)",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": [
+    0.71
+   ]
+  },
+  {
+   "check": "8a energy balance per 15-min block (import = residential + sites)",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0.001,
+   "value": 0.0
+  },
+  {
+   "check": "8b decomposition residual (net change minus attributed components)",
+   "detail": "reported, never forced to zero",
+   "ok": true,
+   "tolerance": 0.05,
+   "value": 0.0
+  },
+  {
+   "check": "10 utility battery BESS-1 excluded from customer bills",
+   "detail": "",
+   "ok": true,
+   "tolerance": false,
+   "value": false
+  },
+  {
+   "check": "11 no scenario-day annualisation (no representative-year flows created)",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "12 NPV/BCR/payback gated (NOT_COMPUTED without representative cash flows)",
+   "detail": "",
+   "ok": true,
+   "tolerance": "NOT_COMPUTED",
+   "value": "NOT_COMPUTED"
+  },
+  {
+   "check": "13 every parameter has unit, currency and reference year",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "14 no silent inflation conversion (reference years kept as given)",
+   "detail": "non-contemporaneous inputs are reported, not converted",
+   "ok": true,
+   "tolerance": null,
+   "value": [
+    2006,
+    2021,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "check": "energy-saved claim only when net energy falls",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "check": "15 no per-home records / internal price arrays in the saved output",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  }
+ ],
+ "scenario": {
+  "id": "E4_p30",
+  "source": "C1_p30",
+  "title": "Residential participation 30 % (vs 0 %)"
+ },
+ "sensitivity": null,
+ "society_ledger": {
+  "annualised_resource_cost": {
+   "by_category": {
+    "communications": 25440.0,
+    "device_capex": 65342.7297,
+    "enrolment": 5357.2921,
+    "installation": 14340.2264,
+    "mv_settlement": 19800.0,
+    "platform": 150000.0
+   },
+   "net_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   }
+  },
+  "carbon_price": "none (owner decision Q6): physical tCO2 only",
+  "emissions_tco2": {
+   "grid_tco2": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   },
+   "method": {
+    "base": "CEA v21 weighted average (attributional)",
+    "high": "CEA v21 operating margin (OM, marginal upper bound)",
+    "low": "CEA v21 build margin (BM)"
+   },
+   "net_change_kwh": 5.9802,
+   "note": "a flat annual factor values timing shifts at zero; only the net change moves CO2"
+  },
+  "excluded_transfers": [
+   "retail bills",
+   "incentives",
+   "capacity payments",
+   "subsidies (VGF)",
+   "fuel tax",
+   "programme fees"
+  ],
+  "scenario_day_resource_cost": {
+   "by_category": {
+    "energy_procurement": 18.1645
+   },
+   "net_cost": {
+    "base": 18.1645,
+    "high": 13.5846,
+    "low": 22.5705
+   }
+  }
+ },
+ "variants": {
+  "bess_contracted": null,
+  "customer_funded_devices": {
+   "bess_owner_annualised_net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "discom_annualised_cost": {
+    "base": 216831.5107,
+    "high": 589584.5964,
+    "low": 74472.0729
+   },
+   "discom_day_net_benefit": {
+    "base": -2.4475,
+    "high": -5898.0684,
+    "low": -7.1444
+   },
+   "households_annualised_cost": {
+    "base": 63448.7376,
+    "high": 198631.804,
+    "low": 22849.4094
+   },
+   "households_day_net_cost": {
+    "base": 15.717,
+    "high": -5884.4838,
+    "low": 15.4261
+   },
+   "sites_day_net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_annualised_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   }
+  },
+  "tpddl_tariffs": {
+   "bess_owner_annualised_net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "discom_annualised_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "discom_day_net_benefit": {
+    "base": -0.1602,
+    "high": -5887.5784,
+    "low": -10.5676
+   },
+   "households_annualised_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "households_day_net_cost": {
+    "base": 18.0043,
+    "high": -5873.9938,
+    "low": 12.0029
+   },
+   "sites_day_net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_annualised_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   }
+  }
+ }
+}

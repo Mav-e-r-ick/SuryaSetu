@@ -1,0 +1,613 @@
+{
+ "label": "SYNTHETIC / SIMULATED feeder. Household load REAL - HISTORICAL (CEEW 2020, resampled); weather REAL (NASA POWER 2020) with a SYNTHETIC day-ahead forecast error (ASSUMPTION W1); PV MODELLED; EV sessions SIMULATED (no EV forecast is validated on real behaviour). Forecasts are issued at 00:00 with data up to the end of the previous day; models are refitted on a rolling origin. Active-power accounting only.",
+ "git_commit": "0a8ee2f",
+ "version": 1,
+ "note": "Unmanaged, tariff-only and static strategies use no forecast; quoted from Stage 4B. persistence here is re-run under the Stage 4C information boundary (day-ahead temperature forecast in the planner instead of the realised temperature used in Stage 4B); stage4b_persistence is the accepted Stage 4B result for the same days.",
+ "scenarios": {
+  "s4b_head_tight": {
+   "baseline": {
+    "exceedance_kwh": 569.7268000000004,
+    "hours_above": 23.25,
+    "max_violation_pct": 20.18876319758674,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "tariff_diverse": {
+    "exceedance_kwh": 394.4877750000002,
+    "hours_above": 22.75,
+    "max_violation_pct": 21.07179487179488,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "static_guarded": {
+    "exceedance_kwh": 66.44200000000016,
+    "hours_above": 10.25,
+    "max_violation_pct": 7.949622926093518,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|independent": {
+    "exceedance_kwh": 78.59835000000007,
+    "hours_above": 9.25,
+    "max_violation_pct": 9.544381598793375,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|coordinated": {
+    "exceedance_kwh": 77.40012500000009,
+    "hours_above": 9.25,
+    "max_violation_pct": 9.48533182503771,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|independent": {
+    "exceedance_kwh": 40.505825000000044,
+    "hours_above": 6.5,
+    "max_violation_pct": 4.790346907993969,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|coordinated": {
+    "exceedance_kwh": 0.00015000000001919034,
+    "hours_above": 1.5,
+    "max_violation_pct": 3.770739063910179e-05,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|independent": {
+    "exceedance_kwh": 79.63207500000013,
+    "hours_above": 9.25,
+    "max_violation_pct": 9.557843137254899,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|coordinated": {
+    "exceedance_kwh": 79.23902500000011,
+    "hours_above": 9.0,
+    "max_violation_pct": 9.47379336349925,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|independent": {
+    "exceedance_kwh": 55.873325000000065,
+    "hours_above": 7.75,
+    "max_violation_pct": 7.004336349924597,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|coordinated": {
+    "exceedance_kwh": 39.9243000000001,
+    "hours_above": 6.75,
+    "max_violation_pct": 8.237217194570158,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|independent": {
+    "exceedance_kwh": 70.1211500000001,
+    "hours_above": 8.25,
+    "max_violation_pct": 9.045022624434381,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|coordinated": {
+    "exceedance_kwh": 69.66220000000008,
+    "hours_above": 8.5,
+    "max_violation_pct": 9.232767722473604,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|independent": {
+    "exceedance_kwh": 55.282725000000084,
+    "hours_above": 7.5,
+    "max_violation_pct": 8.6239064856712,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|coordinated": {
+    "exceedance_kwh": 40.259750000000025,
+    "hours_above": 6.25,
+    "max_violation_pct": 8.825000000000008,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|independent": {
+    "exceedance_kwh": 74.4734750000001,
+    "hours_above": 8.25,
+    "max_violation_pct": 9.034313725490199,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|coordinated": {
+    "exceedance_kwh": 75.49410000000007,
+    "hours_above": 8.0,
+    "max_violation_pct": 9.092948717948726,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   }
+  },
+  "s4b_head_insufficient": {
+   "baseline": {
+    "exceedance_kwh": 2133.316575,
+    "hours_above": 51.0,
+    "max_violation_pct": 42.041265597147955,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "tariff_diverse": {
+    "exceedance_kwh": 1827.1571999999996,
+    "hours_above": 46.75,
+    "max_violation_pct": 43.084848484848486,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "static_guarded": {
+    "exceedance_kwh": 1449.1979749999998,
+    "hours_above": 52.0,
+    "max_violation_pct": 27.576827094474147,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|independent": {
+    "exceedance_kwh": 1483.2832999999996,
+    "hours_above": 51.5,
+    "max_violation_pct": 29.461541889483073,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|coordinated": {
+    "exceedance_kwh": 1392.0672749999997,
+    "hours_above": 52.75,
+    "max_violation_pct": 30.55690730837789,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|independent": {
+    "exceedance_kwh": 1385.7117999999996,
+    "hours_above": 50.75,
+    "max_violation_pct": 23.843137254901954,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|coordinated": {
+    "exceedance_kwh": 916.4792249999997,
+    "hours_above": 37.75,
+    "max_violation_pct": 26.40218360071301,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|independent": {
+    "exceedance_kwh": 1483.8036,
+    "hours_above": 51.75,
+    "max_violation_pct": 29.477450980392145,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|coordinated": {
+    "exceedance_kwh": 1392.9185499999996,
+    "hours_above": 53.0,
+    "max_violation_pct": 31.788057040998208,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|independent": {
+    "exceedance_kwh": 1451.5088249999997,
+    "hours_above": 52.5,
+    "max_violation_pct": 26.45967023172906,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|coordinated": {
+    "exceedance_kwh": 1286.2423749999996,
+    "hours_above": 53.75,
+    "max_violation_pct": 28.05561497326204,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|independent": {
+    "exceedance_kwh": 1476.7070749999998,
+    "hours_above": 51.25,
+    "max_violation_pct": 28.871390374331536,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|coordinated": {
+    "exceedance_kwh": 1391.4307749999998,
+    "hours_above": 53.0,
+    "max_violation_pct": 29.796524064171116,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|independent": {
+    "exceedance_kwh": 1450.8415999999997,
+    "hours_above": 52.25,
+    "max_violation_pct": 28.37370766488414,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|coordinated": {
+    "exceedance_kwh": 1280.9950749999996,
+    "hours_above": 53.25,
+    "max_violation_pct": 28.552584670231717,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|independent": {
+    "exceedance_kwh": 1484.7550999999996,
+    "hours_above": 51.75,
+    "max_violation_pct": 28.858734402852043,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|coordinated": {
+    "exceedance_kwh": 1381.0321999999996,
+    "hours_above": 52.75,
+    "max_violation_pct": 27.695944741532962,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   }
+  },
+  "s4b_branch_limit": {
+   "baseline": {
+    "exceedance_kwh": 8.025749999999995,
+    "hours_above": 1.0,
+    "max_violation_pct": 10.32439903846154,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "tariff_diverse": {
+    "exceedance_kwh": 13.477749999999986,
+    "hours_above": 2.0,
+    "max_violation_pct": 11.266826923076916,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "static_guarded": {
+    "exceedance_kwh": 0.036999999999999034,
+    "hours_above": 0.25,
+    "max_violation_pct": 0.08894230769230536,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|independent": {
+    "exceedance_kwh": 0.4856499999999997,
+    "hours_above": 0.25,
+    "max_violation_pct": 1.1674278846153838,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|coordinated": {
+    "exceedance_kwh": 0.5395499999999984,
+    "hours_above": 0.25,
+    "max_violation_pct": 1.2969951923076883,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|independent": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|coordinated": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|independent": {
+    "exceedance_kwh": 0.5172999999999988,
+    "hours_above": 0.25,
+    "max_violation_pct": 1.2435096153846124,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|coordinated": {
+    "exceedance_kwh": 0.6062749999999966,
+    "hours_above": 0.25,
+    "max_violation_pct": 1.4573918269230686,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|independent": {
+    "exceedance_kwh": 0.23809999999999576,
+    "hours_above": 0.25,
+    "max_violation_pct": 0.572355769230759,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|coordinated": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|independent": {
+    "exceedance_kwh": 0.6903000000000006,
+    "hours_above": 0.5,
+    "max_violation_pct": 1.4175480769230782,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|coordinated": {
+    "exceedance_kwh": 0.9083249999999907,
+    "hours_above": 0.5,
+    "max_violation_pct": 1.6914062499999887,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|independent": {
+    "exceedance_kwh": 0.6195999999999984,
+    "hours_above": 0.25,
+    "max_violation_pct": 1.489423076923073,
+    "worst": "branch:BR-02",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|coordinated": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|independent": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|coordinated": {
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "ev_readiness_pct": 100.0
+   }
+  },
+  "s4b_local_binding": {
+   "baseline": {
+    "exceedance_kwh": 720.3678249999995,
+    "hours_above": 36.5,
+    "max_violation_pct": 34.744749999999996,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "tariff_diverse": {
+    "exceedance_kwh": 617.5224999999996,
+    "hours_above": 32.75,
+    "max_violation_pct": 25.508437500000003,
+    "worst": "transformer:DT-02",
+    "ev_readiness_pct": 100.0
+   },
+   "static_guarded": {
+    "exceedance_kwh": 260.6151749999997,
+    "hours_above": 24.75,
+    "max_violation_pct": 16.418999999999983,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|independent": {
+    "exceedance_kwh": 247.92924999999974,
+    "hours_above": 20.75,
+    "max_violation_pct": 19.370000000000005,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|coordinated": {
+    "exceedance_kwh": 247.09684999999976,
+    "hours_above": 20.25,
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|independent": {
+    "exceedance_kwh": 26.50747499999997,
+    "hours_above": 3.0,
+    "max_violation_pct": 8.849749999999995,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|coordinated": {
+    "exceedance_kwh": 26.20002499999997,
+    "hours_above": 3.0,
+    "max_violation_pct": 8.836699999999995,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|independent": {
+    "exceedance_kwh": 247.9134249999998,
+    "hours_above": 20.75,
+    "max_violation_pct": 19.197450000000003,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|coordinated": {
+    "exceedance_kwh": 248.46982499999976,
+    "hours_above": 20.5,
+    "max_violation_pct": 19.7183,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|independent": {
+    "exceedance_kwh": 219.7498249999998,
+    "hours_above": 19.25,
+    "max_violation_pct": 18.370649999999998,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "regression|coordinated": {
+    "exceedance_kwh": 224.4137249999998,
+    "hours_above": 20.0,
+    "max_violation_pct": 18.370649999999998,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "lgbm|independent": {
+    "exceedance_kwh": 246.26939999999973,
+    "hours_above": 21.25,
+    "max_violation_pct": 18.549499999999988,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "lgbm|coordinated": {
+    "exceedance_kwh": 248.53569999999976,
+    "hours_above": 21.5,
+    "max_violation_pct": 18.932199999999987,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "feeder_aware|independent": {
+    "exceedance_kwh": 216.58179999999982,
+    "hours_above": 19.5,
+    "max_violation_pct": 18.370499999999993,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "feeder_aware|coordinated": {
+    "exceedance_kwh": 222.09267499999982,
+    "hours_above": 20.75,
+    "max_violation_pct": 18.370499999999993,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "regression_no_ac|independent": {
+    "exceedance_kwh": 242.98774999999978,
+    "hours_above": 21.0,
+    "max_violation_pct": 19.09469999999999,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   },
+   "regression_no_ac|coordinated": {
+    "exceedance_kwh": 245.0954999999998,
+    "hours_above": 21.5,
+    "max_violation_pct": 18.845399999999994,
+    "worst": "transformer:DT-01",
+    "ev_readiness_pct": 99.79674796747967
+   }
+  },
+  "s4b_low_enrolment": {
+   "baseline": {
+    "exceedance_kwh": 569.7268000000004,
+    "hours_above": 23.25,
+    "max_violation_pct": 20.18876319758674,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "tariff_diverse": {
+    "exceedance_kwh": 461.73717500000026,
+    "hours_above": 22.25,
+    "max_violation_pct": 19.178016591251883,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "static_guarded": {
+    "exceedance_kwh": 391.7423000000003,
+    "hours_above": 21.75,
+    "max_violation_pct": 17.043212669683257,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|independent": {
+    "exceedance_kwh": 411.9464250000003,
+    "hours_above": 21.5,
+    "max_violation_pct": 16.95901206636503,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "stage4b_persistence|coordinated": {
+    "exceedance_kwh": 402.9240000000002,
+    "hours_above": 21.75,
+    "max_violation_pct": 15.772775263951722,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|independent": {
+    "exceedance_kwh": 363.0818500000002,
+    "hours_above": 20.5,
+    "max_violation_pct": 14.23736802413275,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "perfect_foresight_DIAGNOSTIC|coordinated": {
+    "exceedance_kwh": 303.63232500000015,
+    "hours_above": 16.5,
+    "max_violation_pct": 14.222285067873313,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|independent": {
+    "exceedance_kwh": 412.0454000000003,
+    "hours_above": 21.5,
+    "max_violation_pct": 16.95901206636503,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "persistence|coordinated": {
+    "exceedance_kwh": 403.3736250000003,
+    "hours_above": 21.75,
+    "max_violation_pct": 15.568401206636498,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|independent": {
+    "exceedance_kwh": 395.6844750000002,
+    "hours_above": 21.75,
+    "max_violation_pct": 16.477036199095036,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression|coordinated": {
+    "exceedance_kwh": 381.38087500000023,
+    "hours_above": 21.5,
+    "max_violation_pct": 16.143325791855197,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|independent": {
+    "exceedance_kwh": 409.24220000000014,
+    "hours_above": 21.5,
+    "max_violation_pct": 16.352865761689287,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "lgbm|coordinated": {
+    "exceedance_kwh": 400.2136500000002,
+    "hours_above": 21.75,
+    "max_violation_pct": 15.882616892911011,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|independent": {
+    "exceedance_kwh": 395.71410000000026,
+    "hours_above": 21.75,
+    "max_violation_pct": 16.220889894419315,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "feeder_aware|coordinated": {
+    "exceedance_kwh": 382.80795000000023,
+    "hours_above": 21.25,
+    "max_violation_pct": 16.155618401206635,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|independent": {
+    "exceedance_kwh": 412.7054250000002,
+    "hours_above": 21.75,
+    "max_violation_pct": 16.3711915535445,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   },
+   "regression_no_ac|coordinated": {
+    "exceedance_kwh": 400.5286000000003,
+    "hours_above": 21.75,
+    "max_violation_pct": 15.15516591251886,
+    "worst": "head:FDR-01",
+    "ev_readiness_pct": 100.0
+   }
+  }
+ }
+}

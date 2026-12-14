@@ -1,0 +1,258 @@
+{
+ "assumptions": [
+  "paybacks are CONDITIONAL N-day illustrations",
+  "ranges ASSUMED unless noted"
+ ],
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "deck_spread_sensitivity": {
+  "spread_2.0": {
+   "months": 26.5928,
+   "status": "COMPUTED"
+  },
+  "spread_3.0": {
+   "months": 16.509,
+   "status": "COMPUTED"
+  },
+  "spread_4.0": {
+   "months": 11.9701,
+   "status": "COMPUTED"
+  },
+  "spread_5.0": {
+   "months": 9.3888,
+   "status": "COMPUTED"
+  },
+  "spread_6.0": {
+   "months": 7.7233,
+   "status": "COMPUTED"
+  }
+ },
+ "deck_tornado": {
+  "base": 9.3888,
+  "metric": "simple payback months (CONDITIONAL N-day illustration)",
+  "optimistic": 8.639,
+  "optimistic_inputs": {
+   "capex": 200000.0,
+   "day_value": 826.875,
+   "days": 365,
+   "software": 24000.0
+  },
+  "pessimistic": 19.542,
+  "pessimistic_inputs": {
+   "capex": 80000.0,
+   "day_value": 275.625,
+   "days": 200,
+   "software": 6000.0
+  },
+  "tornado": [
+   {
+    "evidence": "ASSUMED kW/home 0.15-0.45",
+    "high_input": 826.875,
+    "low_input": 275.625,
+    "param": "day_value",
+    "payback_high": 6.1001,
+    "payback_low": 20.3714,
+    "rank": 1,
+    "risk_bearer": "DISCOM/vendor",
+    "swing": 14.2713
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 80000.0,
+    "low_input": 200000.0,
+    "param": "capex",
+    "payback_high": 6.2592,
+    "payback_low": 15.6479,
+    "rank": 2,
+    "risk_bearer": "vendor/DISCOM",
+    "swing": 9.3888
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 365,
+    "low_input": 200,
+    "param": "days",
+    "payback_high": 7.6107,
+    "payback_low": 14.6565,
+    "rank": 3,
+    "risk_bearer": "DISCOM",
+    "swing": 7.0457
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 6000.0,
+    "low_input": 24000.0,
+    "param": "software",
+    "payback_high": 9.0353,
+    "payback_low": 10.1857,
+    "rank": 4,
+    "risk_bearer": "vendor",
+    "swing": 1.1504
+   }
+  ]
+ },
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "DETERMINISTIC SENSITIVITY",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "payback": {
+  "annual": {
+   "reasons": [
+    "one 2020 load day; no representative-year load and operation (D9 deferred)",
+    "prices replayed from other years (non-contemporaneous)"
+   ],
+   "status": "NOT_COMPUTED"
+  },
+  "breakeven_participation": {
+   "need_day_rs_60_months": 120.0,
+   "need_day_rs_9_4_months": 551.25,
+   "note": "None = not reached even at 100 % participation",
+   "share_60_months": 0.6318,
+   "share_9_4_months": null
+  },
+  "breakeven_spread": {
+   "deck_kwh_9_4_months": 5.0,
+   "label": "CONDITIONAL on 300 days",
+   "observed_effective_spread": 2.3266,
+   "physical_60_months": 1.4829,
+   "physical_9_4_months": 5.576
+  },
+  "conditional_300_day": {
+   "one_day": {
+    "days": 300,
+    "label": "CONDITIONAL_N_DAY - illustration, not a forecast",
+    "payback": {
+     "months": 28.42,
+     "status": "COMPUTED"
+    },
+    "value": 62668.4611
+   },
+   "replay_mean": {
+    "days": 300,
+    "label": "CONDITIONAL_N_DAY - illustration, not a forecast",
+    "payback": {
+     "months": 14.7643,
+     "status": "COMPUTED"
+    },
+    "value": 109532.2658
+   }
+  },
+  "deck_block_valued_at_P2": {
+   "day_value": 537.4705,
+   "note": "abstract lossless 110.25 kWh block at this day's top/bottom blocks"
+  },
+  "deck_model": {
+   "net_rs_year": 153375.0,
+   "payback_months": 9.3888,
+   "status": "DECK ARITHMETIC (hypothesis)"
+  },
+  "max_affordable_capex": {
+   "label": "CONDITIONAL on 300 days; software 12,000/yr",
+   "one_day_60_months": 253342.3054,
+   "one_day_9_4_months": 39642.8057,
+   "replay_mean_60_months": 487661.329
+  },
+  "one_day": {
+   "day_value_rs": 208.8949,
+   "source": "case D, normalised benchmark, DAM 2025-06-20",
+   "status": "ONE_DAY"
+  },
+  "replay_distribution": {
+   "by_year": {
+    "2023": 325.1659,
+    "2024": 408.6526,
+    "2025": 361.5041
+   },
+   "max": 564.7528,
+   "mean": 365.1076,
+   "mean_effective_spread": 4.2599,
+   "median": 396.4813,
+   "min": 59.3494,
+   "n_days": 276,
+   "note": "same 2020 load replayed over May-Jul 2023-25 DAM days; non-contemporaneous",
+   "p10": 185.1633,
+   "p90": 465.0704,
+   "share_le_0": 0.0,
+   "status": "REPLAY_DISTRIBUTION"
+  }
+ },
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "physical_tornado": {
+  "base": 14.7643,
+  "metric": "simple payback months (CONDITIONAL N-day illustration)",
+  "optimistic": 16.4665,
+  "optimistic_inputs": {
+   "capex": 200000.0,
+   "day_value": 465.0704,
+   "days": 365,
+   "software": 24000.0
+  },
+  "pessimistic": 30.9351,
+  "pessimistic_inputs": {
+   "capex": 80000.0,
+   "day_value": 185.1633,
+   "days": 200,
+   "software": 6000.0
+  },
+  "tornado": [
+   {
+    "evidence": "replay p10/p90 (REAL prices, 2020 load)",
+    "high_input": 465.0704,
+    "low_input": 185.1633,
+    "param": "day_value",
+    "payback_high": 11.2922,
+    "payback_low": 33.0662,
+    "rank": 1,
+    "risk_bearer": "DISCOM (market)",
+    "swing": 21.774
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 80000.0,
+    "low_input": 200000.0,
+    "param": "capex",
+    "payback_high": 9.8429,
+    "payback_low": 24.6072,
+    "rank": 2,
+    "risk_bearer": "vendor/DISCOM",
+    "swing": 14.7643
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 365,
+    "low_input": 200,
+    "param": "days",
+    "payback_high": 11.8749,
+    "payback_low": 23.5982,
+    "rank": 3,
+    "risk_bearer": "DISCOM",
+    "swing": 11.7233
+   },
+   {
+    "evidence": "ASSUMED",
+    "high_input": 6000.0,
+    "low_input": 24000.0,
+    "param": "software",
+    "payback_high": 13.9087,
+    "payback_low": 16.8358,
+    "rank": 4,
+    "risk_bearer": "vendor",
+    "swing": 2.927
+   }
+  ]
+ },
+ "price_market_type": "DAM replay / deck 5 INR",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

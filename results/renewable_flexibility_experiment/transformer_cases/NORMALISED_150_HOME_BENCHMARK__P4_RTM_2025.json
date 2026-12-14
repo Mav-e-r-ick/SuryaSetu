@@ -1,0 +1,850 @@
+{
+ "assumptions": [
+  "cases A-H per transformer.py",
+  "retail tariffs only for bills"
+ ],
+ "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+ "cases": {
+  "A": {
+   "case": "A",
+   "day_peak_kw": 199.153,
+   "energy_kwh": 3228.5684,
+   "evening_peak_kw": 180.0,
+   "max_loading_of_rating": 0.9958,
+   "procurement_cost": 8332.5418
+  },
+  "B": {
+   "battery_wear_rs": 0.0,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 25,
+     "max": 5.626,
+     "mean": 0.377,
+     "median": 0.0,
+     "min": -3.315,
+     "n": 150,
+     "p05": -1.277,
+     "p95": 3.3172,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 56.5526,
+     "worse_off": 37,
+     "worse_off_over_rs1": 30
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.2972,
+     "mean": 0.5211,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.24,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 78.1584,
+     "worse_off": 36,
+     "worse_off_over_rs1": 27
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 25,
+     "max": 5.626,
+     "mean": 0.377,
+     "median": 0.0,
+     "min": -3.315,
+     "n": 150,
+     "p05": -1.277,
+     "p95": 3.3172,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 56.5526,
+     "worse_off": 37,
+     "worse_off_over_rs1": 30
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.2972,
+     "mean": 0.5211,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.24,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 78.1584,
+     "worse_off": 36,
+     "worse_off_over_rs1": 27
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "B",
+   "day_peak_kw": 200.0,
+   "daytime_peak_kw": 163.8559,
+   "energy": {
+    "decrease_kwh": 69.2902,
+    "increase_kwh": 84.6606,
+    "label": "TIMING SHIFT WITH LOSSES",
+    "net_change_kwh": 15.3704,
+    "shifted_kwh": 69.2902
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 48.2122,
+   "evening_peak_kw": 154.0544,
+   "evening_peak_reduction": 0.1441,
+   "max_loading_of_rating": 1.0,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -20.8529,
+    "effective_spread": 0.8529,
+    "extra_energy_cost": 38.2444,
+    "gross_arbitrage_value": 59.0973,
+    "identity_residual": -0.0,
+    "price_of_decreases": 3.3411,
+    "price_of_increases": 2.4882,
+    "scenario_cost": 8311.6889
+   },
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 15.3483,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.022,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  },
+  "C": {
+   "battery_wear_rs": 0.0,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 39,
+     "max": 2.2813,
+     "mean": -0.1206,
+     "median": 0.0,
+     "min": -8.7958,
+     "n": 150,
+     "p05": -1.4555,
+     "p95": 1.6702,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -18.086,
+     "worse_off": 39,
+     "worse_off_over_rs1": 16
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 1.9941,
+     "mean": 0.2654,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 1.4633,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 39.8131,
+     "worse_off": 57,
+     "worse_off_over_rs1": 16
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 39,
+     "max": 2.2813,
+     "mean": -0.1206,
+     "median": 0.0,
+     "min": -8.7958,
+     "n": 150,
+     "p05": -1.4555,
+     "p95": 1.6702,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -18.086,
+     "worse_off": 39,
+     "worse_off_over_rs1": 16
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 1.9941,
+     "mean": 0.2654,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 1.4633,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 39.8131,
+     "worse_off": 57,
+     "worse_off_over_rs1": 16
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "C",
+   "day_peak_kw": 200.0,
+   "daytime_peak_kw": 149.7523,
+   "energy": {
+    "decrease_kwh": 126.083,
+    "increase_kwh": 133.9125,
+    "label": "TIMING SHIFT WITH LOSSES",
+    "net_change_kwh": 7.8295,
+    "shifted_kwh": 126.083
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 47.3975,
+   "evening_peak_kw": 171.636,
+   "evening_peak_reduction": 0.0465,
+   "ledgers": {
+    "availability_cost_day_equivalent": {
+     "bess": 0.0,
+     "programme": 0.0
+    },
+    "customers_day_benefit": 18.086,
+    "discom_day_benefit": 145.2647,
+    "reconciliation_residual": 0.0,
+    "society_day_benefit_operating": 163.3507,
+    "transfers": {
+     "bills": -18.086,
+     "incentives": 0.0
+    }
+   },
+   "max_loading_of_rating": 1.0,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -163.3507,
+    "effective_spread": 1.4076,
+    "extra_energy_cost": 14.1246,
+    "gross_arbitrage_value": 177.4754,
+    "identity_residual": -0.0,
+    "price_of_decreases": 3.2116,
+    "price_of_increases": 1.804,
+    "scenario_cost": 8169.1911
+   },
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 7.5529,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.2766,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  },
+  "D": {
+   "battery_wear_rs": 0.0,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 33,
+     "max": 4.8819,
+     "mean": 0.2187,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.558,
+     "p95": 3.1488,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 32.7977,
+     "worse_off": 44,
+     "worse_off_over_rs1": 29
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.1276,
+     "mean": 0.5948,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.5454,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 89.2224,
+     "worse_off": 57,
+     "worse_off_over_rs1": 31
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 33,
+     "max": 4.8819,
+     "mean": 0.2187,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.558,
+     "p95": 3.1488,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 32.7977,
+     "worse_off": 44,
+     "worse_off_over_rs1": 29
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.1276,
+     "mean": 0.5948,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.5454,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 89.2224,
+     "worse_off": 57,
+     "worse_off_over_rs1": 31
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "D",
+   "day_peak_kw": 200.0,
+   "daytime_peak_kw": 154.6451,
+   "energy": {
+    "decrease_kwh": 119.8878,
+    "increase_kwh": 137.434,
+    "label": "TIMING SHIFT WITH LOSSES",
+    "net_change_kwh": 17.5462,
+    "shifted_kwh": 119.8878
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 51.3867,
+   "evening_peak_kw": 154.1544,
+   "evening_peak_reduction": 0.1436,
+   "ledgers": {
+    "availability_cost_day_equivalent": {
+     "bess": 0.0,
+     "programme": 0.0
+    },
+    "customers_day_benefit": -32.7977,
+    "discom_day_benefit": 161.8657,
+    "reconciliation_residual": 0.0,
+    "society_day_benefit_operating": 129.068,
+    "transfers": {
+     "bills": 32.7977,
+     "incentives": 0.0
+    }
+   },
+   "max_loading_of_rating": 1.0,
+   "peak_cap_kw": 154.1544,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -129.068,
+    "effective_spread": 1.3441,
+    "extra_energy_cost": 32.0773,
+    "gross_arbitrage_value": 161.1454,
+    "identity_residual": -0.0,
+    "price_of_decreases": 3.1723,
+    "price_of_increases": 1.8282,
+    "scenario_cost": 8203.4738
+   },
+   "target_25pct_feasible": false,
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 17.2695,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.2766,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  },
+  "E": {
+   "case": "E",
+   "physical": {
+    "feasible_110kwh": false,
+    "feasible_25pct": false,
+    "kwh_share_of_target": 0.6161,
+    "max_evening_kw_reduction": 25.9456,
+    "max_evening_kwh_removable": 67.928,
+    "max_evening_peak_reduction": 0.1441,
+    "net_energy_change_at_max_kwh": 18.172,
+    "ppt_target_kw": 45.0,
+    "ppt_target_kwh": 110.25
+   },
+   "ppt_abstract": {
+    "flexible_kw": 45.0,
+    "label": "DECK ASSUMPTION (hypothesis), valued at this price",
+    "lossless": true,
+    "shifted_kwh": 110.25,
+    "spread_captured": 2.8155,
+    "value_rs_at_price": 310.4088
+   }
+  },
+  "F": {
+   "battery_wear_rs": 0.0,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 33,
+     "max": 4.8819,
+     "mean": 0.2187,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.558,
+     "p95": 3.1488,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 32.7977,
+     "worse_off": 44,
+     "worse_off_over_rs1": 29
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.1276,
+     "mean": 0.5948,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.5454,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 89.2224,
+     "worse_off": 57,
+     "worse_off_over_rs1": 31
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 33,
+     "max": 4.8819,
+     "mean": 0.2187,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.558,
+     "p95": 3.1488,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": 32.7977,
+     "worse_off": 44,
+     "worse_off_over_rs1": 29
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 5.1276,
+     "mean": 0.5948,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 3.5454,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 89.2224,
+     "worse_off": 57,
+     "worse_off_over_rs1": 31
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "F",
+   "day_peak_kw": 200.0,
+   "daytime_peak_kw": 154.6451,
+   "energy": {
+    "decrease_kwh": 119.8878,
+    "increase_kwh": 137.434,
+    "label": "TIMING SHIFT WITH LOSSES",
+    "net_change_kwh": 17.5462,
+    "shifted_kwh": 119.8878
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 51.3867,
+   "evening_peak_kw": 154.1544,
+   "evening_peak_reduction": 0.1436,
+   "max_loading_of_rating": 1.0,
+   "note": "battery-free coordination = D",
+   "peak_cap_kw": 154.1544,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -129.068,
+    "effective_spread": 1.3441,
+    "extra_energy_cost": 32.0773,
+    "gross_arbitrage_value": 161.1454,
+    "identity_residual": -0.0,
+    "price_of_decreases": 3.1723,
+    "price_of_increases": 1.8282,
+    "scenario_cost": 8203.4738
+   },
+   "target_25pct_feasible": false,
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 17.2695,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.2766,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  },
+  "G": {
+   "battery_increment_vs_F_rs": 31.4327,
+   "battery_wear_rs": 80.3426,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 39,
+     "max": 2.2813,
+     "mean": -0.1504,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.6505,
+     "p95": 1.5767,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -22.5539,
+     "worse_off": 39,
+     "worse_off_over_rs1": 15
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 1.9941,
+     "mean": 0.258,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 1.4688,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 38.6932,
+     "worse_off": 57,
+     "worse_off_over_rs1": 15
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 39,
+     "max": 2.2813,
+     "mean": -0.1504,
+     "median": 0.0,
+     "min": -9.165,
+     "n": 150,
+     "p05": -1.6505,
+     "p95": 1.5767,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -22.5539,
+     "worse_off": 39,
+     "worse_off_over_rs1": 15
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 1.9941,
+     "mean": 0.258,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 150,
+     "p05": 0.0,
+     "p95": 1.4688,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 38.6932,
+     "worse_off": 57,
+     "worse_off_over_rs1": 15
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "G",
+   "day_peak_kw": 200.0,
+   "daytime_peak_kw": 193.9848,
+   "energy": {
+    "decrease_kwh": 154.5294,
+    "increase_kwh": 164.9357,
+    "label": "TIMING SHIFT WITH LOSSES",
+    "net_change_kwh": 10.4063,
+    "shifted_kwh": 154.5294
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 77.9119,
+   "evening_peak_kw": 154.1544,
+   "evening_peak_reduction": 0.1436,
+   "ledgers": {
+    "availability_cost_day_equivalent": {
+     "bess": 0.0,
+     "programme": 0.0
+    },
+    "customers_day_benefit": 22.5539,
+    "discom_day_benefit": 218.2894,
+    "reconciliation_residual": 0.0,
+    "society_day_benefit_operating": 160.5008,
+    "transfers": {
+     "bills": -22.5539,
+     "incentives": 0.0
+    }
+   },
+   "max_loading_of_rating": 1.0,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -240.8433,
+    "effective_spread": 1.6709,
+    "extra_energy_cost": 17.3595,
+    "gross_arbitrage_value": 258.2028,
+    "identity_residual": -0.0,
+    "price_of_decreases": 3.3391,
+    "price_of_increases": 1.6682,
+    "scenario_cost": 8091.6985
+   },
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 7.3327,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "battery": {
+     "baseline_end_kwh": 50.0,
+     "charge_kwh": 28.6875,
+     "discharge_kwh": 25.8905,
+     "efficiency": "eta_c x eta_d",
+     "end_state_kwh": 50.0,
+     "extra_energy_kwh": 2.797,
+     "losses_kwh": 2.797,
+     "n": 1,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 50.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.2766,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  },
+  "H": {
+   "battery_wear_rs": 0.0,
+   "bills_all_homes": {
+    "ASSUMED_base": {
+     "better_off": 32,
+     "max": 0.3523,
+     "mean": -0.1494,
+     "median": 0.0,
+     "min": -2.3014,
+     "n": 150,
+     "p05": -0.9453,
+     "p95": 0.0035,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -22.415,
+     "worse_off": 7,
+     "worse_off_over_rs1": 0
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 0.0038,
+     "mean": 0.0002,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": -0.0,
+     "p95": 0.0017,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 0.0334,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    }
+   },
+   "bills_participants": {
+    "ASSUMED_base": {
+     "better_off": 32,
+     "max": 0.3523,
+     "mean": -0.1494,
+     "median": 0.0,
+     "min": -2.3014,
+     "n": 150,
+     "p05": -0.9453,
+     "p95": 0.0035,
+     "tariff": "ASSUMED household ToD (base)",
+     "total": -22.415,
+     "worse_off": 7,
+     "worse_off_over_rs1": 0
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "max": 0.0038,
+     "mean": 0.0002,
+     "median": 0.0,
+     "min": -0.0,
+     "n": 150,
+     "p05": -0.0,
+     "p95": 0.0017,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total": 0.0334,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    }
+   },
+   "block_balance_max_abs_kw": 0.0,
+   "case": "H",
+   "day_peak_kw": 178.7165,
+   "daytime_peak_kw": 157.7825,
+   "energy": {
+    "decrease_kwh": 67.2372,
+    "increase_kwh": 67.2438,
+    "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+    "net_change_kwh": 0.0066,
+    "shifted_kwh": 67.2372
+   },
+   "energy_saved": false,
+   "evening_kwh_removed": 32.808,
+   "evening_peak_kw": 178.7165,
+   "evening_peak_reduction": 0.0071,
+   "max_loading_of_rating": 0.8936,
+   "procurement": {
+    "baseline_cost": 8332.5418,
+    "delta_procurement": -38.0116,
+    "effective_spread": 0.5656,
+    "extra_energy_cost": 0.0163,
+    "gross_arbitrage_value": 38.0279,
+    "identity_residual": 0.0,
+    "price_of_decreases": 3.0461,
+    "price_of_increases": 2.4805,
+    "scenario_cost": 8294.5302
+   },
+   "terminal": {
+    "ac": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "stored cooling decays ~5.4 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 63,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "ev": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "delivered energy equal by departure",
+     "end_state_kwh": 0.0,
+     "ev_energy_shortfall_kwh": 0.0,
+     "extra_energy_kwh": 0.0,
+     "n": 22,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    },
+    "pump": {
+     "baseline_end_kwh": 0.0,
+     "efficiency": "0.1 %/15 min",
+     "end_state_kwh": 0.0,
+     "extra_energy_kwh": 0.0066,
+     "n": 66,
+     "restoration_required_kwh": 0.0,
+     "start_state_kwh": 0.0
+    }
+   }
+  }
+ },
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "MODELLED dispatch; NORMALISED_150_HOME_BENCHMARK; price REAL - MEASURED",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "price": {
+  "classification": "REAL - MEASURED",
+  "daily_mean_rs_kwh": 2.4075,
+  "internal_only": true,
+  "label": "IEX Real-Time Market (separate sensitivity; different transaction rules)",
+  "market": "RTM",
+  "name": "P4 IEX RTM 2025-06-20",
+  "reference": "2025-06-20"
+ },
+ "price_market_type": "RTM - IEX Real-Time Market (separate sensitivity; different transaction rules)",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "scenario": "P4_RTM_2025",
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

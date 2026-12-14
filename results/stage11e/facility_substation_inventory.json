@@ -1,0 +1,317 @@
+{
+ "asset_or_sector": "facilities",
+ "capacity_constraints": "active-power proxy kVA x pf (A11E-07)",
+ "counterfactual": "n/a (inventory)",
+ "evidence_class": "see per-asset evidence_class",
+ "experiment": "STAGE11E",
+ "facilities": {
+  "BESS-1": {
+   "buses": [
+    "BESS-1-LV"
+   ],
+   "der": [
+    "BESS-1"
+   ],
+   "sector": "resource",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-1",
+    "BESS-1-TX",
+    "BESS-1-LV",
+    "BESS-1"
+   ],
+   "transformers": [
+    "BESS-1-TX"
+   ]
+  },
+  "COM-1": {
+   "buses": [
+    "COM-1-LV"
+   ],
+   "consumer_substations": [],
+   "der": [
+    "COM-1-PV"
+   ],
+   "loads": {
+    "COM-1-L-BASE": {
+     "bus": "COM-1-LV",
+     "components": [
+      "lighting, plug loads, lifts"
+     ],
+     "description": "lighting, plug loads, lifts"
+    },
+    "COM-1-L-HVAC": {
+     "bus": "COM-1-LV",
+     "components": [
+      "HVAC (building thermal mass)"
+     ],
+     "description": "HVAC"
+    },
+    "COM-1-L-REFR": {
+     "bus": "COM-1-LV",
+     "components": [
+      "refrigeration (cold rooms)"
+     ],
+     "description": "refrigeration"
+    }
+   },
+   "sector": "commercial",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-1",
+    "DT-C1",
+    "COM-1-LV",
+    "COM-1-L-BASE"
+   ],
+   "transformer_count_basis": "existing configured facility transformer; LV bus SYNTHETIC (A11E-05)",
+   "transformers": [
+    "DT-C1"
+   ],
+   "unresolved": [
+    "internal LV distribution, cable ratings and protection not modelled"
+   ]
+  },
+  "DEP-1": {
+   "buses": [
+    "DEP-1-LV"
+   ],
+   "consumer_substations": [],
+   "der": [],
+   "loads": {
+    "DEP-1-L-AUX": {
+     "bus": "DEP-1-LV",
+     "components": [
+      "depot auxiliaries"
+     ],
+     "description": "depot auxiliaries"
+    },
+    "DEP-1-L-CHG": {
+     "bus": "DEP-1-LV",
+     "components": [
+      "@ev"
+     ],
+     "description": "16 depot chargers (e-bus, e-van sessions)"
+    }
+   },
+   "sector": "transport",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-2",
+    "DT-T1",
+    "DEP-1-LV",
+    "DEP-1-L-CHG"
+   ],
+   "transformer_count_basis": "existing configured facility transformer; LV bus SYNTHETIC (A11E-05)",
+   "transformers": [
+    "DT-T1"
+   ],
+   "unresolved": [
+    "internal LV distribution, cable ratings and protection not modelled"
+   ]
+  },
+  "HOS-1": {
+   "buses": [
+    "HOS-1-LV",
+    "HOS-1-ESS",
+    "HOS-1-NES"
+   ],
+   "consumer_substations": [],
+   "der": [
+    "DG-H1",
+    "BESS-H1"
+   ],
+   "loads": {
+    "HOS-1-L-CHVAC": {
+     "bus": "HOS-1-ESS",
+     "components": [
+      "critical-zone HVAC (ICU, OT)"
+     ],
+     "description": "critical-zone HVAC"
+    },
+    "HOS-1-L-CRIT": {
+     "bus": "HOS-1-ESS",
+     "components": [
+      "critical: ICU, OT, imaging, lifts, life safety"
+     ],
+     "description": "clinically critical"
+    },
+    "HOS-1-L-HVAC": {
+     "bus": "HOS-1-NES",
+     "components": [
+      "discretionary HVAC (wards, admin)"
+     ],
+     "description": "discretionary HVAC"
+    },
+    "HOS-1-L-HW": {
+     "bus": "HOS-1-NES",
+     "components": [
+      "water heating (insulated tank)"
+     ],
+     "description": "water heating"
+    },
+    "HOS-1-L-LAUN": {
+     "bus": "HOS-1-NES",
+     "components": [
+      "laundry / CSSD batch"
+     ],
+     "description": "laundry / CSSD"
+    }
+   },
+   "sector": "institutional",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-2",
+    "DT-H1",
+    "HOS-1-LV",
+    "HOS-1-ESS",
+    "HOS-1-L-CRIT"
+   ],
+   "transformer_count_basis": "existing DT-H1; essential / non-essential buses are SYNTHETIC (A11E-06); generator and hypothetical battery on the essential bus, kept separate from grid supply",
+   "transformers": [
+    "DT-H1"
+   ],
+   "unresolved": [
+    "internal LV distribution, cable ratings and protection not modelled"
+   ]
+  },
+  "IND-1": {
+   "buses": [
+    "IND-1-LV"
+   ],
+   "consumer_substations": [
+    "IND-1-HT",
+    "IND-1-SS"
+   ],
+   "der": [],
+   "loads": {
+    "IND-1-L-AUX": {
+     "bus": "IND-1-LV",
+     "components": [
+      "auxiliary (effluent treatment, fans)"
+     ],
+     "description": "auxiliary / cooling fans"
+    },
+    "IND-1-L-COMP": {
+     "bus": "IND-1-LV",
+     "components": [
+      "compressors (air receiver)"
+     ],
+     "description": "compressors"
+    },
+    "IND-1-L-CRIT": {
+     "bus": "IND-1-LV",
+     "components": [
+      "process-critical baseload"
+     ],
+     "description": "process-critical (protected)"
+    },
+    "IND-1-L-MOTOR": {
+     "bus": "IND-1-LV",
+     "components": [
+      "motors (granulation line)"
+     ],
+     "description": "granulation motors"
+    },
+    "IND-1-L-PUMP": {
+     "bus": "IND-1-LV",
+     "components": [
+      "process pumps (intermediate tank)"
+     ],
+     "description": "process pumps"
+    }
+   },
+   "sector": "industrial",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-SS",
+    "IND-1-TX1",
+    "IND-1-LV",
+    "IND-1-L-CRIT"
+   ],
+   "transformer_count_basis": "one SYNTHETIC consumer transformer behind the existing HT connection (A11E-03/04): one aggregated process bus, no separately supplied process groups in the model",
+   "transformers": [
+    "IND-1-TX1"
+   ],
+   "unresolved": [
+    "internal LV distribution, cable ratings and protection not modelled",
+    "number and rating of IND-1 consumer transformers unknown (A11E-04 range 1,000-1,600 kVA)"
+   ]
+  },
+  "WTR-1": {
+   "buses": [
+    "WTR-1-LV"
+   ],
+   "consumer_substations": [],
+   "der": [
+    "WTR-1-PV"
+   ],
+   "loads": {
+    "WTR-1-L-AUX": {
+     "bus": "WTR-1-LV",
+     "components": [
+      "station auxiliaries"
+     ],
+     "description": "station auxiliaries"
+    },
+    "WTR-1-L-PUMP": {
+     "bus": "WTR-1-LV",
+     "components": [
+      "pumps -> service reservoir"
+     ],
+     "description": "pumps"
+    }
+   },
+   "sector": "municipal",
+   "supply_path": [
+    "GRID-33",
+    "SS-1",
+    "SS-1-BUS",
+    "PF-1",
+    "DT-W1",
+    "WTR-1-LV",
+    "WTR-1-L-PUMP"
+   ],
+   "transformer_count_basis": "existing configured facility transformer; LV bus SYNTHETIC (A11E-05)",
+   "transformers": [
+    "DT-W1"
+   ],
+   "unresolved": [
+    "internal LV distribution, cable ratings and protection not modelled"
+   ]
+  }
+ },
+ "financial_ledger": "n/a",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "active power only: no voltage, reactive power, losses, impedance, phase balance or protection",
+  "every rating SYNTHETIC / ASSUMED (configuration label)",
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "none",
+ "physical_energy_balance": "n/a",
+ "price_basis": "none",
+ "procurement_cost": "n/a",
+ "scenario_id": "INVENTORY",
+ "schema_version": "11E-1.0",
+ "service_requirements": "n/a",
+ "status": "NEW EXPERIMENT - NOT A FORMALLY ACCEPTED PROJECT STAGE",
+ "temporal_basis": "2020-06-20 reference day (loads); configuration static"
+}

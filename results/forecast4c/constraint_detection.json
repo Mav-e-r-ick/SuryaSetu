@@ -1,0 +1,1029 @@
+{
+ "label": "SYNTHETIC / SIMULATED feeder. Household load REAL - HISTORICAL (CEEW 2020, resampled); weather REAL (NASA POWER 2020) with a SYNTHETIC day-ahead forecast error (ASSUMPTION W1); PV MODELLED; EV sessions SIMULATED (no EV forecast is validated on real behaviour). Forecasts are issued at 00:00 with data up to the end of the previous day; models are refitted on a rolling origin. Active-power accounting only.",
+ "git_commit": "c724d0e",
+ "version": 1,
+ "weather_forecast_error": {
+  "temp_daily_sd_c": 1.0,
+  "temp_block_sd_c": 0.5,
+  "ghi_daily_rel_sd": 0.15,
+  "seed": 4242
+ },
+ "periods": {
+  "train_from_day_index": 14,
+  "validation": [
+   "2020-03-01",
+   "2020-05-31"
+  ],
+  "test": [
+   "2020-06-01",
+   "2020-12-31"
+  ],
+  "refit_every_days": 7,
+  "lgbm_refit_every_days": 14,
+  "min_train_days": 42
+ },
+ "scenarios": {
+  "uc_head_constraint": {
+   "head:FDR-01": {
+    "limit_kw": 306.0,
+    "actual_violation_days": 12,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 12,
+       "precision": null,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 18.98179485647931
+      },
+      "p90": {
+       "true_positive_days": 7,
+       "false_alarm_days": 24,
+       "missed_days": 5,
+       "precision": 0.22580645161290322,
+       "recall": 0.5833333333333334,
+       "lead_time_h_median": 22.75,
+       "first_exceedance_timing_error_h_median": -1.5,
+       "block_recall": 0.5454545454545454,
+       "block_false_alarm_blocks": 153,
+       "missed_exceedance_kwh": 6.637255123846316
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 4,
+       "false_alarm_days": 3,
+       "missed_days": 8,
+       "precision": 0.5714285714285714,
+       "recall": 0.3333333333333333,
+       "lead_time_h_median": 11.0,
+       "first_exceedance_timing_error_h_median": 0.125,
+       "block_recall": 0.13636363636363635,
+       "block_false_alarm_blocks": 6,
+       "missed_exceedance_kwh": 13.813180264404508
+      },
+      "p90": {
+       "true_positive_days": 10,
+       "false_alarm_days": 21,
+       "missed_days": 2,
+       "precision": 0.3225806451612903,
+       "recall": 0.8333333333333334,
+       "lead_time_h_median": 22.0,
+       "first_exceedance_timing_error_h_median": -0.375,
+       "block_recall": 0.5454545454545454,
+       "block_false_alarm_blocks": 93,
+       "missed_exceedance_kwh": 1.985533523222415
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 12,
+       "precision": null,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 18.98179485647931
+      },
+      "p90": {
+       "true_positive_days": 2,
+       "false_alarm_days": 2,
+       "missed_days": 10,
+       "precision": 0.5,
+       "recall": 0.16666666666666666,
+       "lead_time_h_median": 22.375,
+       "first_exceedance_timing_error_h_median": -0.5,
+       "block_recall": 0.09090909090909091,
+       "block_false_alarm_blocks": 6,
+       "missed_exceedance_kwh": 11.98000572079016
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 4,
+       "false_alarm_days": 2,
+       "missed_days": 8,
+       "precision": 0.6666666666666666,
+       "recall": 0.3333333333333333,
+       "lead_time_h_median": 11.375,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.13636363636363635,
+       "block_false_alarm_blocks": 5,
+       "missed_exceedance_kwh": 12.153003367942887
+      },
+      "p90": {
+       "true_positive_days": 10,
+       "false_alarm_days": 25,
+       "missed_days": 2,
+       "precision": 0.2857142857142857,
+       "recall": 0.8333333333333334,
+       "lead_time_h_median": 22.0,
+       "first_exceedance_timing_error_h_median": -0.375,
+       "block_recall": 0.5454545454545454,
+       "block_false_alarm_blocks": 113,
+       "missed_exceedance_kwh": 1.985533523222415
+      }
+     }
+    }
+   }
+  },
+  "s4b_head_tight": {
+   "head:FDR-01": {
+    "limit_kw": 265.2,
+    "actual_violation_days": 84,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 70,
+       "false_alarm_days": 14,
+       "missed_days": 14,
+       "precision": 0.8333333333333334,
+       "recall": 0.8333333333333334,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.6765847347994826,
+       "block_false_alarm_blocks": 213,
+       "missed_exceedance_kwh": 157.3617753313469
+      },
+      "p90": {
+       "true_positive_days": 81,
+       "false_alarm_days": 36,
+       "missed_days": 3,
+       "precision": 0.6923076923076923,
+       "recall": 0.9642857142857143,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.92496765847348,
+       "block_false_alarm_blocks": 858,
+       "missed_exceedance_kwh": 4.912797680549559
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 82,
+       "false_alarm_days": 12,
+       "missed_days": 2,
+       "precision": 0.8723404255319149,
+       "recall": 0.9761904761904762,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.869340232858991,
+       "block_false_alarm_blocks": 219,
+       "missed_exceedance_kwh": 2.5416115620485726
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 22,
+       "missed_days": 1,
+       "precision": 0.7904761904761904,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": -0.25,
+       "block_recall": 0.9844760672703752,
+       "block_false_alarm_blocks": 586,
+       "missed_exceedance_kwh": 1.509776637968585
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 71,
+       "false_alarm_days": 4,
+       "missed_days": 13,
+       "precision": 0.9466666666666667,
+       "recall": 0.8452380952380952,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.6054333764553687,
+       "block_false_alarm_blocks": 67,
+       "missed_exceedance_kwh": 316.91543379985353
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 18,
+       "missed_days": 1,
+       "precision": 0.8217821782178217,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9379042690815006,
+       "block_false_alarm_blocks": 333,
+       "missed_exceedance_kwh": 2.4806758281835357
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 82,
+       "false_alarm_days": 12,
+       "missed_days": 2,
+       "precision": 0.8723404255319149,
+       "recall": 0.9761904761904762,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.8758085381630013,
+       "block_false_alarm_blocks": 208,
+       "missed_exceedance_kwh": 2.5416115620485726
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 24,
+       "missed_days": 1,
+       "precision": 0.7757009345794392,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": -0.25,
+       "block_recall": 0.9831824062095731,
+       "block_false_alarm_blocks": 609,
+       "missed_exceedance_kwh": 1.509776637968585
+      }
+     }
+    }
+   }
+  },
+  "s4b_head_insufficient": {
+   "head:FDR-01": {
+    "limit_kw": 224.4,
+    "actual_violation_days": 130,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 130,
+       "false_alarm_days": 4,
+       "missed_days": 0,
+       "precision": 0.9701492537313433,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.8919016630513377,
+       "block_false_alarm_blocks": 403,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 130,
+       "false_alarm_days": 6,
+       "missed_days": 0,
+       "precision": 0.9558823529411765,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9750542299349241,
+       "block_false_alarm_blocks": 963,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 130,
+       "false_alarm_days": 3,
+       "missed_days": 0,
+       "precision": 0.9774436090225563,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9609544468546638,
+       "block_false_alarm_blocks": 333,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 130,
+       "false_alarm_days": 5,
+       "missed_days": 0,
+       "precision": 0.9629629629629629,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9945770065075922,
+       "block_false_alarm_blocks": 734,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 124,
+       "false_alarm_days": 1,
+       "missed_days": 6,
+       "precision": 0.992,
+       "recall": 0.9538461538461539,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.8655097613882863,
+       "block_false_alarm_blocks": 108,
+       "missed_exceedance_kwh": 349.4589482918063
+      },
+      "p90": {
+       "true_positive_days": 129,
+       "false_alarm_days": 4,
+       "missed_days": 1,
+       "precision": 0.9699248120300752,
+       "recall": 0.9923076923076923,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9671005061460592,
+       "block_false_alarm_blocks": 454,
+       "missed_exceedance_kwh": 4.294309170581286
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 130,
+       "false_alarm_days": 3,
+       "missed_days": 0,
+       "precision": 0.9774436090225563,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9631236442516269,
+       "block_false_alarm_blocks": 330,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 130,
+       "false_alarm_days": 5,
+       "missed_days": 0,
+       "precision": 0.9629629629629629,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9942154736080984,
+       "block_false_alarm_blocks": 753,
+       "missed_exceedance_kwh": 0.0
+      }
+     }
+    }
+   }
+  },
+  "s4b_branch_limit": {
+   "head:FDR-01": {
+    "limit_kw": 408.0,
+    "actual_violation_days": 0,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     }
+    }
+   },
+   "branch:BR-02": {
+    "limit_kw": 166.4,
+    "actual_violation_days": 4,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 4,
+       "missed_days": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 4,
+       "missed_exceedance_kwh": 12.97679934614262
+      },
+      "p90": {
+       "true_positive_days": 2,
+       "false_alarm_days": 9,
+       "missed_days": 2,
+       "precision": 0.18181818181818182,
+       "recall": 0.5,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.5,
+       "block_false_alarm_blocks": 88,
+       "missed_exceedance_kwh": 4.951055902440515
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 2,
+       "false_alarm_days": 2,
+       "missed_days": 2,
+       "precision": 0.5,
+       "recall": 0.5,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.5,
+       "block_false_alarm_blocks": 3,
+       "missed_exceedance_kwh": 3.0398736464029383
+      },
+      "p90": {
+       "true_positive_days": 4,
+       "false_alarm_days": 7,
+       "missed_days": 0,
+       "precision": 0.36363636363636365,
+       "recall": 1.0,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 1.0,
+       "block_false_alarm_blocks": 41,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 4,
+       "precision": null,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 12.97679934614262
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 1,
+       "missed_days": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 7,
+       "missed_exceedance_kwh": 12.97679934614262
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 1,
+       "missed_days": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 2,
+       "missed_exceedance_kwh": 12.97679934614262
+      },
+      "p90": {
+       "true_positive_days": 3,
+       "false_alarm_days": 8,
+       "missed_days": 1,
+       "precision": 0.2727272727272727,
+       "recall": 0.75,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.75,
+       "block_false_alarm_blocks": 31,
+       "missed_exceedance_kwh": 2.34208935909777
+      }
+     }
+    }
+   }
+  },
+  "s4b_low_enrolment": {
+   "head:FDR-01": {
+    "limit_kw": 265.2,
+    "actual_violation_days": 84,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 70,
+       "false_alarm_days": 14,
+       "missed_days": 14,
+       "precision": 0.8333333333333334,
+       "recall": 0.8333333333333334,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.6765847347994826,
+       "block_false_alarm_blocks": 213,
+       "missed_exceedance_kwh": 157.3617753313469
+      },
+      "p90": {
+       "true_positive_days": 81,
+       "false_alarm_days": 36,
+       "missed_days": 3,
+       "precision": 0.6923076923076923,
+       "recall": 0.9642857142857143,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.92496765847348,
+       "block_false_alarm_blocks": 858,
+       "missed_exceedance_kwh": 4.912797680549559
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 82,
+       "false_alarm_days": 12,
+       "missed_days": 2,
+       "precision": 0.8723404255319149,
+       "recall": 0.9761904761904762,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.869340232858991,
+       "block_false_alarm_blocks": 219,
+       "missed_exceedance_kwh": 2.5416115620485726
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 22,
+       "missed_days": 1,
+       "precision": 0.7904761904761904,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": -0.25,
+       "block_recall": 0.9844760672703752,
+       "block_false_alarm_blocks": 586,
+       "missed_exceedance_kwh": 1.509776637968585
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 71,
+       "false_alarm_days": 4,
+       "missed_days": 13,
+       "precision": 0.9466666666666667,
+       "recall": 0.8452380952380952,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.6054333764553687,
+       "block_false_alarm_blocks": 67,
+       "missed_exceedance_kwh": 316.91543379985353
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 18,
+       "missed_days": 1,
+       "precision": 0.8217821782178217,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9379042690815006,
+       "block_false_alarm_blocks": 333,
+       "missed_exceedance_kwh": 2.4806758281835357
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 82,
+       "false_alarm_days": 12,
+       "missed_days": 2,
+       "precision": 0.8723404255319149,
+       "recall": 0.9761904761904762,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.8758085381630013,
+       "block_false_alarm_blocks": 208,
+       "missed_exceedance_kwh": 2.5416115620485726
+      },
+      "p90": {
+       "true_positive_days": 83,
+       "false_alarm_days": 24,
+       "missed_days": 1,
+       "precision": 0.7757009345794392,
+       "recall": 0.9880952380952381,
+       "lead_time_h_median": 21.0,
+       "first_exceedance_timing_error_h_median": -0.25,
+       "block_recall": 0.9831824062095731,
+       "block_false_alarm_blocks": 609,
+       "missed_exceedance_kwh": 1.509776637968585
+      }
+     }
+    }
+   }
+  },
+  "s4b_local_binding": {
+   "head:FDR-01": {
+    "limit_kw": 489.6,
+    "actual_violation_days": 0,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 0,
+       "false_alarm_days": 0,
+       "missed_days": 0,
+       "precision": null,
+       "recall": null,
+       "lead_time_h_median": null,
+       "first_exceedance_timing_error_h_median": null,
+       "block_recall": 0.0,
+       "block_false_alarm_blocks": 0,
+       "missed_exceedance_kwh": 0.0
+      }
+     }
+    }
+   },
+   "transformer:DT-01": {
+    "limit_kw": 200.0,
+    "actual_violation_days": 126,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 126,
+       "false_alarm_days": 7,
+       "missed_days": 0,
+       "precision": 0.9473684210526315,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.7818181818181819,
+       "block_false_alarm_blocks": 329,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 126,
+       "false_alarm_days": 10,
+       "missed_days": 0,
+       "precision": 0.9264705882352942,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": -0.25,
+       "block_recall": 0.9776223776223776,
+       "block_false_alarm_blocks": 1587,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 126,
+       "false_alarm_days": 5,
+       "missed_days": 0,
+       "precision": 0.9618320610687023,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9146853146853147,
+       "block_false_alarm_blocks": 394,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 126,
+       "false_alarm_days": 6,
+       "missed_days": 0,
+       "precision": 0.9545454545454546,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9839160839160839,
+       "block_false_alarm_blocks": 917,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 115,
+       "false_alarm_days": 4,
+       "missed_days": 11,
+       "precision": 0.9663865546218487,
+       "recall": 0.9126984126984127,
+       "lead_time_h_median": 0.25,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.779020979020979,
+       "block_false_alarm_blocks": 166,
+       "missed_exceedance_kwh": 215.886098071042
+      },
+      "p90": {
+       "true_positive_days": 121,
+       "false_alarm_days": 4,
+       "missed_days": 5,
+       "precision": 0.968,
+       "recall": 0.9603174603174603,
+       "lead_time_h_median": 0.25,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9356643356643357,
+       "block_false_alarm_blocks": 809,
+       "missed_exceedance_kwh": 200.49060615819684
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 126,
+       "false_alarm_days": 5,
+       "missed_days": 0,
+       "precision": 0.9618320610687023,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9125874125874126,
+       "block_false_alarm_blocks": 402,
+       "missed_exceedance_kwh": 0.0
+      },
+      "p90": {
+       "true_positive_days": 126,
+       "false_alarm_days": 6,
+       "missed_days": 0,
+       "precision": 0.9545454545454546,
+       "recall": 1.0,
+       "lead_time_h_median": 0.5,
+       "first_exceedance_timing_error_h_median": -0.125,
+       "block_recall": 0.9881118881118881,
+       "block_false_alarm_blocks": 920,
+       "missed_exceedance_kwh": 0.0
+      }
+     }
+    }
+   },
+   "transformer:DT-02": {
+    "limit_kw": 128.0,
+    "actual_violation_days": 22,
+    "models": {
+     "persistence": {
+      "p50": {
+       "true_positive_days": 13,
+       "false_alarm_days": 4,
+       "missed_days": 9,
+       "precision": 0.7647058823529411,
+       "recall": 0.5909090909090909,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.5174129353233831,
+       "block_false_alarm_blocks": 76,
+       "missed_exceedance_kwh": 78.81059692714331
+      },
+      "p90": {
+       "true_positive_days": 19,
+       "false_alarm_days": 33,
+       "missed_days": 3,
+       "precision": 0.36538461538461536,
+       "recall": 0.8636363636363636,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.8855721393034826,
+       "block_false_alarm_blocks": 452,
+       "missed_exceedance_kwh": 28.46657964610575
+      }
+     },
+     "regression": {
+      "p50": {
+       "true_positive_days": 18,
+       "false_alarm_days": 3,
+       "missed_days": 4,
+       "precision": 0.8571428571428571,
+       "recall": 0.8181818181818182,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.7313432835820896,
+       "block_false_alarm_blocks": 52,
+       "missed_exceedance_kwh": 7.065453117602857
+      },
+      "p90": {
+       "true_positive_days": 22,
+       "false_alarm_days": 13,
+       "missed_days": 0,
+       "precision": 0.6285714285714286,
+       "recall": 1.0,
+       "lead_time_h_median": 0.125,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9850746268656716,
+       "block_false_alarm_blocks": 190,
+       "missed_exceedance_kwh": 0.0
+      }
+     },
+     "lgbm": {
+      "p50": {
+       "true_positive_days": 9,
+       "false_alarm_days": 2,
+       "missed_days": 13,
+       "precision": 0.8181818181818182,
+       "recall": 0.4090909090909091,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.25870646766169153,
+       "block_false_alarm_blocks": 46,
+       "missed_exceedance_kwh": 274.9149116375516
+      },
+      "p90": {
+       "true_positive_days": 11,
+       "false_alarm_days": 8,
+       "missed_days": 11,
+       "precision": 0.5789473684210527,
+       "recall": 0.5,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.3880597014925373,
+       "block_false_alarm_blocks": 165,
+       "missed_exceedance_kwh": 252.2275150682584
+      }
+     },
+     "feeder_aware": {
+      "p50": {
+       "true_positive_days": 18,
+       "false_alarm_days": 3,
+       "missed_days": 4,
+       "precision": 0.8571428571428571,
+       "recall": 0.8181818181818182,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.6865671641791045,
+       "block_false_alarm_blocks": 42,
+       "missed_exceedance_kwh": 7.065453117602857
+      },
+      "p90": {
+       "true_positive_days": 21,
+       "false_alarm_days": 11,
+       "missed_days": 1,
+       "precision": 0.65625,
+       "recall": 0.9545454545454546,
+       "lead_time_h_median": 0.0,
+       "first_exceedance_timing_error_h_median": 0.0,
+       "block_recall": 0.9850746268656716,
+       "block_false_alarm_blocks": 185,
+       "missed_exceedance_kwh": 0.13673600322643154
+      }
+     }
+    }
+   }
+  }
+ }
+}

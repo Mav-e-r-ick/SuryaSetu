@@ -1,0 +1,1219 @@
+{
+ "R1__multi_sector": {
+  "title": "Distribution transformer failure (depot DT-T1)",
+  "method": "multi_sector",
+  "customers_interrupted": 1,
+  "customer_hours": 8.0,
+  "saidi_min": 1.162,
+  "saifi": 0.0024,
+  "caidi_min": 480.0,
+  "ens_kwh": 270.5,
+  "momentary_events": 0,
+  "critical": {},
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ]
+  ],
+  "backup": [],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 30.923,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 349.55,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": true,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 172.0,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:38",
+   "cpu_s": 178.1
+  }
+ },
+ "R1__unmanaged": {
+  "title": "Distribution transformer failure (depot DT-T1)",
+  "method": "unmanaged",
+  "customers_interrupted": 1,
+  "customer_hours": 8.0,
+  "saidi_min": 1.162,
+  "saifi": 0.0024,
+  "caidi_min": 480.0,
+  "ens_kwh": 270.5,
+  "momentary_events": 0,
+  "critical": {},
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ]
+  ],
+  "backup": [],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 0.0,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": true,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 1.4,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 5.6
+  }
+ },
+ "R2a__multi_sector": {
+  "title": "Primary feeder PF-2 failure, tie unavailable",
+  "method": "multi_sector",
+  "customers_interrupted": 2,
+  "customer_hours": 8.0,
+  "saidi_min": 1.162,
+  "saifi": 0.0048,
+  "caidi_min": 240.0,
+  "ens_kwh": 668.8,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1",
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 832.926026621981,
+    "fuel_used_l": 261.32,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 30.923,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 349.55,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.4,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:38",
+   "cpu_s": 178.5
+  }
+ },
+ "R2a__unmanaged": {
+  "title": "Primary feeder PF-2 failure, tie unavailable",
+  "method": "unmanaged",
+  "customers_interrupted": 2,
+  "customer_hours": 8.0,
+  "saidi_min": 1.162,
+  "saifi": 0.0048,
+  "caidi_min": 240.0,
+  "ens_kwh": 665.8,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1",
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 832.926026621981,
+    "fuel_used_l": 261.32,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 0.0,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.3,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 5.9
+  }
+ },
+ "R2b__multi_sector": {
+  "title": "Primary feeder PF-2 failure, tie TIE-12 available",
+  "method": "multi_sector",
+  "customers_interrupted": 2,
+  "customer_hours": 4.75,
+  "saidi_min": 0.69,
+  "saifi": 0.0048,
+  "caidi_min": 142.5,
+  "ens_kwh": 533.2,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": {
+   "tie": "TIE-12",
+   "picked": [
+    "DT-H1"
+   ],
+   "t_switch": 79,
+   "not_transferred": [
+    "DT-T1"
+   ]
+  },
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "FEASIBLE"
+   ],
+   [
+    "tie_transfer",
+    [
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 157.05730472841248,
+    "fuel_used_l": 49.24,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 30.923,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 349.55,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.3,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:38",
+   "cpu_s": 178.8
+  }
+ },
+ "R2b__unmanaged": {
+  "title": "Primary feeder PF-2 failure, tie TIE-12 available",
+  "method": "unmanaged",
+  "customers_interrupted": 2,
+  "customer_hours": 4.75,
+  "saidi_min": 0.69,
+  "saifi": 0.0048,
+  "caidi_min": 142.5,
+  "ens_kwh": 531.9,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": {
+   "tie": "TIE-12",
+   "picked": [
+    "DT-H1"
+   ],
+   "t_switch": 79,
+   "not_transferred": [
+    "DT-T1"
+   ]
+  },
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "FEASIBLE"
+   ],
+   [
+    "tie_transfer",
+    [
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 157.05730472841248,
+    "fuel_used_l": 49.24,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 0.0,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.3,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 6.2
+  }
+ },
+ "R3__multi_sector": {
+  "title": "FDR-01 lateral BR-03 fault",
+  "method": "multi_sector",
+  "customers_interrupted": 80,
+  "customer_hours": 240.0,
+  "saidi_min": 34.867,
+  "saifi": 0.1937,
+  "caidi_min": 180.0,
+  "ens_kwh": 133.6,
+  "momentary_events": 0,
+  "critical": {},
+  "transfer": null,
+  "proposals": [],
+  "backup": [],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 31.606,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 405.27,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {
+    "DT-03": {
+     "blocks": 12,
+     "base_unserved_kwh": 71.937,
+     "pv_not_generated_kwh": 0.0,
+     "svc_unserved_kwh": 53.535
+    }
+   },
+   "engine2_rerun": true
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": true,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 174.9,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:41",
+   "cpu_s": 351.4
+  }
+ },
+ "R3__unmanaged": {
+  "title": "FDR-01 lateral BR-03 fault",
+  "method": "unmanaged",
+  "customers_interrupted": 80,
+  "customer_hours": 240.0,
+  "saidi_min": 34.867,
+  "saifi": 0.1937,
+  "caidi_min": 180.0,
+  "ens_kwh": 153.4,
+  "momentary_events": 0,
+  "critical": {},
+  "transfer": null,
+  "proposals": [],
+  "backup": [],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 71.993,
+    "overload_hours": 2.75,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 65.58,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {
+    "DT-03": {
+     "blocks": 12,
+     "base_unserved_kwh": 71.937,
+     "pv_not_generated_kwh": 0.0,
+     "svc_unserved_kwh": 57.176
+    }
+   },
+   "engine2_rerun": true
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": true,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.6,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 6.9
+  }
+ },
+ "R4__multi_sector": {
+  "title": "Substation supply interruption (upstream)",
+  "method": "multi_sector",
+  "customers_interrupted": 413,
+  "customer_hours": 826.0,
+  "saidi_min": 120.0,
+  "saifi": 1.0,
+  "caidi_min": 120.0,
+  "ens_kwh": 2806.8,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1",
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ],
+   [
+    "backup",
+    "BESS-1",
+    "INFEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 414.65007352692646,
+    "fuel_used_l": 130.17,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   },
+   {
+    "id": "BESS-1",
+    "served_kwh": 0.0,
+    "fuel_used_l": null,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": false
+   }
+  ],
+  "congestion": [
+   {
+    "component": "IND-1-HT",
+    "overload_kwh": 37.173,
+    "overload_hours": 1.0,
+    "residual_max_kw": 37.17,
+    "max_loading_pct": 104.1
+   },
+   {
+    "component": "FDR-01",
+    "overload_kwh": 33.979,
+    "overload_hours": 3.25,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 569.42,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {
+    "DT-01": {
+     "blocks": 8,
+     "base_unserved_kwh": 146.038,
+     "pv_not_generated_kwh": 0.144,
+     "svc_unserved_kwh": 45.207
+    },
+    "DT-02": {
+     "blocks": 8,
+     "base_unserved_kwh": 85.852,
+     "pv_not_generated_kwh": 0.091,
+     "svc_unserved_kwh": 21.051
+    },
+    "DT-03": {
+     "blocks": 8,
+     "base_unserved_kwh": 44.04,
+     "pv_not_generated_kwh": 0.058,
+     "svc_unserved_kwh": 18.389
+    }
+   },
+   "engine2_rerun": true
+  },
+  "sector_service_ok": {
+   "IND-1": false,
+   "COM-1": false,
+   "HOS-1": false,
+   "WTR-1": false,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 177.7,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:44",
+   "cpu_s": 526.4
+  }
+ },
+ "R4__unmanaged": {
+  "title": "Substation supply interruption (upstream)",
+  "method": "unmanaged",
+  "customers_interrupted": 413,
+  "customer_hours": 826.0,
+  "saidi_min": 120.0,
+  "saifi": 1.0,
+  "caidi_min": 120.0,
+  "ens_kwh": 2932.5,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1",
+     "DT-T1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE"
+   ],
+   [
+    "backup",
+    "BESS-1",
+    "INFEASIBLE"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 414.65007352692646,
+    "fuel_used_l": 130.17,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": null
+   },
+   {
+    "id": "BESS-1",
+    "served_kwh": 0.0,
+    "fuel_used_l": null,
+    "exhausted_at": null,
+    "reserve_reached_at": null,
+    "island_capable": false
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 317.06,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {
+    "DT-01": {
+     "blocks": 8,
+     "base_unserved_kwh": 146.038,
+     "pv_not_generated_kwh": 0.144,
+     "svc_unserved_kwh": 48.603
+    },
+    "DT-02": {
+     "blocks": 8,
+     "base_unserved_kwh": 85.852,
+     "pv_not_generated_kwh": 0.091,
+     "svc_unserved_kwh": 24.065
+    },
+    "DT-03": {
+     "blocks": 8,
+     "base_unserved_kwh": 44.04,
+     "pv_not_generated_kwh": 0.058,
+     "svc_unserved_kwh": 20.316
+    }
+   },
+   "engine2_rerun": true
+  },
+  "sector_service_ok": {
+   "IND-1": false,
+   "COM-1": false,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.8,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 7.6
+  }
+ },
+ "R6a__multi_sector": {
+  "title": "Extended hospital transformer outage, DG only",
+  "method": "multi_sector",
+  "customers_interrupted": 1,
+  "customer_hours": 16.0,
+  "saidi_min": 2.324,
+  "saifi": 0.0024,
+  "caidi_min": 960.0,
+  "ens_kwh": 2466.1,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 0.57055834835688,
+    "unserved_critical_kwh": 1437.9
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 1910.3577712609963,
+    "fuel_used_l": 600.0,
+    "exhausted_at": "17:00",
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 30.923,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 349.55,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.3,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:44",
+   "cpu_s": 526.7
+  }
+ },
+ "R6a__unmanaged": {
+  "title": "Extended hospital transformer outage, DG only",
+  "method": "unmanaged",
+  "customers_interrupted": 1,
+  "customer_hours": 16.0,
+  "saidi_min": 2.324,
+  "saifi": 0.0024,
+  "caidi_min": 960.0,
+  "ens_kwh": 2465.0,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 0.57055834835688,
+    "unserved_critical_kwh": 1437.9
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 1910.3577712609963,
+    "fuel_used_l": 600.0,
+    "exhausted_at": "17:00",
+    "reserve_reached_at": null,
+    "island_capable": null
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 0.0,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.6,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 8.2
+  }
+ },
+ "R6b__multi_sector": {
+  "title": "Extended hospital transformer outage, DG + hypothetical grid-forming battery",
+  "method": "multi_sector",
+  "customers_interrupted": 1,
+  "customer_hours": 16.0,
+  "saidi_min": 2.324,
+  "saifi": 0.0024,
+  "caidi_min": 960.0,
+  "ens_kwh": 2162.1,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 0.6613527223269455,
+    "unserved_critical_kwh": 1133.9
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ],
+   [
+    "backup",
+    "BESS-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 1910.3577712609963,
+    "fuel_used_l": 600.0,
+    "exhausted_at": "17:00",
+    "reserve_reached_at": null,
+    "island_capable": null
+   },
+   {
+    "id": "BESS-H1",
+    "served_kwh": 304.0000000000001,
+    "fuel_used_l": null,
+    "exhausted_at": null,
+    "reserve_reached_at": "19:00",
+    "island_capable": true
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 30.923,
+    "overload_hours": 3.0,
+    "residual_max_kw": 25.16,
+    "max_loading_pct": 109.5
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 349.55,
+   "ac_warm_k_hours_nofault": 349.55,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.3,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:44",
+   "cpu_s": 527.0
+  }
+ },
+ "R6b__unmanaged": {
+  "title": "Extended hospital transformer outage, DG + hypothetical grid-forming battery",
+  "method": "unmanaged",
+  "customers_interrupted": 1,
+  "customer_hours": 16.0,
+  "saidi_min": 2.324,
+  "saifi": 0.0024,
+  "caidi_min": 960.0,
+  "ens_kwh": 2161.0,
+  "momentary_events": 1,
+  "critical": {
+   "HOS-1": {
+    "availability_window": 0.6613527223269455,
+    "unserved_critical_kwh": 1133.9
+   }
+  },
+  "transfer": null,
+  "proposals": [
+   [
+    "tie_transfer",
+    [
+     "DT-H1"
+    ],
+    "INFEASIBLE"
+   ],
+   [
+    "backup",
+    "DG-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ],
+   [
+    "backup",
+    "BESS-H1",
+    "FEASIBLE WITH CONDITIONS"
+   ]
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "served_kwh": 1910.3577712609963,
+    "fuel_used_l": 600.0,
+    "exhausted_at": "17:00",
+    "reserve_reached_at": null,
+    "island_capable": null
+   },
+   {
+    "id": "BESS-H1",
+    "served_kwh": 304.0000000000001,
+    "fuel_used_l": null,
+    "exhausted_at": null,
+    "reserve_reached_at": "19:00",
+    "island_capable": true
+   }
+  ],
+  "congestion": [
+   {
+    "component": "FDR-01",
+    "overload_kwh": 93.315,
+    "overload_hours": 4.0,
+    "residual_max_kw": 50.23,
+    "max_loading_pct": 118.9
+   }
+  ],
+  "residential_service": {
+   "ev_ready": 61,
+   "ev_n": 61,
+   "ev_short_kwh": 0.0,
+   "ev_short_kwh_nofault": 0.0,
+   "ac_warm_k_hours": 0.0,
+   "ac_warm_k_hours_nofault": 0.0,
+   "outage": {},
+   "engine2_rerun": false
+  },
+  "sector_service_ok": {
+   "IND-1": true,
+   "COM-1": true,
+   "HOS-1": false,
+   "WTR-1": true,
+   "DEP-1": true,
+   "BESS-1": true
+  },
+  "fleet": {
+   "vehicles": 16,
+   "ready": 16,
+   "ready_nofault": 16,
+   "short_kwh": 0.0
+  },
+  "audit_match": true,
+  "runtime_s": 0.4,
+  "provenance": {
+   "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 21:35",
+   "cpu_s": 8.6
+  }
+ }
+}

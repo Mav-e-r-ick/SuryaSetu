@@ -1,0 +1,72 @@
+{
+ "files": {
+  "C1_p00": "f0c3bdb8677f246ac4c41d6c0771fb37e5ceec1088e422a8d04cd848cf10f432",
+  "C1_p30": "5d72c0f4758f42841d165e525316b5868ce91e19f53bb95b302a31f5472e3e3e",
+  "C1_p60": "60f91ebc63dd1b8fccc0773d7713f34dd3c8cae13089494a0e8befe41e80ae44",
+  "C1_p90": "925b0f12d9c88285b135c6a632a70f9ada77692e09d20e9d921c0164c0889520",
+  "C2": "edca897afe80fbbca924fb0d810165dfc9e81763a1a76c9882b3d97406a18ba6",
+  "C3": "57539c23fc7bb687fe2e0be10320d95a45b8e90e2ee8f6bba885e96e98e3fc2b",
+  "C4": "3138842d67c675e9bb01e8c0a1d3135c6a0346e0bddb669420a187693c634a76",
+  "E1_unmanaged": "1b950218f42a2c708e09760f92a2f403e15178ef049f0870c2c9c474f8f6ff15",
+  "E2_sites_no_bess": "24d7cbac1ddb5f00a4f91e59e2f964c7147fd97073041395d97e0a9475863653",
+  "E3_sites_with_bess": "2e648c2c03be9873b9bf99b50ba90f45c7678080440a3d7bd58a28764219d3ed"
+ },
+ "generated": "2026-12-05 10:46",
+ "hash_gate": {
+  "C1_p00": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f",
+   "ok": true,
+   "rerun": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f"
+  },
+  "C1_p30": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3",
+   "ok": true,
+   "rerun": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3"
+  },
+  "C1_p60": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06",
+   "ok": true,
+   "rerun": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06"
+  },
+  "C1_p90": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d",
+   "ok": true,
+   "rerun": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d"
+  },
+  "C2": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a",
+   "ok": true,
+   "rerun": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a"
+  },
+  "C3": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9",
+   "ok": true,
+   "rerun": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9"
+  },
+  "C4": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf",
+   "ok": true,
+   "rerun": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf"
+  },
+  "E2_sites_no_bess": {
+   "check": "attribution node rows equal results/stage11c_final/comparison.json",
+   "ok": true
+  },
+  "E3_sites_with_bess": {
+   "check": "attribution node rows equal results/stage11c_final/comparison.json",
+   "ok": true
+  }
+ },
+ "min_cohort": 5,
+ "note": "aggregates only; no per-home bills or per-home energy arrays are written (CEEW licence, Q3); no IEX price array is written",
+ "parameter_file_sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1",
+ "runtime_s": 482.4,
+ "schema": "11D-export-1"
+}

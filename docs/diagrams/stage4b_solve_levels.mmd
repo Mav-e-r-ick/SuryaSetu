@@ -1,0 +1,11 @@
+flowchart TD
+  A["Re-plan at block t0<br/>one LP: 3 unchanged transformer blocks<br/>+ head / branch rows (slack ub = 0)"] --> B
+  B["Level 0 · household service<br/>solve with shared limits OFF (= independent optimum)<br/>cap every EV / readiness / comfort slack at that level"] --> C
+  C{"Solve with hard shared limits<br/>feasible AND no DT past 100 %?"}
+  C -- yes --> D["status = optimal<br/>objective Σ J_t unchanged"]
+  C -- "no (infeasible, or a DT past nameplate)" --> E
+  E["Level 1 · network violation<br/>min Σ head/branch slack + Σ pf·DT-overload (kWh)<br/>= V*"] --> F
+  F["Level 2 · objective<br/>min Σ J_t  s.t. violation ≤ V*"] --> G["status = relaxed<br/>planned violation per limit and block reported"]
+  D --> H["apply first plan block to devices against ACTUAL load"]
+  G --> H
+  H --> I["realised-load check, independent of the optimiser:<br/>DT 100 %, head, branches, EV readiness<br/>any breach ⇒ warning, never 'success'"]

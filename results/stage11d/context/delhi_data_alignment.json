@@ -1,0 +1,115 @@
+{
+ "phrase": "Delhi-contextualised synthetic city simulation",
+ "rows": [
+  {
+   "alignment_method": "used directly by the existing model (unchanged)",
+   "alignment_quality": "same date, different geography",
+   "geography": "Mathura and Bareilly, Uttar Pradesh (NOT Delhi)",
+   "observation_period": "2019-05-01..2021-10-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-SM-02",
+   "temporal_resolution": "3-min source resampled to 15-min (local copy)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi (state)",
+   "observation_period": "2025-10-13..2026-10-12",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-EL-01",
+   "temporal_resolution": "daily"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at annual and monthly resolution - not an observation of the day",
+   "geography": "Delhi NCT",
+   "observation_period": "2019-04-01..2026-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-EL-02",
+   "temporal_resolution": "annual and monthly"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly billing resolution - not an observation of the day",
+   "geography": "Delhi DISCOM areas incl. TPDDL (North/North-West Delhi)",
+   "observation_period": "2020-04-01..2021-03-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TF-01",
+   "temporal_resolution": "monthly billing"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly normals resolution - not an observation of the day",
+   "geography": "New Delhi (Safdarjung station)",
+   "observation_period": "1991-01-01..2020-12-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-01",
+   "temporal_resolution": "monthly normals"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly resolution - not an observation of the day",
+   "geography": "India (Delhi mentioned)",
+   "observation_period": "2020-06-01..2020-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-02",
+   "temporal_resolution": "monthly"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "same date, Delhi",
+   "geography": "New Delhi (IGI airport)",
+   "observation_period": "2020-06-01..2020-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-03",
+   "temporal_resolution": "observation codes"
+  },
+  {
+   "alignment_method": "used directly by the existing model (unchanged)",
+   "alignment_quality": "same date, different geography",
+   "geography": "Mathura and Bareilly (NOT Delhi)",
+   "observation_period": "2020-01-01..2020-12-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-06",
+   "temporal_resolution": "hourly (interpolated to 15 min in the model)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi NCT (72 survey locations)",
+   "observation_period": "2018-01-01..2018-12-31",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-01",
+   "temporal_resolution": "08:00-14:00 IST observations"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi NCT (~1483 km2; 100 m grid)",
+   "observation_period": "2018-01-01..2018-12-31",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-02",
+   "temporal_resolution": "hourly (model)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "One busy Delhi intersection (3 approaches x 2 cameras)",
+   "observation_period": "2020-09-12..2020-12-19",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-03",
+   "temporal_resolution": "per-frame (12 fps) 07:00-22:00"
+  }
+ ]
+}

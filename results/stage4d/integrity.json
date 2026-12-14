@@ -1,0 +1,94 @@
+{
+ "label": "EXPERIMENTAL; SYNTHETIC / SIMULATED feeder with REAL - HISTORICAL CEEW 2020 household load; weather REAL with SYNTHETIC forecast error (W1); PV MODELLED; EV sessions SIMULATED. Nothing here is field-validated or production.",
+ "manifest_sha256": "5d77a35dde367653f12227a36f07bf7d423a270c4aea0aa2dd0552fe85c594b3",
+ "git_commit": "59293be",
+ "ridge_alpha": {
+  "three_dt_reference": {
+   "chosen": 0.3,
+   "validation": {
+    "0.3": 7.040142070904395,
+    "3.0": 7.132302839019481,
+    "30.0": 8.0625308692435,
+    "300.0": 12.925091216941318
+   }
+  },
+  "uc_density_mix": {
+   "chosen": 0.3,
+   "validation": {
+    "0.3": 8.58701139738667,
+    "3.0": 8.774638916287559,
+    "30.0": 10.088670486054,
+    "300.0": 16.876360076947126
+   }
+  }
+ },
+ "L1_forward_fill": {
+  "forward_filled_meter_days_pct": 2.992453812125943,
+  "max_forward_gap_days": 14,
+  "history_window_meter_days_from_issue_day_or_later_pct": 1.838860544217687
+ },
+ "L2_start_of_year": "history view returns MISSING; tested (tests/test_asof.py)",
+ "L3_replay": {
+  "three_dt_reference": {
+   "DT-01": {
+    "homes": 200,
+    "copies": 159,
+    "unique_meters": 41,
+    "copy_base_energy_pct": 80.08163204927412
+   },
+   "DT-02": {
+    "homes": 128,
+    "copies": 102,
+    "unique_meters": 26,
+    "copy_base_energy_pct": 80.68696834961354
+   },
+   "DT-03": {
+    "homes": 80,
+    "copies": 63,
+    "unique_meters": 17,
+    "copy_base_energy_pct": 77.82949902183994
+   },
+   "feeder": {
+    "homes": 408,
+    "copies": 324,
+    "copy_homes_pct": 79.41176470588235,
+    "copy_base_energy_pct": 79.94886590852195
+   }
+  },
+  "uc_density_mix": {
+   "DT-01": {
+    "homes": 325,
+    "copies": 276,
+    "unique_meters": 49,
+    "copy_base_energy_pct": 85.59544093036406
+   },
+   "DT-02": {
+    "homes": 160,
+    "copies": 135,
+    "unique_meters": 25,
+    "copy_base_energy_pct": 84.18267446343935
+   },
+   "DT-03": {
+    "homes": 60,
+    "copies": 50,
+    "unique_meters": 10,
+    "copy_base_energy_pct": 83.3842234693259
+   },
+   "feeder": {
+    "homes": 545,
+    "copies": 461,
+    "copy_homes_pct": 84.58715596330275,
+    "copy_base_energy_pct": 85.00059204721018
+   }
+  }
+ },
+ "L4_enrolment": {
+  "accepted_ac_meters": 36,
+  "asof_pre_test_ac_meters": 32,
+  "ac_classification_differs": 8,
+  "accepted_pump_meters": 38,
+  "asof_pre_test_pump_meters": 44,
+  "pump_classification_differs": 12,
+  "note": "accepted enrolment kept for every arm so inputs stay identical to Stage 4B"
+ }
+}

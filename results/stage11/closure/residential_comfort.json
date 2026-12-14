@@ -1,0 +1,159 @@
+{
+ "threshold_k_hours": 1.0,
+ "runs": {
+  "R1__unmanaged": {
+   "warm_k_hours": 0.0,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 0,
+   "rebuild_check_max_abs_k_blocks": 0.0
+  },
+  "R2a__unmanaged": {
+   "warm_k_hours": 0.0,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 0,
+   "rebuild_check_max_abs_k_blocks": 0.0
+  },
+  "R2b__unmanaged": {
+   "warm_k_hours": 0.0,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 0,
+   "rebuild_check_max_abs_k_blocks": 0.0
+  },
+  "R3__unmanaged": {
+   "warm_k_hours": 65.58,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 65.58,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 20,
+   "max_home_outage_increment_k_hours": 4.0,
+   "homes_material_vs_unmanaged": 20,
+   "rebuild_check_max_abs_k_blocks": 5.684341886080802e-14
+  },
+  "R4__unmanaged": {
+   "warm_k_hours": 317.06,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 317.06,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 72,
+   "max_home_outage_increment_k_hours": 5.0,
+   "homes_material_vs_unmanaged": 72,
+   "rebuild_check_max_abs_k_blocks": 1.1368683772161603e-13
+  },
+  "R6a__unmanaged": {
+   "warm_k_hours": 0.0,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 0,
+   "rebuild_check_max_abs_k_blocks": 0.0
+  },
+  "R6b__unmanaged": {
+   "warm_k_hours": 0.0,
+   "warm_k_hours_nofault_same_method": 0.0,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 0,
+   "rebuild_check_max_abs_k_blocks": 0.0
+  },
+  "R1__multi_sector": {
+   "warm_k_hours": 349.55,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 48,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  },
+  "R2a__multi_sector": {
+   "warm_k_hours": 349.55,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 48,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  },
+  "R2b__multi_sector": {
+   "warm_k_hours": 349.55,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 48,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  },
+  "R3__multi_sector": {
+   "warm_k_hours": 405.27,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 55.73,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 19,
+   "max_home_outage_increment_k_hours": 4.0,
+   "homes_material_vs_unmanaged": 60,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  },
+  "R4__multi_sector": {
+   "warm_k_hours": 569.42,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 219.88,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 65,
+   "max_home_outage_increment_k_hours": 5.0,
+   "homes_material_vs_unmanaged": 92,
+   "rebuild_check_max_abs_k_blocks": 2.9558577807620168e-12
+  },
+  "R6a__multi_sector": {
+   "warm_k_hours": 349.55,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 48,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  },
+  "R6b__multi_sector": {
+   "warm_k_hours": 349.55,
+   "warm_k_hours_nofault_same_method": 349.55,
+   "increment_due_to_outage": 0.0,
+   "warm_k_hours_unmanaged_nofault": 0.0,
+   "homes_with_ac": 173,
+   "homes_material_outage_increment": 0,
+   "max_home_outage_increment_k_hours": 0.0,
+   "homes_material_vs_unmanaged": 48,
+   "rebuild_check_max_abs_k_blocks": 2.0463630789890885e-12
+  }
+ }
+}

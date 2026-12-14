@@ -1,0 +1,134 @@
+{
+ "assumptions": [
+  "deck values are hypotheses"
+ ],
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "deck": {
+  "flexible_kw": 45.0,
+  "gross_rs_year": 165375.0,
+  "national": {
+   "co2_mt_legacy": 3.0429,
+   "flex_gw": 4.5,
+   "shifted_twh": 3.3075,
+   "value_crore": 1653.75
+  },
+  "net_rs_year": 153375.0,
+  "payback_months": 9.3888,
+  "peak_reduction": 0.25,
+  "shifted_kwh_day": 110.25,
+  "shifted_kwh_year": 33075.0
+ },
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "RECONCILIATION",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "price_market_type": "DAM primary; G-DAM reference; RTM sensitivity; retail separate",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "table": [
+  {
+   "claim": "150 homes per 250 kVA DT",
+   "deck_assumption": "deck config",
+   "experiment_result": "engine DT built with 150 homes / 250 kVA (config [DECK])",
+   "note": "model input, not field data",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "0.3 kW flexible per home (45 kW)",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "device inventory supports 25.9 kW evening-peak reduction (0.173 kW/home)",
+   "note": "devices define flexibility",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "shift 2.45 h -> 110.25 kWh/day",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "max evening energy removable 67.9 kWh with +18.2 kWh net extra energy",
+   "note": "terminal inventories restored",
+   "status": "PARTIAL"
+  },
+  {
+   "claim": "evening peak 180 -> 135 kW (25 %)",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "normalised benchmark 180 kW -> 154.1 kW (14.4%)",
+   "note": "180 kW is a SYNTHETIC normalisation",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "energy 'saved'",
+   "deck_assumption": "deck implies saving",
+   "experiment_result": "case D net energy +20.4 kWh (TIMING SHIFT WITH LOSSES)",
+   "note": "shifting moves energy; losses add energy",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "INR 5/kWh spread",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "case D effective spread 2.33 INR/kWh (DAM 2025-06-20); replay mean 4.26",
+   "note": "see market analysis for frequency",
+   "status": "CONDITIONAL"
+  },
+  {
+   "claim": "300 days/year",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "annual NOT_COMPUTED (one load day)",
+   "note": "conditional illustration only",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "INR 1,65,375/yr gross",
+   "deck_assumption": "110.25 x 300 x 5",
+   "experiment_result": "one day 209 INR; replay mean 365 INR/day; x300 = 109,532 (CONDITIONAL)",
+   "note": "",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "INR 12,000/yr software, INR 1,20,000 capex",
+   "deck_assumption": "deck assumption",
+   "experiment_result": "not evidenced; used as given",
+   "note": "ASSUMED",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "payback ~9.4 months",
+   "deck_assumption": "deck arithmetic",
+   "experiment_result": "CONDITIONAL replay-mean 300-day payback: 14.8 months (COMPUTED)",
+   "note": "",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "national 4.5 GW / 3.31 TWh / INR 1,650 crore",
+   "deck_assumption": "100,000 DTs x deck",
+   "experiment_result": "base derated physical: 0.38 GW coincident, 0.312 TWh moved, 73 crore (CONDITIONAL)",
+   "note": "all derating factors ASSUMED",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "~3 Mt CO2 (0.92)",
+   "deck_assumption": "legacy factor",
+   "experiment_result": "0.92 rejected; average factor gives CO2 change with net energy (+14.5 kgCO2/DT-day, an increase if positive); marginal NOT_COMPUTED",
+   "note": "",
+   "status": "NOT VERIFIED"
+  },
+  {
+   "claim": "solar hours are cheap",
+   "deck_assumption": "deck premise",
+   "experiment_result": "IEX DAM solar-window mean below evening mean on most days (see price_profiles.json)",
+   "note": "REAL market records 2023-25",
+   "status": "VERIFIED"
+  }
+ ],
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

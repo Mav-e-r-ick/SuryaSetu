@@ -1,0 +1,1038 @@
+{
+ "generated": "2026-12-08 18:33:43",
+ "runtime_s": 24.0,
+ "network": {
+  "summary": {
+   "label": "SCHEMATIC SYNTHETIC-CITY MAP \u2014 positions are a layout of the modelled topology, not geographic coordinates; representative network, not an actual DISCOM network",
+   "width": 1000,
+   "height": 660,
+   "rooftop_pv_systems": 61,
+   "evidence": "SYNTHETIC_ASSUMED",
+   "note": "Every capacity and parameter is ASSUMED (cities/reference_city.json). Voltages are nominal labels; no power flow, voltage, reactive power or protection is calculated."
+  },
+  "assets": null
+ },
+ "scenario": {
+  "name": "Stage 13 feasible plan (88 % households)",
+  "mode": "feasibility_first",
+  "participation_pct": 88.0,
+  "energy_allowance_kwh": 1.0,
+  "price": "P-DAM",
+  "note": "88 % of eligible households enrolled: the smallest participation at which the feasibility diagnostic finds a zero-overload schedule (ASSUMED SCENARIO participation; not observed). Energy allowance 1 kWh above the minimum-energy schedule (0.003 % of daily site energy) so that water tanks and similar stores can carry their small standing losses when operation moves earlier; with 0 kWh most pump moves are blocked.",
+  "household": {
+   "dt": "DT-02",
+   "home": 48,
+   "persona": "Meena \u2014 modelled household",
+   "label": "MODELLED household on the synthetic full-site network (not the measured DT #4417 household)",
+   "selection": "first home outside the 88 % enrolment cohort with both an AC and a pump (enrolment order is the engine's seeded order), so her decisions add flexibility rather than replace it"
+  },
+  "decision": [
+   {
+    "dt": "DT-02",
+    "home": 48,
+    "kind": "pump",
+    "decision": "accept"
+   }
+  ]
+ },
+ "plan_without_decision": {
+  "run_id": "435bc0ee21aaf4c7",
+  "status": "FEASIBLE"
+ },
+ "judge_run": {
+  "run_id": "2bdbb2a7df23e367",
+  "plan": {
+   "mode": "feasibility_first",
+   "status": "FEASIBLE",
+   "approved_operating_schedule": true,
+   "checks": [
+    {
+     "check": "1 essential and non-scheduled loads served unchanged",
+     "passed": true,
+     "evidence": "max change in any non-scheduled load 1.7e-13 kW; protected-load checks 3 passed"
+    },
+    {
+     "check": "2 household and facility services preserved (stores end no lower than they start / unmanaged)",
+     "passed": true,
+     "evidence": "351 store and service checks"
+    },
+    {
+     "check": "3 operating-duration / energy requirements met (pumps, EVs)",
+     "passed": true,
+     "evidence": "0 household pumps or EVs below their unmanaged daily energy"
+    },
+    {
+     "check": "4 customer comfort constraints respected (AC within its 1 K borrow band)",
+     "passed": true,
+     "evidence": "max AC comfort debt 0.220 kWh-thermal (band 0.22)"
+    },
+    {
+     "check": "5 industrial production, inventory and process constraints",
+     "passed": true,
+     "evidence": "38 inventory checks"
+    },
+    {
+     "check": "6 EV departure energy met",
+     "passed": true,
+     "evidence": "55 household EVs, 8 depot sessions"
+    },
+    {
+     "check": "7 BESS power and state-of-charge limits",
+     "passed": true,
+     "evidence": "2 BESS SoC checks"
+    },
+    {
+     "check": "8 every rated asset within its limit in every interval",
+     "passed": true,
+     "evidence": "15 assets x 96 intervals; max excess 0.0000 kW (tolerance 0.001 kW)"
+    },
+    {
+     "check": "9 no duplicate equipment operation",
+     "passed": true,
+     "evidence": "0 household devices above their store-loss bound; largest device increase 0.03 kWh"
+    },
+    {
+     "check": "10 energy accounting reconciles",
+     "passed": true,
+     "evidence": "9 identities; network aggregation error 0.0e+00 kW"
+    }
+   ],
+   "network": {
+    "assets_checked": 15,
+    "intervals_checked": 96,
+    "overloaded": {},
+    "total_overload_kwh": 0.0,
+    "max_excess_kw": 3.999999989900971e-06,
+    "passed": true
+   },
+   "energy_accounting": {
+    "shifted_kwh": 1609.8997213959524,
+    "evening_removed_kwh": 807.9585573974506,
+    "daytime_added_kwh": 977.2532947834588,
+    "additional_consumption_kwh": 1.3834107477069308,
+    "device_and_store_losses_kwh": {
+     "bess_round_trip_kwh": 0.3260177694894253,
+     "note": "Household and facility store losses are inside the device net changes (AC thermal decay, pump tank standing loss); network I2R losses are NOT MODELLED (no AC power flow)"
+    },
+    "net_daily_change_kwh": 1.7094285171965566,
+    "device_net_change_kwh": 1.383410747706501,
+    "by_kind": {
+     "ac": {
+      "added_kwh": 94.59698091768675,
+      "removed_kwh": 93.89736800141438,
+      "net_kwh": 0.6996129162723033,
+      "n": 149
+     },
+     "pump": {
+      "added_kwh": 38.3416627635594,
+      "removed_kwh": 37.65786493212486,
+      "net_kwh": 0.6837978314345612,
+      "n": 163
+     },
+     "ev": {
+      "added_kwh": 697.382455774024,
+      "removed_kwh": 697.382455774024,
+      "net_kwh": 5.934142066621462e-14,
+      "n": 63
+     },
+     "buffer": {
+      "added_kwh": 304.125,
+      "removed_kwh": 304.125,
+      "net_kwh": 7.105427357601002e-15,
+      "n": 2
+     },
+     "production": {
+      "added_kwh": 397.875,
+      "removed_kwh": 397.875,
+      "net_kwh": 0.0,
+      "n": 3
+     },
+     "thermal": {
+      "added_kwh": 437.2958036024305,
+      "removed_kwh": 437.2958036024306,
+      "net_kwh": -5.684341886080802e-14,
+      "n": 3
+     },
+     "tank": {
+      "added_kwh": 449.0510204081629,
+      "removed_kwh": 449.05102040816325,
+      "net_kwh": -3.730349362740526e-13,
+      "n": 2
+     },
+     "battery": {
+      "added_kwh": 3.343771994763335,
+      "removed_kwh": 3.01775422527391,
+      "net_kwh": 0.3260177694894253,
+      "n": 1
+     }
+    },
+    "label": "SHIFT WITH ADDED ENERGY",
+    "definitions": {
+     "shifted": "energy moved in time: min(total decrease, total increase) over all 96 intervals",
+     "removed": "evening (18:00-23:00) energy taken out",
+     "added": "daytime (09:00-17:00) energy put in",
+     "additional": "sum of positive net daily changes by device kind (not shifted, genuinely extra)",
+     "net": "optimised minus unmanaged site energy"
+    }
+   },
+   "min_violation_kwh": 0.0,
+   "min_energy_stage_kwh": 13981.693022647392,
+   "energy_allowance_kwh": 1.0,
+   "network_limits": "rated limits",
+   "duplicate_operation": [],
+   "customer_decisions": [
+    {
+     "dt": "DT-02",
+     "home": 48,
+     "kind": "pump",
+     "decision": "accept",
+     "scheduled_by_optimiser": true,
+     "was_enrolled_by_share": false
+    }
+   ],
+   "restoration_note": "Normal-operation feasibility only. Emergency restoration (TIE-12 hospital transfer) is assessed separately on Grid Reliability & Operations."
+  },
+  "energy": {
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   },
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_import_optimised_kwh": 12059.856012513439,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_import_optimised_kwh": 7264.23185537538,
+   "afternoon_energy_added_kwh": 977.2532947834588,
+   "afternoon_net_change_kwh": 808.357210165924,
+   "evening_energy_removed_kwh": 807.9585573974506,
+   "evening_net_change_kwh": -774.2615793895756,
+   "net_daily_change_kwh": 1.7094285171965566,
+   "shifted_kwh": 1609.8997213959524,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "evening_peak_optimised_kw": 1629.1432511480182,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "daytime_peak_optimised_kw": 1664.4014750862277,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "day_peak_optimised_kw": 1673.407028069049,
+   "new_daytime_peak": true,
+   "rebound_outside_evening_kw": 286.2356009670141,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "reconciliation_residual_kwh": -1.1368683772161603e-12
+  },
+  "network": {
+   "assets": {
+    "SS-1": {
+     "type": "primary_substation_transformer",
+     "limit_kw": 2250.0,
+     "peak_kw": 1673.407028069049,
+     "base_peak_kw": 1776.388454873677,
+     "loading_pct": 74.37364569195773,
+     "base_loading_pct": 78.95059799438565,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 1629.1432511480182,
+     "base_evening_peak_kw": 1776.388454873677,
+     "daytime_peak_kw": 1664.4014750862277,
+     "base_daytime_peak_kw": 1620.9579996971352,
+     "evening_removed_kwh": 807.9585573974506,
+     "daytime_added_kwh": 977.2532947834588,
+     "net_change_kwh": 1.7094285171966135,
+     "zero_margin": false
+    },
+    "PF-1": {
+     "type": "primary_feeder",
+     "limit_kw": 990.0,
+     "peak_kw": 572.4878633929163,
+     "base_peak_kw": 645.6552306742286,
+     "loading_pct": 57.82705690837538,
+     "base_loading_pct": 65.2177000681039,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": false,
+     "evening_peak_kw": 572.4878633929163,
+     "base_evening_peak_kw": 645.6552306742286,
+     "daytime_peak_kw": 511.9740873311257,
+     "base_daytime_peak_kw": 550.2456867719652,
+     "evening_removed_kwh": 282.21983547027946,
+     "daytime_added_kwh": 501.8774828961114,
+     "net_change_kwh": 1.709428517196315,
+     "zero_margin": false
+    },
+    "PF-2": {
+     "type": "primary_feeder",
+     "limit_kw": 990.0,
+     "peak_kw": 537.3585358417212,
+     "base_peak_kw": 674.7803418926383,
+     "loading_pct": 54.27863998401223,
+     "base_loading_pct": 68.15963049420589,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 503.7504167225703,
+     "base_evening_peak_kw": 674.7803418926383,
+     "daytime_peak_kw": 358.86138775510204,
+     "base_daytime_peak_kw": 328.10231292517005,
+     "evening_removed_kwh": 268.05983410623134,
+     "daytime_added_kwh": 105.4618367346934,
+     "net_change_kwh": -3.268496584496461e-13,
+     "zero_margin": false
+    },
+    "PF-3": {
+     "type": "primary_feeder",
+     "limit_kw": 1080.0,
+     "peak_kw": 866.0,
+     "base_peak_kw": 790.0,
+     "loading_pct": 80.18518518518518,
+     "base_loading_pct": 73.14814814814815,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 759.0,
+     "base_evening_peak_kw": 790.0,
+     "daytime_peak_kw": 866.0,
+     "base_daytime_peak_kw": 790.0,
+     "evening_removed_kwh": 311.0,
+     "daytime_added_kwh": 492.5,
+     "net_change_kwh": 0.0,
+     "zero_margin": false
+    },
+    "FDR-01": {
+     "type": "residential_feeder",
+     "limit_kw": 265.2,
+     "peak_kw": 265.200004,
+     "base_peak_kw": 315.42812211180467,
+     "loading_pct": 100.00000150829563,
+     "base_loading_pct": 118.93971422013752,
+     "blocks_ge_95": 29,
+     "blocks_ge_99": 24,
+     "blocks_ge_100": 23,
+     "overload_kwh": 1.0000000401078069e-06,
+     "max_overload_kw": 3.999999989900971e-06,
+     "base_overload_kwh": 93.31492104112107,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 265.1999999999999,
+     "base_evening_peak_kw": 291.29761047686793,
+     "daytime_peak_kw": 265.19999999999993,
+     "base_daytime_peak_kw": 212.63476425434845,
+     "evening_removed_kwh": 127.39211333553536,
+     "daytime_added_kwh": 124.19171863986652,
+     "net_change_kwh": 1.3834107477066624,
+     "zero_margin": true
+    },
+    "DT-01": {
+     "type": "residential_dt",
+     "limit_kw": 200.0,
+     "peak_kw": 134.32833570393638,
+     "base_peak_kw": 145.0468246814,
+     "loading_pct": 67.16416785196819,
+     "base_loading_pct": 72.5234123407,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 134.32833570393638,
+     "base_evening_peak_kw": 141.77999993003897,
+     "daytime_peak_kw": 114.47615875054332,
+     "base_daytime_peak_kw": 104.98201620620328,
+     "evening_removed_kwh": 52.15936424478218,
+     "daytime_added_kwh": 46.4874119000969,
+     "net_change_kwh": 0.612584806633631,
+     "zero_margin": false
+    },
+    "DT-02": {
+     "type": "residential_dt",
+     "limit_kw": 128.0,
+     "peak_kw": 112.90991130542552,
+     "base_peak_kw": 126.15978105213757,
+     "loading_pct": 88.21086820736369,
+     "base_loading_pct": 98.56232894698248,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 86.20306408754547,
+     "base_evening_peak_kw": 96.62000010162592,
+     "daytime_peak_kw": 112.90991130542552,
+     "base_daytime_peak_kw": 76.01594201405467,
+     "evening_removed_kwh": 48.249242280415636,
+     "daytime_added_kwh": 56.776429117566856,
+     "net_change_kwh": 0.4546091434940003,
+     "zero_margin": false
+    },
+    "DT-03": {
+     "type": "residential_dt",
+     "limit_kw": 80.0,
+     "peak_kw": 57.08141830994234,
+     "base_peak_kw": 60.80830505594408,
+     "loading_pct": 71.35177288742793,
+     "base_loading_pct": 76.0103813199301,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 53.894000403489926,
+     "base_evening_peak_kw": 58.477610749633726,
+     "daytime_peak_kw": 43.41846044633504,
+     "base_daytime_peak_kw": 37.10986562327392,
+     "evening_removed_kwh": 27.536506724328035,
+     "daytime_added_kwh": 21.31037768806591,
+     "net_change_kwh": 0.31621679757904886,
+     "zero_margin": false
+    },
+    "DT-C1": {
+     "type": "facility_transformer",
+     "limit_kw": 450.0,
+     "peak_kw": 293.2035631944445,
+     "base_peak_kw": 256.86132534722225,
+     "loading_pct": 65.15634737654322,
+     "base_loading_pct": 57.08029452160495,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 293.2035631944445,
+     "base_evening_peak_kw": 245.21530555555555,
+     "daytime_peak_kw": 278.0159189236111,
+     "base_daytime_peak_kw": 256.86132534722225,
+     "evening_removed_kwh": 57.30315972222224,
+     "daytime_added_kwh": 155.46952148437495,
+     "net_change_kwh": -1.1368683772161603e-13,
+     "zero_margin": false
+    },
+    "DT-H1": {
+     "type": "facility_transformer",
+     "limit_kw": 450.0,
+     "peak_kw": 348.86138775510204,
+     "base_peak_kw": 318.10231292517005,
+     "loading_pct": 77.52475283446712,
+     "base_loading_pct": 70.68940287226,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 287.6553877551021,
+     "base_evening_peak_kw": 266.09231292517006,
+     "daytime_peak_kw": 348.86138775510204,
+     "base_daytime_peak_kw": 318.10231292517005,
+     "evening_removed_kwh": 32.02347789115649,
+     "daytime_added_kwh": 105.4618367346934,
+     "net_change_kwh": -5.400124791776761e-13,
+     "zero_margin": false
+    },
+    "DT-W1": {
+     "type": "facility_transformer",
+     "limit_kw": 360.0,
+     "peak_kw": 89.0832,
+     "base_peak_kw": 158.0,
+     "loading_pct": 24.745333333333335,
+     "base_loading_pct": 43.888888888888886,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": false,
+     "evening_peak_kw": 89.0832,
+     "base_evening_peak_kw": 158.0,
+     "daytime_peak_kw": 82.3906,
+     "base_daytime_peak_kw": 118.3904,
+     "evening_removed_kwh": 112.5,
+     "daytime_added_kwh": 0.0,
+     "net_change_kwh": -520.1626765609011,
+     "zero_margin": false
+    },
+    "DT-T1": {
+     "type": "facility_transformer",
+     "limit_kw": 567.0,
+     "peak_kw": 272.7055289674683,
+     "base_peak_kw": 429.7055289674681,
+     "loading_pct": 48.09621322177571,
+     "base_loading_pct": 75.7858075780367,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": false,
+     "evening_peak_kw": 272.7055289674683,
+     "base_evening_peak_kw": 429.7055289674681,
+     "daytime_peak_kw": 10.0,
+     "base_daytime_peak_kw": 10.0,
+     "evening_removed_kwh": 236.03635621507487,
+     "daytime_added_kwh": 0.0,
+     "net_change_kwh": 2.4158453015843406e-13,
+     "zero_margin": false
+    },
+    "IND-1-HT": {
+     "type": "ht_connection",
+     "limit_kw": 900.0,
+     "peak_kw": 866.0,
+     "base_peak_kw": 790.0,
+     "loading_pct": 96.22222222222221,
+     "base_loading_pct": 87.77777777777777,
+     "blocks_ge_95": 15,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 759.0,
+     "base_evening_peak_kw": 790.0,
+     "daytime_peak_kw": 866.0,
+     "base_daytime_peak_kw": 790.0,
+     "evening_removed_kwh": 311.0,
+     "daytime_added_kwh": 492.5,
+     "net_change_kwh": 0.0,
+     "zero_margin": false
+    },
+    "IND-1-TX1": {
+     "type": "facility_transformer",
+     "limit_kw": 1125.0,
+     "peak_kw": 866.0,
+     "base_peak_kw": 790.0,
+     "loading_pct": 76.97777777777777,
+     "base_loading_pct": 70.22222222222221,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 759.0,
+     "base_evening_peak_kw": 790.0,
+     "daytime_peak_kw": 866.0,
+     "base_daytime_peak_kw": 790.0,
+     "evening_removed_kwh": 311.0,
+     "daytime_added_kwh": 492.5,
+     "net_change_kwh": 0.0,
+     "zero_margin": false
+    },
+    "BESS-1-TX": {
+     "type": "resource_transformer",
+     "limit_kw": 283.5,
+     "peak_kw": 13.37508797905334,
+     "base_peak_kw": 0.0,
+     "loading_pct": 4.7178440843221665,
+     "base_loading_pct": 0.0,
+     "blocks_ge_95": 0,
+     "blocks_ge_99": 0,
+     "blocks_ge_100": 0,
+     "overload_kwh": 0.0,
+     "max_overload_kw": 0.0,
+     "base_overload_kwh": 0.0,
+     "new_daytime_peak": true,
+     "evening_peak_kw": 12.07101690109564,
+     "base_evening_peak_kw": 0.0,
+     "daytime_peak_kw": 13.37508797905334,
+     "base_daytime_peak_kw": 0.0,
+     "evening_removed_kwh": 0.0,
+     "daytime_added_kwh": 3.343771994763335,
+     "net_change_kwh": 6.361526220037245,
+     "zero_margin": false
+    }
+   },
+   "overloaded": [],
+   "zero_margin": [
+    "FDR-01"
+   ],
+   "total_overload_kwh": 1.0000000401078069e-06,
+   "not_assessable": [
+    "SS-1-BUS",
+    "BR-01",
+    "BR-02",
+    "BR-03",
+    "DT-01-LV",
+    "DT-02-LV",
+    "DT-03-LV",
+    "IND-1-SS",
+    "IND-1-LV",
+    "COM-1-LV",
+    "HOS-1-LV",
+    "HOS-1-ESS",
+    "HOS-1-NES",
+    "WTR-1-LV",
+    "DEP-1-LV",
+    "BESS-1-LV"
+   ],
+   "recomputed": true,
+   "note": "recomputed for this scenario from the dispatched flows (active-power proxy, both directions, 96 blocks); normal-operation feasibility is NOT emergency restoration feasibility (Stage 11E F01)"
+  },
+  "economics": {
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "procurement_cost_optimised_rs": 89382.24409421039,
+   "modelled_procurement_cost_reduction_rs": 4073.1972638188454,
+   "cost_of_added_energy_rs": 2503.9898980866174,
+   "value_of_removed_energy_rs": 6577.187161905444,
+   "bess_throughput_wear_rs": 9.364618270492848,
+   "residential_programme_rs_day_eq": 1512.2540548887994,
+   "residential_programme_range": {
+    "low": 537.8465925562542,
+    "base": 1512.2540548887994,
+    "high": 4360.528494107648
+   },
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "bill_changes_total_rs": -2050.2158170565276,
+   "perspectives": {
+    "operating_benefit_net_of_wear_rs": 4063.8326455483525,
+    "society_resource_upper_bound_rs_day_eq": -1939.7992966938045,
+    "discom_after_bill_changes_rs": 2022.9814467623178,
+    "discom_position_upper_bound_rs_day_eq": -3990.0151137503326,
+    "inputs": {
+     "gross_procurement_reduction_rs": 4073.1972638188454,
+     "battery_throughput_wear_rs": 9.364618270492848,
+     "retail_bill_changes_rs": -2050.2158170565276,
+     "residential_programme_annualised_rs_day": 1512.2540548887994,
+     "bess_annualised_availability_rs_day": 4500.742505623851
+    },
+    "facility_programme_cost": "NOT_COMPUTED",
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "pv_bess": {
+   "pv": {
+    "by_bus": {
+     "COM-1-LV": {
+      "generation_kwh": 547.4262000000001,
+      "export_kwh": 0.0,
+      "base_export_kwh": 0.0,
+      "local_utilisation": 1.0
+     },
+     "WTR-1-LV": {
+      "generation_kwh": 729.9016000000001,
+      "export_kwh": 241.58516171954943,
+      "base_export_kwh": 501.6665000000001,
+      "local_utilisation": 0.6690168075812557
+     },
+     "DT-01-LV": {
+      "generation_kwh": 320.244327,
+      "export_kwh": 0.0,
+      "base_export_kwh": 0.0,
+      "local_utilisation": 1.0
+     },
+     "DT-02-LV": {
+      "generation_kwh": 202.8214071,
+      "export_kwh": 0.0,
+      "base_export_kwh": 0.0,
+      "local_utilisation": 1.0
+     },
+     "DT-03-LV": {
+      "generation_kwh": 128.0977308,
+      "export_kwh": 0.0,
+      "base_export_kwh": 0.0,
+      "local_utilisation": 1.0
+     }
+    },
+    "generation_kwh": 1928.4912649000003,
+    "export_from_buses_kwh": 241.58516171954943,
+    "local_utilisation": 0.8747284127667145,
+    "base_local_utilisation": 0.7398658168016056,
+    "city_reverse_flow_at_ss1_kwh": 0.0,
+    "note": "PV output is the same in every case; shifting demand does not increase renewable generation"
+   },
+   "bess": {
+    "charge_kwh": 3.343771994763335,
+    "discharge_kwh": 3.01775422527391,
+    "end_soc_kwh": 300.0,
+    "start_soc_kwh": 300.0,
+    "losses_kwh": 0.3260177694894253,
+    "wear_rs": 9.364618270492848,
+    "equivalent_full_cycles": 0.006286987969320645
+   }
+  },
+  "reconciliation": {
+   "identities": [
+    {
+     "identity": "net energy = sum(optimised - unmanaged) x 0.25 h",
+     "residual": -5.684341886080802e-14,
+     "passed": true
+    },
+    {
+     "identity": "segment net changes sum to the site net change",
+     "residual": -6.821210263296962e-13,
+     "passed": true
+    },
+    {
+     "identity": "afternoon window identity",
+     "residual": -1.1368683772161603e-12,
+     "passed": true
+    },
+    {
+     "identity": "procurement reduction = unmanaged cost - optimised cost",
+     "residual": 0.0,
+     "passed": true
+    },
+    {
+     "identity": "procurement reduction = value of removed energy - cost of added energy",
+     "residual": 1.9099388737231493e-11,
+     "passed": true
+    },
+    {
+     "identity": "procurement cost = sum(import x price) x 0.25 h",
+     "residual": 0.0,
+     "passed": true
+    },
+    {
+     "identity": "operating benefit = reduction - BESS wear",
+     "residual": 0.0,
+     "passed": true
+    },
+    {
+     "identity": "society = reduction - residential programme - BESS annualised (wear not deducted again)",
+     "residual": 0.0,
+     "passed": true
+    },
+    {
+     "identity": "DISCOM = society + retail bill changes (transfer)",
+     "residual": -4.547473508864641e-13,
+     "passed": true
+    }
+   ],
+   "all_passed": true,
+   "tolerance": 0.001
+  }
+ },
+ "pages_run_ids": {
+  "household": "2bdbb2a7df23e367",
+  "discom": "2bdbb2a7df23e367",
+  "procurement": "2bdbb2a7df23e367",
+  "impact": "2bdbb2a7df23e367"
+ },
+ "standard_mode_reference": {
+  "run_id": "482bb8275807a2ff",
+  "name": "Base mixed participation",
+  "plan": null
+ },
+ "procurement": {
+  "benefit": {
+   "rs": 4631.8577514294375,
+   "name": "Modelled procurement and market-position benefit",
+   "conventional_change_kwh": 331.2247839259762,
+   "conditional": false,
+   "caveat": "Contracted conventional energy taken changes by +331 kWh at zero marginal cost (take-or-pay). This is consistent only if the energy charge is truly sunk.",
+   "engine_all_energy_at_run_price_rs": 4073.1972638188454,
+   "trading_profit": "NOT COMPUTED \u2014 no bids, clearing, settlement, exchange fees, transmission charges, deviation treatment or contract costs",
+   "engine_price_basis": "P-DAM"
+  },
+  "markets": {
+   "baseline": {
+    "dam_kwh": 10855.56778806681,
+    "gdam_kwh": 362.85816875469357,
+    "rtm_buy_kwh": 1.7053025658242404e-13,
+    "rtm_sell_kwh": 0.0,
+    "dam_sale_kwh": 0.0,
+    "contracted_re_used_kwh": 9313.717818663139,
+    "contracted_re_spilled_kwh": 960.6488814082869,
+    "conventional_kwh": 13715.745224753447,
+    "conventional_scheduled_kwh": 13715.745224753447,
+    "unresolved_over_schedule_kwh": 0.0,
+    "drawal_kwh": 34247.88900023809,
+    "forecast_kwh": 34247.88900023809
+   },
+   "case": {
+    "dam_kwh": 10052.787451251217,
+    "gdam_kwh": 324.30520391052255,
+    "rtm_buy_kwh": 0.0,
+    "rtm_sell_kwh": 0.0,
+    "dam_sale_kwh": 0.0,
+    "contracted_re_used_kwh": 9825.535764914122,
+    "contracted_re_spilled_kwh": 448.8309351573016,
+    "conventional_kwh": 14046.970008679424,
+    "conventional_scheduled_kwh": 14046.970008679424,
+    "unresolved_over_schedule_kwh": 0.0,
+    "drawal_kwh": 34249.598428755286,
+    "forecast_kwh": 34249.598428755286
+   },
+   "cost_baseline": {
+    "dam": 40975.58655100726,
+    "gdam": 870.2384967523785,
+    "rtm_buy": 4.2094313812413015e-13,
+    "rtm_sell": -0.0,
+    "dam_sale": -0.0
+   },
+   "cost_case": {
+    "dam": 36423.057915567275,
+    "gdam": 790.9093807629288,
+    "rtm_buy": 0.0,
+    "rtm_sell": -0.0,
+    "dam_sale": -0.0
+   }
+  }
+ },
+ "carbon": {
+  "average": {
+   "method": "AVERAGE_FACTOR",
+   "source": "CEA CO2 baseline database v21, weighted average 0.710 tCO2/MWh",
+   "resolution": "annual average (one value)",
+   "baseline_kg": 24316.0010835,
+   "optimised_kg": 24317.214846249997,
+   "change_kg": 1.2137627499978407,
+   "direction": "INCREASE"
+  },
+  "engine_change_kg": 1.213694247209555,
+  "statement": "Estimated emissions increase: +1.2 kg CO\u2082/day using an average emissions factor. Marginal emissions impact not computed.",
+  "marginal": "NOT_COMPUTED",
+  "curtailment": "NOT_COMPUTED: no curtailment data; solar-hour alignment is not avoided curtailment",
+  "measured": "NOT_AVAILABLE",
+  "time_specific": {
+   "method": "TIME_SPECIFIC_GRID_FACTOR",
+   "source": "Grid-India 15-min generation mix, 20 Jun 2026 (same calendar date as the 2020 load day) \u00d7 ASSUMED per-source factors (suryasetu.gridfeeds)",
+   "resolution": "15-min average generation-mix intensity (not marginal)",
+   "baseline_kg": 23275.303482331256,
+   "optimised_kg": 23128.100231583187,
+   "change_kg": -147.20325074806897,
+   "direction": "DECREASE"
+  },
+  "renewable_alignment": {
+   "daytime_share_of_import": [
+    0.3285311628777958,
+    0.3521167136897849
+   ],
+   "pv_generation_kwh": 1928.4912649000003,
+   "pv_local_utilisation": [
+    0.7398658168016056,
+    0.8747284127667145
+   ],
+   "reverse_flow_at_ss1_kwh": 0.0,
+   "note": "Alignment = more of the site's import falls in 09:00\u201317:00 and more local PV is used on site. It is not avoided curtailment."
+  }
+ },
+ "customer": {
+  "reward": {
+   "scenario": "R100",
+   "delivered_evening_kwh": 0.4584999680519104,
+   "verified_evening_kwh": 0.4584999680519104,
+   "verified_kw_avg": 0.09169999361038209,
+   "rate_rs_per_kwh": 2.0,
+   "pro_rata_factor": 1.0,
+   "reward_rs": 0.9169999361038208,
+   "rule": "Reward = verified evening kWh x delivery reward x programme pro-rata factor. Enrolment, notification and pressing Accept earn nothing.",
+   "points": "SuryaSetu Flex Credits: programme bill-credit points, not carbon credits or RECs"
+  },
+  "programme": {
+   "scenario": "R100",
+   "verified_kwh": 771.2438251643018,
+   "paid_rs": 1542.4876503286036,
+   "budget_cap_rs": 1720.2619691026493,
+   "net_system_value_rs": 2867.103281837749,
+   "programme_cost_rs": 1512.2540548887994,
+   "network_flag": null,
+   "value_scope": "Net system value here is the net MARKET-POSITION value: network costs are NOT COMPUTED."
+  },
+  "advice": null,
+  "pump": {
+   "kind": "pump",
+   "name": "Water pump",
+   "rated_kw": 2.0,
+   "daily_energy_kwh": 2.2047499269247055,
+   "normal": {
+    "times": [
+     "00:00\u201300:15",
+     "01:30\u201302:15",
+     "03:30\u201303:45",
+     "04:00\u201304:15",
+     "07:00\u201307:15",
+     "08:15\u201308:30",
+     "12:00\u201312:15",
+     "14:15\u201315:00",
+     "19:00\u201319:15",
+     "20:15\u201320:30",
+     "21:00\u201321:15"
+    ],
+    "energy_kwh": 2.2047499269247055,
+    "evening_kwh": 0.4584999680519104,
+    "daytime_kwh": 0.7327499836683273,
+    "mean_dam_rs_kwh": 2.6650695745727293,
+    "mean_solar_kw_dt": 9.367528973051728,
+    "bill_change_rs": 0.0,
+    "evening_reduction_kwh": -0.0,
+    "net_change_kwh": 0.0
+   },
+   "required_duration_h": 1.1023749634623528,
+   "permitted_window": [
+    "00:00\u201324:00"
+   ],
+   "classification": "Water service \u2014 essential outcome, flexible timing within the tank buffer",
+   "constraints": [
+    "water tank buffer 1.0 kWh-equivalent; the tank may never run dry",
+    "standing loss 0.1 % per 15 min of stored water-energy",
+    "can run earlier than the normal time (pre-pumping), never later than the water is needed"
+   ],
+   "evidence": "MODELLED (Engine 2 device model)",
+   "decision": "accept",
+   "window": null,
+   "scheduled_in_run": true,
+   "run_schedule": {
+    "times": [
+     "00:00\u201300:15",
+     "01:30\u201302:15",
+     "03:30\u201303:45",
+     "04:00\u201304:15",
+     "07:00\u201307:15",
+     "08:15\u201308:30",
+     "12:00\u201312:15",
+     "13:00\u201314:00",
+     "14:30\u201314:45"
+    ],
+    "energy_kwh": 2.2204100161256553,
+    "evening_kwh": 0.0,
+    "daytime_kwh": 1.2069100409211873,
+    "mean_dam_rs_kwh": 1.6592300991024667,
+    "mean_solar_kw_dt": 13.821727262127661,
+    "bill_change_rs": -0.8126424738562874,
+    "evening_reduction_kwh": 0.4584999680519104,
+    "net_change_kwh": 0.015660089200949523
+   },
+   "recommendation": {
+    "times": [
+     "00:00\u201300:15",
+     "01:30\u201302:15",
+     "03:30\u201303:45",
+     "04:00\u201304:15",
+     "07:00\u201307:15",
+     "08:15\u201308:30",
+     "12:00\u201312:15",
+     "13:00\u201314:00",
+     "14:30\u201314:45"
+    ],
+    "energy_kwh": 2.2204100161256553,
+    "evening_kwh": 0.0,
+    "daytime_kwh": 1.2069100409211873,
+    "mean_dam_rs_kwh": 1.6592300991024667,
+    "mean_solar_kw_dt": 13.821727262127661,
+    "bill_change_rs": -0.8126424738562874,
+    "evening_reduction_kwh": 0.4584999680519104,
+    "net_change_kwh": 0.015660089200949523
+   },
+   "recommendation_moves": true,
+   "moved_from": [
+    "14:15\u201315:00",
+    "19:00\u201319:15",
+    "20:15\u201320:30",
+    "21:00\u201321:15"
+   ],
+   "moved_to": [
+    "13:00\u201314:00"
+   ],
+   "network_reason": {
+    "asset": "FDR-01",
+    "limit_kw": 265.2,
+    "unmanaged_loading_where_moved_from_pct": 94.76617023077165,
+    "unmanaged_loading_where_moved_to_pct": 59.827114890878676,
+    "dt": "DT-02",
+    "dt_limit_kw": 128.0,
+    "dt_loading_where_moved_from_pct": 62.16684257213482,
+    "dt_loading_where_moved_to_pct": 54.052109038008865,
+    "basis": "unmanaged loading (no flexibility) in the blocks the recommendation moves energy away from / to"
+   }
+  }
+ },
+ "non_delivery": [
+  {
+   "scenario": "R100",
+   "fdr01_overload_kwh": 0.0,
+   "overloaded_assets": [],
+   "constraints": {
+    "total_overload_kwh": 0.0,
+    "overloaded_assets": [],
+    "baseline_overload_kwh": 93.31492104112107,
+    "change_vs_baseline_kwh": -93.31492104112107
+   },
+   "market_benefit_rs": 4631.8577514294375,
+   "rtm_buy_kwh": 0.0,
+   "rtm_cost_rs": 0.0,
+   "delivered_kwh": 771.2438251643018,
+   "verified_kwh": 771.2438251643018,
+   "reward_paid_rs": 1542.4876503286036,
+   "net_system_value_rs": 2867.103281837749,
+   "evening_peak_scenario_kw": 1629.1432511480182
+  },
+  {
+   "scenario": "R25",
+   "fdr01_overload_kwh": 65.57196157108537,
+   "overloaded_assets": [
+    "FDR-01"
+   ],
+   "constraints": {
+    "total_overload_kwh": 65.57196157108537,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "baseline_overload_kwh": 93.31492104112107,
+    "change_vs_baseline_kwh": -27.7429594700357
+   },
+   "market_benefit_rs": 1182.119042410959,
+   "rtm_buy_kwh": 1.7053025658242404e-13,
+   "rtm_cost_rs": 4.2094313812413015e-13,
+   "delivered_kwh": 192.81095629107546,
+   "verified_kwh": 192.81095629107546,
+   "reward_paid_rs": 0.0,
+   "net_system_value_rs": -409.10556651876186,
+   "evening_peak_scenario_kw": 1716.570054313384
+  },
+  {
+   "scenario": "ACCEPT_FAIL",
+   "fdr01_overload_kwh": 93.31492104112107,
+   "overloaded_assets": [
+    "FDR-01"
+   ],
+   "constraints": {
+    "total_overload_kwh": 93.31492104112107,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "baseline_overload_kwh": 93.31492104112107,
+    "change_vs_baseline_kwh": 0.0
+   },
+   "market_benefit_rs": -395.2467618909068,
+   "rtm_buy_kwh": 1606.8819671706785,
+   "rtm_cost_rs": 5027.104513320344,
+   "delivered_kwh": 0.0,
+   "verified_kwh": 0.0,
+   "reward_paid_rs": 0.0,
+   "net_system_value_rs": -1512.2540548887994,
+   "evening_peak_scenario_kw": 1776.388454873677
+  }
+ ]
+}

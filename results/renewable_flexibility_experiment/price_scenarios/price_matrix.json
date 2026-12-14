@@ -1,0 +1,862 @@
+{
+ "assumptions": [
+  "day value = procurement saving net of battery wear"
+ ],
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "MODELLED dispatch x REAL / ASSUMED prices",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "matrix": {
+  "EXISTING_ENGINE_RESULT": {
+   "P0_FLAT": {
+    "B": {
+     "day_value_rs": -89.3589,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": -0.0,
+     "effective_spread": -0.0,
+     "evening_peak_kw": 106.95,
+     "evening_peak_reduction": -0.0454,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0,
+     "shifted_kwh": 32.3658
+    },
+    "D": {
+     "day_value_rs": -40.3924,
+     "effective_spread": -0.0,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 9.5041,
+     "shifted_kwh": 62.1904
+    },
+    "G": {
+     "day_value_rs": -25.6261,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 2.3198,
+     "shifted_kwh": 68.5585
+    },
+    "H": {
+     "day_value_rs": -3.9026,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P1_ASSUMED_TOD": {
+    "B": {
+     "day_value_rs": -11.5813,
+     "effective_spread": 1.2665,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 102.8042,
+     "effective_spread": 1.3425,
+     "evening_peak_kw": 87.934,
+     "evening_peak_reduction": 0.1404,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 2.1242,
+     "shifted_kwh": 82.6385
+    },
+    "D": {
+     "day_value_rs": 58.116,
+     "effective_spread": 1.3441,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 11.5878,
+     "shifted_kwh": 76.3229
+    },
+    "G": {
+     "day_value_rs": 91.4781,
+     "effective_spread": 1.3657,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 3.2133,
+     "shifted_kwh": 93.9817
+    },
+    "H": {
+     "day_value_rs": 26.8326,
+     "effective_spread": 0.6448,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P2_DAM_2023": {
+    "B": {
+     "day_value_rs": 152.324,
+     "effective_spread": 4.4504,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 475.2984,
+     "effective_spread": 4.7997,
+     "evening_peak_kw": 93.944,
+     "evening_peak_reduction": 0.0817,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 5.4369,
+     "shifted_kwh": 103.2508
+    },
+    "D": {
+     "day_value_rs": 420.1513,
+     "effective_spread": 4.8837,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 14.744,
+     "shifted_kwh": 97.3071
+    },
+    "G": {
+     "day_value_rs": 779.3713,
+     "effective_spread": 5.9122,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 13.6514,
+     "shifted_kwh": 179.2978
+    },
+    "H": {
+     "day_value_rs": 220.1216,
+     "effective_spread": 4.716,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P2_DAM_2024": {
+    "B": {
+     "day_value_rs": 49.2384,
+     "effective_spread": 3.2287,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 384.9575,
+     "effective_spread": 3.9574,
+     "evening_peak_kw": 93.472,
+     "evening_peak_reduction": 0.0863,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 7.0437,
+     "shifted_kwh": 106.5708
+    },
+    "D": {
+     "day_value_rs": 328.1562,
+     "effective_spread": 4.1812,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.989,
+     "shifted_kwh": 99.3237
+    },
+    "G": {
+     "day_value_rs": 719.0993,
+     "effective_spread": 5.5271,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.4729,
+     "shifted_kwh": 191.1304
+    },
+    "H": {
+     "day_value_rs": 113.7065,
+     "effective_spread": 2.5236,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P2_DAM_2025": {
+    "B": {
+     "day_value_rs": 102.7025,
+     "effective_spread": 2.6789,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 222.0094,
+     "effective_spread": 2.1983,
+     "evening_peak_kw": 92.3163,
+     "evening_peak_reduction": 0.0976,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 12.2124,
+     "shifted_kwh": 110.7911
+    },
+    "D": {
+     "day_value_rs": 209.9389,
+     "effective_spread": 2.2665,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 19.1976,
+     "shifted_kwh": 107.7489
+    },
+    "G": {
+     "day_value_rs": 332.2376,
+     "effective_spread": 3.1986,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.6543,
+     "shifted_kwh": 148.2409
+    },
+    "H": {
+     "day_value_rs": 73.4143,
+     "effective_spread": 1.5919,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P3_GDAM_2025": {
+    "B": {
+     "day_value_rs": 7.9287,
+     "effective_spread": 1.2077,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 168.7064,
+     "effective_spread": 1.5034,
+     "evening_peak_kw": 96.56,
+     "evening_peak_reduction": 0.0561,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 6.2579,
+     "shifted_kwh": 121.8232
+    },
+    "D": {
+     "day_value_rs": 134.7383,
+     "effective_spread": 1.4988,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.0356,
+     "shifted_kwh": 114.6486
+    },
+    "G": {
+     "day_value_rs": 194.3556,
+     "effective_spread": 2.3145,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 14.4153,
+     "shifted_kwh": 196.6317
+    },
+    "H": {
+     "day_value_rs": 45.2397,
+     "effective_spread": 1.0091,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P4_RTM_2025": {
+    "B": {
+     "day_value_rs": 25.7798,
+     "effective_spread": 1.2847,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 164.138,
+     "effective_spread": 1.413,
+     "evening_peak_kw": 91.9547,
+     "evening_peak_reduction": 0.1011,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 7.9,
+     "shifted_kwh": 126.2089
+    },
+    "D": {
+     "day_value_rs": 132.1962,
+     "effective_spread": 1.3321,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.6467,
+     "shifted_kwh": 122.0585
+    },
+    "G": {
+     "day_value_rs": 161.6882,
+     "effective_spread": 1.6672,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 10.2433,
+     "shifted_kwh": 153.219
+    },
+    "H": {
+     "day_value_rs": 29.2405,
+     "effective_spread": 0.6598,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   },
+   "P5_DAM_JUNE_WEEKEND_MEAN": {
+    "B": {
+     "day_value_rs": 142.3675,
+     "effective_spread": 4.0444,
+     "evening_peak_kw": 76.0729,
+     "evening_peak_reduction": 0.2564,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 21.0256,
+     "shifted_kwh": 58.2698
+    },
+    "C": {
+     "day_value_rs": 365.2712,
+     "effective_spread": 4.0403,
+     "evening_peak_kw": 90.576,
+     "evening_peak_reduction": 0.1146,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 4.7545,
+     "shifted_kwh": 94.2432
+    },
+    "D": {
+     "day_value_rs": 345.7827,
+     "effective_spread": 4.3739,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 11.8367,
+     "shifted_kwh": 87.878
+    },
+    "G": {
+     "day_value_rs": 647.8006,
+     "effective_spread": 5.4177,
+     "evening_peak_kw": 76.7267,
+     "evening_peak_reduction": 0.25,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 13.1618,
+     "shifted_kwh": 169.5874
+    },
+    "H": {
+     "day_value_rs": 183.7732,
+     "effective_spread": 3.9411,
+     "evening_peak_kw": 94.8709,
+     "evening_peak_reduction": 0.0726,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 0.9183,
+     "shifted_kwh": 47.5299
+    }
+   }
+  },
+  "NORMALISED_150_HOME_BENCHMARK": {
+   "P0_FLAT": {
+    "B": {
+     "day_value_rs": -65.3241,
+     "effective_spread": -0.0,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": -0.0,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 174.0579,
+     "evening_peak_reduction": 0.033,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0,
+     "shifted_kwh": 46.3685
+    },
+    "D": {
+     "day_value_rs": -48.9886,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 11.5267,
+     "shifted_kwh": 68.4005
+    },
+    "G": {
+     "day_value_rs": -23.8829,
+     "effective_spread": -0.0,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 2.6553,
+     "shifted_kwh": 74.3535
+    },
+    "H": {
+     "day_value_rs": -0.0279,
+     "effective_spread": 0.0,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P1_ASSUMED_TOD": {
+    "B": {
+     "day_value_rs": -4.415,
+     "effective_spread": 0.8687,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 102.8042,
+     "effective_spread": 1.3899,
+     "evening_peak_kw": 175.7159,
+     "evening_peak_reduction": 0.0238,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 2.5606,
+     "shifted_kwh": 80.9704
+    },
+    "D": {
+     "day_value_rs": 56.2195,
+     "effective_spread": 1.3313,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 13.4678,
+     "shifted_kwh": 80.9487
+    },
+    "G": {
+     "day_value_rs": 90.8305,
+     "effective_spread": 1.2244,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 3.3556,
+     "shifted_kwh": 104.4119
+    },
+    "H": {
+     "day_value_rs": 36.9096,
+     "effective_spread": 0.5494,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P2_DAM_2023": {
+    "B": {
+     "day_value_rs": 133.4143,
+     "effective_spread": 3.151,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 475.2984,
+     "effective_spread": 4.7494,
+     "evening_peak_kw": 178.9061,
+     "evening_peak_reduction": 0.0061,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 5.4369,
+     "shifted_kwh": 104.4141
+    },
+    "D": {
+     "day_value_rs": 421.2155,
+     "effective_spread": 4.9711,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.9235,
+     "shifted_kwh": 96.7268
+    },
+    "G": {
+     "day_value_rs": 779.3782,
+     "effective_spread": 5.971,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 13.6474,
+     "shifted_kwh": 177.6276
+    },
+    "H": {
+     "day_value_rs": 253.0722,
+     "effective_spread": 3.7643,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P2_DAM_2024": {
+    "B": {
+     "day_value_rs": -23.6965,
+     "effective_spread": 1.3781,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 383.4007,
+     "effective_spread": 4.0353,
+     "evening_peak_kw": 178.5545,
+     "evening_peak_reduction": 0.008,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 7.0275,
+     "shifted_kwh": 103.9911
+    },
+    "D": {
+     "day_value_rs": 327.667,
+     "effective_spread": 4.2827,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 17.3692,
+     "shifted_kwh": 97.0892
+    },
+    "G": {
+     "day_value_rs": 714.7221,
+     "effective_spread": 5.5044,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.1628,
+     "shifted_kwh": 183.8173
+    },
+    "H": {
+     "day_value_rs": 78.8459,
+     "effective_spread": 1.1734,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P2_DAM_2025": {
+    "B": {
+     "day_value_rs": 82.5341,
+     "effective_spread": 1.8256,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 221.9654,
+     "effective_spread": 2.1979,
+     "evening_peak_kw": 170.611,
+     "evening_peak_reduction": 0.0522,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 12.208,
+     "shifted_kwh": 110.7911
+    },
+    "D": {
+     "day_value_rs": 208.8949,
+     "effective_spread": 2.3266,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 20.3979,
+     "shifted_kwh": 105.3593
+    },
+    "G": {
+     "day_value_rs": 332.5227,
+     "effective_spread": 3.1793,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 16.1496,
+     "shifted_kwh": 149.0061
+    },
+    "H": {
+     "day_value_rs": 63.1908,
+     "effective_spread": 0.9401,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P3_GDAM_2025": {
+    "B": {
+     "day_value_rs": -10.5443,
+     "effective_spread": 0.5794,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 168.7064,
+     "effective_spread": 1.5112,
+     "evening_peak_kw": 171.8621,
+     "evening_peak_reduction": 0.0452,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 6.2579,
+     "shifted_kwh": 121.1593
+    },
+    "D": {
+     "day_value_rs": 134.0091,
+     "effective_spread": 1.5488,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 17.4538,
+     "shifted_kwh": 112.4702
+    },
+    "G": {
+     "day_value_rs": 194.3086,
+     "effective_spread": 2.3172,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 14.4372,
+     "shifted_kwh": 196.3853
+    },
+    "H": {
+     "day_value_rs": 39.4648,
+     "effective_spread": 0.5873,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P4_RTM_2025": {
+    "B": {
+     "day_value_rs": 20.8529,
+     "effective_spread": 0.8529,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 163.3507,
+     "effective_spread": 1.4076,
+     "evening_peak_kw": 171.636,
+     "evening_peak_reduction": 0.0465,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 7.8295,
+     "shifted_kwh": 126.083
+    },
+    "D": {
+     "day_value_rs": 129.068,
+     "effective_spread": 1.3441,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 17.5462,
+     "shifted_kwh": 119.8878
+    },
+    "G": {
+     "day_value_rs": 160.5008,
+     "effective_spread": 1.6709,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 10.4063,
+     "shifted_kwh": 154.5294
+    },
+    "H": {
+     "day_value_rs": 38.0116,
+     "effective_spread": 0.5656,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   },
+   "P5_DAM_JUNE_WEEKEND_MEAN": {
+    "B": {
+     "day_value_rs": 111.261,
+     "effective_spread": 2.6997,
+     "evening_peak_kw": 154.0544,
+     "evening_peak_reduction": 0.1441,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 15.3704,
+     "shifted_kwh": 69.2902
+    },
+    "C": {
+     "day_value_rs": 365.2712,
+     "effective_spread": 4.0403,
+     "evening_peak_kw": 168.2745,
+     "evening_peak_reduction": 0.0651,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 4.7545,
+     "shifted_kwh": 94.2432
+    },
+    "D": {
+     "day_value_rs": 343.2915,
+     "effective_spread": 4.4279,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 14.9395,
+     "shifted_kwh": 88.4511
+    },
+    "G": {
+     "day_value_rs": 647.5018,
+     "effective_spread": 5.4181,
+     "evening_peak_kw": 154.1544,
+     "evening_peak_reduction": 0.1436,
+     "label": "TIMING SHIFT WITH LOSSES",
+     "net_change_kwh": 13.207,
+     "shifted_kwh": 169.5422
+    },
+    "H": {
+     "day_value_rs": 171.5384,
+     "effective_spread": 2.5517,
+     "evening_peak_kw": 178.7165,
+     "evening_peak_reduction": 0.0071,
+     "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+     "net_change_kwh": 0.0066,
+     "shifted_kwh": 67.2372
+    }
+   }
+  }
+ },
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "price_market_type": "P0 flat; P1 ASSUMED ToD; P2 IEX DAM; P3 IEX G-DAM (GREEN_MARKET_PRICE_REFERENCE - NOT TOTAL_DISCOM_PROCUREMENT_COST); P4 IEX RTM; P5 DAM seasonal mean",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "scenarios": {
+  "P0_FLAT": {
+   "classification": "REAL - OFFICIAL STATISTICS (annual mean)",
+   "daily_mean_rs_kwh": 4.25,
+   "internal_only": false,
+   "label": "flat benchmark - values shifting at zero",
+   "market": "FLAT",
+   "max": 4.25,
+   "min": 4.25,
+   "name": "P0 flat 4.25 INR/kWh (CERC MMC FY2024-25 IEX DAM annual mean)",
+   "reference": "FY2024-25 annual mean"
+  },
+  "P1_ASSUMED_TOD": {
+   "classification": "SYNTHETIC / ASSUMED",
+   "daily_mean_rs_kwh": 4.25,
+   "internal_only": false,
+   "label": "SYNTHETIC / ASSUMED wholesale shape",
+   "market": "ASSUMED",
+   "max": 5.4839,
+   "min": 3.2903,
+   "name": "P1 assumed wholesale ToD (Stage 11D P-TOD shape, mean 4.25)",
+   "reference": "n/a"
+  },
+  "P2_DAM_2023": {
+   "classification": "REAL - MEASURED",
+   "daily_mean_rs_kwh": 5.5362,
+   "internal_only": true,
+   "label": "IEX Day-Ahead Market (general wholesale benchmark)",
+   "market": "DAM",
+   "name": "P2 IEX DAM 2023-06-20",
+   "reference": "2023-06-20 (non-contemporaneous with the 2020 load)"
+  },
+  "P2_DAM_2024": {
+   "classification": "REAL - MEASURED",
+   "daily_mean_rs_kwh": 6.5972,
+   "internal_only": true,
+   "label": "IEX Day-Ahead Market (general wholesale benchmark)",
+   "market": "DAM",
+   "name": "P2 IEX DAM 2024-06-20",
+   "reference": "2024-06-20 (non-contemporaneous with the 2020 load)"
+  },
+  "P2_DAM_2025": {
+   "classification": "REAL - MEASURED",
+   "daily_mean_rs_kwh": 2.6512,
+   "internal_only": true,
+   "label": "IEX Day-Ahead Market (general wholesale benchmark)",
+   "market": "DAM",
+   "name": "P2 IEX DAM 2025-06-20",
+   "reference": "2025-06-20 (non-contemporaneous with the 2020 load)"
+  },
+  "P3_GDAM_2025": {
+   "classification": "REAL - MEASURED",
+   "daily_mean_rs_kwh": 3.0028,
+   "internal_only": true,
+   "label": "GREEN_MARKET_PRICE_REFERENCE - NOT TOTAL_DISCOM_PROCUREMENT_COST",
+   "market": "GDAM",
+   "name": "P3 IEX G-DAM 2025-06-20",
+   "reference": "2025-06-20"
+  },
+  "P4_RTM_2025": {
+   "classification": "REAL - MEASURED",
+   "daily_mean_rs_kwh": 2.4075,
+   "internal_only": true,
+   "label": "IEX Real-Time Market (separate sensitivity; different transaction rules)",
+   "market": "RTM",
+   "name": "P4 IEX RTM 2025-06-20",
+   "reference": "2025-06-20"
+  },
+  "P5_DAM_JUNE_WEEKEND_MEAN": {
+   "classification": "REAL - MEASURED (averaged)",
+   "daily_mean_rs_kwh": 4.6755,
+   "internal_only": true,
+   "label": "IEX Day-Ahead Market (general wholesale benchmark)",
+   "market": "DAM",
+   "name": "P5 seasonal replay: mean of 27 June weekend DAM days 2023-25 (load day is a Saturday)",
+   "reference": "June 2023-2025, Sat/Sun"
+  }
+ },
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

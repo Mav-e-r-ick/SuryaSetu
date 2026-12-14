@@ -1,0 +1,588 @@
+{
+ "base_mixed": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238096,
+   "bill_changes_total_rs": -1737.2927469377248,
+   "cost_of_added_energy_rs": 2477.8587059331057,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 5075.898676849596,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 3338.6059299118715,
+    "discom_position_upper_bound_rs_day_eq": -2116.572618498636,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238096,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 5075.898676849596,
+     "residential_programme_annualised_rs_day": 954.4360427866566,
+     "retail_bill_changes_rs": -1737.2927469377248
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 4368.374867325787,
+    "society_resource_upper_bound_rs_day_eq": -379.2798715609115,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 88379.54268117964,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 954.4360427866566,
+    "high": 2710.7039110395226,
+    "low": 335.1250743785187
+   },
+   "residential_programme_rs_day_eq": 954.4360427866566,
+   "value_of_removed_energy_rs": 7553.7573827827,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 1184.7897356083529,
+   "afternoon_import_optimised_kwh": 12269.305983219137,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 1017.8071808716231,
+   "day_peak_optimised_kw": 1879.4345174226137,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1879.4345174226137,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 951.6055894628582,
+   "evening_import_optimised_kwh": 7120.03462741056,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -918.4588073543966,
+   "evening_peak_optimised_kw": 1626.942467550364,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 58.1109314522123,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 523.8827937790047,
+   "reconciliation_residual_kwh": -1.8189894035458565e-12,
+   "shifted_kwh": 1716.5449504172602,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "facilities_only": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 0.0,
+   "bess_throughput_wear_rs": 0.0,
+   "bill_changes_total_rs": -2061.6548640950987,
+   "cost_of_added_energy_rs": 2182.6104483205645,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 3777.6248320057202,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 1715.9699679106216,
+    "discom_position_upper_bound_rs_day_eq": 1715.9699679106216,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 0.0,
+     "bess_annualised_availability_rs_day": 0.0,
+     "gross_procurement_reduction_rs": 3777.6248320057202,
+     "residential_programme_annualised_rs_day": 0.0,
+     "retail_bill_changes_rs": -2061.6548640950987
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 3777.6248320057202,
+    "society_resource_upper_bound_rs_day_eq": 3777.6248320057202,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 89677.81652602351,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": null,
+   "residential_programme_rs_day_eq": 0.0,
+   "value_of_removed_energy_rs": 5960.235280326286,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 913.9565345451549,
+   "afternoon_import_optimised_kwh": 12043.766889472035,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 792.2680871245198,
+   "day_peak_optimised_kw": 1669.192242540106,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1669.192242540106,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 736.6388301427637,
+   "evening_import_optimised_kwh": 7330.495274707936,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -707.9981600570209,
+   "evening_peak_optimised_kw": 1608.9180194594883,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_daily_change_kwh": 1.8189894035458565e-12,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 274.3543079471374,
+   "reconciliation_residual_kwh": -4.547473508864641e-13,
+   "shifted_kwh": 1443.9968490366418,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "high_mixed": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238096,
+   "bill_changes_total_rs": -2623.7580708027685,
+   "cost_of_added_energy_rs": 4179.903535461788,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 7272.688052250378,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 4648.929981447609,
+    "discom_position_upper_bound_rs_day_eq": -1147.5338172495035,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238096,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 7272.688052250378,
+     "residential_programme_annualised_rs_day": 1295.7212930732617,
+     "retail_bill_changes_rs": -2623.7580708027685
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 6565.164242726569,
+    "society_resource_upper_bound_rs_day_eq": 1476.224253553265,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 86182.75330577885,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 1295.7212930732617,
+    "high": 3720.1684779116686,
+    "low": 459.0841238277461
+   },
+   "residential_programme_rs_day_eq": 1295.7212930732617,
+   "value_of_removed_energy_rs": 11452.591587712164,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 1606.9175904849985,
+   "afternoon_import_optimised_kwh": 12595.085726263205,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 1343.5869239156887,
+   "day_peak_optimised_kw": 2032.0794544806583,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 2032.0794544806583,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 1386.6618435596465,
+   "evening_import_optimised_kwh": 6697.8574566287325,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -1340.6359781362235,
+   "evening_peak_optimised_kw": 1678.4588008102103,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 49.695025973458996,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 676.5277308370494,
+   "reconciliation_residual_kwh": 4.547473508864641e-13,
+   "shifted_kwh": 2615.1190307859506,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "industry_led": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238094,
+   "bill_changes_total_rs": -2510.3098922900676,
+   "cost_of_added_energy_rs": 2410.5163184888497,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 5329.663509417165,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 2819.3536171270976,
+    "discom_position_upper_bound_rs_day_eq": -2384.3283512299004,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238094,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 5329.663509417165,
+     "residential_programme_annualised_rs_day": 702.9394627331471,
+     "retail_bill_changes_rs": -2510.3098922900676
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 4622.139699893356,
+    "society_resource_upper_bound_rs_day_eq": 125.98154106016682,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 88125.77784861207,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 702.9394627331471,
+    "high": 1966.873789332447,
+    "low": 243.5397076979451
+   },
+   "residential_programme_rs_day_eq": 702.9394627331471,
+   "value_of_removed_energy_rs": 7740.179827906008,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 1320.6202098447397,
+   "afternoon_import_optimised_kwh": 12548.702383609216,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 1297.2035812616991,
+   "day_peak_optimised_kw": 1713.9549285135556,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1713.9549285135556,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 1020.9607128816563,
+   "evening_import_optimised_kwh": 7017.532721883299,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -1020.9607128816563,
+   "evening_peak_optimised_kw": 1579.5017487094888,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 40.62245325689332,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 316.8702048776372,
+   "reconciliation_residual_kwh": 4.547473508864641e-13,
+   "shifted_kwh": 1751.7014773131145,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "low_mixed": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238094,
+   "bill_changes_total_rs": -1051.2936936506119,
+   "cost_of_added_energy_rs": 1760.1586989179586,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 3528.667314244376,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 2477.373620593764,
+    "discom_position_upper_bound_rs_day_eq": -2726.308347763234,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238094,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 3528.667314244376,
+     "residential_programme_annualised_rs_day": 702.9394627331471,
+     "retail_bill_changes_rs": -1051.2936936506119
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 2821.143504720567,
+    "society_resource_upper_bound_rs_day_eq": -1675.0146541126219,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 89926.77404378486,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 702.9394627331471,
+    "high": 1966.873789332447,
+    "low": 243.5397076979451
+   },
+   "residential_programme_rs_day_eq": 702.9394627331471,
+   "value_of_removed_energy_rs": 5288.826013162318,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 781.6450402599692,
+   "afternoon_import_optimised_kwh": 11968.370750956154,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 716.8719486086386,
+   "day_peak_optimised_kw": 1659.9461840836386,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1646.8836972210386,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 626.6484488890288,
+   "evening_import_optimised_kwh": 7429.7664820873815,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -608.7269526775742,
+   "evening_peak_optimised_kw": 1659.9461840836386,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 40.622453256894914,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 257.0157235851202,
+   "reconciliation_residual_kwh": -1.1368683772161603e-12,
+   "shifted_kwh": 1169.305222044291,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "maximum_feasible": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238096,
+   "bill_changes_total_rs": -3104.8659712669178,
+   "cost_of_added_energy_rs": 5699.438614605291,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 8535.581175555388,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 5430.71520428847,
+    "discom_position_upper_bound_rs_day_eq": -730.6588231030255,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238096,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 8535.581175555388,
+     "residential_programme_annualised_rs_day": 1660.6315217676445,
+     "retail_bill_changes_rs": -3104.8659712669178
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 7828.057366031579,
+    "society_resource_upper_bound_rs_day_eq": 2374.2071481638923,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 84919.86018247384,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 1660.6315217676445,
+    "high": 4799.446772524898,
+    "low": 591.87970420447
+   },
+   "residential_programme_rs_day_eq": 1660.6315217676445,
+   "value_of_removed_energy_rs": 14235.019790160659,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 1791.7106535648238,
+   "afternoon_import_optimised_kwh": 12735.921935029291,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 1484.4231326817767,
+   "day_peak_optimised_kw": 2059.7149776641036,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 2059.7149776641036,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 1694.4514477012426,
+   "evening_import_optimised_kwh": 6392.027646093329,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -1646.4657886716277,
+   "evening_peak_optimised_kw": 1686.297975234978,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 52.710015762574585,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 704.1632540204946,
+   "reconciliation_residual_kwh": -1.3642420526593924e-12,
+   "shifted_kwh": 3283.1208011851068,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "residential_led": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "bess_throughput_wear_rs": 707.5238095238094,
+   "bill_changes_total_rs": -785.6162257066308,
+   "cost_of_added_energy_rs": 1806.0775918803783,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 3317.2084715615783,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 2531.5922458549476,
+    "discom_position_upper_bound_rs_day_eq": -3378.2852014830387,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 707.5238095238094,
+     "bess_annualised_availability_rs_day": 4500.742505623851,
+     "gross_procurement_reduction_rs": 3317.2084715615783,
+     "residential_programme_annualised_rs_day": 1409.1349417141353,
+     "retail_bill_changes_rs": -785.6162257066308
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 2609.684662037769,
+    "society_resource_upper_bound_rs_day_eq": -2592.668975776408,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 90138.23288646765,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 1409.1349417141353,
+    "high": 4055.616650817822,
+    "low": 500.29433752389656
+   },
+   "residential_programme_rs_day_eq": 1409.1349417141353,
+   "value_of_removed_energy_rs": 5123.28606344194,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 715.4269382271962,
+   "afternoon_import_optimised_kwh": 11907.6297214765,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 656.1309191289859,
+   "day_peak_optimised_kw": 1675.918748460818,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1645.5521738886257,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 586.6184782492307,
+   "evening_import_optimised_kwh": 7466.712836700415,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -571.7805980645417,
+   "evening_peak_optimised_kw": 1675.918748460818,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 49.189162780444576,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 291.7915005737318,
+   "reconciliation_residual_kwh": -2.0463630789890885e-12,
+   "shifted_kwh": 1123.6024423226193,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "residential_only": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 0.0,
+   "bess_throughput_wear_rs": 0.0,
+   "bill_changes_total_rs": -13.180537136676113,
+   "cost_of_added_energy_rs": 337.61126439094414,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 371.6261102208373,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 358.4455730841612,
+    "discom_position_upper_bound_rs_day_eq": -827.0979895542669,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 0.0,
+     "bess_annualised_availability_rs_day": 0.0,
+     "gross_procurement_reduction_rs": 371.6261102208373,
+     "residential_programme_annualised_rs_day": 1185.543562638428,
+     "retail_bill_changes_rs": -13.180537136676113
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 371.6261102208373,
+    "society_resource_upper_bound_rs_day_eq": -813.9174524175908,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 93083.8152478084,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": {
+    "base": 1185.543562638428,
+    "high": 3394.170601402393,
+    "low": 419.1821621370309
+   },
+   "residential_programme_rs_day_eq": 1185.543562638428,
+   "value_of_removed_energy_rs": 709.2373746117681,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 118.48794542888015,
+   "afternoon_import_optimised_kwh": 11338.267273056495,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 86.7684707089798,
+   "day_peak_optimised_kw": 1764.6781900856638,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1634.3958096824708,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 72.48699520473377,
+   "evening_import_optimised_kwh": 7968.9905645522485,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": -69.50287021270742,
+   "evening_peak_optimised_kw": 1764.6781900856638,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "TIMING SHIFT WITH ADDED ENERGY",
+   "net_daily_change_kwh": 22.276206218962614,
+   "new_daytime_peak": true,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 100.39497692812392,
+   "reconciliation_residual_kwh": -5.115907697472721e-13,
+   "shifted_kwh": 180.58649685083378,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ },
+ "unmanaged": {
+  "economics": {
+   "annual_npv_irr_bcr_payback": "NOT_COMPUTED: one reference day; no representative-year operation; facility programme costs unknown",
+   "bess_annualised_rs_day_eq": 0.0,
+   "bess_throughput_wear_rs": 0.0,
+   "bill_changes_total_rs": 0.0,
+   "cost_of_added_energy_rs": 0.0,
+   "customer_incentives": "NOT_MODELLED (transfer; zero in this model)",
+   "facility_programme_cost": "NOT_COMPUTED",
+   "modelled_procurement_cost_reduction_rs": 0.0,
+   "perspectives": {
+    "discom_after_bill_changes_rs": 0.0,
+    "discom_position_upper_bound_rs_day_eq": 0.0,
+    "facility_programme_cost": "NOT_COMPUTED",
+    "inputs": {
+     "battery_throughput_wear_rs": 0.0,
+     "bess_annualised_availability_rs_day": 0.0,
+     "gross_procurement_reduction_rs": 0.0,
+     "residential_programme_annualised_rs_day": 0.0,
+     "retail_bill_changes_rs": 0.0
+    },
+    "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+    "operating_benefit_net_of_wear_rs": 0.0,
+    "society_resource_upper_bound_rs_day_eq": 0.0,
+    "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+   },
+   "price_basis": "IEX DAM 2025-06-20 replayed against the 2020-06-20 load (NON-CONTEMPORANEOUS; curve internal)",
+   "procurement_cost_optimised_rs": 93455.44135802923,
+   "procurement_cost_unmanaged_rs": 93455.44135802923,
+   "residential_programme_range": null,
+   "residential_programme_rs_day_eq": 0.0,
+   "value_of_removed_energy_rs": 0.0,
+   "wording": "modelled procurement-cost reduction; not profit, not market trading revenue, not realised savings"
+  },
+  "energy": {
+   "afternoon_energy_added_kwh": 0.0,
+   "afternoon_import_optimised_kwh": 11251.498802347516,
+   "afternoon_import_unmanaged_kwh": 11251.498802347516,
+   "afternoon_net_change_kwh": 0.0,
+   "day_peak_optimised_kw": 1776.388454873677,
+   "day_peak_unmanaged_kw": 1776.388454873677,
+   "daytime_peak_optimised_kw": 1620.9579996971352,
+   "daytime_peak_unmanaged_kw": 1620.9579996971352,
+   "evening_energy_removed_kwh": 0.0,
+   "evening_import_optimised_kwh": 8038.493434764957,
+   "evening_import_unmanaged_kwh": 8038.493434764957,
+   "evening_net_change_kwh": 0.0,
+   "evening_peak_optimised_kw": 1776.388454873677,
+   "evening_peak_unmanaged_kw": 1776.388454873677,
+   "label": "NO MATERIAL CHANGE",
+   "net_daily_change_kwh": 0.0,
+   "new_daytime_peak": false,
+   "note": "shifted energy is moved in time, not saved; net change includes storage losses and AC decay",
+   "rebound_outside_evening_kw": 0.0,
+   "reconciliation_residual_kwh": 0.0,
+   "shifted_kwh": 0.0,
+   "windows": {
+    "afternoon": "09:00-17:00 (daytime / solar window)",
+    "evening": "18:00-23:00 (evening peak)"
+   }
+  }
+ }
+}

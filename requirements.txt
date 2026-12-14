@@ -1,0 +1,13 @@
+numpy>=1.26
+scipy>=1.11
+lightgbm>=4.0
+paho-mqtt>=2.0
+pytest>=8.0
+pyarrow>=14
+pandas>=2.0
+openpyxl>=3.1
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+gurux-dlms>=1.0
+openleadr>=0.5

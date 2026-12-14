@@ -1,0 +1,1236 @@
+<title>Surya Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: operator console. Sticky identity bar, KPI strip, tabbed work areas; charts share one time axis (96 blocks). */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface-2:#eef1f0; --ink:#14212b; --ink-2:#4a5862; --muted:#77838c; --line:#dce2e3;
+  --accent:#b35a00; --accent-soft:#fbead6; --solar:rgba(237,161,0,.10);
+  --s-base:#8a949b; --s-band:rgba(138,148,155,.18); --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121618; --surface:#1a1f22; --surface-2:#22282b; --ink:#eef1f0; --ink-2:#c0c8cc; --muted:#8d989e; --line:#2f373b;
+  --accent:#f0a24b; --accent-soft:#3a2a16; --solar:rgba(201,133,0,.14);
+  --s-base:#9aa3a9; --s-band:rgba(154,163,169,.18); --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121618; --surface:#1a1f22; --surface-2:#22282b; --ink:#eef1f0; --ink-2:#c0c8cc; --muted:#8d989e; --line:#2f373b;
+  --accent:#f0a24b; --accent-soft:#3a2a16; --solar:rgba(201,133,0,.14);
+  --s-base:#9aa3a9; --s-band:rgba(154,163,169,.18); --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font:700 24px/1 var(--f-display);letter-spacing:.01em}
+.brand b span{color:var(--accent)}
+.brand small{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.chip{font:500 12px/1 var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
+.chip.sim{border-style:dashed}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;border-top:1px solid var(--line)}
+nav.tabs button{font:600 14px/1 var(--f-body);color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:18px 40px;display:grid;gap:18px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:600}
+h1{font-size:30px;line-height:1.1}
+h2{font-size:21px}
+h3{font-size:16px;letter-spacing:.02em}
+.lede{color:var(--ink-2);max-width:72ch;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.kpi .k{font:600 11px/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .v{font:600 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi .v .from{color:var(--muted);font-weight:500;font-size:19px}
+.kpi .d{font-size:13px;color:var(--ink-2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+.lg[aria-pressed="false"]{opacity:.45}
+.lg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg i.band{height:10px;width:14px}
+.chart{position:relative;height:320px}
+.chart.sm{height:210px}
+.note{font-size:13px;color:var(--muted)}
+.scrub{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.scrub input{width:100%}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.read div{background:var(--surface-2);border-radius:4px;padding:8px 10px;min-width:0}
+.read b{display:block;font:500 17px/1.2 var(--f-mono);font-variant-numeric:tabular-nums}
+.read span{font-size:12px;color:var(--muted)}
+.tag{font:600 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;display:inline-flex;align-items:center;gap:5px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-ok{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.st-watch{color:color-mix(in srgb,var(--warn) 70%,var(--ink));background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.st-risk{color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.better{color:var(--good)} .worse{color:var(--crit)}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.tile{border-radius:5px;padding:8px;border:1px solid var(--line);background:var(--surface-2);display:grid;gap:3px;min-width:0}
+.tile.syn{border-style:dashed}
+.tile .id{font:500 11px/1.2 var(--f-mono);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .pc{font:600 20px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.tile .bar i{display:block;height:100%}
+.tile.focus{outline:2px solid var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{font:600 13px/1 var(--f-body);padding:8px 12px;border:0;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.phone{max-width:380px;width:100%;margin:0 auto;align-self:start;align-content:start;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:18px;display:grid;gap:14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.phone .hello{font:600 22px/1.15 var(--f-display)}
+.saved{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.saved b{font:700 30px/1 var(--f-display);color:var(--accent)}
+.rules{display:flex;flex-wrap:wrap;gap:6px}
+.rules span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink-2)}
+.dev{display:grid;gap:4px}
+.dev .lbl{display:flex;justify-content:space-between;font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(96,1fr);height:12px;border-radius:2px;overflow:hidden;background:var(--surface-2)}
+.strip i{display:block}
+.axis{display:flex;justify-content:space-between;font:400 10px/1 var(--f-mono);color:var(--muted)}
+.ovr{font:600 13px/1 var(--f-body);border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.ovr[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.bub{max-width:88%;padding:8px 11px;border-radius:12px;font-size:13.5px;white-space:pre-line;border:1px solid var(--line)}
+.bub.me{justify-self:end;background:var(--accent-soft)}
+.bub.ss{justify-self:start;background:var(--surface-2)}
+.bub small{display:block;color:var(--muted);font:400 11px/1.4 var(--f-mono);margin-top:3px}
+.st{font:600 11px/1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:3px;white-space:nowrap}
+.st-PROVEN,.st-VERIFIED{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.st-MODELLED{color:color-mix(in srgb,var(--good) 70%,var(--ink));background:color-mix(in srgb,var(--good) 7%,transparent);outline:1px dashed color-mix(in srgb,var(--good) 45%,transparent)}
+.st-CORRECTED{color:color-mix(in srgb,var(--warn) 70%,var(--ink));background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.st-DESIGN{color:var(--ink-2);background:var(--surface-2);outline:1px dashed var(--line)}
+.st-DIFFERENT{color:color-mix(in srgb,var(--serious) 75%,var(--ink));background:color-mix(in srgb,var(--serious) 16%,transparent)}
+.st-PARTIAL,.st-BUILT{color:var(--s1);background:color-mix(in srgb,var(--s1) 12%,transparent)}
+.st-SOURCED{color:var(--ink-2);background:var(--surface-2)}
+.st-UPDATE{color:color-mix(in srgb,var(--warn) 70%,var(--ink));background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.st-NOT{color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent)}
+.toast{font-size:13px;background:var(--surface-2);border-left:3px solid var(--accent);padding:8px 10px;border-radius:3px}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:12px;font:12px/1.5 var(--f-mono);overflow:auto;max-height:340px;margin:0;white-space:pre}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;counter-reset:j}
+.journey div{border-top:3px solid var(--line);padding-top:8px;font-size:13px;color:var(--ink-2)}
+.journey div b{display:block;font:600 14px/1.2 var(--f-display);color:var(--ink);letter-spacing:.02em}
+.journey div.hot{border-top-color:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.kv span:nth-child(even){font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+footer{color:var(--muted);font-size:12.5px;padding-block:0 30px}
+.pv{font:600 10px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:3px 6px;border-radius:3px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.pv-REAL{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.pv-MODELLED{color:color-mix(in srgb,var(--warn) 70%,var(--ink));background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.pv-ASSUMED{color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line)}
+.chip .pv{margin-left:4px;padding:2px 5px}
+.prov td:first-child{white-space:nowrap}
+section[hidden],[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><b id="brand">Surya<span>Setu</span></b><small id="brand-sub">Neighbourhood virtual battery · prototype on real data</small></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="wrap"><nav class="tabs" role="tablist" id="tabs"></nav></div>
+</header>
+
+<div class="wrap">
+<main>
+  <div id="twinhead" style="display:grid;gap:18px">
+  <div>
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  </div>
+
+  <!-- ===================== CLAIMS CHECK ===================== -->
+  <section id="claims" data-tab="Claims check" role="tabpanel" hidden>
+    <div style="display:grid;gap:6px">
+      <h1>Every number we submitted, checked on real data</h1>
+      <p class="lede" id="cl-lede"></p>
+    </div>
+    <div class="kpis" id="cl-kpis" style="margin-top:18px"></div>
+    <div class="panel" style="margin-top:18px">
+      <div class="row" style="justify-content:space-between">
+        <h2>Claims ledger</h2>
+        <div class="seg" id="cl-seg"></div>
+      </div>
+      <div class="tw"><table id="cl-table"></table></div>
+      <p class="note">Nothing here is called "proven" until a field pilot measures it. VERIFIED: checked directly against real data. MODELLED: reached in simulation on real meters, weather and prices, resting on modelled parts (EV charging, device control, settlement). DIFFERENT: measured, and the number differs. CORRECTED: the submitted method was wrong; the corrected figure replaces it. DESIGN RULE: a rule of the scheme, not evidence. BUILT or PARTIAL: the capability runs; what is missing is named. SOURCED: a context fact from a cited source. UPDATE: a newer figure exists.</p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>A year on real data: daily peak by month, kW</h3>
+        <div class="legend" id="lg-ann"></div>
+        <div class="chart sm"><canvas id="c-ann"></canvas></div>
+        <p class="note" id="ann-note"></p>
+      </div>
+      <div class="panel">
+        <h3>Reliability: outage minutes per home as the same homes' load grows</h3>
+        <div class="tw"><table id="rel-table"></table></div>
+        <div class="chart sm"><canvas id="c-rel"></canvas></div>
+        <p class="note" id="rel-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRANSFORMER ===================== -->
+  <section id="transformer" data-tab="Transformer" role="tabpanel">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Load on DT #4417, one real day in 15-minute blocks</h2>
+        <div class="legend" id="lg-load"></div>
+      </div>
+      <div class="chart"><canvas id="c-load" aria-label="Transformer load in kW across the day"></canvas></div>
+      <div class="scrub"><label for="t" class="note">Time</label><input id="t" type="range" min="0" max="95" step="1" value="91"></div>
+      <div class="read" id="readout"></div>
+      <p class="note" id="load-note"></p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>Exchange price the DISCOM pays, ₹/kWh <span class="pv pv-REAL">real</span></h3>
+        <div class="chart sm"><canvas id="c-price"></canvas></div>
+        <p class="note" id="price-note"></p>
+      </div>
+      <div class="panel">
+        <h3>Transformer hot-spot temperature, °C (IEC 60076-7)</h3>
+        <div class="legend" id="lg-hs"></div>
+        <div class="chart sm"><canvas id="c-hs"></canvas></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="row" style="justify-content:space-between">
+        <h3>What moved: controlled load by appliance, kW</h3>
+        <div class="legend" id="lg-kind"></div>
+      </div>
+      <div class="grid2">
+        <div><div class="note">The day as it really happened (no SuryaSetu)</div><div class="chart sm"><canvas id="c-kind-b"></canvas></div></div>
+        <div><div class="note">With SuryaSetu</div><div class="chart sm"><canvas id="c-kind-s"></canvas></div></div>
+      </div>
+      <p class="note" id="kind-note"></p>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3>Re-planning every 15 minutes</h3>
+      <p class="note" id="replan-note"></p>
+      <div class="legend" id="lg-plan"></div>
+      <div class="chart sm"><canvas id="c-plan"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===================== HOUSEHOLD ===================== -->
+  <section id="household" data-tab="Meena's app" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="phone" aria-label="Household app">
+        <div class="note" id="m-where"></div>
+        <div class="hello">Namaste, Meena</div>
+        <div class="saved"><div class="note" id="m-saved-k">Saved today on your ToD bill</div><b id="m-saved"></b><div class="note" id="m-month"></div></div>
+        <div><div class="note" style="margin-bottom:6px">Your comfort rules</div><div class="rules" id="m-rules"></div></div>
+        <div class="dev" id="m-devs"></div>
+        <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="note">Top strip: how she really used it that day (from her meter). Bottom: SuryaSetu's schedule. Darker means more of the 15 minutes.</div>
+        <div id="m-ovr" class="row"></div>
+        <div class="toast" id="m-toast" hidden></div>
+      </div>
+      <div class="grid3" style="grid-template-columns:1fr">
+        <div class="panel">
+          <h3>Meena's real meter, and the same home with SuryaSetu, kW <span class="pv pv-REAL">real meter</span></h3>
+          <div class="legend" id="lg-meter"></div>
+          <div class="chart sm"><canvas id="c-meter"></canvas></div>
+          <p class="note" id="meter-note"></p>
+        </div>
+        <div class="panel">
+          <h3>Her room against her own AC setting, °C</h3>
+          <div class="legend" id="lg-room"></div>
+          <div class="chart sm"><canvas id="c-room"></canvas></div>
+          <p class="note" id="room-note"></p>
+        </div>
+        <div class="panel">
+          <div class="row" style="justify-content:space-between"><h3>WhatsApp and IVR, as Meena gets them</h3>
+          <div class="seg" id="lang"><button aria-pressed="true" data-v="hi">हिंदी</button><button aria-pressed="false" data-v="en">English</button></div></div>
+          <div id="m-chat" style="display:grid;gap:8px"></div>
+          <h3 style="margin-top:6px">IVR call for feature phones</h3>
+          <div id="m-ivr" class="kv" style="grid-template-columns:auto 1fr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DISCOM ===================== -->
+  <section id="discom" data-tab="DISCOM console" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between">
+          <h2>Sub-division heat-map, tonight's peak</h2>
+          <div class="seg" id="seg"><button aria-pressed="true" data-v="f">If nobody shifts</button><button aria-pressed="false" data-v="s">With SuryaSetu</button></div>
+        </div>
+        <div class="row" id="heat-sum"></div>
+        <div class="heat" id="heat"></div>
+        <p class="note" id="heat-note"></p>
+      </div>
+      <div class="grid3" style="grid-template-columns:1fr">
+        <div class="panel">
+          <h3>Rahul, sub-division engineer</h3>
+          <div class="toast" id="rahul"></div>
+          <div class="kv" id="rahul-kv"></div>
+        </div>
+        <div class="panel">
+          <h3>How one transformer avoids its overload</h3>
+          <div class="journey" id="journey"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== LINEMAN ===================== -->
+  <section id="lineman" data-tab="Lineman app" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="phone" aria-label="Lineman app">
+        <div class="note">SuryaSetu Field · Sub-division crew</div>
+        <div class="hello">Work orders today</div>
+        <div class="seg" id="wo-seg"></div>
+        <div id="wo-list" style="display:grid;gap:10px"></div>
+      </div>
+      <div class="grid3" style="grid-template-columns:1fr;align-content:start">
+        <div class="panel">
+          <h3>DT #4417 at a glance</h3>
+          <div class="read" id="field-read"></div>
+          <p class="note" id="field-note"></p>
+        </div>
+        <div class="panel">
+          <h3>Where each work order comes from</h3>
+          <div class="kv" id="wo-src" style="grid-template-columns:auto 1fr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== VERIFICATION ===================== -->
+  <section id="verify" data-tab="Verification" role="tabpanel" hidden>
+    <div class="panel">
+      <h2>Measurement and verification, DT #4417</h2>
+      <p class="note" id="mv-note"></p>
+      <div class="tw"><table id="mv-table"></table></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel"><h3>Who gets the money, per day</h3><div class="kv" id="money"></div><p class="note" id="money-note"></p></div>
+      <div class="panel"><h3>How sure we are</h3><div class="kv" id="sure"></div><p class="note" id="sure-note"></p></div>
+    </div>
+  </section>
+
+  <!-- ===================== YEAR & STRESS ===================== -->
+  <section id="scale" data-tab="Year & stress tests" role="tabpanel" hidden>
+    <div class="panel">
+      <h2>The deck's model against the prototype</h2>
+      <div class="tw"><table id="deck-table"></table></div>
+      <p class="note" id="deck-note"></p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>Peak cut under stress, % of the day's peak</h3>
+        <div class="chart"><canvas id="c-stress"></canvas></div>
+        <p class="note">Every case is a real day of 2020 with the same real homes, unless it says otherwise.</p>
+      </div>
+      <div class="panel">
+        <h3>How many EV homes the same transformer carries <span class="pv pv-MODELLED">EVs modelled</span></h3>
+        <div class="legend" id="lg-host"></div>
+        <div class="chart"><canvas id="c-host"></canvas></div>
+        <p class="note" id="host-note"></p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="tw"><table id="stress-table"></table></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Unit economics for DT #4417, a year on real data</h2>
+      <div class="tw"><table id="ue"></table></div>
+      <p class="note" id="ue-note"></p>
+    </div>
+  </section>
+
+  <!-- ===================== GRID & PILOT ===================== -->
+  <section id="grid" data-tab="Pilot & grid" role="tabpanel" hidden>
+    <div style="display:grid;gap:6px">
+      <h1>The deck's pilot: 10 transformers, every home a real meter</h1>
+      <p class="lede" id="pl-lede"></p>
+    </div>
+    <div class="kpis" id="pl-kpis" style="margin-top:18px"></div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Pilot cluster, transformer by transformer</h2>
+      <div class="tw"><table id="pl-table"></table></div>
+      <p class="note" id="pl-note"></p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>What the SLDC sees: 11 transformers summed, demo night, kW</h3>
+        <div class="legend" id="lg-agg"></div>
+        <div class="chart sm"><canvas id="c-agg"></canvas></div>
+        <p class="note" id="agg-note"></p>
+      </div>
+      <div class="panel">
+        <h3>The national grid, real: Grid-India 15-min, summer average <span class="pv pv-REAL">real</span></h3>
+        <div class="legend" id="lg-nat"></div>
+        <div class="chart sm"><canvas id="c-nat"></canvas></div>
+        <p class="note" id="nat-note"></p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>CO₂ of each 15 minutes on India's grid, t/MWh <span class="pv pv-REAL">real mix</span></h3>
+        <div class="chart sm"><canvas id="c-co2"></canvas></div>
+        <p class="note" id="co2-note"></p>
+      </div>
+      <div class="panel">
+        <h3>Where to pilot first</h3>
+        <div class="tw"><table id="site"></table></div>
+        <p class="note">Score: half smart meters installed (RDSS, deck slide 9), half rooftop-solar homes (PM Surya Ghar, MNRE figures as of 20 Jul 2026). Uttar Pradesh, where this prototype's real homes are, ranks second.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INVESTORS ===================== -->
+  <section id="invest" data-tab="For investors" role="tabpanel" hidden>
+    <div style="display:grid;gap:6px">
+      <h1>EV charging is about to break neighbourhood transformers. SuryaSetu lets them carry three times more.</h1>
+      <p class="lede" id="iv-lede"></p>
+    </div>
+    <div class="kpis" id="iv-kpis" style="margin-top:18px"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between"><h2>What-if: more EV homes on DT #4417</h2><div class="seg" id="iv-seg"></div></div>
+        <div class="read" id="iv-read"></div>
+        <div class="chart sm"><canvas id="c-iv"></canvas></div>
+        <p class="note" id="iv-note"></p>
+      </div>
+      <div class="panel">
+        <h2>Business model</h2>
+        <div class="kv" id="iv-biz" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"></div>
+        <p class="note" id="iv-biz-note"></p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel"><h2>Market <span class="pv pv-REAL">sourced</span></h2><div class="kv" id="iv-mkt" style="grid-template-columns:1fr auto"></div><p class="note" id="iv-mkt-note"></p></div>
+      <div class="panel"><h2>Who else, and why us</h2><div class="tw"><table id="iv-comp"></table></div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel"><h2>Proof so far, and what is still missing</h2><div id="iv-proof"></div></div>
+      <div class="panel"><h2>Next 12 months</h2><div class="journey" id="iv-road"></div><p class="note" id="iv-ask"></p></div>
+    </div>
+  </section>
+
+  <!-- ===================== DATA ===================== -->
+  <section id="data" data-tab="Data" role="tabpanel" hidden>
+    <div style="display:grid;gap:6px">
+      <h1>What is real in this prototype, and what is not</h1>
+      <p class="lede" id="d-lede"></p>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Provenance of every input</h2>
+      <div class="tw"><table id="prov" class="prov"></table></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="row" style="justify-content:space-between"><h2>DT #4417's real year, 2020: daily peak if nobody shifts</h2><div class="legend" id="lg-year"></div></div>
+      <div class="chart"><canvas id="c-year"></canvas></div>
+      <p class="note" id="year-note"></p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>What real homes draw: Mathura and Bareilly, kW per home <span class="pv pv-REAL">real</span></h3>
+        <div class="legend" id="lg-homes"></div>
+        <div class="chart sm"><canvas id="c-homes"></canvas></div>
+        <div class="kv" id="homes-kv"></div>
+      </div>
+      <div class="panel">
+        <h3>What the DISCOM pays on the exchange, ₹/kWh by hour <span class="pv pv-REAL">real</span></h3>
+        <div class="legend" id="lg-iex"></div>
+        <div class="chart sm"><canvas id="c-iex"></canvas></div>
+        <div class="kv" id="iex-kv"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel"><h3>Day-ahead forecast, backtested on DT #4417</h3><div class="kv" id="bt-kv"></div><p class="note" id="bt-note"></p></div>
+      <div class="panel"><h3>Data sources</h3><div id="srcs" class="note"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== PROTOCOLS ===================== -->
+  <section id="protocols" data-tab="Protocols & build" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="panel">
+        <h3>One engine, mapped to the architecture slide</h3>
+        <div class="tw"><table id="arch"></table></div>
+        <pre id="runcmd"></pre>
+      </div>
+      <div class="panel">
+        <h3>MQTT topics, edge gateway to relays</h3>
+        <pre id="mqtt"></pre>
+        <h3>Meena's relay schedule (duty per 15-min block)</h3>
+        <pre id="relay"></pre>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel">
+        <h3>Meter reading: DLMS/COSEM block load profile (IS 15959 / IS 16444)</h3>
+        <div class="kv" id="dlms-kv" style="grid-template-columns:1fr auto"></div>
+        <pre id="dlms-pdu"></pre>
+        <p class="note">Each home's real 15-min readings are served by a simulated meter as a GET.response, decoded at the gateway and quality-checked; the PDUs are cross-checked with the Gurux DLMS translator. Not yet tested on a physical meter.</p>
+      </div>
+      <div class="panel">
+        <h3>Consent-tagged data lake: who read what</h3>
+        <div class="tw"><table id="lake-log"></table></div>
+        <p class="note" id="lake-note"></p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3>DER API for EcoStruxure ADMS / DERMS (integration target)</h3>
+      <div class="grid2"><div class="tw"><table id="api-table"></table></div><pre id="api-sample"></pre></div>
+      <p class="note">FastAPI service, OpenAPI spec in results/openapi.json; run <code>uvicorn suryasetu.api:app</code>. Field names follow CIM ideas (mRID, ratedS). No EcoStruxure sandbox was available, so this is the shape of the integration, not a certified connector.</p>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3>Live OpenADR 2.0b exchange: DISCOM server ↔ SuryaSetu client (openleadr, run locally)</h3>
+      <div class="tw"><table id="oadr-live"></table></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3>OpenADR 2.0b event from the DISCOM, and SuryaSetu's delivery report</h3>
+      <div class="grid2"><pre id="oadr-ev"></pre><pre id="oadr-rep"></pre></div>
+    </div>
+  </section>
+
+<!--SHIFT-SECTIONS-->
+  <footer id="foot"></footer>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const R = /*DATA*/null;
+const X = /*XML*/null;
+const D = /*PDATA*/null;
+const C = /*CLAIMS*/null;
+const ANN = /*ANNUAL*/null;
+const EVH = /*EVHOST*/null;
+const OL = /*OADRLIVE*/null;
+const PL = /*PILOT*/null;
+const EXP = /*EXPLORER*/null;
+const API = /*APIDEMO*/null;
+const $ = s => document.querySelector(s);
+const fmt = (v, d = 0) => Number(v).toLocaleString("en-IN", {maximumFractionDigits: d, minimumFractionDigits: d});
+const rs = (v, d = 0) => (v < 0 ? "−₹" : "₹") + fmt(Math.abs(v), d);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pv = k => `<span class="pv pv-${k}">${k === "REAL" ? "real" : k === "MODELLED" ? "modelled" : "assumed"}</span>`;
+const T = R.time, M = R.mv, B = M.baseline, S = M.suryasetu, P = R.meta.provenance, DV = R.meta.devices;
+const kvaKw = R.meta.rating_kva * R.meta.pf;
+const A = ANN ? ANN.annual : null;
+const sumr = (a, i0, i1) => a.slice(i0, i1).reduce((x, y) => x + y, 0) * .25;
+const night = a => sumr(a, 88, 96) + sumr(a, 0, 4);
+
+/* ---------- header, KPIs ---------- */
+$("#chips").innerHTML = [
+  [`${R.meta.dt} · ${R.meta.rating_kva} kVA`, null],
+  [`${R.meta.homes} homes · smart meters`, "REAL"],
+  [`${R.meta.date} · ${fmt(R.meta.weather.tmax, 1)} °C`, "REAL"],
+  [R.meta.price_source.replace(" (real)", ""), "REAL"],
+  [`${DV.ev} EVs · ${R.meta.rooftop_homes} rooftop PV`, "MODELLED"],
+].map(([c, k]) => `<span class="chip">${c}${k ? pv(k) : ""}</span>`).join("");
+const cutDay = M.day_peak_cut_kw;
+$("#headline").textContent = `DT #4417 on a real heatwave night: peak ${fmt(B.peak_loading_pct)}% → ${fmt(S.peak_loading_pct)}% of rating`;
+$("#lede").textContent = `${R.meta.homes} real homes' smart meters on ${R.meta.date} (${fmt(R.meta.weather.tmax, 1)} °C). The forecaster, trained on this transformer's own 56 days before, flagged ${fmt(R.forecast.risk_pct)}% for ${R.forecast.risk_time}. ` +
+  `SuryaSetu re-planned every ${R.meta.replan_minutes} minutes: EV charging moved past the peak or into solar hours, pumps and geysers ran earlier, ACs pre-cooled. ` +
+  `The peak fell ${fmt(cutDay)} kW, from ${fmt(B.peak_kw)} kW at ${B.peak_time} to ${fmt(S.peak_kw)} kW. No EV missed its charge and no pump or geyser ran later than the household used it.`;
+const kpis = [
+  ["Forecast risk", `${fmt(R.forecast.risk_pct)}%`, `at ${R.forecast.risk_time} · P10–P90 ${fmt(R.forecast.risk_p10)}–${fmt(R.forecast.risk_p90)}%`],
+  ["Peak, whole day", `<span class="from">${fmt(B.peak_kw)} →</span> ${fmt(S.peak_kw)} kW`, `−${fmt(cutDay)} kW (${fmt(M.day_peak_cut_pct)}%) · with battery −${fmt(R.mv_battery.day_peak_cut_kw)} kW`],
+  ["Shifted out of 6–11 PM", `${fmt(M.evening_kwh_shifted)} kWh`, `+${fmt(M.solar_hours_kwh_added)} kWh used in solar hours`],
+  ["DISCOM saving", `${rs(M.discom_purchase_saving_rs_day)}/day`, `at the day's real IEX prices · ${rs(M.discom_saving_conservative_rs_day)} at the deck's ₹5 spread`],
+  ["Hot-spot", `<span class="from">${fmt(B.hotspot_max_c)} →</span> ${fmt(S.hotspot_max_c)} °C`, `insulation life used −${fmt(M.loss_of_life_reduction_pct)}%`],
+  ["Households", `${rs(M.household_tod_saving_rs_day_total)}/day`, `saved on ToD bills · ${M.households_worse_off_material} homes > ₹1 worse, refunded (${rs(M.no_loss_credit_rs_day)})`],
+];
+$("#kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+/* ---------- tabs ---------- */
+const secs = [...document.querySelectorAll("section[data-tab]")];
+$("#tabs").innerHTML = secs.map(s => `<button role="tab" data-id="${s.id}" aria-selected="false">${s.dataset.tab}</button>`).join("");
+function show(id) {
+  if (!secs.some(s => s.id === id)) id = secs[0].id;
+  secs.forEach(s => s.hidden = s.id !== id);
+  $("#twinhead").hidden = !["transformer", "household", "discom", "verify"].includes(id);
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
+  try { localStorage.setItem("ss-tab", id); } catch (e) {}
+  drawAll();
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.id); });
+
+/* ---------- charts ---------- */
+const charts = {};
+let cursor = 91;
+const solarBand = {id: "solar", beforeDatasetsDraw(c) {
+  if (!c.options.plugins.solar?.on) return;
+  const x = c.scales.x, a = c.chartArea, ctx = c.ctx;
+  ctx.save(); ctx.fillStyle = css("--solar");
+  const x0 = x.getPixelForValue(36), x1 = x.getPixelForValue(68);
+  ctx.fillRect(x0, a.top, x1 - x0, a.bottom - a.top); ctx.restore();
+}};
+const crosshair = {id: "cross", afterDatasetsDraw(c) {
+  if (!c.options.plugins.cross?.on) return;
+  const x = c.scales.x.getPixelForValue(cursor), a = c.chartArea, ctx = c.ctx;
+  ctx.save(); ctx.strokeStyle = css("--ink-2"); ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(x, a.top); ctx.lineTo(x, a.bottom); ctx.stroke(); ctx.restore();
+}};
+Chart.register(solarBand, crosshair);
+
+function baseOpts(yTitle, extra = {}) {
+  const ink2 = css("--ink-2"), line = css("--line"), mono = css("--f-mono") || "monospace";
+  return Object.assign({
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: {mode: "index", intersect: false},
+    plugins: {legend: {display: false}, solar: {on: true}, cross: {on: true},
+      tooltip: {backgroundColor: css("--surface"), titleColor: css("--ink"), bodyColor: ink2, borderColor: line, borderWidth: 1,
+        titleFont: {family: mono}, bodyFont: {family: mono, size: 12}, padding: 10, boxWidth: 10, boxHeight: 3,
+        filter: i => !i.dataset._hideTip,
+        callbacks: {label: i => ` ${i.dataset.label}: ${fmt(i.parsed.y, 1)}`}}},
+    scales: {
+      x: {grid: {display: false}, border: {color: line}, ticks: {color: ink2, font: {family: mono, size: 11}, autoSkip: false, maxRotation: 0,
+          callback: (v, i) => i % (window.innerWidth < 560 ? 24 : 12) === 0 ? T[i] : ""}},
+      y: {grid: {color: line}, border: {display: false}, ticks: {color: ink2, font: {family: mono, size: 11}},
+          title: {display: !!yTitle, text: yTitle, color: ink2, font: {size: 12}}}
+    },
+    onHover: (e, els, c) => { if (els.length) setCursor(els[0].index, false); },
+    elements: {point: {radius: 0, hoverRadius: 4}, line: {borderWidth: 2, tension: .25}}
+  }, extra);
+}
+function plainOpts(yTitle) { const o = baseOpts(yTitle); o.plugins.solar.on = false; o.plugins.cross.on = false; o.onHover = null; return o; }
+function mk(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  const el = document.getElementById(id);
+  if (!el || el.closest("section").hidden) return;
+  charts[id] = new Chart(el, cfg);
+}
+function legend(el, items, chartId) {
+  $(el).innerHTML = items.map((it, i) => `<button class="lg" aria-pressed="${it.on !== false}" data-i="${i}"><i class="${it.band ? "band" : ""}" style="background:${it.color}${it.dash ? ";background:repeating-linear-gradient(90deg," + it.color + " 0 4px,transparent 4px 7px)" : ""}"></i>${it.label}</button>`).join("");
+  if (!chartId) { $(el).querySelectorAll("button").forEach(b => b.disabled = true); return; }
+  $(el).onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const it = items[+b.dataset.i]; it.on = it.on === false; b.setAttribute("aria-pressed", it.on);
+    const c = charts[chartId]; if (!c) return;
+    it.ds.forEach(d => c.data.datasets[d].hidden = !it.on); c.update();
+  };
+}
+const flat = v => Array(96).fill(v);
+const ref = (label, v, color, dash = [6, 4]) => ({label, data: flat(v), borderColor: color, borderDash: dash, borderWidth: 1.25, _hideTip: true, pointHoverRadius: 0});
+const loadItems = [];
+function drawLoad() {
+  const c = {base: css("--s-base"), band: css("--s-band"), s1: css("--s1"), s2: css("--s2"), s3: css("--s3"), crit: css("--crit"), warn: css("--ink-2")};
+  const F = R.forecast.total;
+  if (!loadItems.length) loadItems.push(
+    {label: "Real day, no SuryaSetu", ds: [0]},
+    {label: "Forecast P10–P90", band: true, ds: [1, 2]},
+    {label: "SuryaSetu", ds: [3]},
+    {label: "Local rules (offline)", ds: [4], on: false},
+    {label: "SuryaSetu + shared battery", ds: [5], on: false});
+  loadItems.forEach(it => { it.color = {0: c.base, 1: c.band, 3: c.s1, 4: c.s2, 5: c.s3}[it.ds[0]]; });
+  const hid = i => loadItems.find(it => it.ds.includes(i))?.on === false;
+  mk("c-load", {type: "line", data: {labels: T, datasets: [
+    {label: "Real day", data: R.net.baseline, borderColor: c.base, hidden: hid(0)},
+    {label: "Forecast P90", data: F.p90, borderColor: "transparent", backgroundColor: c.band, fill: "+1", pointRadius: 0, hidden: hid(1)},
+    {label: "Forecast P10", data: F.p10, borderColor: "transparent", pointRadius: 0, hidden: hid(2)},
+    {label: "SuryaSetu", data: R.net.suryasetu, borderColor: c.s1, borderWidth: 2.5, hidden: hid(3)},
+    {label: "Local rules", data: R.net.offline, borderColor: c.s2, hidden: hid(4)},
+    {label: "With battery", data: R.net.battery, borderColor: c.s3, hidden: hid(5)},
+    ref("100% rating", kvaKw, c.crit), ref("80% rating", kvaKw * .8, c.warn, [3, 4]),
+  ]}, options: baseOpts("kW at the transformer", {})});
+  legend("#lg-load", loadItems, "c-load");
+  $("#load-note").textContent = `Grey line: the sum of the ${R.meta.homes} real meters that day, plus modelled EV charging and rooftop PV. Shaded band: solar hours, 09:00–17:00. Dashed lines: 80% and 100% of 250 kVA at 0.8 power factor. Grey band: the forecaster's P10–P90 for the day if nobody shifts. The real peak is late: ${B.peak_time}, on cooling.`;
+}
+function drawPrice() {
+  mk("c-price", {type: "line", data: {labels: T, datasets: [{label: "IEX day-ahead ₹/kWh", data: R.price, borderColor: css("--s-base"), stepped: true}]},
+    options: baseOpts("₹/kWh")});
+  const pMin = Math.min(...R.price), pMax = Math.max(...R.price), pNight = R.price.slice(0, 24).reduce((a, b) => a + b, 0) / 24;
+  $("#price-note").textContent = `${R.meta.price_source}: the latest real IEX day-ahead prices for this calendar date, ${rs(pMin, 2)} to ${rs(pMax, 2)}. Midnight to 6 AM averages ${rs(pNight, 2)}. EV charging cannot simply be pushed past midnight: the transformer stays near 80% until about 2 AM on cooling load.`;
+}
+function drawHS() {
+  const items = [{label: "Real day", color: css("--s-base"), ds: [0]}, {label: "SuryaSetu", color: css("--s1"), ds: [1]}, {label: "98 °C rated hot-spot", color: css("--crit"), ds: [2], dash: true}];
+  mk("c-hs", {type: "line", data: {labels: T, datasets: [
+    {label: "Real day", data: B.hotspot, borderColor: css("--s-base")},
+    {label: "SuryaSetu", data: S.hotspot, borderColor: css("--s1")}, ref("Rated 98 °C", 98, css("--crit"))]},
+    options: baseOpts("°C")});
+  legend("#lg-hs", items, "c-hs");
+}
+const KINDS = [["ac", "AC (real meters)", "--s5"], ["pump", "Pump / geyser spikes (real meters)", "--s1"], ["ev", "EV charging (modelled)", "--s4"]];
+function drawKinds() {
+  const tot = run => T.map((_, i) => KINDS.reduce((a, k) => a + R.by_kind[run][k[0]][i], 0));
+  const ymax = Math.ceil(Math.max(...tot("baseline"), ...tot("suryasetu")) / 10) * 10;
+  const ds = run => KINDS.map(([k, l, v], j) => ({label: l, data: R.by_kind[run][k], borderColor: css("--surface"), borderWidth: 1, backgroundColor: css(v), fill: j ? "-1" : "origin", pointRadius: 0, tension: .2}));
+  const o = () => { const x = baseOpts("kW"); x.scales.y.stacked = true; x.scales.y.max = ymax; x.scales.y.min = 0; return x; };
+  mk("c-kind-b", {type: "line", data: {labels: T, datasets: ds("baseline")}, options: o()});
+  mk("c-kind-s", {type: "line", data: {labels: T, datasets: ds("suryasetu")}, options: o()});
+  legend("#lg-kind", KINDS.map(([k, l, v]) => ({label: `${l} · ${DV[k]}`, color: css(v), band: true})), null);
+  const ev = (run, k) => sumr(R.by_kind[run][k], 72, 92), nt = (run, k) => night(R.by_kind[run][k]);
+  $("#kind-note").textContent = "Energy 6–11 PM, real day → SuryaSetu: " + KINDS.map(([k, l]) => `${l.split(" (")[0].toLowerCase()} ${fmt(ev("baseline", k))} → ${fmt(ev("suryasetu", k))} kWh`).join(" · ") +
+    ". Late night 22:00–01:00: " + KINDS.map(([k, l]) => `${l.split(" (")[0].toLowerCase()} ${fmt(nt("baseline", k))} → ${fmt(nt("suryasetu", k))} kWh`).join(" · ") +
+    `. AC and spikes are measured inside each home's real meter; everything else in the meter (fans, lights, fridges, coolers, inverter charging) stays uncontrolled.`;
+}
+function drawPlan() {
+  const cols = [css("--s4"), css("--s3"), css("--s2"), css("--s5")];
+  const ds = [{label: "What happened (SuryaSetu)", data: R.net.suryasetu, borderColor: css("--s1"), borderWidth: 2.5},
+    {label: "Real day (no SuryaSetu)", data: R.net.baseline, borderColor: css("--s-base"), borderWidth: 1.5}];
+  R.plans.forEach((p, j) => { const d = Array(96).fill(null); for (let k = 0; k < 96 - p.block; k++) d[p.block + k] = p.net[k];
+    ds.push({label: `Plan made at ${p.time}`, data: d, borderColor: cols[j % 4], borderDash: [5, 4], borderWidth: 1.5}); });
+  mk("c-plan", {type: "line", data: {labels: T, datasets: ds}, options: baseOpts("kW")});
+  legend("#lg-plan", ds.map((d, i) => ({label: d.label, color: d.borderColor, dash: i > 1, ds: [i]})), "c-plan");
+  const o = R.overrides;
+  $("#replan-note").textContent = `${96 / (R.meta.replan_minutes / 15)} re-plans in the day; each one sees only the forecast and the devices' measured state, never the households' actual use ahead of time. Between 21:30 and 22:15, ${o.length} households pressed one-tap override (` +
+    `${o.filter(x => x.kind === "ac").length} ACs including Meena's, ${o.filter(x => x.kind === "pump").length} pumps). The next plan absorbed them.`;
+}
+function readout() {
+  const i = cursor, hb = B.hotspot[i], hs = S.hotspot[i];
+  $("#readout").innerHTML = [
+    [T[i], "time"], [rs(R.price[i], 2), "IEX price per kWh"], [`${fmt(R.net.baseline[i])} kW`, `real day · ${fmt(R.net.baseline[i] / kvaKw * 100)}%`],
+    [`${fmt(R.net.suryasetu[i])} kW`, `SuryaSetu · ${fmt(R.net.suryasetu[i] / kvaKw * 100)}%`],
+    [`${fmt(hb)} → ${fmt(hs)} °C`, "hot-spot"], [`${fmt(R.temp[i], 1)} °C`, "outside"]
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+}
+function setCursor(i, fromSlider) {
+  if (i === cursor && !fromSlider) return;
+  cursor = i; if (!fromSlider) $("#t").value = i; readout();
+  Object.values(charts).forEach(c => c.draw());
+}
+$("#t").addEventListener("input", e => setCursor(+e.target.value, true));
+
+/* ---------- household ---------- */
+const NAME = {ac: "AC", pump: "Pump / geyser", ev: "EV charging"}, NAME_LC = {ac: "AC", pump: "pump / geyser", ev: "EV charging"};
+function drawHome() {
+  const m = R.meena, saved = m.bill_baseline - m.bill_suryasetu;
+  $("#m-where").textContent = `SuryaSetu · real meter ${m.meter}, ${m.city} · DT #4417`;
+  if (saved >= 0) { $("#m-saved").textContent = rs(saved, 1); $("#m-month").textContent = `bill ${rs(m.bill_baseline, 1)} → ${rs(m.bill_suryasetu, 1)} for the day`; }
+  else { $("#m-saved-k").textContent = "Your bill today"; $("#m-saved").textContent = "No change";
+    $("#m-month").textContent = `SuryaSetu cost you ${rs(-saved, 2)} today, so the no-loss credit refunds it. Bill ${rs(m.bill_baseline, 1)} for the day either way.`; }
+  $("#m-rules").innerHTML = m.rules.map(r => `<span>${r}</span>`).join("");
+  const colr = {pump: "--s1", ev: "--s4", ac: "--s5"};
+  const strip = (arr, p, c) => `<div class="strip">${arr.map(v => `<i style="background:${c};opacity:${Math.min(1, v / p) > .02 ? (.18 + .82 * Math.min(1, v / p)).toFixed(2) : 0}"></i>`).join("")}</div>`;
+  $("#m-devs").innerHTML = m.devices.map(d => {
+    const c = css(colr[d.kind]);
+    return `<div class="dev"><div class="lbl"><b>${NAME[d.kind]}</b><span class="note">6–11 PM ${fmt(sumr(d.real_kw, 72, 92), 2)} → ${fmt(sumr(d.suryasetu_kw, 72, 92), 2)} kWh</span></div>${strip(d.real_kw, d.p_max, css("--s-base"))}${strip(d.suryasetu_kw, d.p_max, c)}</div>`;
+  }).join("");
+  $("#m-ovr").innerHTML = m.devices.map(d => `<button class="ovr" aria-pressed="false" data-k="${d.kind}">Run ${NAME_LC[d.kind]} now</button>`).join("");
+  $("#m-ovr").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+    const t = $("#m-toast"); t.hidden = !on;
+    t.textContent = `${NAME[b.dataset.k]} on now, as you would normally run it, for 30 minutes. SuryaSetu re-plans the rest of DT #4417 at the next 15-minute block. (In the run, Meena did this for her AC at 22:15.)`;
+  };
+  const me = [{label: "Her real meter", data: m.meter_kw, borderColor: css("--s-base")}, {label: "Same home with SuryaSetu", data: m.suryasetu_kw, borderColor: css("--s1"), borderWidth: 2.5}];
+  mk("c-meter", {type: "line", data: {labels: T, datasets: me}, options: baseOpts("kW")});
+  legend("#lg-meter", me.map((d, i) => ({label: d.label, color: d.borderColor, ds: [i]})), "c-meter");
+  $("#meter-note").textContent = `Meter ${m.meter} is a real ${m.city} home from the CEEW smart-meter study; "Meena" is the deck's persona put on it. Her day: ${fmt(sumr(m.meter_kw, 0, 96), 1)} kWh. SuryaSetu changes only the AC and the pump/geyser spikes inside it.`;
+  const ac = m.devices.find(d => d.kind === "ac");
+  if (ac) {
+    const off = ac.store_kwh.slice(1).map(s => -s * ac.k_per_kwh);
+    const room = [{label: "Real day: at her setting", data: flat(0), borderColor: css("--s-base")}, {label: "SuryaSetu", data: off, borderColor: css("--s1"), borderWidth: 2.5},
+      ref("Her limit: 1 °C warmer", 1, css("--crit")), ref("Pre-cool floor: 3 °C cooler", -3, css("--ink-2"), [3, 4])];
+    const o = baseOpts("°C vs her setting"); o.scales.y.min = -3.5; o.scales.y.max = 1.5;
+    mk("c-room", {type: "line", data: {labels: T, datasets: room}, options: o});
+    legend("#lg-room", room.map((d, i) => ({label: d.label, color: d.borderColor, dash: i >= 2, ds: [i]})), "c-room");
+    const warm = off.filter(v => v > 0.05).length / 4, cool = off.filter(v => v < -0.05).length / 4;
+    $("#room-note").textContent = `Below zero: SuryaSetu pre-cooled her room ahead of use (${fmt(cool, 1)} h). Above zero: the room sat inside her 1 °C band (${fmt(warm, 1)} h, at most ${fmt(Math.max(0, ...off), 1)} °C). Room model: 0.22 kWh of AC per °C, ~20% of stored cooling lost per hour.`;
+  }
+  drawChat();
+}
+let lang = "hi";
+function drawChat() {
+  const msg = R.meena.messages; if (!msg) return;
+  $("#lang").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === lang));
+  $("#lang").onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.v; drawChat(); } };
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  $("#m-chat").innerHTML = msg.thread.map(m => `<div class="bub ${m.who === "SuryaSetu" ? "ss" : "me"}">${esc(m[lang])}<small>${m.who} · ${m.t}</small></div>`).join("");
+  $("#m-ivr").innerHTML = msg.ivr.map(x => `<span><b>${x.step}</b></span><span style="text-align:left;font-family:var(--f-body)">${esc(x[lang])}</span>`).join("");
+}
+
+/* ---------- DISCOM ---------- */
+let heatMode = "f";
+function stat(p) { return p >= 90 ? ["risk", "Overload risk"] : p >= 80 ? ["watch", "Watch"] : ["ok", "OK"]; }
+function fleetRows() {
+  if (!PL) return R.fleet;
+  return [{dt: R.meta.dt, feeder: "Feeder F-3", rating_kva: R.meta.rating_kva, forecast_peak_pct: B.peak_loading_pct, suryasetu_peak_pct: S.peak_loading_pct, synthetic: false, relief_kw: cutDay},
+    ...PL.dts.map(d => ({dt: d.name, feeder: d.feeder, rating_kva: d.rating_kva, forecast_peak_pct: d.demo_base_pct, suryasetu_peak_pct: d.demo_ss_pct, synthetic: false,
+      relief_kw: (d.demo_base_pct - d.demo_ss_pct) / 100 * d.rating_kva * 0.8}))];
+}
+function drawHeat() {
+  const F = fleetRows();
+  const rows = [...F].sort((a, b) => b.forecast_peak_pct - a.forecast_peak_pct);
+  const key = heatMode === "f" ? "forecast_peak_pct" : "suryasetu_peak_pct";
+  $("#heat").innerHTML = rows.map(r => {
+    const p = r[key], [s, lbl] = stat(p), col = s === "risk" ? css("--crit") : s === "watch" ? css("--warn") : css("--good");
+    return `<div class="tile${r.synthetic ? " syn" : " focus"}" title="${r.dt} · ${r.feeder} · ${r.rating_kva} kVA"><div class="id">${r.dt}</div><div class="pc">${fmt(p)}%</div>` +
+      `<div class="bar"><i style="width:${Math.min(100, p)}%;background:${col}"></i></div><span class="tag st-${s}">${lbl}</span></div>`;
+  }).join("");
+  const cnt = k => F.filter(r => stat(r[k])[0] === "risk").length, w = k => F.filter(r => stat(r[k])[0] === "watch").length;
+  const relief = F.reduce((a, r) => a + Math.max(0, r.relief_kw), 0) / 1000;
+  $("#heat-sum").innerHTML = `<span class="tag st-risk">${cnt(key)} overload risk</span><span class="tag st-watch">${w(key)} watch</span>` +
+    `<span class="note">Before: ${cnt("forecast_peak_pct")} at risk · with SuryaSetu: ${cnt("suryasetu_peak_pct")} · relief across ${F.length} DTs: ${fmt(relief, 2)} MW</span>`;
+  $("#heat-note").textContent = PL ? `All ${F.length} transformers are run in full on real homes' smart-meter data (DT #4417 and the 10-DT pilot cluster), on the demo night ${R.meta.date}.` :
+    "DT #4417 runs in full on real homes. The other tiles (dashed border) are scaled from it; they are not separate simulations.";
+}
+$("#seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; heatMode = b.dataset.v;
+  $("#seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawHeat(); });
+function drawDiscom() {
+  drawHeat();
+  $("#rahul").textContent = `${R.meta.dt} forecast at ${fmt(R.forecast.risk_pct)}% for ${R.forecast.risk_time}. SuryaSetu has scheduled the shift; expected peak ${fmt(S.peak_loading_pct)}%. The savings report goes to billing at midnight.`;
+  const d = M.deployable_baseline || {};
+  $("#rahul-kv").innerHTML = [
+    ["Peak relief delivered", `${fmt(cutDay)} kW`], ["Energy moved out of 6–11 PM", `${fmt(M.evening_kwh_shifted)} kWh`],
+    ["Verified against regression baseline", `${fmt(d.evening_kwh_shifted_estimated || 0)} kWh`], ["Power purchase saved (real IEX curve)", rs(M.discom_purchase_saving_rs_day)],
+    ["Blocks above 80% rating", `${B.blocks_above_80pct} → ${S.blocks_above_80pct}`], ["Hot-spot peak", `${fmt(B.hotspot_max_c)} → ${fmt(S.hotspot_max_c)} °C`]
+  ].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  const steps = [["User", "Households set comfort rules; DISCOM enrols the DT"], ["Data", `${R.meta.homes} homes' 15-min smart-meter reads, weather, IEX prices`], ["Analysis", `Flexible load found in the meters: ${DV.ac} ACs, ${DV.pump} pumps/geysers; ${DV.ev} EV chargers`],
+    ["Prediction", `${R.meta.dt}: ${fmt(R.forecast.risk_pct)}% at ${R.forecast.risk_time}`], ["Recommendation", "EVs past the peak or into solar hours; pumps earlier; AC pre-cool"],
+    ["Action", "Relays execute; one-tap override; OpenADR report"], ["Outcome", `Peak ${fmt(S.peak_loading_pct)}%, savings verified`]];
+  $("#journey").innerHTML = steps.map(([a, b], i) => `<div class="${i === 3 || i === 6 ? "hot" : ""}"><b>${a}</b>${b}</div>`).join("");
+}
+
+/* ---------- verification ---------- */
+function drawVerify() {
+  const dB = R.day.base, dS = R.day.ss;
+  $("#mv-note").textContent = `Same real day, same real homes and weather. "Real day" replays exactly what the meters recorded (plus modelled EVs and PV); "SuryaSetu" is the rolling optimiser acting on its own forecast, starting from where the previous night's run left off, with ${R.overrides.length} one-tap overrides between 21:30 and 22:15.`;
+  const rows = [
+    ["Peak of the day", `${fmt(B.peak_kw)} kW at ${B.peak_time}`, `${fmt(S.peak_kw)} kW at ${S.peak_time}`, -cutDay, "kW"],
+    ["Peak loading of 250 kVA", `${fmt(B.peak_loading_pct)}%`, `${fmt(S.peak_loading_pct)}%`, S.peak_loading_pct - B.peak_loading_pct, "pts"],
+    ["15-min blocks above 80% rating", B.blocks_above_80pct, S.blocks_above_80pct, S.blocks_above_80pct - B.blocks_above_80pct, ""],
+    ["Energy 6–11 PM", `${fmt(B.evening_kwh)} kWh`, `${fmt(S.evening_kwh)} kWh`, S.evening_kwh - B.evening_kwh, "kWh"],
+    ["Energy 22:00–01:00", `${fmt(dB.night_kwh)} kWh`, `${fmt(dS.night_kwh)} kWh`, dS.night_kwh - dB.night_kwh, "kWh"],
+    ["Energy in solar hours 9–5", `${fmt(B.solar_hours_kwh)} kWh`, `${fmt(S.solar_hours_kwh)} kWh`, S.solar_hours_kwh - B.solar_hours_kwh, "kWh", true],
+    ["Total energy for the day", `${fmt(B.energy_kwh)} kWh`, `${fmt(S.energy_kwh)} kWh`, S.energy_kwh - B.energy_kwh, "kWh"],
+    ["Power purchase at the day's real IEX prices", rs(B.purchase_cost_rs), rs(S.purchase_cost_rs), S.purchase_cost_rs - B.purchase_cost_rs, "₹"],
+    ["Hot-spot maximum", `${fmt(B.hotspot_max_c, 1)} °C`, `${fmt(S.hotspot_max_c, 1)} °C`, S.hotspot_max_c - B.hotspot_max_c, "°C"],
+    ["Insulation life used (IEC 60076-7)", `${fmt(B.loss_of_life_h, 2)} h`, `${fmt(S.loss_of_life_h, 2)} h`, S.loss_of_life_h - B.loss_of_life_h, "h"],
+    ["AC rooms inside the 1 °C band (°C·h, all homes)", "0", fmt(dS.warm_k_hours), dS.warm_k_hours, ""],
+    ["Pump or geyser run later than the household used it", "0", "0", 0, ""],
+    ["EV charge missed at departure", "0 kWh", `${fmt(dS.unmet_ev_kwh, 1)} kWh`, dS.unmet_ev_kwh, "kWh"],
+  ];
+  $("#mv-table").innerHTML = `<thead><tr><th>Measure</th><th class="n">Real day</th><th class="n">SuryaSetu</th><th class="n">Change</th></tr></thead><tbody>` +
+    rows.map(([a, b, s, d, un, up]) => { const good = up ? d > 0 : d < 0; const cls = Math.abs(d) < 1e-6 ? "" : good ? "better" : "worse";
+      return `<tr><td>${a}</td><td class="n">${b}</td><td class="n">${s}</td><td class="n ${cls}">${Math.abs(d) < 1e-6 ? "—" : (d > 0 ? "+" : "−") + fmt(Math.abs(d), un === "h" ? 2 : 0) + (un ? " " + un : "")}</td></tr>`; }).join("") + "</tbody>";
+  $("#money").innerHTML = [
+    ["DISCOM purchase saving at the day's IEX curve", rs(M.discom_purchase_saving_rs_day)],
+    ["Same, at the deck's conservative ₹5/kWh spread", rs(M.discom_saving_conservative_rs_day)],
+    [`Households' ToD bill saving (all ${R.meta.homes} homes)`, rs(M.household_tod_saving_rs_day_total)],
+    ["No-loss credit to homes whose bill rose", rs(M.no_loss_credit_rs_day)],
+    ["DISCOM net after ToD discount and credits", rs(M.discom_net_after_tod_and_credit_rs_day)],
+    ["Homes with SuryaSetu devices", `${M.households_with_devices}; ${M.households_worse_off_material} more than ₹1 worse (max ${rs(M.worst_household_shortfall_rs_day, 2)})`],
+  ].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  const pct = M.household_tod_saving_pct_of_shifted;
+  $("#money-note").textContent = `Households save ${fmt(pct)}% on the use they shift (the deck says 10–20%). A home whose bill rises on a given day, usually from pre-cooling that its own use did not need, is refunded by the no-loss credit, so no household pays more. Energy change for the day: ${fmt(M.extra_energy_kwh, 1)} kWh.`;
+  const d = M.deployable_baseline || {}, bt = D ? D.forecast_backtest : null;
+  $("#sure").innerHTML = [
+    ["Forecast error at the DT, this day (WAPE)", `${fmt(R.forecast.wape_pct, 1)}%`],
+    ["Share of blocks inside P10–P90, this day", `${fmt(R.forecast.p10_p90_coverage_pct)}% (target 80%)`],
+    ...(bt ? [["Backtest on DT #4417, Jun–Dec 2020", `${fmt(bt.wape_pct, 1)}% error · ${fmt(bt.p10_p90_coverage_pct)}% inside P10–P90`]] : []),
+    ["Shift measured with a deployable baseline", `${fmt(d.evening_kwh_shifted_estimated || 0)} kWh`],
+    ["Replayed counterfactual (real meters)", `${fmt(M.evening_kwh_shifted)} kWh`],
+    ["Verification error", `${d.verification_error_pct > 0 ? "+" : ""}${fmt(d.verification_error_pct || 0)}%`],
+  ].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  $("#sure-note").textContent = "In the field there is no replay. The deployable baseline is the forecaster's P50 trained only on days before SuryaSetu, which is what a DISCOM can audit. Here we can also replay the real meters, so the gap between the two is the verification error a pilot would carry.";
+}
+
+/* ---------- year & stress ---------- */
+function drawScale() {
+  const sc = A ? A.scale_1lakh : null;
+  const rows = [
+    ["Homes on a 250 kVA DT", "~150", `${R.meta.homes} real homes`, `${R.meta.homes} real homes`],
+    ["Peak cut per DT", "45 kW (25%)", `${fmt(cutDay)} kW (${fmt(M.day_peak_cut_pct)}%)`, A ? `${fmt(A.peak_cut_kw_mean)} kW (${fmt(A.peak_cut_pct_mean)}%) mean · ${fmt(A.peak_cut_kw_top20)} kW on heaviest days` : "—"],
+    ["Energy moved out of the evening", "110 kWh/day", `${fmt(M.evening_kwh_shifted)} kWh`, A ? `${fmt(A.shifted_kwh_day_mean)} kWh/day` : "—"],
+    ["Into solar hours", "110 kWh/day", `${fmt(M.solar_hours_kwh_added)} kWh`, A ? `${fmt(A.into_solar_kwh_day_mean)} kWh/day` : "—"],
+    ["DISCOM saving per DT, ₹5 spread × 300 days", "₹1.65 lakh/yr", `${rs(M.discom_saving_conservative_rs_yr / 1e5, 2)} lakh (one day × 300)`, A ? `${rs(A.saving_5spread_rs_300d / 1e5, 2)} lakh/yr` : "—"],
+    ["DISCOM saving at real IEX prices", "—", `${rs(M.discom_purchase_saving_rs_day)}/day`, A ? `${rs(A.saving_iex_rs_yr / 1e5, 2)} lakh/yr` : "—"],
+    ["Payback, deck method (₹1.2 L kit, ₹5 × 300 d)", "~9 months", `${fmt(M.payback_months, 1)} months`, A ? `${fmt(A.payback_months_5spread_300d, 1)} months` : "—"],
+    ["Payback, real-price waterfall (EV kit, after 30% fee)", "—", "—", ANN && ANN.economics.ev_only_kit.payback_months_after_fee ? `${fmt(ANN.economics.ev_only_kit.payback_months_after_fee, 0)} months (${fmt(ANN.economics.ev_only_kit.payback_months_bottom_up, 0)} before fee)` : "no payback"],
+    ["Evening flexibility at 1 lakh DTs", "4.5 GW", `${fmt(R.scale.evening_flex_gw, 1)} GW`, sc ? `${fmt(sc.evening_flex_gw, 1)} GW` : "—"],
+    ["Moved into solar hours, 1 lakh DTs", "3.3 TWh/yr", "—", sc ? `${fmt(sc.solar_twh_yr, 1)} TWh/yr` : "—"],
+    ["DISCOM savings, 1 lakh DTs", "₹1,650 cr/yr", `${rs(R.scale.discom_saving_cr_yr)} cr`, sc ? `${rs(sc.discom_saving_cr_yr_5spread)} cr (₹5) · ${rs(sc.discom_saving_cr_yr_iex)} cr (IEX)` : "—"],
+    ["CO₂ avoided (CORRECTED: real 15-min grid mix)", "~3 Mt/yr", "—", A && A.co2_mt_1lakh_grid_mix != null ? `~${fmt(A.co2_mt_1lakh_grid_mix, 2)} Mt/yr (deck method withdrawn)` : "—"],
+  ];
+  $("#deck-table").innerHTML = `<thead><tr><th>Measure</th><th class="n">Deck (slide 9 model)</th><th class="n">Demo day, ${R.meta.date}</th><th class="n">Year, ${A ? A.days : "—"} real days</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join("") + "</tbody>";
+  $("#deck-note").textContent = A ? `The year is the number to quote: real meters every day, real 2020 weather, IEX 2024 prices for the same dates, and a planning forecast that knows only the previous 7 days. Real homes give less than the deck's 0.3 kW/home: their peak is late-night cooling that can be pre-cooled only a little. EV charging gives most of the cut (EV-only kit: ${fmt(A.evonly_peak_cut_kw_mean)} kW mean).` : "";
+  const g20 = (R.reliability.growth || []).find(g => g.growth_pct === 20);
+  const sc2 = [{name: `Demo day, ${R.meta.date}, all devices`, base: B.peak_kw, ss: S.peak_kw, pct: M.day_peak_cut_pct, shifted: M.evening_kwh_shifted, warm: R.day.ss.warm_k_hours},
+    ...R.scenarios.map(s => ({name: s.name, base: s.baseline_peak_kw, ss: s.suryasetu_peak_kw, pct: s.peak_cut_pct, shifted: s.evening_kwh_shifted, warm: s.warm_k_hours, t: s.tmax})),
+    {name: "Cloud link lost: relays on local rules", base: B.peak_kw, ss: R.mv_offline.suryasetu.peak_kw, pct: R.mv_offline.day_peak_cut_pct, shifted: R.mv_offline.evening_kwh_shifted, warm: R.day.off.warm_k_hours},
+    {name: "With 50 kWh shared battery at the DT", base: B.peak_kw, ss: R.mv_battery.suryasetu.peak_kw, pct: R.mv_battery.day_peak_cut_pct, shifted: R.mv_battery.evening_kwh_shifted, warm: null},
+    ...(g20 ? [{name: "Same homes, +20% load", base: g20.baseline.peak_kw, ss: g20.suryasetu.peak_kw, pct: (1 - g20.suryasetu.peak_kw / g20.baseline.peak_kw) * 100, shifted: null, warm: null}] : [])];
+  const o = plainOpts("% lower peak"); o.indexAxis = "y";
+  o.scales.x = {grid: {color: css("--line")}, border: {display: false}, min: 0, ticks: {color: css("--ink-2"), font: {family: css("--f-mono"), size: 11}, callback: v => v + "%"}};
+  o.scales.y = {grid: {display: false}, ticks: {color: css("--ink-2"), font: {size: 12}}};
+  o.plugins.tooltip.callbacks = {label: i => ` ${fmt(i.parsed.x, 1)}% lower`};
+  mk("c-stress", {type: "bar", data: {labels: sc2.map(s => s.name), datasets: [{label: "Peak cut", data: sc2.map(s => s.pct),
+    backgroundColor: sc2.map((s, i) => i === 0 ? css("--s1") : css("--s-base")), borderRadius: 4, borderSkipped: "start", barThickness: 14}]}, options: o});
+  $("#stress-table").innerHTML = `<thead><tr><th>Case</th><th class="n">No SuryaSetu</th><th class="n">SuryaSetu</th><th class="n">Cut</th><th class="n">Out of 6–11 PM</th><th class="n">AC °C·h in band</th></tr></thead><tbody>` +
+    sc2.map(s => `<tr><td>${s.name}</td><td class="n">${fmt(s.base)} kW</td><td class="n">${fmt(s.ss)} kW</td><td class="n">${fmt(s.pct)}%</td><td class="n">${s.shifted == null ? "—" : fmt(s.shifted) + " kWh"}</td><td class="n">${s.warm == null ? "—" : fmt(s.warm)}</td></tr>`).join("") + "</tbody>";
+  if (EVH) {
+    const sw = EVH.sweep;
+    const host = [
+      {label: "Without SuryaSetu", data: sw.map(s => s.base_max_pct), borderColor: css("--s-base"), pointRadius: 4},
+      {label: "SuryaSetu", data: sw.map(s => s.ss_max_pct), borderColor: css("--s1"), borderWidth: 2.5, pointRadius: 4},
+      {label: "Nameplate 100%", data: sw.map(() => 100), borderColor: css("--crit"), borderDash: [6, 4], borderWidth: 1.25, _hideTip: true, pointRadius: 0, pointHoverRadius: 0}];
+    const oh = plainOpts("Worst-block loading, % of rating");
+    oh.scales.x.ticks.callback = (v, i) => sw[i] ? `${fmt(sw[i].share * 100)}%` : "";
+    oh.scales.x.title = {display: true, text: "Share of homes charging an EV", color: css("--ink-2"), font: {size: 12}};
+    oh.plugins.tooltip.callbacks = {title: it => `${fmt(sw[it[0].dataIndex].share * 100)}% of homes (${sw[it[0].dataIndex].n_ev} EVs)`, label: i => ` ${i.dataset.label}: ${fmt(i.parsed.y)}%`};
+    mk("c-host", {type: "line", data: {labels: sw.map(s => s.share), datasets: host}, options: oh});
+    legend("#lg-host", host.map((d, i) => ({label: d.label, color: d.borderColor, dash: i === 2, ds: [i]})), "c-host");
+    const okB = Math.max(0, ...sw.filter(s => s.base_max_pct <= 100).map(s => s.share)), okS = Math.max(0, ...sw.filter(s => s.ss_max_pct <= 100).map(s => s.share));
+    $("#host-note").textContent = `The ${EVH.days.length} heaviest real days of 2020 on DT #4417, with more of its ${R.meta.homes} homes charging an EV. Without coordination the transformer stays within nameplate up to ${fmt(okB * 100)}% EV homes; with SuryaSetu up to ${fmt(okS * 100)}%. Homes, weather and prices are real; EV behaviour is modelled (2-wheelers 1.5–2.5 kWh/day, e-rickshaws 5–7 kWh/day, arriving 18:00–21:30).`;
+  }
+  if (ANN && ANN.economics) {
+    const E = ANN.economics, kits = [["full_kit", "Full kit (AC + pump/geyser + EV)"], ["ev_only_kit", "EV-only kit"]];
+    const rowsU = [["Devices", u => `${fmt(u.kit.devices)} (${u.kit.n_ac} AC, ${u.kit.n_pump} pump/geyser, ${u.kit.n_ev} EV)`], ["Kit + install", u => rs(u.kit.capex_rs)],
+      ["Power purchase saved / yr (real IEX 2024)", u => rs(u.value_purchase_rs_yr)], ["DT upgrade deferred / yr", u => rs(u.value_deferral_rs_yr)],
+      ["Incentives to households / yr", u => "−" + rs(u.kit.incentives_rs_yr)], ["Cloud and support / yr", u => "−" + rs(u.opex_rs_yr - u.kit.incentives_rs_yr)],
+      ["DISCOM net / yr", u => rs(u.discom_net_rs_yr)], ["Payback on this kit", u => u.payback_months_bottom_up ? `${fmt(u.payback_months_bottom_up)} months` : "does not pay back"],
+      ["Payback on the deck's ₹1.2 L kit", u => u.payback_months_deck_kit ? `${fmt(u.payback_months_deck_kit)} months` : "does not pay back"],
+      ["DFPO upside / yr (MERC draft ₹0.20 cr/MW)", u => rs(u.value_dfpo_upside_rs_yr)]];
+    $("#ue").innerHTML = `<thead><tr><th>Per transformer</th>${kits.map(k => `<th class="n">${k[1]}</th>`).join("")}</tr></thead><tbody>` +
+      rowsU.map(([n, f]) => `<tr><td>${n}</td>${kits.map(k => `<td class="n">${f(E[k[0]])}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    $("#ue-note").textContent = "Savings come from the year replay at real IEX 2024 prices (365 days). Prices: 16A smart plug ₹899 retail; 250 kVA transformer ₹2.5–3.6 lakh listed. Assumptions: AC controller ₹1,200, pump/geyser relay ₹900, gateway ₹15,000, install ₹400/device, incentives ₹75/month per EV owner and ₹50 per AC home, deferral (10% of a ₹3.5 lakh upgrade a year) only where the uncontrolled DT spends 2+ hours a year above nameplate.";
+  }
+}
+
+/* ---------- data ---------- */
+function drawData() {
+  if (!D) { $("#d-lede").textContent = "Run python run_prototype.py --stage data."; return; }
+  const cM = D.cities.Mathura, cB = D.cities.Bareilly, Y = D.iex.years, k = D.knobs, dy = D.dt_year;
+  $("#d-lede").textContent = `One engine runs every view in this console on the same transformer: DT #4417, 250 kVA, carrying ${R.meta.homes} real homes. ` +
+    `Their 15-minute smart-meter readings (CEEW study, ${P.real_meters} homes in Mathura and Bareilly, 2020) are used as recorded. Weather and exchange prices are real too. Only EV charging and rooftop PV output are modelled.`;
+  const rows = [
+    ["Household load, every home, every 15 min", "REAL", `CEEW smart meters, ${cM.homes} Mathura + ${cB.homes} Bareilly homes, 2020. ${R.meta.homes} homes on the DT: each real home once, then repeats of the same home on a day 1–7 days away (${P.repeats} repeats). No reading scaled or edited.`],
+    ["What SuryaSetu may move", "REAL", `Measured inside each meter: AC-like load (≥0.9 kW sustained, above the home's own winter profile) and short spikes (pumps, geysers, irons, kettles). ${P.ac_controllers} homes get an AC controller (≥${k.enrol_ac_kwh_day} kWh/day of AC), ${P.pump_relays} a pump/geyser relay.`],
+    ["Weather", "REAL", "NASA POWER hourly, mean of Mathura and Bareilly, 2020, interpolated to 15 min."],
+    ["Exchange prices", "REAL", `IEX day-ahead (DAM) 15-min clearing prices, ${Object.values(Y).reduce((a, y) => a + y.days, 0)} days 2023–Sep 2025: 2024 for the year, 2025 for the demo day; snapshot of 24 May 2026.`],
+    ["Transformer", "REAL", "IEC 60076-7 ONAN thermal model (top-oil, hot-spot, ageing), the deck's 250 kVA rating, 0.8 power factor."],
+    ["EV charging", "MODELLED", `${P.ev_homes} homes (${fmt(k.ev_share * 100)}%): 2-wheelers 1.5–2.5 kWh/day at 0.6 kW, e-rickshaws 5–7 kWh/day at 1.2 kW, arriving 18:00–21:30, leaving 07:30, some parked at midday. No EVs in the 2020 meters.`],
+    ["Rooftop PV", "MODELLED", `${P.pv_homes} homes with 3 kWp, output from the real irradiance.`],
+    ["Shiftable share of spikes", "ASSUMED", `${fmt(k.burst_shiftable * 100)}% of short spikes are pumps or geysers; the rest (irons, kettles, mixers) stay fixed.`],
+    ["AC pre-cooling", "ASSUMED", `Room holds ${fmt(k.ac_store_kwh, 2)} kWh of AC (3 °C below setting), loses ~${fmt(k.ac_loss_per_h * 100)}%/h; may sit at most 1 °C above the household's setting (${fmt(k.ac_borrow_kwh, 2)} kWh). SuryaSetu never switches on an AC the household has not switched on. The optimiser plans on the home's own last 7 days (P${fmt(k.ac_forecast_quantile * 100)}), never on the day's actual use.`],
+    ["Outages", "ASSUMED", "≥100% for 30 min → 60-min load relief; ≥120% → 2-h trip; DT failure risk proportional to IEC ageing (10%/yr at today's loading, 24 h to replace)."],
+    ["Costs", "ASSUMED", "Device and install prices, incentives, the ₹1.2 lakh deck kit (see Year & stress tests)."],
+  ];
+  $("#prov").innerHTML = `<thead><tr><th>Input</th><th>Status</th><th>Detail</th></tr></thead><tbody>` + rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${pv(r[1])}</td><td>${r[2]}</td></tr>`).join("") + "</tbody>";
+  // year chart
+  const lab = dy.dates.map(d => d.slice(5)), mn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const ds = [{label: "Daily peak, real meters + modelled EVs", data: dy.daily_peak_kw, borderColor: css("--s-base"), borderWidth: 1.5, tension: 0},
+    {label: "Outside temperature max, °C", data: dy.tmax, borderColor: css("--s2"), borderWidth: 1, yAxisID: "y2", tension: .2},
+    {label: "100% rating", data: dy.dates.map(() => kvaKw), borderColor: css("--crit"), borderDash: [6, 4], borderWidth: 1.25, _hideTip: true, pointHoverRadius: 0},
+    {label: "80% rating", data: dy.dates.map(() => kvaKw * .8), borderColor: css("--ink-2"), borderDash: [3, 4], borderWidth: 1, _hideTip: true, pointHoverRadius: 0}];
+  const o = plainOpts("kW");
+  o.scales.x.ticks.callback = (v, i) => lab[i] && lab[i].endsWith("-01") ? mn[+lab[i].slice(0, 2) - 1] : "";
+  o.scales.y2 = {position: "right", grid: {display: false}, border: {display: false}, ticks: {color: css("--s2"), font: {family: css("--f-mono"), size: 11}}, title: {display: true, text: "°C", color: css("--s2")}};
+  o.plugins.tooltip.callbacks = {title: it => `${dy.dates[it[0].dataIndex]} · peak at ${dy.daily_peak_time[it[0].dataIndex]}`, label: i => ` ${i.dataset.label}: ${fmt(i.parsed.y, 1)}`};
+  mk("c-year", {type: "line", data: {labels: lab, datasets: ds}, options: o});
+  legend("#lg-year", ds.map((d, i) => ({label: d.label, color: d.borderColor, dash: i >= 2, ds: [i]})), "c-year");
+  const hh = Object.entries(dy.peak_hour_hist).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([h, c]) => `${String(h).padStart(2, "0")}:00 (${c} days)`).join(", ");
+  $("#year-note").textContent = `Peak above 80% of rating on ${dy.days_above_80} days, above 90% on ${dy.days_above_90}, above 100% on ${dy.days_above_100}; worst block ${fmt(dy.max_pct)}%. The peak falls mostly at ${hh}: the humid monsoon nights of June–July load it more than the dry May heat. 2020 includes the COVID lockdown (homes occupied more).`;
+  // homes
+  const hs = [
+    {label: "Mathura, Apr–Sep", data: cM.summer_profile_kw_per_home, borderColor: css("--s1")},
+    {label: "Bareilly, Apr–Sep", data: cB.summer_profile_kw_per_home, borderColor: css("--s3")},
+    {label: "Mathura, Oct–Mar", data: cM.winter_profile_kw_per_home, borderColor: css("--s1"), borderDash: [4, 3], borderWidth: 1.5},
+    {label: "Bareilly, Oct–Mar", data: cB.winter_profile_kw_per_home, borderColor: css("--s3"), borderDash: [4, 3], borderWidth: 1.5}];
+  mk("c-homes", {type: "line", data: {labels: T, datasets: hs}, options: baseOpts("kW per home")});
+  legend("#lg-homes", hs.map((d, i) => ({label: d.label, color: d.borderColor, dash: i > 1, ds: [i]})), "c-homes");
+  $("#homes-kv").innerHTML = [
+    ["Summer peak (Mathura / Bareilly)", `${cM.summer_peak_time} / ${cB.summer_peak_time}`],
+    ["AC share of that peak", `${fmt(cM.summer_peak_component_kw_per_home.ac / cM.summer_peak_component_kw_per_home.total * 100)}% / ${fmt(cB.summer_peak_component_kw_per_home.ac / cB.summer_peak_component_kw_per_home.total * 100)}%`],
+    ["Homes with AC-like load", `${cM.ac_like_homes} of ${cM.homes} / ${cB.ac_like_homes} of ${cB.homes}`],
+    ["Pump/geyser-type spikes at the peak", `${fmt(cM.summer_peak_component_kw_per_home.bursts * 1000)} / ${fmt(cB.summer_peak_component_kw_per_home.bursts * 1000)} W per home`],
+    ["Deck assumed shiftable per home", `${fmt(cM.deck_assumption_kwh_per_home_day, 2)} kWh/day`],
+    ["AC + spikes measured, summer 6–11 PM", `${fmt(cM.summer_evening_kwh_per_home_day.ac + cM.summer_evening_kwh_per_home_day.bursts, 2)} / ${fmt(cB.summer_evening_kwh_per_home_day.ac + cB.summer_evening_kwh_per_home_day.bursts, 2)} kWh/day`],
+  ].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  // IEX
+  const snap = D.iex.snapshot, hrs = Array.from({length: 24}, (_, h) => `${String(h).padStart(2, "0")}:00`);
+  const cols = {2023: css("--s-base"), 2024: css("--s3"), 2025: css("--s1")};
+  const ix = Object.keys(Y).map(y => ({label: `${y} average`, data: Y[y].hourly, borderColor: cols[y] || css("--s5")}));
+  ix.push({label: `${snap.date} (one day)`, data: hrs.map((_, h) => snap.mcp.slice(h * 4, h * 4 + 4).reduce((a, b) => a + b, 0) / 4), borderColor: css("--s2"), borderDash: [4, 3], borderWidth: 1.5});
+  const oi = plainOpts("₹/kWh"); oi.scales.x.ticks.callback = (v, i) => i % 3 === 0 ? hrs[i] : "";
+  mk("c-iex", {type: "line", data: {labels: hrs, datasets: ix}, options: oi});
+  legend("#lg-iex", ix.map((d, i) => ({label: d.label, color: d.borderColor, dash: i === ix.length - 1, ds: [i]})), "c-iex");
+  $("#iex-kv").innerHTML = Object.keys(Y).map(y => [`Evening − midday spread, ${y}`, `${rs(Y[y].spread_mean, 2)} (≥ ₹5 on ${fmt(Y[y].days_spread_ge5_pct)}% of days)`])
+    .concat([[`Spread on ${snap.date}`, rs(snap.spread, 2)]]).map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  // backtest
+  const bt = D.forecast_backtest;
+  $("#bt-kv").innerHTML = [["Test days (rolling monthly, Jun–Dec 2020)", fmt(bt.test_days)], ["Error over the day (WAPE)", `${fmt(bt.wape_pct, 1)}%`],
+    ["Daily peak error", `${fmt(bt.daily_peak_mape_pct, 1)}%`], ["Blocks inside P10–P90", `${fmt(bt.p10_p90_coverage_pct)}% (target 80%)`],
+    ["Peak hour within 1 h", `${fmt(bt.peak_time_within_1h_pct)}% of days`]].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  $("#bt-note").textContent = "LightGBM quantile model with split-conformal widening, trained only on earlier months of DT #4417's own real history, as a DISCOM would with its RDSS DT meter. Summing many homes makes the DT far easier to forecast than one home or a 40-home feeder.";
+  $("#srcs").innerHTML = [
+    ["Smart meters", "CEEW, High frequency smart meter data from two districts in India (Mathura and Bareilly), Harvard Dataverse doi:10.7910/DVN/GOCHJH, via github.com/MYTH-09/IEMS_CC (15-min resample)"],
+    ["Weather", "NASA POWER hourly (via the same repository's cache)"],
+    ["Prices", "IEX DAM 15-min MCP Jan 2023–Sep 2025 (compiled in github.com/divyeshBhartiya/IEXInsiderMCP); IEX DAM market snapshot 24-05-2026 (github.com/rohaniyer27/iex-dam-market-analysis)"],
+    ["Standard", "IEC 60076-7 loading guide, ONAN parameters"],
+    ["Not redistributed", "Raw files stay out of the repo; data/fetch_data.sh downloads them (see data/DATA_SOURCES.md)."],
+  ].map(([a, b]) => `<p><b>${a}</b>: ${b}</p>`).join("");
+}
+
+/* ---------- protocols ---------- */
+function drawProto() {
+  const arch = [["Sources", "RDSS smart & DT meters, IEX prices, weather", "realdata.py · realdt.py (real homes onto DT #4417) · households.py · gridfeeds.py (Grid-India, PM Surya Ghar)"],
+    ["Ingest & process", "Edge gateway, local rules if offline", "edge.py · dlms.py (DLMS/COSEM) · lake.py (consent-tagged) · firmware/relay_esp32"],
+    ["Analytics & ML", "Per-DT load & solar forecast, hot-spot model, flexibility inventory", "forecast.py (LightGBM quantile + conformal) · backtest.py · thermal.py (IEC 60076-7)"],
+    ["Optimise & decide", "Rolling optimiser every 15 min, comfort & safety guardrails", "optimiser.py (HiGHS LP) · simulate.py"],
+    ["M&V & settlement", "Measurement, verification, savings, reliability", "mv.py · reliability.py · economics.py"],
+    ["Interfaces", "Household app, DISCOM console, OpenADR 2.0b, EcoStruxure API", "this console · messages.py · openadr.py · api.py (DERMS) · ops.py (lineman, flexibility)"]];
+  $("#arch").innerHTML = `<thead><tr><th>Layer (slide 7)</th><th>What it does</th><th>Prototype file (suryasetu/)</th></tr></thead><tbody>` + arch.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td style="font-family:var(--f-mono);font-size:12.5px">${r[2]}</td></tr>`).join("") + "</tbody>";
+  $("#runcmd").textContent = `bash data/fetch_data.sh          # public data, not redistributed
+python run_prototype.py           # data, demo day, EV hosting, year (~1.5 h)
+python tools/openadr_live.py      # live OpenADR 2.0b exchange
+python claims.py                  # deck vs prototype ledger
+python dashboard/build.py         # this console`;
+  $("#mqtt").textContent = `suryasetu/dt4417/relay/<id>/schedule   cloud → relay   {"date","duty":[96 × 0..1],"p_max_kw"}
+suryasetu/dt4417/relay/<id>/override   app → relay     {"minutes":30}
+suryasetu/dt4417/relay/<id>/state      relay → edge    {"on","kw","mode":"cloud|override|local"}
+suryasetu/dt4417/heartbeat             cloud → edge    no heartbeat for 30 min → local rules
+suryasetu/dt4417/meter                 edge → cloud    DLMS/COSEM 15-min reads (IS 16444)`;
+  const pump = R.meena.devices.find(d => d.kind === "pump") || R.meena.devices[0];
+  const on = pump.suryasetu_kw.map((v, i) => v > .01 ? `${T[i]} ${(v / pump.p_max).toFixed(2)}` : null).filter(Boolean);
+  $("#relay").textContent = `relay meena-${pump.kind} · ${fmt(pump.p_max, 1)} kW · blocks with the relay on:\n` + on.join("\n");
+  if (OL) {
+    $("#oadr-live").innerHTML = `<thead><tr><th>Time</th><th>Side</th><th>Message</th><th>Detail</th></tr></thead><tbody>` +
+      OL.messages.map(m => { const d = Object.entries(m).filter(([k2]) => !["t", "side", "what"].includes(k2)).map(([k2, v]) => `${k2}: ${Array.isArray(v) ? v.join(", ") : v}`).join(" · ");
+        return `<tr><td class="n">${m.t}</td><td>${m.side}</td><td><b>${m.what}</b></td><td class="note">${d}</td></tr>`; }).join("") + "</tbody>";
+  }
+  if (R.lake) {
+    const L = R.lake;
+    $("#dlms-kv").innerHTML = [["Meters read on DT #4417", fmt(L.summary.read)], ["Usable for M&V after checks", fmt(L.summary.usable)], ["With gaps (simulated comms loss)", fmt(L.summary.gaps)],
+      ["Bytes on the wire (all meters)", fmt(L.summary.pdu_bytes)], ["Profile object", "1.0.99.1.0.255"]].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+    $("#dlms-pdu").textContent = `GET.response, block load profile, first bytes (Meena's meter):
+${L.pdu_sample_hex ? L.pdu_sample_hex.match(/.{1,32}/g).join("\n") : "(raw meter bytes left out of the published console; run locally to see the PDU)"}
+
+${L.obis}`;
+    $("#lake-log").innerHTML = `<thead><tr><th>Who</th><th>Purpose</th><th class="n">Households returned</th><th class="n">Refused (no consent)</th></tr></thead><tbody>` +
+      L.access_log.map(x => `<tr><td>${x.who}</td><td>${x.purpose}</td><td class="n">${x.households}</td><td class="n">${x.refused}</td></tr>`).join("") + "</tbody>";
+    $("#lake-note").textContent = `Households are stored under a keyed pseudonym (Meena: ${L.meena_key}), never the consumer number. Every home consents to grid operations and settlement; about 30% also opt into research, and Meena withdrew hers in the app. A read for a purpose returns only homes that agreed to it, and every read is logged.`;
+  }
+  if (API) {
+    $("#api-table").innerHTML = `<thead><tr><th>Call</th><th>Returns</th></tr></thead><tbody>` + API.calls.map(c => `<tr><td style="font-family:var(--f-mono);font-size:12px">${c.call}</td><td class="note">${c.summary}</td></tr>`).join("") + "</tbody>";
+    $("#api-sample").textContent = API.sample;
+  }
+  $("#oadr-ev").textContent = X.event;
+  $("#oadr-rep").textContent = X.report;
+}
+
+$("#foot").innerHTML = `SuryaSetu prototype, one engine on real data. ${R.meta.inputs} Assumptions are tagged in suryasetu/config.py and realdt.py. Regenerate with <code>python run_prototype.py</code>, <code>python claims.py</code>, <code>python dashboard/build.py</code>. Generated ${R.meta.generated}.`;
+
+
+/* ---------- lineman ---------- */
+let woFilter = 0;
+function drawLineman() {
+  const W = [...(R.lineman || []), ...((PL && PL.lineman) || [])].sort((a, b) => a.priority - b.priority)
+    .map((w, i) => ({...w, id: `WO-${String(i + 1).padStart(3, "0")}`}));
+  const pri = {1: ["risk", "P1 now"], 2: ["watch", "P2 before peak"], 3: ["ok", "P3 this week"], 4: ["ok", "P4 info"]};
+  const cnt = p => W.filter(w => w.priority === p).length;
+  $("#wo-seg").innerHTML = [[0, `All · ${W.length}`], ...[1, 2, 3, 4].filter(p => cnt(p)).map(p => [p, `${pri[p][1]} · ${cnt(p)}`])]
+    .map(([v, l]) => `<button aria-pressed="${v === woFilter}" data-v="${v}">${l}</button>`).join("");
+  $("#wo-seg").onclick = e => { const b = e.target.closest("button"); if (b) { woFilter = +b.dataset.v; drawLineman(); } };
+  $("#wo-list").innerHTML = W.filter(w => !woFilter || w.priority === woFilter).map(w => `<div class="dev" style="border:1px solid var(--line);border-radius:10px;padding:10px">
+    <div class="lbl"><b>${w.id} · ${w.kind}</b><span class="tag st-${pri[w.priority][0]}">${pri[w.priority][1]}</span></div>
+    <div class="note">${w.dt} · ${w.where} · due ${w.due}</div><div style="font-size:13.5px">${w.what}</div><div class="note">from: ${w.source}</div></div>`).join("");
+  const L = R.lake ? R.lake.summary : null;
+  $("#field-read").innerHTML = [[`${fmt(R.forecast.risk_pct)}%`, `forecast at ${R.forecast.risk_time}`], [`${fmt(S.peak_loading_pct)}%`, "with SuryaSetu's plan"],
+    [`${fmt(S.hotspot_max_c)} °C`, "hot-spot max"], [L ? `${L.usable}/${L.read}` : "—", "meters read OK (DLMS)"],
+    [`${R.overrides.length}`, "household overrides"], [`${DV.ac + DV.pump + DV.ev}`, "relays on this DT"]].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+  $("#field-note").textContent = "The lineman sees only what needs a visit. Load shifting itself needs no crew: relays follow the plan and fall back to local rules if the link drops.";
+  $("#wo-src").innerHTML = [["DT forecast", "Tonight's risk and SuryaSetu's planned loading for each transformer"], ["Pilot cluster run", "Transformers still above or close to nameplate on their worst real day"],
+    ["DLMS quality check", "Meters whose 15-min load profile came back with gaps (gaps simulated here)"], ["DT net load", "Rooftop-solar back-feed at noon"],
+    ["Edge heartbeat", "Relays silent for 30 min, now on local rules (simulated event)"], ["Household app", "One-tap overrides, logged for the comfort report"]]
+    .map(([a, b]) => `<span><b>${a}</b></span><span style="text-align:left;font-family:var(--f-body)">${b}</span>`).join("");
+}
+
+/* ---------- pilot & grid ---------- */
+function drawGrid() {
+  if (PL) {
+    const t = PL.total;
+    $("#pl-lede").textContent = `${t.dts} more transformers on one sub-division (${fmt(t.rating_mva, 2)} MVA, ${fmt(t.homes)} real homes), each with its own rating and EV share, every home a real smart-meter reading. Each was run on the demo night, on its own heaviest real day of 2020 and on one real day a month.`;
+    $("#pl-kpis").innerHTML = [["Homes in the pilot", fmt(t.homes + R.meta.homes), `${t.dts + 1} transformers incl. DT #4417 · deck said ~1,500 homes`],
+      ["Overloaded on their worst day", `<span class="from">${t.overloaded_without} →</span> ${t.overloaded_with}`, "transformers above nameplate, without → with SuryaSetu"],
+      ["Peak cut, all 10", `${fmt(t.peak_cut_kw)} kW`, "sum of each DT's mean daily cut"],
+      ["DISCOM saving, all 10", `${rs(t.saving_rs_yr / 1e5, 1)} L/yr`, "real IEX 2024 prices · deck said ₹16.5 L for 10 DTs"],
+      ["EV-first kit, all 10", `${rs(t.ev_kit_rs / 1e5, 1)} L`, `${t.evs} EV chargers + gateways + install · deck said ₹12 L`],
+      ["SLDC relief, demo night", `${fmt(t.demo_night_relief_kw)} kW`, "these 10 DTs, 18:00–24:00 max"]].map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    $("#pl-table").innerHTML = `<thead><tr><th>Transformer</th><th>Feeder</th><th class="n">Rating</th><th class="n">Real homes</th><th class="n">EV homes</th><th class="n">Worst real day</th><th class="n">Peak cut, mean</th><th class="n">₹/yr</th><th class="n">Life used</th></tr></thead><tbody>` +
+      PL.dts.map(d => `<tr><td><b>${d.name}</b></td><td>${d.feeder}</td><td class="n">${d.rating_kva} kVA</td><td class="n">${d.homes}</td><td class="n">${d.devices.ev} (${fmt(d.ev_share * 100)}%)</td>` +
+        `<td class="n ${d.ss_max_pct > 100 ? "worse" : d.base_max_pct > 100 ? "better" : ""}">${fmt(d.base_max_pct)} → ${fmt(d.ss_max_pct)}%</td><td class="n">${fmt(d.peak_cut_kw)} kW</td><td class="n">${rs(d.saving_rs_yr)}</td><td class="n">−${fmt(d.lol_cut_pct)}%</td></tr>`).join("") + "</tbody>";
+    $("#pl-note").textContent = PL.note;
+    const ab = PL.total.agg_base.map((v, i) => v + R.net.baseline[i]), as = PL.total.agg_ss.map((v, i) => v + R.net.suryasetu[i]);
+    const ds = [{label: "11 transformers, no SuryaSetu", data: ab, borderColor: css("--s-base")}, {label: "With SuryaSetu", data: as, borderColor: css("--s1"), borderWidth: 2.5}];
+    mk("c-agg", {type: "line", data: {labels: T, datasets: ds}, options: baseOpts("kW")});
+    legend("#lg-agg", ds.map((d, i) => ({label: d.label, color: d.borderColor, ds: [i]})), "c-agg");
+    const mx = a => Math.max(...a);
+    $("#agg-note").textContent = `Peak of the 11 together ${fmt(mx(ab))} → ${fmt(mx(as))} kW. This is the block the SLDC can call over OpenADR: SuryaSetu registers each DT's flexibility and reports delivered kW every 15 minutes.`;
+  } else { $("#pl-lede").textContent = "Run python run_prototype.py --stage pilot."; }
+  const N = D && D.grid_india;
+  if (N) {
+    const sp = N.summer_profile;
+    const ds = [{label: "Demand met, GW", data: sp.demand.map(v => v / 1000), borderColor: css("--s-base")}, {label: "Net of solar and wind, GW", data: sp.net_load.map(v => v / 1000), borderColor: css("--s2"), borderWidth: 2.5},
+      {label: "Solar, GW", data: sp.solar.map(v => v / 1000), borderColor: css("--s4")}];
+    mk("c-nat", {type: "line", data: {labels: T, datasets: ds}, options: baseOpts("GW, all-India")});
+    legend("#lg-nat", ds.map((d, i) => ({label: d.label, color: d.borderColor, ds: [i]})), "c-nat");
+    $("#nat-note").textContent = `${N.source}, ${N.period}. Peak demand ${fmt(N.peak_demand_mw / 1000)} GW (${N.peak_demand_at.slice(0, 16)}); solar up to ${fmt(N.peak_solar_mw / 1000)} GW. After sunset the net load rises by about ${fmt(N.evening_ramp_mw_mean / 1000)} GW on an average day; the ${N.stress_days} steepest evenings are the days SuryaSetu's SLDC events fire. Uttar Pradesh: peak ${fmt(N.up.peak_demand_mw / 1000, 1)} GW, shortage at peak on ${N.up.shortage_days} days.`;
+    const o = baseOpts("t CO₂ per MWh"); o.scales.y.min = 0.4;
+    mk("c-co2", {type: "line", data: {labels: T, datasets: [{label: "Summer average", data: sp.co2, borderColor: css("--s2")}, {label: "Year average", data: N.year_profile.co2, borderColor: css("--s-base")}]}, options: o});
+    const g = R.grid || {}, ce = N.co2_evening_vs_midday;
+    $("#co2-note").textContent = `From the real generation mix (coal/lignite 0.95, gas 0.45 t/MWh, non-fossil 0). Evening ${fmt(ce.evening, 2)} vs midday ${fmt(ce.midday, 2)} t/MWh, so each kWh moved from evening to midday avoids about ${fmt((ce.evening - ce.midday) * 1000)} g. ` +
+      (g.co2_avoided_t != null ? `DT #4417 on the demo night: ${fmt(g.co2_avoided_t * 1000)} kg. ` : "") + (A && A.co2_t_yr_grid_mix ? `Year: ${fmt(A.co2_t_yr_grid_mix, 1)} t per DT, ${fmt(A.co2_mt_1lakh_grid_mix, 2)} Mt at 1 lakh DTs. Late night is dirtier than the evening (${fmt(ce.night || 0.764, 2)} t/MWh), so EV charging moved past midnight adds CO₂; only the midday share avoids it. The deck's ~3 Mt applied 0.92 t/MWh to every shifted kWh; that method is withdrawn.` : "");
+  }
+  if (D && D.site_priority) {
+    $("#site").innerHTML = `<thead><tr><th>State</th><th class="n">Smart meters</th><th class="n">Rooftop homes</th><th class="n">Tariff</th><th class="n">Score</th></tr></thead><tbody>` +
+      D.site_priority.map(r => `<tr><td>${r.state}</td><td class="n">${r.rdss_meters_lakh ? fmt(r.rdss_meters_lakh, 1) + " L" : "—"}</td><td class="n">${r.rooftop_installations ? fmt(r.rooftop_installations / 1e5, 1) + " L" : "—"}</td><td class="n">${r.tariff_rs_kwh ? rs(r.tariff_rs_kwh, 1) : "—"}</td><td class="n">${fmt(r.score, 2)}</td></tr>`).join("") + "</tbody>";
+  }
+}
+
+/* ---------- investors ---------- */
+let ivShare = 0.3;
+function drawInvestor() {
+  const E = ANN ? ANN.economics : null, ek = E ? E.ev_only_kit : null, fk = E ? E.full_kit : null;
+  const sw = EVH ? EVH.sweep : [];
+  const okB = Math.max(0, ...sw.filter(s => s.base_max_pct <= 100).map(s => s.share)), okS = Math.max(0, ...sw.filter(s => s.ss_max_pct <= 100).map(s => s.share));
+  $("#iv-lede").textContent = `India sold ${fmt(25.5, 1)} lakh EVs in FY2025-26, mostly 2-wheelers and e-rickshaws charged at home after dark, on transformers already near their limit. On ${R.meta.homes} real homes' smart-meter data, SuryaSetu let one transformer carry ${fmt(okS * 100)}% EV homes instead of ${fmt(okB * 100)}% without an upgrade, with a ₹${ek ? fmt(ek.kit.capex_rs / 1000) : "—"}k kit that pays back for the DISCOM in about ${ek ? fmt(ek.payback_months_bottom_up) : "—"} months before SuryaSetu's fee${ek && ek.payback_months_after_fee ? `, ${fmt(ek.payback_months_after_fee)} after it` : ""}.`;
+  $("#iv-kpis").innerHTML = [
+    ["EV homes one DT can carry", `<span class="from">${fmt(okB * 100)}% →</span> ${fmt(okS * 100)}%`, "within nameplate, heaviest real days"],
+    ["EV-first kit payback", ek ? `${fmt(ek.payback_months_bottom_up)} → ${ek.payback_months_after_fee ? fmt(ek.payback_months_after_fee) : "—"} mo` : "—", ek ? `before → after our 30% fee · ${rs(ek.kit.capex_rs)} per DT · DISCOM net ${rs(ek.discom_net_before_fee_rs_yr)} → ${rs(ek.discom_net_rs_yr)}/yr` : ""],
+    ["Peak cut, year on real data", A ? `${fmt(A.peak_cut_kw_mean)} kW` : "—", A ? `${fmt(A.peak_cut_pct_mean)}% of the daily peak` : ""],
+    ["Transformer life used", A ? `−${fmt(A.lol_cut_pct)}%` : "—", "IEC 60076-7, real 2020 temperatures"],
+    ["Pilot cluster", PL ? `${PL.total.overloaded_without} → ${PL.total.overloaded_with}` : "—", "of 10 real-home DTs over nameplate on their worst day"],
+    ["Households", A ? `${fmt(A.household_saving_pct_of_shifted)}% saved` : "—", "on shifted use; nobody pays more (no-loss credit)"],
+  ].map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  if (EXP) {
+    const shares = [...new Set(EXP.rows.map(r => r.share))].sort((a, b) => a - b);
+    if (!shares.includes(ivShare)) ivShare = shares[Math.min(2, shares.length - 1)];
+    $("#iv-seg").innerHTML = shares.map(s => `<button aria-pressed="${s === ivShare}" data-v="${s}">${fmt(s * 100)}% EV</button>`).join("");
+    $("#iv-seg").onclick = e => { const b = e.target.closest("button"); if (b) { ivShare = +b.dataset.v; drawInvestor(); } };
+    const r = m => EXP.rows.find(x => x.share === ivShare && x.mode === m);
+    const f = r("full"), e2 = r("evonly"), hs = sw.find(s => Math.abs(s.share - ivShare) < 1e-6);
+    $("#iv-read").innerHTML = [[f ? `${fmt(f.peak_cut_kw)} kW` : "—", "peak cut, full kit"], [e2 ? `${fmt(e2.peak_cut_kw)} kW` : "—", "peak cut, EV-only kit"],
+      [e2 ? rs(e2.saving_rs_yr) : "—", "DISCOM saving/yr, EV kit"], [e2 && e2.payback_months ? `${fmt(e2.payback_months, 1)} mo` : "—", "EV kit payback"],
+      [hs ? `${fmt(hs.base_max_pct)} → ${fmt(hs.ss_max_pct)}%` : "—", "worst-day loading"], [f && f.payback_months ? `${fmt(f.payback_months)} mo` : "no payback", "full kit payback"]]
+      .map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+    const ev = shares.map(s => EXP.rows.find(x => x.share === s && x.mode === "evonly")), fu = shares.map(s => EXP.rows.find(x => x.share === s && x.mode === "full"));
+    const o = plainOpts("₹ lakh per year"); o.scales.x.ticks.callback = (v, i) => `${fmt(shares[i] * 100)}%`;
+    o.scales.x.title = {display: true, text: "Share of homes charging an EV", color: css("--ink-2"), font: {size: 12}};
+    mk("c-iv", {type: "bar", data: {labels: shares, datasets: [
+      {label: "DISCOM saving, full kit", data: fu.map(x => x ? x.saving_rs_yr / 1e5 : null), backgroundColor: css("--s-base"), borderRadius: 3},
+      {label: "DISCOM saving, EV-only kit", data: ev.map(x => x ? x.saving_rs_yr / 1e5 : null), backgroundColor: css("--s1"), borderRadius: 3}]}, options: o});
+    $("#iv-note").textContent = `${EXP.note} The EV-only kit gets almost all of the value because real homes' AC and pump load can move only a little. EV homes are modelled; meters, weather and prices are real.`;
+  }
+  const saas = 3000 * 12, share = 0.3, sav = ek ? ek.value_purchase_rs_yr : 0;
+  $("#iv-biz").innerHTML = [
+    ["Who pays", "DISCOM (peak relief, deferred upgrades, verified)"], ["Households pay", "nothing; they keep their ToD saving"],
+    ["Hardware per DT (EV-first)", ek ? rs(ek.kit.capex_rs) : "—"], ["DISCOM saving per DT / yr", rs(sav)],
+    ["SuryaSetu fee, 30% of verified savings", rs(sav * share)], ["…or flat SaaS ₹3,000/month", rs(saas)],
+    ["DISCOM keeps / yr (after 30% fee, incentives, cloud)", ek ? rs(sav * (1 - share) - ek.opex_rs_yr) : "—"],
+    ["Revenue at 1 lakh DTs (30% share)", `${rs(sav * share * 1e5 / 1e7)} cr/yr`]].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  $("#iv-biz-note").textContent = "The description's model: DISCOMs pay per verified kW out of their savings. M&V is built in (regression baseline a DISCOM can audit). Rajasthan's 2026 DF/DSM rules set a flexibility obligation rising from 0.25% to 2% by FY30, which gives DISCOMs a compliance reason to buy.";
+  $("#iv-mkt").innerHTML = [["Distribution transformers in India (31 Mar 2024)", "1.51 crore"], ["of which urban", "23.1 lakh"], ["DTs metered", "42%"],
+    ["DT failures a year", "1.3 million"], ["EVs sold, FY2025-26", "25.5 lakh"], ["e-2W / e-rickshaw / e-car", "14.7 / 4.8 / 2.2 lakh"],
+    ["Rooftop-solar homes, PM Surya Ghar (20 Jul 2026)", "39.4 lakh · 14.1 GW"], ["Smart meters installed (30 Jun 2026)", "7.24 crore"]].map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  $("#iv-mkt-note").innerHTML = 'Sources: CEA via <a href="https://www.tndindia.com/only-42-per-cent-of-distribution-transformers-metered-notes-cea-report/">T&amp;D India</a>; <a href="https://mercomindia.com/cea-steps-in-as-distribution-transformer-failures-hit-1-3-million-a-year">Mercom</a>; <a href="https://evreporter.com/india-sold-2550865-electric-vehicles-across-categories-in-fy-2025-26/">EVreporter</a>; <a href="https://www.energetica-india.net/news/pm-surya-ghar-crosses-39-38-lakh-rooftop-solar-installations-capacity-reaches-14-07-gw">Energetica India</a>; Parliament reply via T&amp;D India. Serviceable first market: urban DTs in smart-meter states with EV homes.';
+  $("#iv-comp").innerHTML = `<thead><tr><th>Company</th><th>What it does</th><th>Signal</th></tr></thead><tbody>` + [
+    ["WeaveGrid (US)", "Utility-side EV charging management", '<a href="https://www.renewableenergyworld.com/electric-vehicle/weavegrid-raises-28m-to-scale-ev-management-software/">$28M, Dec 2024</a>; utilities serving 40%+ of US EVs'],
+    ["Kazam (India)", "EV charging software and chargers", '<a href="https://autotechinsight.spglobal.com/news/5282544/indias-ev-charging-software-startup-kazam-raises-62-million-in-series-b-funding">$6.2M Series B, Jun 2025</a> (IFC)'],
+    ["Smart-meter vendors (AMISPs)", "Meters and head-ends under RDSS", "Own the data pipe; no transformer-level optimiser"],
+    ["SuryaSetu", "Per-transformer forecast + optimiser + M&V, any charger or relay", "Transformer as the unit; built on real Indian meter data; household-safe by design"]]
+    .map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") + "</tbody>";
+  const proof = [["Real", `${R.meta.homes} real homes' meters; a year of real weather and prices; a forecaster backtested on the DT (${D ? fmt(D.forecast_backtest.wape_pct) : "—"}% error); 10 more real-home transformers; Grid-India national data`],
+    ["Built", "Rolling optimiser, IEC 60076-7 ageing, M&V, household app + WhatsApp/IVR, lineman app, DISCOM console, OpenADR 2.0b (live), DLMS/COSEM reading, consent-tagged data lake, DERMS API, ESP32 relay firmware"],
+    ["Missing", "A paid pilot or LOI; real EV charging data; relay bench test; a real DT meter compared with its homes"]];
+  $("#iv-proof").innerHTML = `<div class="kv" style="grid-template-columns:auto 1fr">` + proof.map(([a, b]) => `<span><b>${a}</b></span><span style="text-align:left;font-family:var(--f-body)">${b}</span>`).join("") + "</div>";
+  $("#iv-road").innerHTML = [["Month 0–1", "Relay bench test; one RWA or society with EV owners signs up"], ["Month 1–3", "1 DT live: EV chargers + gateway; real charging data"],
+    ["Month 3–6", "10-DT pilot with one DISCOM (UP or Maharashtra); verified kW report"], ["Month 6–12", "Paid contract; OpenADR/ADMS integration; 100 DTs"]]
+    .map(([a, b], i) => `<div class="${i === 2 ? "hot" : ""}"><b>${a}</b>${b}</div>`).join("");
+  $("#iv-ask").textContent = PL ? `Pilot hardware for ${PL.total.dts} DTs with the EV-first kit: about ${rs(PL.total.ev_kit_rs / 1e5, 1)} lakh, against ${rs(PL.total.saving_rs_yr / 1e5, 1)} lakh a year of DISCOM savings. The ask from the deck stands: a DISCOM pilot cluster, EcoStruxure sandbox access and scale-up mentorship.` : "";
+}
+
+/* ---------- claims check ---------- */
+let clFilter = "ALL";
+function drawClaims() {
+  if (!C) { $("#cl-lede").textContent = "Run python claims.py to build the claims ledger."; return; }
+  const n = C.claims.length, k = C.counts;
+  $("#cl-lede").textContent = `${n} statements from our ppt and YouNoodle description, each matched to what the prototype measured or to its source. ` +
+    `Everything runs on one transformer: DT #4417, 250 kVA, ${R.meta.homes} real homes' smart meters. The year is ${A ? A.days : "—"} real days of 2020 (one a week) with real weather and IEX 2024 prices; the demo day is ${R.meta.date}.`;
+  const tiles = A ? [
+    ["Peak cut, year mean", `${fmt(A.peak_cut_kw_mean)} kW`, `${fmt(A.peak_cut_pct_mean)}% · ${fmt(A.peak_cut_kw_top20)} kW on heaviest days · deck said 45 kW (25%)`],
+    ["Into solar hours", `${fmt(A.into_solar_kwh_day_mean)} kWh/day`, "year mean · deck said 110"],
+    ["DISCOM saving", `${rs(A.saving_iex_rs_yr / 1e5, 2)} L/yr`, `real IEX 2024 prices · net of ToD & credits ${rs(A.discom_net_after_tod_rs_yr / 1e5, 2)} L · deck said ₹1.65 L`],
+    ["Payback, EV kit", ANN.economics.ev_only_kit.payback_months_after_fee ? `${fmt(ANN.economics.ev_only_kit.payback_months_after_fee, 0)} months` : "no payback", `after the 30% fee · ${ANN.economics.ev_only_kit.payback_months_bottom_up ? fmt(ANN.economics.ev_only_kit.payback_months_bottom_up, 0) + " before it" : "—"} · deck said ≈9`],
+    ["At 1 lakh DTs", `${fmt(A.scale_1lakh.evening_flex_gw, 1)} GW · ${fmt(A.scale_1lakh.solar_twh_yr, 1)} TWh`, "deck said 4.5 GW · 3.3 TWh/yr"],
+    ["Status", `${k.VERIFIED || 0} verified · ${k.MODELLED || 0} modelled`, `${k.DIFFERENT || 0} different · ${k.CORRECTED || 0} corrected · ${(k.PARTIAL || 0) + (k.BUILT || 0)} built/partial · ${k["NOT BUILT"] || 0} not built · ${(k.SOURCED || 0) + (k.UPDATE || 0)} sourced`],
+  ] : [];
+  $("#cl-kpis").innerHTML = tiles.map(([a, b, c2]) => `<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="d">${c2}</div></div>`).join("");
+  const opts = ["ALL", "VERIFIED", "MODELLED", "DIFFERENT", "CORRECTED", "DESIGN RULE", "PARTIAL", "BUILT", "NOT BUILT", "SOURCED", "UPDATE"].filter(o => o === "ALL" || k[o]);
+  $("#cl-seg").innerHTML = opts.map(o => `<button aria-pressed="${o === clFilter}" data-v="${o}">${o === "ALL" ? "All" : o.charAt(0) + o.slice(1).toLowerCase()}${o === "ALL" ? "" : " · " + k[o]}</button>`).join("");
+  $("#cl-seg").onclick = e => { const b = e.target.closest("button"); if (b) { clFilter = b.dataset.v; drawClaims(); } };
+  const rows = C.claims.filter(x => clFilter === "ALL" || x.status === clFilter);
+  $("#cl-table").innerHTML = `<thead><tr><th>Area</th><th>What we said</th><th>In the ppt / description</th><th>What the prototype shows</th><th>Status</th></tr></thead><tbody>` +
+    rows.map(x => `<tr><td class="note">${x.group}<br>${x.where}</td><td><b>${x.claim}</b></td><td>${x.deck}</td><td>${x.prototype}${x.evidence ? `<div class="note">${x.evidence}</div>` : ""}</td><td><span class="st st-${x.status.split(" ")[0]}">${x.status}</span></td></tr>`).join("") + "</tbody>";
+  if (ANN) {
+    const mo = ANN.monthly, ks = Object.keys(mo).map(Number).sort((a, b) => a - b), mn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const ds = [{label: "Without SuryaSetu", data: ks.map(m => mo[m].base_peak), borderColor: css("--s-base"), pointRadius: 3},
+      {label: "SuryaSetu", data: ks.map(m => mo[m].ss_peak), borderColor: css("--s1"), borderWidth: 2.5, pointRadius: 3},
+      {label: "Rating (200 kW at 0.8 pf)", data: ks.map(() => kvaKw), borderColor: css("--crit"), borderDash: [6, 4], borderWidth: 1.25, _hideTip: true, pointRadius: 0}];
+    const o = plainOpts("Daily peak, kW (monthly mean)");
+    o.scales.x.ticks.callback = (v, i) => mn[ks[i] - 1]; o.scales.y.min = 0;
+    mk("c-ann", {type: "line", data: {labels: ks.map(m => mn[m - 1]), datasets: ds}, options: o});
+    legend("#lg-ann", ds.map((d, i) => ({label: d.label, color: d.borderColor, dash: i === 2, ds: [i]})), "c-ann");
+    $("#ann-note").textContent = `${A.days} real days, one a week of 2020: real meters, real weather, IEX 2024 prices for the same dates; the optimiser plans on the previous 7 days only. Summer (Apr–Sep) cut ${fmt(A.peak_cut_kw_summer)} kW, winter ${fmt(A.peak_cut_kw_winter)} kW. EV charge missed all year: ${fmt(A.unmet_ev_kwh, 1)} kWh. AC rooms inside the 1 °C band: ${fmt((A.warm_k_hours_all_ac_yr ?? A.warm_k_hours_per_ac_yr) / Math.max(DV.ac, 1), 1)} °C·h per AC home a year.`;
+  }
+  const G = (R.reliability || {}).growth || [];
+  if (G.length) {
+    $("#rel-table").innerHTML = `<thead><tr><th>Load vs the real day</th><th class="n">Peak loading</th><th class="n">Outage min/home</th><th class="n">Customer-minutes</th></tr></thead><tbody>` +
+      [{growth_pct: 0, years_at_10pct: 0, baseline: {loading_pct: B.peak_loading_pct, minutes: R.reliability.today.baseline.minutes}, suryasetu: {loading_pct: S.peak_loading_pct, minutes: R.reliability.today.suryasetu.minutes}}, ...G]
+      .map(g => `<tr><td>${g.growth_pct ? `+${g.growth_pct}% (≈${fmt(g.years_at_10pct, 1)} yr at 10%/yr)` : R.meta.date}</td><td class="n">${fmt(g.baseline.loading_pct)} → ${fmt(g.suryasetu.loading_pct)}%</td><td class="n">${fmt(g.baseline.minutes)} → ${fmt(g.suryasetu.minutes)}</td><td class="n">${fmt(g.baseline.minutes * R.meta.homes)} → ${fmt(g.suryasetu.minutes * R.meta.homes)}</td></tr>`).join("") + "</tbody>";
+    const g20 = G.find(g => g.growth_pct === 20);
+    if (g20 && g20.baseline.net) {
+      const ds = [{label: "Without SuryaSetu, +20% load", data: g20.baseline.net, borderColor: css("--s-base")},
+        {label: "SuryaSetu, +20% load", data: g20.suryasetu.net, borderColor: css("--s1"), borderWidth: 2.5}, ref("Rating", kvaKw, css("--crit"))];
+      const o2 = baseOpts("kW"); o2.plugins.cross.on = false; o2.onHover = null;
+      mk("c-rel", {type: "line", data: {labels: T, datasets: ds}, options: o2});
+    }
+    $("#rel-note").textContent = `Every real reading on ${R.meta.date} multiplied by the growth factor (EVs unchanged). Rule: a transformer above its rating for 30 minutes gets a 60-minute load relief for all ${R.meta.homes} homes; above 120% it trips for 2 hours. Neighbourhood load grows about 10% a year (PSPCL provisioning, The Tribune 2025). ` +
+      (A ? `Year: overload outage ${fmt(A.outage_min_base_yr)} → ${fmt(A.outage_min_ss_yr)} min/home; expected outage from DT failure (10%/yr at today's loading, 24 h to replace) ${fmt(A.failure_min_base_yr)} → ${fmt(A.failure_min_ss_yr)} min/home/yr.` : "");
+  }
+}
+
+/*SHIFT-JS*/
+
+function drawAll() {
+  const vis = secs.find(s => !s.hidden)?.id;
+  if (vis && vis.startsWith("sh-")) { drawShift(vis); return; }
+  if (vis === "data") drawData();
+  if (vis === "claims") drawClaims();
+  if (vis === "transformer") { drawLoad(); drawPrice(); drawHS(); drawKinds(); drawPlan(); readout(); }
+  if (vis === "household") drawHome();
+  if (vis === "discom") drawDiscom();
+  if (vis === "verify") drawVerify();
+  if (vis === "scale") drawScale();
+  if (vis === "protocols") drawProto();
+  if (vis === "lineman") drawLineman();
+  if (vis === "grid") drawGrid();
+  if (vis === "invest") drawInvestor();
+}
+let start = "claims";
+const h = (location.hash || "").slice(1);
+if (secs.some(s => s.id === h)) start = h; else { try { const v = localStorage.getItem("ss-tab"); if (v) start = v; } catch (e) {} }
+show(start);
+window.addEventListener("load", () => { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 120); });   // a #tab link opens the tab at the top
+window.addEventListener("hashchange", () => { const h2 = location.hash.slice(1); if (secs.some(x => x.id === h2)) { show(h2); window.scrollTo(0, 0); } });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>

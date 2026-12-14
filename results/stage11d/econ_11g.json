@@ -1,0 +1,2648 @@
+{
+ "city": "Delhi-contextualised synthetic city simulation",
+ "disclaimer": "This is a Delhi-contextualised synthetic city simulation. It is not a validated digital twin of Delhi's or TPDDL's actual distribution network: substations, feeders, transformers, facilities and their connections are synthetic, and no TPDDL feeder name, rating, coordinate or asset connection is used or implied.",
+ "interface": "econ_11g",
+ "public_price_bases": [
+  "P-FLAT",
+  "P-TOD"
+ ],
+ "rows": [
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -646.5289,
+    "high": -736.7497,
+    "low": -316.6082
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 264.2637,
+    "high": 287.892,
+    "low": 262.3983
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -264.2637,
+    "high": -287.892,
+    "low": -262.3983
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -314.2952,
+    "high": -218.3124,
+    "low": -184.3726
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 596.4974,
+    "high": 806.3292,
+    "low": 394.6339
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -596.4974,
+    "high": -806.3292,
+    "low": -394.6339
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E2",
+   "source": "results/stage11d/scenarios/E2__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -61.5554,
+    "high": -66.9991,
+    "low": -24.7533
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -63.241,
+    "high": -68.8955,
+    "low": -62.7946
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 63.241,
+    "high": 68.8955,
+    "low": 62.7946
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0106,
+    "high": 0.0143,
+    "low": 0.0076
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 400.5455,
+    "high": 692.6093,
+    "low": 156.131
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 398.8599,
+    "high": 690.713,
+    "low": 118.0897
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -398.8599,
+    "high": -690.713,
+    "low": -118.0897
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0106,
+    "high": 0.0143,
+    "low": 0.0076
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E3",
+   "source": "results/stage11d/scenarios/E3__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 584.9735,
+    "high": 669.7505,
+    "low": 291.8548
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -327.5047,
+    "high": -356.7875,
+    "low": -325.1929
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 912.4782,
+    "high": 1026.538,
+    "low": 617.0477
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 327.5047,
+    "high": 356.7875,
+    "low": 325.1929
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0547,
+    "high": 0.0741,
+    "low": 0.0395
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 714.8406,
+    "high": 910.9218,
+    "low": 340.5036
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -197.6376,
+    "high": -115.6162,
+    "low": -276.5442
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 912.4782,
+    "high": 1026.538,
+    "low": 617.0477
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 197.6376,
+    "high": 115.6162,
+    "low": 276.5442
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0547,
+    "high": 0.0741,
+    "low": 0.0395
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E3b",
+   "source": "results/stage11d/scenarios/E3b__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -9.699,
+    "high": -5912.1723,
+    "low": -9.8105
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -25.416,
+    "high": -27.6885,
+    "low": -25.2366
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 25.416,
+    "high": 27.6885,
+    "low": 25.2366
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -2.4475,
+    "high": -5898.0684,
+    "low": -7.1444
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -18.1645,
+    "high": -13.5846,
+    "low": -22.5705
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 18.1645,
+    "high": 13.5846,
+    "low": 22.5705
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p30",
+   "source": "results/stage11d/scenarios/E4_p30__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -32.218,
+    "high": -12044.1653,
+    "low": -23.6022
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -43.3456,
+    "high": -47.2213,
+    "low": -43.0397
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 43.3456,
+    "high": 47.2213,
+    "low": 43.0397
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.6758,
+    "high": -11986.6207,
+    "low": -11.0004
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -10.4518,
+    "high": 10.3233,
+    "low": -30.4379
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 10.4518,
+    "high": -10.3233,
+    "low": 30.4379
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p60",
+   "source": "results/stage11d/scenarios/E4_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -64.2311,
+    "high": -18285.105,
+    "low": -50.2912
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -83.246,
+    "high": -90.6892,
+    "low": -82.6584
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 19.0149,
+    "high": 5.5842,
+    "low": 32.3672
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 83.246,
+    "high": 90.6892,
+    "low": 82.6584
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0139,
+    "high": 0.0188,
+    "low": 0.01
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -10.5381,
+    "high": -18190.0574,
+    "low": -29.8094
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -29.553,
+    "high": 4.3584,
+    "low": -62.1766
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 19.0149,
+    "high": 5.5842,
+    "low": 32.3672
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 29.553,
+    "high": -4.3584,
+    "low": 62.1766
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0139,
+    "high": 0.0188,
+    "low": 0.01
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E4_p90",
+   "source": "results/stage11d/scenarios/E4_p90__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -93.7734,
+    "high": -12111.1644,
+    "low": -48.3555
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -106.5866,
+    "high": -116.1167,
+    "low": -105.8342
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 106.5866,
+    "high": 116.1167,
+    "low": 105.8342
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0178,
+    "high": 0.0241,
+    "low": 0.0128
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 401.2213,
+    "high": -11294.0113,
+    "low": 145.1306
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 388.4081,
+    "high": 701.0364,
+    "low": 87.6518
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -388.4081,
+    "high": -701.0364,
+    "low": -87.6518
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0178,
+    "high": 0.0241,
+    "low": 0.0128
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E4_full_p60",
+   "source": "results/stage11d/scenarios/E4_full_p60__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -1.7991,
+    "high": -0.5761,
+    "low": -0.916
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 2.8581,
+    "high": 4.6632,
+    "low": 1.1215
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -2.8581,
+    "high": -4.6632,
+    "low": -1.1215
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E5",
+   "source": "results/stage11d/scenarios/E5__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": -0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": -0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -0.0,
+    "high": 0.0,
+    "low": -0.0
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E6",
+   "source": "results/stage11d/scenarios/E6__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.44,
+    "high": 5.7447,
+    "low": -6.8575
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -147.514,
+    "high": -160.7035,
+    "low": -146.4727
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 147.954,
+    "high": 166.4482,
+    "low": 139.6152
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 147.514,
+    "high": 160.7035,
+    "low": 146.4727
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0246,
+    "high": 0.0334,
+    "low": 0.0178
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -228.5685,
+    "high": -354.7111,
+    "low": -97.7629
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -376.5224,
+    "high": -521.1593,
+    "low": -237.3781
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 147.954,
+    "high": 166.4482,
+    "low": 139.6152
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 376.5224,
+    "high": 521.1593,
+    "low": 237.3781
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0246,
+    "high": 0.0334,
+    "low": 0.0178
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E7",
+   "source": "results/stage11d/scenarios/E7__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -32.218,
+    "high": -12044.1653,
+    "low": -23.6022
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -43.3456,
+    "high": -47.2213,
+    "low": -43.0397
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 43.3456,
+    "high": 47.2213,
+    "low": 43.0397
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-FLAT",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-FLAT.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "discom_day_net_benefit",
+   "perspective": "discom",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.6758,
+    "high": -11986.6207,
+    "low": -11.0004
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "society_day_net_benefit",
+   "perspective": "society",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": -10.4518,
+    "high": 10.3233,
+    "low": -30.4379
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "households_day_bill_change",
+   "perspective": "households",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "sites_day_bill_change",
+   "perspective": "sites",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "procurement_delta",
+   "perspective": "procurement",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "INR/day",
+   "value": {
+    "base": 10.4518,
+    "high": -10.3233,
+    "low": 30.4379
+   }
+  },
+  {
+   "evidence": "HYPOTHETICAL",
+   "metric": "annualised_discom_cost",
+   "perspective": "annualised",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "ANNUALISED_COST",
+   "unit": "INR/year",
+   "value": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "grid_tco2",
+   "perspective": "grid",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "tCO2",
+   "value": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   }
+  },
+  {
+   "evidence": "MODELLED",
+   "metric": "energy_label",
+   "perspective": "physical",
+   "price_basis": "P-TOD",
+   "scenario": "E8",
+   "source": "results/stage11d/scenarios/E8__P-TOD.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "-",
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "E9",
+   "source": "results/stage11d/scenarios/E9__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": 0.0
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "E10",
+   "source": "results/stage11d/scenarios/E10__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": -304.0
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "E11_R4",
+   "source": "results/stage11d/scenarios/E11_R4__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": -125.69
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "E11_R6a",
+   "source": "results/stage11d/scenarios/E11_R6a__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": 1.072
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "R2a",
+   "source": "results/stage11d/scenarios/R2a__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": 3.046
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "R2b",
+   "source": "results/stage11d/scenarios/R2b__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": 1.358
+  },
+  {
+   "evidence": "MODELLED",
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "metric": "ens_kwh_delta",
+   "perspective": "physical",
+   "price_basis": "n/a",
+   "scenario": "R3",
+   "source": "results/stage11d/scenarios/R3__reliability.json",
+   "temporal_basis": "SCENARIO_DAY",
+   "unit": "kWh",
+   "value": -19.844
+  }
+ ],
+ "schema_version": "11D-1.0"
+}

@@ -1,0 +1,455 @@
+{
+ "name": "reference_city",
+ "description": "SYNTHETIC reference city for the City PoC: one 33/11 kV substation, three 11 kV primary feeders, the accepted residential feeder FDR-01 (Engine 2) as one primary-feeder branch, and five illustrative non-residential sites. Every capacity and parameter is ASSUMED; no real facility, feeder or DISCOM network is represented.",
+ "label": "SYNTHETIC / ASSUMED",
+ "tariff": {
+  "base_rs_kwh": 8.0,
+  "solar_hours": [
+   9,
+   17
+  ],
+  "solar_discount": 0.2,
+  "peak_hours": [
+   18,
+   22
+  ],
+  "peak_premium": 0.2,
+  "note": "ASSUMED C&I time-of-day energy tariff, one tariff for every non-residential site; residential homes keep Engine 2's household ToD tariff"
+ },
+ "nodes": [
+  {
+   "id": "GRID-33",
+   "type": "grid",
+   "parent": null,
+   "voltage": "33 kV",
+   "description": "Grid supply point (upstream not modelled)"
+  },
+  {
+   "id": "SS-1",
+   "type": "substation",
+   "parent": "GRID-33",
+   "capacity_kva": 2500,
+   "power_factor": 0.9,
+   "voltage": "33/11 kV",
+   "description": "33/11 kV substation transformer"
+  },
+  {
+   "id": "PF-1",
+   "type": "primary_feeder",
+   "parent": "SS-1",
+   "capacity_kva": 1100,
+   "power_factor": 0.9,
+   "voltage": "11 kV",
+   "description": "Primary feeder 1: residential colony, mall, water works, shared battery"
+  },
+  {
+   "id": "PF-2",
+   "type": "primary_feeder",
+   "parent": "SS-1",
+   "capacity_kva": 1100,
+   "power_factor": 0.9,
+   "voltage": "11 kV",
+   "description": "Primary feeder 2: hospital and fleet depot"
+  },
+  {
+   "id": "PF-3",
+   "type": "primary_feeder",
+   "parent": "SS-1",
+   "capacity_kva": 1200,
+   "power_factor": 0.9,
+   "voltage": "11 kV",
+   "description": "Primary feeder 3: dedicated 11 kV express feeder to the industrial site"
+  },
+  {
+   "id": "DT-C1",
+   "type": "dt",
+   "parent": "PF-1",
+   "capacity_kva": 500,
+   "power_factor": 0.9,
+   "voltage": "11/0.433 kV",
+   "description": "Mall / office transformer"
+  },
+  {
+   "id": "DT-W1",
+   "type": "dt",
+   "parent": "PF-1",
+   "capacity_kva": 400,
+   "power_factor": 0.9,
+   "voltage": "11/0.433 kV",
+   "description": "Water works transformer"
+  },
+  {
+   "id": "BESS-1-TX",
+   "type": "resource_connection",
+   "parent": "PF-1",
+   "capacity_kva": 315,
+   "power_factor": 0.9,
+   "voltage": "11/0.433 kV",
+   "description": "Shared battery connection transformer"
+  },
+  {
+   "id": "DT-H1",
+   "type": "dt",
+   "parent": "PF-2",
+   "capacity_kva": 500,
+   "power_factor": 0.9,
+   "voltage": "11/0.433 kV",
+   "description": "Hospital transformer"
+  },
+  {
+   "id": "DT-T1",
+   "type": "dt",
+   "parent": "PF-2",
+   "capacity_kva": 630,
+   "power_factor": 0.9,
+   "voltage": "11/0.433 kV",
+   "description": "Fleet depot transformer"
+  },
+  {
+   "id": "IND-1-HT",
+   "type": "ht_connection",
+   "parent": "PF-3",
+   "capacity_kva": 1000,
+   "power_factor": 0.9,
+   "voltage": "11 kV (HT consumer)",
+   "description": "Industrial HT connection (contract demand)"
+  }
+ ],
+ "residential": {
+  "node": "FDR-01",
+  "parent": "PF-1",
+  "feeder": "s4b_head_tight"
+ },
+ "assets": [
+  {
+   "id": "IND-1",
+   "sector": "industrial",
+   "model": "industrial",
+   "node": "IND-1-HT",
+   "seed": 101,
+   "params": {
+    "description": "Illustrative fertilizer / chemical granulation and blending unit (aggregated operating model, not a process digital twin)",
+    "critical_kw": 420,
+    "critical_sd": 0.02,
+    "process_pumps": {
+     "kw_min": 30,
+     "kw_max": 110,
+     "units_per_kwh": 2.0,
+     "draw_units_per_block": 35.0,
+     "draw_sd": 0.03,
+     "tank_start": 400,
+     "tank_min": 250,
+     "tank_max": 600,
+     "ramp_kw": 15
+    },
+    "compressors": {
+     "kw_min": 60,
+     "kw_max": 170,
+     "units_per_kwh": 6.0,
+     "draw_units_per_block": 180.0,
+     "draw_sd": 0.03,
+     "buffer_start": 600,
+     "buffer_min": 450,
+     "buffer_max": 800,
+     "ramp_kw": 30
+    },
+    "motors": {
+     "shift_hours": [
+      6,
+      22
+     ],
+     "kw_min_in_shift": 60,
+     "kw_max": 200,
+     "quota_kwh": 2400,
+     "ramp_kw": 25,
+     "recovery_check_hour": 14,
+     "recovery_share": 0.4
+    },
+    "auxiliary": {
+     "kw_max": 80,
+     "quota_kwh": 720,
+     "recovery_check_hour": 16,
+     "recovery_share": 0.5
+    },
+    "contract_kw": 900
+   }
+  },
+  {
+   "id": "COM-1",
+   "sector": "commercial",
+   "model": "commercial",
+   "node": "DT-C1",
+   "seed": 102,
+   "params": {
+    "description": "Mall with offices (opening hours 09:00-22:00)",
+    "open_hours": [
+     9,
+     22
+    ],
+    "base_kw_open": 140,
+    "base_kw_closed": 30,
+    "gains_kw_open": 120,
+    "gains_kw_closed": 15,
+    "occupancy_sd": 0.05,
+    "hvac": {
+     "ua_kw_per_k": 9.0,
+     "setpoint_c": 24.0,
+     "capacity_kwh_per_k": 60.0,
+     "cop": 3.2,
+     "hvac_kw_max": 160,
+     "band_open": [
+      23.0,
+      25.5
+     ],
+     "band_closed": [
+      20.0,
+      31.0
+     ]
+    },
+    "refrigeration": {
+     "ua_kw_per_k": 1.2,
+     "setpoint_c": 3.0,
+     "capacity_kwh_per_k": 15.0,
+     "cop": 1.8,
+     "hvac_kw_max": 50,
+     "gains_kw": 10,
+     "band": [
+      1.0,
+      5.0
+     ]
+    },
+    "pv_kwp": 150,
+    "pv_pr": 0.8
+   }
+  },
+  {
+   "id": "HOS-1",
+   "sector": "institutional",
+   "model": "institutional",
+   "node": "DT-H1",
+   "seed": 103,
+   "params": {
+    "description": "100-bed hospital (critical loads protected)",
+    "critical_kw": 150,
+    "critical_sd": 0.03,
+    "critical_hvac_kw": 60,
+    "ward_hours": [
+     7,
+     21
+    ],
+    "gains_sd": 0.05,
+    "hvac": {
+     "ua_kw_per_k": 6.0,
+     "setpoint_c": 24.0,
+     "capacity_kwh_per_k": 40.0,
+     "cop": 3.0,
+     "hvac_kw_max": 110,
+     "gains_kw_day": 70,
+     "gains_kw_night": 40,
+     "band_day": [
+      23.0,
+      25.5
+     ],
+     "band_night": [
+      23.0,
+      26.0
+     ]
+    },
+    "laundry": {
+     "window_hours": [
+      6,
+      20
+     ],
+     "quota_kwh": 160,
+     "kw_max": 45,
+     "default_start_hour": 9
+    },
+    "hot_water": {
+     "kw_max": 30,
+     "eff": 0.98,
+     "draw_kwh_th_per_block": 0.6,
+     "draw_sd": 0.08,
+     "start_kwh_th": 90,
+     "min_kwh_th": 50,
+     "max_kwh_th": 115
+    }
+   }
+  },
+  {
+   "id": "WTR-1",
+   "sector": "municipal",
+   "model": "municipal",
+   "node": "DT-W1",
+   "seed": 104,
+   "params": {
+    "description": "Municipal water works pumping to a service reservoir",
+    "demand_m3_day": 3000,
+    "demand_sd": 0.08,
+    "demand_profile": [
+     1.5,
+     1.2,
+     1.0,
+     1.0,
+     1.5,
+     3.0,
+     6.5,
+     8.0,
+     7.0,
+     5.0,
+     4.0,
+     3.5,
+     3.5,
+     3.5,
+     3.5,
+     4.0,
+     4.5,
+     5.5,
+     7.0,
+     7.5,
+     6.0,
+     4.5,
+     3.0,
+     2.0
+    ],
+    "kwh_per_m3": 0.22,
+    "pump_kw_max": 150,
+    "reservoir_m3": 1500,
+    "start_level": 0.6,
+    "min_level": 0.3,
+    "max_level": 0.95,
+    "pump_on_level": 0.5,
+    "pump_off_level": 0.9,
+    "no_pumping_hours": [
+     [
+      13,
+      14
+     ]
+    ],
+    "aux_kw": 8,
+    "pv_kwp": 200,
+    "pv_pr": 0.8
+   }
+  },
+  {
+   "id": "DEP-1",
+   "sector": "transport",
+   "model": "transport",
+   "node": "DT-T1",
+   "seed": 105,
+   "params": {
+    "description": "Municipal fleet depot: e-buses and e-vans",
+    "aux_kw": 10,
+    "schedule_seed": 2026,
+    "groups": [
+     {
+      "name": "e-bus",
+      "count": 6,
+      "arrive_hours": [
+       21.5,
+       23.0
+      ],
+      "depart_hours": [
+       5.5,
+       6.5
+      ],
+      "need_kwh": [
+       130,
+       170
+      ],
+      "charger_kw": 60,
+      "eff": 0.92,
+      "late_blocks": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "late_p": [
+       0.6,
+       0.2,
+       0.1,
+       0.1
+      ],
+      "need_sd": 0.05
+     },
+     {
+      "name": "e-van",
+      "count": 10,
+      "arrive_hours": [
+       18.5,
+       20.5
+      ],
+      "depart_hours": [
+       8.0,
+       9.0
+      ],
+      "need_kwh": [
+       22,
+       38
+      ],
+      "charger_kw": 7.4,
+      "eff": 0.92,
+      "late_blocks": [
+       0,
+       2
+      ],
+      "late_p": [
+       0.8,
+       0.2
+      ],
+      "need_sd": 0.08
+     }
+    ]
+   }
+  },
+  {
+   "id": "BESS-1",
+   "sector": "resource",
+   "model": "battery",
+   "node": "BESS-1-TX",
+   "seed": 106,
+   "params": {
+    "description": "Shared battery at primary feeder 1",
+    "energy_kwh": 600,
+    "charge_kw_max": 250,
+    "discharge_kw_max": 250,
+    "eff_charge": 0.95,
+    "eff_discharge": 0.95,
+    "soc_min": 0.1,
+    "soc_max": 0.9,
+    "soc_start": 0.5
+   }
+  }
+ ],
+ "scenarios": {
+  "S1_head": {
+   "feeder": "s4b_head_tight",
+   "date": "2020-06-20",
+   "node_capacity_kva": {
+    "SS-1": 1850,
+    "PF-1": 680
+   },
+   "purpose": "Head-level constraints: FDR-01 head (Engine 2) and the city primary feeder / substation in the evening",
+   "capacity_note": "SS-1 and PF-1 sized below the unmanaged evening peak (1,770 kW and 649 kW at 21:00) so that head-level limits bind: a stress-test design choice, not a real network"
+  },
+  "S2_local": {
+   "feeder": "s4b_local_binding",
+   "date": "2020-06-20",
+   "node_capacity_kva": {
+    "DT-T1": 400
+   },
+   "purpose": "Local constraints: FDR-01 transformers DT-01/DT-02 over rating (Engine 2) and the depot transformer",
+   "capacity_note": "Depot transformer sized below the unmanaged night charging peak (425 kW at 22:45); FDR-01 DT-01/DT-02 over rating inside Engine 2 (s4b_local_binding)"
+  },
+  "S3_insufficient": {
+   "feeder": "s4b_head_insufficient",
+   "date": "2020-06-20",
+   "node_capacity_kva": {
+    "SS-1": 1500,
+    "PF-1": 600
+   },
+   "purpose": "Insufficient flexibility: limits below what the available flexibility can reach; residual must be reported",
+   "capacity_note": "SS-1 (1,350 kW) below the city's minimum feasible demand in the evening; FDR-01 head 224 kW (s4b_head_insufficient). Designed so that flexibility cannot meet the limits and residual overload must be reported"
+  }
+ }
+}

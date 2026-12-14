@@ -1,0 +1,1626 @@
+{
+ "all_passed": true,
+ "asset_or_sector": "all cases",
+ "capacity_constraints": "every rated asset (kVA x pf proxy) in both directions, lexicographic L1 violation first",
+ "cases_verified": [
+  {
+   "case": "H1-DT-01-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-01-price_only",
+   "n": 211,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-01-peak_only",
+   "n": 211,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-01-renewable_price",
+   "n": 211,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-01-joint_price_peak",
+   "n": 211,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-02-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-02-price_only",
+   "n": 147,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-02-peak_only",
+   "n": 147,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-02-renewable_price",
+   "n": 147,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-02-joint_price_peak",
+   "n": 147,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-03-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-03-price_only",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-03-peak_only",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-03-renewable_price",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "H1-DT-03-joint_price_peak",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "H1-aggregate_408-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H1-aggregate_408-price_only",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "H1-aggregate_408-peak_only",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "H1-aggregate_408-renewable_price",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "H1-aggregate_408-joint_price_peak",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "H-industrial-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H-industrial-price_only",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "H-industrial-peak_only",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "H-industrial-renewable_price",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "H-industrial-joint_price_peak",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "H-commercial-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H-commercial-price_only",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "H-commercial-peak_only",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "H-commercial-renewable_price",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "H-commercial-joint_price_peak",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "H-institutional-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H-institutional-price_only",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "H-institutional-peak_only",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "H-institutional-renewable_price",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "H-institutional-joint_price_peak",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "H-municipal-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H-municipal-price_only",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "H-municipal-peak_only",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "H-municipal-renewable_price",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "H-municipal-joint_price_peak",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "H6-transport-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H6-transport-valley",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "H6-transport-solar_hour",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "H6-transport-price_aware",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "H6-transport-peak_constrained",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "H8-bess-unmanaged",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "H8-bess-peak_shaving",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "H8-bess-arbitrage",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "H8-bess-renewable_surplus",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "H8-bess-joint",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "I1-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "I1-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "I1-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "I1-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "I1-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "I1-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "I1-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "I2-residential+industrial",
+   "n": 440,
+   "ok": true
+  },
+  {
+   "case": "IND-residential+industrial",
+   "n": 440,
+   "ok": true
+  },
+  {
+   "case": "I2-residential+commercial",
+   "n": 432,
+   "ok": true
+  },
+  {
+   "case": "IND-residential+commercial",
+   "n": 432,
+   "ok": true
+  },
+  {
+   "case": "I2-residential+hospital",
+   "n": 436,
+   "ok": true
+  },
+  {
+   "case": "IND-residential+hospital",
+   "n": 436,
+   "ok": true
+  },
+  {
+   "case": "I2-residential+municipal",
+   "n": 428,
+   "ok": true
+  },
+  {
+   "case": "IND-residential+municipal",
+   "n": 428,
+   "ok": true
+  },
+  {
+   "case": "I2-residential+transport",
+   "n": 472,
+   "ok": true
+  },
+  {
+   "case": "IND-residential+transport",
+   "n": 472,
+   "ok": true
+  },
+  {
+   "case": "I2-industrial+commercial",
+   "n": 29,
+   "ok": true
+  },
+  {
+   "case": "IND-industrial+commercial",
+   "n": 29,
+   "ok": true
+  },
+  {
+   "case": "I2-industrial+municipal",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "IND-industrial+municipal",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "I2-industrial+bess",
+   "n": 24,
+   "ok": true
+  },
+  {
+   "case": "IND-industrial+bess",
+   "n": 24,
+   "ok": true
+  },
+  {
+   "case": "I2-commercial+bess",
+   "n": 16,
+   "ok": true
+  },
+  {
+   "case": "IND-commercial+bess",
+   "n": 16,
+   "ok": true
+  },
+  {
+   "case": "I2-transport+bess",
+   "n": 56,
+   "ok": true
+  },
+  {
+   "case": "IND-transport+bess",
+   "n": 56,
+   "ok": true
+  },
+  {
+   "case": "I2-pv+residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "I2-pv+industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "I2-pv+ev_depot",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "I2-pv+bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "I3-A_residential+commercial",
+   "n": 432,
+   "ok": true
+  },
+  {
+   "case": "IND-A_residential+commercial",
+   "n": 432,
+   "ok": true
+  },
+  {
+   "case": "I3-B_residential+transport",
+   "n": 472,
+   "ok": true
+  },
+  {
+   "case": "IND-B_residential+transport",
+   "n": 472,
+   "ok": true
+  },
+  {
+   "case": "I3-C_industrial+municipal",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "IND-C_industrial+municipal",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "I3-D_industry+commercial+residential",
+   "n": 448,
+   "ok": true
+  },
+  {
+   "case": "IND-D_industry+commercial+residential",
+   "n": 448,
+   "ok": true
+  },
+  {
+   "case": "I3-E_renewable+flexible_loads",
+   "n": 500,
+   "ok": true
+  },
+  {
+   "case": "I1pv-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "I1pv-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "I1pv-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "I1pv-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "I1pv-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "IND-E_renewable+flexible_loads",
+   "n": 500,
+   "ok": true
+  },
+  {
+   "case": "I3-F_renewable+bess+flexible_loads",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "I1pv-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "IND-F_renewable+bess+flexible_loads",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "I3-G_critical_service_aware_city",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "IND-G_critical_service_aware_city",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S0-P-DAM",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-DAM-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "S1-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S2-P-DAM",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S3-P-DAM",
+   "n": 93,
+   "ok": true
+  },
+  {
+   "case": "S4-P-DAM",
+   "n": 512,
+   "ok": true
+  },
+  {
+   "case": "S5-P-DAM",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "S6-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S7-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S8-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S0-P-TOD",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-TOD-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "S1-P-TOD",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S2-P-TOD",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S3-P-TOD",
+   "n": 93,
+   "ok": true
+  },
+  {
+   "case": "S4-P-TOD",
+   "n": 512,
+   "ok": true
+  },
+  {
+   "case": "S5-P-TOD",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "S6-P-TOD",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S7-P-TOD",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S8-P-TOD",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S0-P-FLAT",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "S1p-P-FLAT-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "S1-P-FLAT",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S2-P-FLAT",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S3-P-FLAT",
+   "n": 93,
+   "ok": true
+  },
+  {
+   "case": "S4-P-FLAT",
+   "n": 512,
+   "ok": true
+  },
+  {
+   "case": "S5-P-FLAT",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "S6-P-FLAT",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S7-P-FLAT",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S8-P-FLAT",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S0-S1head-P-DAM",
+   "n": 5,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "S1p-S1head-P-DAM-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "S1-S1head-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S2-S1head-P-DAM",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "S3-S1head-P-DAM",
+   "n": 93,
+   "ok": true
+  },
+  {
+   "case": "S4-S1head-P-DAM",
+   "n": 512,
+   "ok": true
+  },
+  {
+   "case": "S5-S1head-P-DAM",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "S6-S1head-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S7-S1head-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "S8-S1head-P-DAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SH-residential",
+   "n": 424,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial",
+   "n": 13,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "SH-municipal",
+   "n": 9,
+   "ok": true
+  },
+  {
+   "case": "SH-transport",
+   "n": 53,
+   "ok": true
+  },
+  {
+   "case": "SH-bess",
+   "n": 8,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial",
+   "n": 440,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial",
+   "n": 432,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional",
+   "n": 436,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+municipal",
+   "n": 428,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+transport",
+   "n": 472,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+bess",
+   "n": 427,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial",
+   "n": 29,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional",
+   "n": 33,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+municipal",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+transport",
+   "n": 69,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+bess",
+   "n": 24,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional",
+   "n": 25,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+municipal",
+   "n": 17,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+transport",
+   "n": 61,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+bess",
+   "n": 16,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+municipal",
+   "n": 21,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+transport",
+   "n": 65,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+bess",
+   "n": 20,
+   "ok": true
+  },
+  {
+   "case": "SH-municipal+transport",
+   "n": 57,
+   "ok": true
+  },
+  {
+   "case": "SH-municipal+bess",
+   "n": 12,
+   "ok": true
+  },
+  {
+   "case": "SH-transport+bess",
+   "n": 56,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial",
+   "n": 448,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional",
+   "n": 452,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+municipal",
+   "n": 444,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+transport",
+   "n": 488,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+bess",
+   "n": 443,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional",
+   "n": 444,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+municipal",
+   "n": 436,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+transport",
+   "n": 480,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+bess",
+   "n": 435,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+municipal",
+   "n": 440,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+transport",
+   "n": 484,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+bess",
+   "n": 439,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+municipal+transport",
+   "n": 476,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+municipal+bess",
+   "n": 431,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+transport+bess",
+   "n": 475,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional",
+   "n": 41,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+municipal",
+   "n": 33,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+transport",
+   "n": 77,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+bess",
+   "n": 32,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+municipal",
+   "n": 37,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+transport",
+   "n": 81,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+bess",
+   "n": 36,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+municipal+transport",
+   "n": 73,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+municipal+bess",
+   "n": 28,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+transport+bess",
+   "n": 72,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+municipal",
+   "n": 29,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+transport",
+   "n": 73,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+bess",
+   "n": 28,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+municipal+transport",
+   "n": 65,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+municipal+bess",
+   "n": 20,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+transport+bess",
+   "n": 64,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+municipal+transport",
+   "n": 69,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+municipal+bess",
+   "n": 24,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+transport+bess",
+   "n": 68,
+   "ok": true
+  },
+  {
+   "case": "SH-municipal+transport+bess",
+   "n": 60,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional",
+   "n": 460,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+municipal",
+   "n": 452,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+transport",
+   "n": 496,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+bess",
+   "n": 451,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+municipal",
+   "n": 456,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+transport",
+   "n": 500,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+bess",
+   "n": 455,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+municipal+transport",
+   "n": 492,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+municipal+bess",
+   "n": 447,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+transport+bess",
+   "n": 491,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+municipal",
+   "n": 448,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+transport",
+   "n": 492,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+bess",
+   "n": 447,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+municipal+transport",
+   "n": 484,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+municipal+bess",
+   "n": 439,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+transport+bess",
+   "n": 483,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+municipal+transport",
+   "n": 488,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+municipal+bess",
+   "n": 443,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+transport+bess",
+   "n": 487,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+municipal+transport+bess",
+   "n": 479,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+municipal",
+   "n": 45,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+transport",
+   "n": 89,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+bess",
+   "n": 44,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+municipal+transport",
+   "n": 81,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+municipal+bess",
+   "n": 36,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+transport+bess",
+   "n": 80,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+municipal+transport",
+   "n": 85,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+municipal+bess",
+   "n": 40,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+transport+bess",
+   "n": 84,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+municipal+transport+bess",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+municipal+transport",
+   "n": 77,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+municipal+bess",
+   "n": 32,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+transport+bess",
+   "n": 76,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+municipal+transport+bess",
+   "n": 68,
+   "ok": true
+  },
+  {
+   "case": "SH-institutional+municipal+transport+bess",
+   "n": 72,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+municipal",
+   "n": 464,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+transport",
+   "n": 508,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+bess",
+   "n": 463,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+municipal+transport",
+   "n": 500,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+municipal+bess",
+   "n": 455,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+transport+bess",
+   "n": 499,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+municipal+transport",
+   "n": 504,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+municipal+bess",
+   "n": 459,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+transport+bess",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+municipal+transport+bess",
+   "n": 495,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+municipal+transport",
+   "n": 496,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+municipal+bess",
+   "n": 451,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+transport+bess",
+   "n": 495,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+municipal+transport+bess",
+   "n": 487,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+institutional+municipal+transport+bess",
+   "n": 491,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+municipal+transport",
+   "n": 93,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+municipal+bess",
+   "n": 48,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+transport+bess",
+   "n": 92,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+municipal+transport+bess",
+   "n": 84,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+institutional+municipal+transport+bess",
+   "n": 88,
+   "ok": true
+  },
+  {
+   "case": "SH-commercial+institutional+municipal+transport+bess",
+   "n": 80,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+municipal+transport",
+   "n": 512,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+municipal+bess",
+   "n": 467,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+transport+bess",
+   "n": 511,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+municipal+transport+bess",
+   "n": 503,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+institutional+municipal+transport+bess",
+   "n": 507,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+commercial+institutional+municipal+transport+bess",
+   "n": 499,
+   "ok": true
+  },
+  {
+   "case": "SH-industrial+commercial+institutional+municipal+transport+bess",
+   "n": 96,
+   "ok": true
+  },
+  {
+   "case": "SH-residential+industrial+commercial+institutional+municipal+transport+bess",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-minpeak",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-0",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-1",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-2",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-3",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-4",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-5",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-6",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "PARETO-7",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2023-05-01",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2023-06-04",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2023-07-08",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2024-05-11",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2024-06-14",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2024-07-18",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2025-05-21",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "REOPT-2025-06-24",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-pf-low",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-pf-high",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-ind_tx_low",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-GDAM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-RTM",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-TOD",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-FLAT",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-DAM-2024",
+   "n": 515,
+   "ok": true
+  },
+  {
+   "case": "SENS-P-DAM-2023",
+   "n": 515,
+   "ok": true
+  }
+ ],
+ "counterfactual": "S0: unmanaged complete city (today's controls, expected conditions, Engine 2 household baselines), identical in every case",
+ "evidence_class": "MODELLED (SYNTHETIC city; Engine 2 households from REAL meters; ASSUMED parameters)",
+ "experiment": "STAGE11E",
+ "financial_ledger": "results/stage11e/commercial_results/commercial_results.json",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6",
+  "iex_csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+  "active power only",
+  "one day; no annual result",
+  "IEX prices internal; aggregates only",
+  "planning-level (no forecast error or realised execution)"
+ ],
+ "n_cases": 318,
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "verification",
+ "physical_energy_balance": "per-block lossless active-power aggregation leaf -> transformer -> feeder -> SS-1; D/I/S/N decomposition; every store re-simulated; terminal inventories >= unmanaged",
+ "price_basis": "various",
+ "procurement_cost": "SS-1 import x price (see metrics.procurement_cost_rs)",
+ "scenario_id": "AUDIT",
+ "schema_version": "11E-1.0",
+ "service_requirements": "hard: protected loads fixed; comfort bands; process quotas, tanks, buffers; reservoir minimum and terminal level; EV departure energy; BESS SoC 10-90 % and terminal SoC",
+ "status": "IMPLEMENTED - FULL-CITY EXPERIMENTAL OPTIMISATION COMPLETED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2, NASA POWER weather); prices 2023-2025 replayed (NON-CONTEMPORANEOUS); 15-min, 96 blocks; planning-level perfect foresight (A11E-09)"
+}

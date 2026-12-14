@@ -1,0 +1,108 @@
+{
+ "asset_or_sector": "HOS-1",
+ "capacity_constraints": "active-power proxy kVA x pf (A11E-07)",
+ "counterfactual": "n/a (inventory)",
+ "evidence_class": "see per-asset evidence_class",
+ "experiment": "STAGE11E",
+ "financial_ledger": "n/a",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "inventory": {
+  "components": [
+   {
+    "category": "clinically critical",
+    "component": "critical: ICU, OT, imaging, lifts, life safety",
+    "kwh_day": 3600.0,
+    "load_entity": "HOS-1-L-CRIT",
+    "peak_kw": 150.0,
+    "protected": true,
+    "type": "fixed"
+   },
+   {
+    "category": "clinically critical",
+    "component": "critical-zone HVAC (ICU, OT)",
+    "kwh_day": 1440.0,
+    "load_entity": "HOS-1-L-CHVAC",
+    "peak_kw": 60.0,
+    "protected": true,
+    "type": "fixed"
+   },
+   {
+    "component": "discretionary HVAC (wards, admin)",
+    "flexible": true,
+    "load_entity": "HOS-1-L-HVAC",
+    "p_max_kw": 110.0,
+    "p_min_kw": 0.0,
+    "ramp_kw": null,
+    "s0": 0.0,
+    "s_max": 40.0,
+    "s_min": -80.0,
+    "service": "indoor 23.0-25.5 C while occupied, 23.0-26.0 C otherwise",
+    "terminal_min": 0.0,
+    "type": "thermal",
+    "unit": "kWh_th",
+    "unmanaged_end_inventory": 0.0,
+    "unmanaged_kwh_day": 1078.5738
+   },
+   {
+    "component": "laundry / CSSD batch",
+    "flexible": true,
+    "load_entity": "HOS-1-L-LAUN",
+    "p_max_kw": 45.0,
+    "p_min_kw": 0.0,
+    "ramp_kw": null,
+    "s0": 0.0,
+    "s_max": 160.016,
+    "s_min": 0.0,
+    "service": "160 kWh batch within 6-20 h",
+    "terminal_min": 160.0,
+    "type": "production",
+    "unit": "kWh of batch",
+    "unmanaged_end_inventory": 160.0,
+    "unmanaged_kwh_day": 160.0
+   },
+   {
+    "component": "water heating (insulated tank)",
+    "flexible": true,
+    "load_entity": "HOS-1-L-HW",
+    "p_max_kw": 30.0,
+    "p_min_kw": 0.0,
+    "ramp_kw": null,
+    "s0": 90.0,
+    "s_max": 115.0,
+    "s_min": 50.0,
+    "service": "hot-water reserve never below the clinical minimum",
+    "terminal_min": 90.0,
+    "type": "tank",
+    "unit": "kWh_th",
+    "unmanaged_end_inventory": 90.0,
+    "unmanaged_kwh_day": 58.7755
+   }
+  ],
+  "contract_kw": null,
+  "description": "100-bed hospital (critical loads protected)",
+  "infeasible": [],
+  "node": "DT-H1",
+  "pv": null,
+  "sector": "institutional"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "active power only: no voltage, reactive power, losses, impedance, phase balance or protection",
+  "every rating SYNTHETIC / ASSUMED (configuration label)",
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "none",
+ "physical_energy_balance": "n/a",
+ "price_basis": "none",
+ "procurement_cost": "n/a",
+ "scenario_id": "INVENTORY",
+ "schema_version": "11E-1.0",
+ "service_requirements": "n/a",
+ "status": "NEW EXPERIMENT - NOT A FORMALLY ACCEPTED PROJECT STAGE",
+ "temporal_basis": "2020-06-20 reference day (loads); configuration static"
+}

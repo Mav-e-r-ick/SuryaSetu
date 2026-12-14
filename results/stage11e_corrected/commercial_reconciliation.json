@@ -1,0 +1,295 @@
+{
+ "correction": "F06/F07 commercial perspectives",
+ "correction_logic": "society = gross procurement reduction - annualised residential programme - annualised BESS (throughput wear NOT deducted again); discom = gross reduction + retail bill changes - programme - annualised BESS; operating = gross reduction - throughput wear",
+ "experiment": "STAGE11E",
+ "facility_programme_cost": "NOT_COMPUTED",
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "original_outputs": {
+  "commercial_results/commercial_results.json": "b652b7770df6259703958a80ef85d249bf1861a752c43356a6ae13b6ead06254",
+  "strategy_comparison/strategies_P-DAM.json": "89612e989052a19b59cf662583129d3324911b3388e48803a04d9f3d6ea4c0ae"
+ },
+ "perspective_note": "three perspectives, not interchangeable; none is commercial profit; every net figure is an upper bound",
+ "perspectives": {
+  "S0-P-DAM": {
+   "discom_after_bill_changes_rs": 0.0,
+   "discom_position_upper_bound_rs_day_eq": 0.0,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 0.0,
+    "bess_annualised_availability_rs_day": 0.0,
+    "gross_procurement_reduction_rs": 0.0,
+    "residential_programme_annualised_rs_day": 0.0,
+    "retail_bill_changes_rs": 0.0
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 0.0,
+   "original_double_counted_wear_rs": 0.0,
+   "original_ledgers": {
+    "customers_day_rs": 0.0,
+    "discom_day_rs": 0.0,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 0.0,
+    "transfers": {
+     "bills": 0.0,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 0.0,
+   "residual_original_vs_corrected_society": 0.0,
+   "society_resource_upper_bound_rs_day_eq": 0.0,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S2-P-DAM": {
+   "discom_after_bill_changes_rs": 574.645,
+   "discom_position_upper_bound_rs_day_eq": -1085.9865,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 0.0,
+    "bess_annualised_availability_rs_day": 0.0,
+    "gross_procurement_reduction_rs": 649.6272,
+    "residential_programme_annualised_rs_day": 1660.6315,
+    "retail_bill_changes_rs": -74.9822
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 649.6272,
+   "original_double_counted_wear_rs": 0.0,
+   "original_ledgers": {
+    "customers_day_rs": 74.9822,
+    "discom_day_rs": 574.645,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 649.6272,
+    "transfers": {
+     "bills": -74.9822,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": -1011.0043,
+   "residual_original_vs_corrected_society": 0.0,
+   "society_resource_upper_bound_rs_day_eq": -1011.0043,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S3-P-DAM": {
+   "discom_after_bill_changes_rs": 3476.297,
+   "discom_position_upper_bound_rs_day_eq": 3476.297,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 0.0,
+    "bess_annualised_availability_rs_day": 0.0,
+    "gross_procurement_reduction_rs": 6506.1157,
+    "residential_programme_annualised_rs_day": 0.0,
+    "retail_bill_changes_rs": -3029.8187
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 6506.1157,
+   "original_double_counted_wear_rs": 0.0,
+   "original_ledgers": {
+    "customers_day_rs": 3029.8187,
+    "discom_day_rs": 3476.297,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 6506.1157,
+    "transfers": {
+     "bills": -3029.8187,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 6506.1157,
+   "residual_original_vs_corrected_society": 0.0,
+   "society_resource_upper_bound_rs_day_eq": 6506.1157,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S4-P-DAM": {
+   "discom_after_bill_changes_rs": 4050.9419,
+   "discom_position_upper_bound_rs_day_eq": 2390.3104,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 0.0,
+    "bess_annualised_availability_rs_day": 0.0,
+    "gross_procurement_reduction_rs": 7155.7427,
+    "residential_programme_annualised_rs_day": 1660.6315,
+    "retail_bill_changes_rs": -3104.8008
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 7155.7427,
+   "original_double_counted_wear_rs": 0.0,
+   "original_ledgers": {
+    "customers_day_rs": 3104.8008,
+    "discom_day_rs": 4050.942,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7155.7427,
+    "transfers": {
+     "bills": -3104.8008,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 5495.1112,
+   "residual_original_vs_corrected_society": -0.0,
+   "society_resource_upper_bound_rs_day_eq": 5495.1112,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S5-P-DAM": {
+   "discom_after_bill_changes_rs": 5160.6546,
+   "discom_position_upper_bound_rs_day_eq": -1000.7194,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 707.5238,
+    "bess_annualised_availability_rs_day": 4500.7425,
+    "gross_procurement_reduction_rs": 8161.0974,
+    "residential_programme_annualised_rs_day": 1660.6315,
+    "retail_bill_changes_rs": -3000.4428
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 7453.5736,
+   "original_double_counted_wear_rs": 707.5238,
+   "original_ledgers": {
+    "customers_day_rs": 3000.4427,
+    "discom_day_rs": 5160.6546,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7453.5736,
+    "transfers": {
+     "bills": -3000.4427,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 1292.1995,
+   "residual_original_vs_corrected_society": 0.0001,
+   "society_resource_upper_bound_rs_day_eq": 1999.7234,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S6-P-DAM": {
+   "discom_after_bill_changes_rs": 5417.6733,
+   "discom_position_upper_bound_rs_day_eq": -743.7007,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 707.5238,
+    "bess_annualised_availability_rs_day": 4500.7425,
+    "gross_procurement_reduction_rs": 8522.4741,
+    "residential_programme_annualised_rs_day": 1660.6315,
+    "retail_bill_changes_rs": -3104.8008
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 7814.9503,
+   "original_double_counted_wear_rs": 707.5238,
+   "original_ledgers": {
+    "customers_day_rs": 3104.8008,
+    "discom_day_rs": 5417.6734,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7814.9503,
+    "transfers": {
+     "bills": -3104.8008,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 1653.5763,
+   "residual_original_vs_corrected_society": -0.0,
+   "society_resource_upper_bound_rs_day_eq": 2361.1001,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  },
+  "S8-P-DAM": {
+   "discom_after_bill_changes_rs": 5364.5242,
+   "discom_position_upper_bound_rs_day_eq": -796.8498,
+   "facility_programme_cost": "NOT_COMPUTED",
+   "inputs": {
+    "battery_throughput_wear_rs": 707.5238,
+    "bess_annualised_availability_rs_day": 4500.7425,
+    "gross_procurement_reduction_rs": 8472.3994,
+    "residential_programme_annualised_rs_day": 1660.6315,
+    "retail_bill_changes_rs": -3107.8752
+   },
+   "label": "UPPER BOUNDS (facility programme costs NOT_COMPUTED); not commercial profit; one reference day vs annualised daily-equivalent costs",
+   "operating_benefit_net_of_wear_rs": 7764.8756,
+   "original_double_counted_wear_rs": 707.5238,
+   "original_ledgers": {
+    "customers_day_rs": 3107.8752,
+    "discom_day_rs": 5364.5242,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7764.8756,
+    "transfers": {
+     "bills": -3107.8752,
+     "incentives": 0.0
+    }
+   },
+   "original_net_commercial_rs": 1603.5016,
+   "residual_original_vs_corrected_society": 0.0,
+   "society_resource_upper_bound_rs_day_eq": 2311.0254,
+   "wear_rule": "throughput wear deducted only in the operating view; never added to the annualised BESS cost"
+  }
+ },
+ "programme_daily_equivalent_rs": {
+  "bess_1": {
+   "base": 4500.7425,
+   "high": 8105.7195,
+   "low": 2729.2158
+  },
+  "bess_1_capex_inr": 9384000.0,
+  "facilities": "NOT_COMPUTED: no facility control-programme cost data in the Stage 11D registry",
+  "residential": {
+   "base": 1660.6315,
+   "high": 4799.4468,
+   "low": 591.8797
+  },
+  "residential_detail": {
+   "devices": {
+    "ac": 173,
+    "ev": 61,
+    "pump": 185
+   },
+   "households": 234
+  }
+ },
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "s6_discom_bridge": [
+  [
+   "Gross procurement reduction",
+   8522.4741
+  ],
+  [
+   "Household and facility retail bill changes (lost DISCOM revenue)",
+   -3104.8008
+  ],
+  [
+   "DISCOM after bill changes",
+   5417.6733
+  ],
+  [
+   "Residential programme annualised cost",
+   -1660.6315
+  ],
+  [
+   "BESS-1 annualised availability cost",
+   -4500.7425
+  ],
+  [
+   "DISCOM position (upper bound)",
+   -743.7007
+  ],
+  [
+   "Facility programme costs",
+   "NOT_COMPUTED"
+  ]
+ ],
+ "s6_society_bridge": [
+  [
+   "Gross procurement reduction",
+   8522.4741
+  ],
+  [
+   "Residential programme annualised cost",
+   -1660.6315
+  ],
+  [
+   "BESS-1 annualised availability cost",
+   -4500.7425
+  ],
+  [
+   "Society resource-value upper bound",
+   2361.1001
+  ],
+  [
+   "Facility programme costs",
+   "NOT_COMPUTED"
+  ]
+ ],
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents"
+}

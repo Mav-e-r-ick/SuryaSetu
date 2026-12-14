@@ -1,0 +1,86 @@
+{
+ "title": "SuryaSetu judge demonstration scenario",
+ "status": "SIMULATION on a representative synthetic distribution network; participation 88 % is an ASSUMED SCENARIO",
+ "generated_by": "python tools/judge_demo.py (values) \u2014 this file records the configuration and the expected run identities",
+ "dataset": {
+  "network": "Full-site planning network (synthetic)",
+  "homes": 408,
+  "eligible_homes": 234,
+  "load_day": "2020-06-20",
+  "prices": "IEX DAM / G-DAM / RTM 2025-06-20 (non-contemporaneous)"
+ },
+ "modelled_customer": {
+  "dt": "DT-02",
+  "home": 48,
+  "persona": "Meena \u2014 modelled household",
+  "label": "MODELLED household on the synthetic full-site network (not the measured DT #4417 household)",
+  "selection": "first home outside the 88 % enrolment cohort with both an AC and a pump (enrolment order is the engine's seeded order), so her decisions add flexibility rather than replace it"
+ },
+ "step_a_plan": {
+  "config": {
+   "name": "Stage 13 feasible plan (88 % households)",
+   "price": "P-DAM",
+   "objective": "cost",
+   "note": "",
+   "segments": {
+    "residential": {
+     "participation_pct": 88.0,
+     "devices": {
+      "ac": true,
+      "pump": true,
+      "ev": true
+     }
+    },
+    "hospital": {
+     "capacity_share_pct": 40.0
+    },
+    "industrial": {
+     "capacity_share_pct": 40.0
+    },
+    "commercial": {
+     "capacity_share_pct": 50.0
+    },
+    "water": {
+     "capacity_share_pct": 60.0
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50.0
+    },
+    "bess": {
+     "availability_pct": 100.0
+    },
+    "pv": {
+     "availability_pct": 100.0
+    }
+   },
+   "mode": "feasibility_first",
+   "energy_allowance_kwh": 1.0
+  },
+  "expected_run_id": "435bc0ee21aaf4c7",
+  "expected_status": "FEASIBLE"
+ },
+ "step_b_customer_decision": {
+  "decision": [
+   {
+    "dt": "DT-02",
+    "home": 48,
+    "kind": "pump",
+    "decision": "accept"
+   }
+  ],
+  "config_name": "Stage 13 feasible plan (88 % households) + Meena's decisions",
+  "expected_run_id": "2bdbb2a7df23e367",
+  "expected_status": "FEASIBLE"
+ },
+ "standard_mode_reference": {
+  "preset": "base_mixed",
+  "expected_run_id": "482bb8275807a2ff",
+  "note": "default 40 % participation, standard mode; FDR-01 still overloads (no plan status)"
+ },
+ "non_delivery_scenarios": [
+  "R100",
+  "R25",
+  "ACCEPT_FAIL"
+ ],
+ "restricted_data": "No household-level CEEW series or bills are shown for the modelled customer; IEX 15-min curves are not exported."
+}

@@ -1,0 +1,30 @@
+{
+ "all_identical": true,
+ "first_run": {
+  "C1_p00": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f",
+  "C1_p30": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3",
+  "C1_p60": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06",
+  "C1_p90": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d",
+  "C2": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a",
+  "C3": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9",
+  "C4": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf"
+ },
+ "identical": {
+  "C1_p00": true,
+  "C1_p30": true,
+  "C1_p60": true,
+  "C1_p90": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "second_run": {
+  "C1_p00": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f",
+  "C1_p30": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3",
+  "C1_p60": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06",
+  "C1_p90": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d",
+  "C2": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a",
+  "C3": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9",
+  "C4": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf"
+ }
+}

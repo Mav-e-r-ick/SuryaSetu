@@ -1,0 +1,104 @@
+{
+ "R1__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R2a__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R2b__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": {
+   "transferred_expected_max_kw": 260.8,
+   "tie_limit_kw": 360.0,
+   "pf1_expected_with_transfer_max_kw": 871.8,
+   "pf1_limit_kw": 990.0,
+   "realised_pf1_overload": [],
+   "not_transferred": [
+    "DT-T1"
+   ]
+  },
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R3__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R4__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R6a__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R6b__unmanaged": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R1__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R2a__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R2b__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": {
+   "transferred_expected_max_kw": 260.8,
+   "tie_limit_kw": 360.0,
+   "pf1_expected_with_transfer_max_kw": 871.8,
+   "pf1_limit_kw": 990.0,
+   "realised_pf1_overload": [],
+   "not_transferred": [
+    "DT-T1"
+   ]
+  },
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R3__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R4__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R6a__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ },
+ "R6b__multi_sector": {
+  "ens_record_recompute_errors": [],
+  "tie_transfer": null,
+  "momentary_excluded": true,
+  "audit_match": true
+ }
+}

@@ -1,0 +1,826 @@
+{
+ "data_classes": {
+  "IEX prices": "REAL_MEASURED market records (internal)",
+  "facilities, network, BESS": "SYNTHETIC_ASSUMED",
+  "household load": "MODELLED_FROM_REAL_INPUTS (84 REAL_MEASURED CEEW meters repeated; not 408 measurements)",
+  "participation presets": "ASSUMED_SCENARIO",
+  "programme costs": "SYNTHETIC_ASSUMED (Stage 11D registry)",
+  "tariffs": "SYNTHETIC_ASSUMED / REAL_OFFICIAL_STATISTICS (DERC FY2020-21)",
+  "weather": "REAL_MEASURED (NASA POWER reanalysis)"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "network": {
+  "assets": [
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "GRID-33",
+    "limit_kw": null,
+    "parent": null,
+    "rated_kva": null,
+    "type": "external_grid"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "SS-1",
+    "limit_kw": 2250.0,
+    "parent": "GRID-33",
+    "rated_kva": 2500,
+    "type": "primary_substation_transformer"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "SS-1-BUS",
+    "limit_kw": null,
+    "parent": "SS-1",
+    "rated_kva": null,
+    "type": "primary_busbar"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "PF-1",
+    "limit_kw": 990.0,
+    "parent": "SS-1-BUS",
+    "rated_kva": 1100,
+    "type": "primary_feeder"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "PF-2",
+    "limit_kw": 990.0,
+    "parent": "SS-1-BUS",
+    "rated_kva": 1100,
+    "type": "primary_feeder"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "PF-3",
+    "limit_kw": 1080.0,
+    "parent": "SS-1-BUS",
+    "rated_kva": 1200,
+    "type": "primary_feeder"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "FDR-01",
+    "limit_kw": 265.2,
+    "parent": "PF-1",
+    "rated_kva": 331.5,
+    "type": "residential_feeder"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BR-01",
+    "limit_kw": null,
+    "parent": "FDR-01",
+    "rated_kva": null,
+    "type": "branch_node"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BR-02",
+    "limit_kw": null,
+    "parent": "FDR-01",
+    "rated_kva": null,
+    "type": "branch_node"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BR-03",
+    "limit_kw": null,
+    "parent": "BR-02",
+    "rated_kva": null,
+    "type": "branch_node"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-01",
+    "limit_kw": 200.0,
+    "parent": "BR-01",
+    "rated_kva": 250.0,
+    "type": "residential_dt"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "DT-01-LV",
+    "limit_kw": null,
+    "parent": "DT-01",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "EXISTING_CODE_DERIVED",
+    "id": "DT-01-PV",
+    "limit_kw": null,
+    "parent": "DT-01-LV",
+    "rated_kva": null,
+    "type": "pv_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-02",
+    "limit_kw": 128.0,
+    "parent": "BR-02",
+    "rated_kva": 160.0,
+    "type": "residential_dt"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "DT-02-LV",
+    "limit_kw": null,
+    "parent": "DT-02",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "EXISTING_CODE_DERIVED",
+    "id": "DT-02-PV",
+    "limit_kw": null,
+    "parent": "DT-02-LV",
+    "rated_kva": null,
+    "type": "pv_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-03",
+    "limit_kw": 80.0,
+    "parent": "BR-03",
+    "rated_kva": 100.0,
+    "type": "residential_dt"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "DT-03-LV",
+    "limit_kw": null,
+    "parent": "DT-03",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "EXISTING_CODE_DERIVED",
+    "id": "DT-03-PV",
+    "limit_kw": null,
+    "parent": "DT-03-LV",
+    "rated_kva": null,
+    "type": "pv_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-C1",
+    "limit_kw": 450.0,
+    "parent": "PF-1",
+    "rated_kva": 500,
+    "type": "facility_transformer"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-H1",
+    "limit_kw": 450.0,
+    "parent": "PF-2",
+    "rated_kva": 500,
+    "type": "facility_transformer"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-W1",
+    "limit_kw": 360.0,
+    "parent": "PF-1",
+    "rated_kva": 400,
+    "type": "facility_transformer"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DT-T1",
+    "limit_kw": 567.0,
+    "parent": "PF-2",
+    "rated_kva": 630,
+    "type": "facility_transformer"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "IND-1-HT",
+    "limit_kw": 900.0,
+    "parent": "PF-3",
+    "rated_kva": 1000,
+    "type": "ht_connection"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "IND-1-SS",
+    "limit_kw": null,
+    "parent": "IND-1-HT",
+    "rated_kva": null,
+    "type": "consumer_substation"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "IND-1-TX1",
+    "limit_kw": 1125.0,
+    "parent": "IND-1-SS",
+    "rated_kva": 1250.0,
+    "type": "facility_transformer"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BESS-1-TX",
+    "limit_kw": 283.5,
+    "parent": "PF-1",
+    "rated_kva": 315,
+    "type": "resource_transformer"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "IND-1-LV",
+    "limit_kw": null,
+    "parent": "IND-1-TX1",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "COM-1-LV",
+    "limit_kw": null,
+    "parent": "DT-C1",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "HOS-1-LV",
+    "limit_kw": null,
+    "parent": "DT-H1",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "HOS-1-ESS",
+    "limit_kw": null,
+    "parent": "HOS-1-LV",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "HOS-1-NES",
+    "limit_kw": null,
+    "parent": "HOS-1-LV",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "WTR-1-LV",
+    "limit_kw": null,
+    "parent": "DT-W1",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "DEP-1-LV",
+    "limit_kw": null,
+    "parent": "DT-T1",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "SYNTHETIC_ASSUMED",
+    "id": "BESS-1-LV",
+    "limit_kw": null,
+    "parent": "BESS-1-TX",
+    "rated_kva": null,
+    "type": "bus"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "COM-1-PV",
+    "limit_kw": null,
+    "parent": "COM-1-LV",
+    "rated_kva": null,
+    "type": "pv_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "WTR-1-PV",
+    "limit_kw": null,
+    "parent": "WTR-1-LV",
+    "rated_kva": null,
+    "type": "pv_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BESS-1",
+    "limit_kw": null,
+    "parent": "BESS-1-LV",
+    "rated_kva": null,
+    "type": "bess_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "DG-H1",
+    "limit_kw": null,
+    "parent": "HOS-1-ESS",
+    "rated_kva": 320,
+    "type": "generator_connection"
+   },
+   {
+    "evidence": "EXISTING_CONFIGURED",
+    "id": "BESS-H1",
+    "limit_kw": null,
+    "parent": "HOS-1-ESS",
+    "rated_kva": null,
+    "type": "bess_connection"
+   }
+  ],
+  "note": "active-power proxy limits (kVA x pf); synthetic topology, not TPDDL"
+ },
+ "not_modelled": [
+  "standby generator DG-H1 dispatch in normal operation (backup only)",
+  "hypothetical hospital battery BESS-H1 (reliability scenario only)",
+  "household geysers and other appliances (no device model)",
+  "customer incentives / payments (transfers; not modelled)",
+  "facility programme costs (NOT_COMPUTED)",
+  "reactive power, voltage, losses, protection"
+ ],
+ "population_note": "408 modelled homes (DT-01 200, DT-02 128, DT-03 80). 480 is the number of household DEVICES in the same feeder (173 AC + 185 pumps + 61 EVs + 61 rooftop PV = 480; docs/STAGE4A_VALIDATION_REPORT.md), not homes. No additional homes exist in any input file.",
+ "segments": {
+  "bess": {
+   "asset": "BESS-1",
+   "components": [
+    {
+     "charge_kw": 250.0,
+     "component": "battery",
+     "discharge_kw": 250.0,
+     "flexible": true,
+     "service": "state of charge 10-90 %; returned to 50 % by end of day",
+     "type": "battery"
+    }
+   ],
+   "control": "availability = share of the 250 kW power rating offered to the optimiser",
+   "description": "Shared battery at primary feeder 1",
+   "evidence": "SYNTHETIC_ASSUMED (City PoC); costs Stage 11D registry (ASSUMED)",
+   "node": "BESS-1-TX",
+   "pv_kwh_day": null,
+   "status": "MODELLED",
+   "window": "all day"
+  },
+  "commercial": {
+   "asset": "COM-1",
+   "components": [
+    {
+     "component": "lighting, plug loads, lifts",
+     "flexible": false,
+     "kwh_day": 2150.0,
+     "peak_kw": 140.0,
+     "protected": false,
+     "reason": "not dispatchable in the model",
+     "type": "fixed"
+    },
+    {
+     "component": "HVAC (building thermal mass)",
+     "flexible": true,
+     "max_down_kw": 160.0,
+     "max_up_kw": 160.0,
+     "p_max_kw": 160.0,
+     "p_min_kw": 0.0,
+     "service": "indoor 23.0-25.5 C while occupied, 20.0-31.0 C otherwise",
+     "type": "thermal",
+     "unmanaged_kwh_day": 1476.8534179687501
+    },
+    {
+     "component": "refrigeration (cold rooms)",
+     "flexible": true,
+     "max_down_kw": 32.245555555555555,
+     "max_up_kw": 25.754444444444445,
+     "p_max_kw": 50.0,
+     "p_min_kw": 0.0,
+     "service": "cold rooms 1.0-5.0 C at all times",
+     "type": "thermal",
+     "unmanaged_kwh_day": 675.5245833333333
+    }
+   ],
+   "control": "share of eligible flexible capacity (power range around today's schedule)",
+   "description": "Mall with offices (opening hours 09:00-22:00)",
+   "eligible_max_down_kw": 192.24555555555554,
+   "eligible_max_up_kw": 185.75444444444446,
+   "evidence": "SYNTHETIC_ASSUMED (City PoC configuration; aggregated operating model)",
+   "node": "DT-C1",
+   "pv_kwh_day": 547.4262000000001,
+   "status": "MODELLED"
+  },
+  "ev_depot": {
+   "asset": "DEP-1",
+   "components": [
+    {
+     "component": "depot auxiliaries",
+     "flexible": false,
+     "kwh_day": 240.0,
+     "peak_kw": 10.0,
+     "protected": false,
+     "reason": "not dispatchable in the model",
+     "type": "fixed"
+    },
+    {
+     "component": "e-bus 01",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "149 kWh by 06:08",
+     "type": "ev",
+     "unmanaged_kwh_day": 161.62036526710807
+    },
+    {
+     "component": "e-bus 02",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "162 kWh by 05:51",
+     "type": "ev",
+     "unmanaged_kwh_day": 175.6747063414463
+    },
+    {
+     "component": "e-bus 03",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "156 kWh by 05:40",
+     "type": "ev",
+     "unmanaged_kwh_day": 169.68629576891874
+    },
+    {
+     "component": "e-bus 04",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "167 kWh by 06:28",
+     "type": "ev",
+     "unmanaged_kwh_day": 181.29783306683817
+    },
+    {
+     "component": "e-bus 05",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "151 kWh by 06:15",
+     "type": "ev",
+     "unmanaged_kwh_day": 163.70233462271096
+    },
+    {
+     "component": "e-bus 06",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 60.0,
+     "p_max_kw": 60.0,
+     "p_min_kw": 0.0,
+     "service": "144 kWh by 05:56",
+     "type": "ev",
+     "unmanaged_kwh_day": 156.03532405712008
+    },
+    {
+     "component": "e-van 07",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "30 kWh by 08:13",
+     "type": "ev",
+     "unmanaged_kwh_day": 33.05768423209126
+    },
+    {
+     "component": "e-van 08",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "22 kWh by 08:39",
+     "type": "ev",
+     "unmanaged_kwh_day": 24.13635621507489
+    },
+    {
+     "component": "e-van 09",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "25 kWh by 08:21",
+     "type": "ev",
+     "unmanaged_kwh_day": 27.3112626064618
+    },
+    {
+     "component": "e-van 10",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "27 kWh by 08:26",
+     "type": "ev",
+     "unmanaged_kwh_day": 29.13028702165477
+    },
+    {
+     "component": "e-van 11",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "35 kWh by 08:52",
+     "type": "ev",
+     "unmanaged_kwh_day": 37.7819533134162
+    },
+    {
+     "component": "e-van 12",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "37 kWh by 08:20",
+     "type": "ev",
+     "unmanaged_kwh_day": 40.37947462573301
+    },
+    {
+     "component": "e-van 13",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "36 kWh by 08:25",
+     "type": "ev",
+     "unmanaged_kwh_day": 39.573036504421246
+    },
+    {
+     "component": "e-van 14",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "27 kWh by 08:41",
+     "type": "ev",
+     "unmanaged_kwh_day": 29.37078830021512
+    },
+    {
+     "component": "e-van 15",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "26 kWh by 08:42",
+     "type": "ev",
+     "unmanaged_kwh_day": 27.876382241867077
+    },
+    {
+     "component": "e-van 16",
+     "flexible": true,
+     "max_down_kw": 7.4,
+     "max_up_kw": 7.4,
+     "p_max_kw": 7.4,
+     "p_min_kw": 0.0,
+     "service": "25 kWh by 08:34",
+     "type": "ev",
+     "unmanaged_kwh_day": 27.198371560947095
+    }
+   ],
+   "control": "percentage of the 16 vehicle sessions enrolled (seeded order)",
+   "description": "Municipal fleet depot: e-buses and e-vans",
+   "evidence": "SYNTHETIC_ASSUMED (City PoC configuration; aggregated operating model)",
+   "node": "DT-T1",
+   "present_09_17": 0,
+   "pv_kwh_day": null,
+   "status": "MODELLED",
+   "vehicles": 16,
+   "window": "each vehicle's plugged-in session (evening arrival to morning departure)"
+  },
+  "hospital": {
+   "asset": "HOS-1",
+   "components": [
+    {
+     "component": "critical: ICU, OT, imaging, lifts, life safety",
+     "flexible": false,
+     "kwh_day": 3600.0,
+     "peak_kw": 150.0,
+     "protected": true,
+     "reason": "protected (never dispatched)",
+     "type": "fixed"
+    },
+    {
+     "component": "critical-zone HVAC (ICU, OT)",
+     "flexible": false,
+     "kwh_day": 1440.0,
+     "peak_kw": 60.0,
+     "protected": true,
+     "reason": "protected (never dispatched)",
+     "type": "fixed"
+    },
+    {
+     "component": "discretionary HVAC (wards, admin)",
+     "flexible": true,
+     "max_down_kw": 61.40333333333333,
+     "max_up_kw": 82.59666666666666,
+     "p_max_kw": 110.0,
+     "p_min_kw": 0.0,
+     "service": "indoor 23.0-25.5 C while occupied, 23.0-26.0 C otherwise",
+     "type": "thermal",
+     "unmanaged_kwh_day": 1078.57375
+    },
+    {
+     "component": "laundry / CSSD batch",
+     "flexible": true,
+     "max_down_kw": 45.0,
+     "max_up_kw": 45.0,
+     "p_max_kw": 45.0,
+     "p_min_kw": 0.0,
+     "service": "160 kWh batch within 6-20 h",
+     "type": "production",
+     "unmanaged_kwh_day": 160.0
+    },
+    {
+     "component": "water heating (insulated tank)",
+     "flexible": true,
+     "max_down_kw": 2.4489795918367347,
+     "max_up_kw": 27.551020408163264,
+     "p_max_kw": 30.0,
+     "p_min_kw": 0.0,
+     "service": "hot-water reserve never below the clinical minimum",
+     "type": "tank",
+     "unmanaged_kwh_day": 58.77551020408165
+    }
+   ],
+   "control": "share of eligible flexible capacity (power range around today's schedule)",
+   "description": "100-bed hospital (critical loads protected)",
+   "eligible_max_down_kw": 108.85231292517007,
+   "eligible_max_up_kw": 155.14768707482992,
+   "evidence": "SYNTHETIC_ASSUMED (City PoC configuration; aggregated operating model)",
+   "node": "DT-H1",
+   "protected_note": "critical 150 kW + critical HVAC 60 kW are fixed and never offered",
+   "pv_kwh_day": null,
+   "status": "MODELLED"
+  },
+  "industrial": {
+   "asset": "IND-1",
+   "components": [
+    {
+     "component": "process-critical baseload",
+     "flexible": false,
+     "kwh_day": 10080.0,
+     "peak_kw": 420.0,
+     "protected": true,
+     "reason": "protected (never dispatched)",
+     "type": "fixed"
+    },
+    {
+     "component": "process pumps (intermediate tank)",
+     "flexible": true,
+     "max_down_kw": 40.0,
+     "max_up_kw": 40.0,
+     "p_max_kw": 110.0,
+     "p_min_kw": 30.0,
+     "service": "intermediate tank within limits; minimum process flow; level restored by end of day",
+     "type": "buffer",
+     "unmanaged_kwh_day": 1680.0
+    },
+    {
+     "component": "compressors (air receiver)",
+     "flexible": true,
+     "max_down_kw": 60.0,
+     "max_up_kw": 50.0,
+     "p_max_kw": 170.0,
+     "p_min_kw": 60.0,
+     "service": "air pressure band held; receiver restored by end of day",
+     "type": "buffer",
+     "unmanaged_kwh_day": 2880.0
+    },
+    {
+     "component": "motors (granulation line)",
+     "flexible": true,
+     "max_down_kw": 90.0,
+     "max_up_kw": 50.0,
+     "p_max_kw": 200.0,
+     "p_min_kw": 0.0,
+     "service": "daily production quota 2400 kWh within 6-22 h; 40 % done by 14:00",
+     "type": "production",
+     "unmanaged_kwh_day": 2400.0
+    },
+    {
+     "component": "auxiliary (effluent treatment, fans)",
+     "flexible": true,
+     "max_down_kw": 30.0,
+     "max_up_kw": 50.0,
+     "p_max_kw": 80.0,
+     "p_min_kw": 0.0,
+     "service": "daily treatment 720 kWh; 50 % by 16:00",
+     "type": "production",
+     "unmanaged_kwh_day": 720.0
+    }
+   ],
+   "control": "share of eligible flexible capacity (power range around today's schedule)",
+   "description": "Illustrative fertilizer / chemical granulation and blending unit (aggregated operating model, not a process digital twin)",
+   "eligible_max_down_kw": 220.0,
+   "eligible_max_up_kw": 190.0,
+   "evidence": "SYNTHETIC_ASSUMED (City PoC configuration; aggregated operating model)",
+   "node": "IND-1-HT",
+   "not_modelled": [
+    "chemical process scheduling beyond the configured tank, receiver, shift-window and quota parameters (NOT_MODELLED)"
+   ],
+   "pv_kwh_day": null,
+   "status": "MODELLED"
+  },
+  "pv": {
+   "control": "availability = share of the modelled output (scenario input)",
+   "curtailment": "NOT_MODELLED",
+   "evidence": "MODELLED_FROM_REAL_INPUTS (NASA POWER irradiance 2020-06-20; capacities SYNTHETIC_ASSUMED)",
+   "kwh_day": {
+    "COM-1": 547.4262000000001,
+    "WTR-1": 729.9016000000001,
+    "residential rooftop": 651.1634649
+   },
+   "status": "MODELLED (generation input, not participation)"
+  },
+  "residential": {
+   "constraints": "AC: never switched on when the household's AC is off, store cap, 1 K borrow band, decay; pump: run-ahead store, decay; EV: same daily energy within availability windows; terminal store >= start",
+   "control": "percentage of eligible homes enrolled (seeded order) + device categories",
+   "devices": {
+    "ac": {
+     "baseline_kwh_day": 1615.8054949194193,
+     "count": 173,
+     "evening_kwh": 311.3939990028739,
+     "rated_kw": 276.7999999999996
+    },
+    "ev": {
+     "baseline_kwh_day": 188.08953050948818,
+     "count": 61,
+     "evening_kwh": 133.07123781544217,
+     "rated_kw": 47.400000000000034
+    },
+    "pump": {
+     "baseline_kwh_day": 87.73649969696999,
+     "count": 185,
+     "evening_kwh": 20.2075000628829,
+     "rated_kw": 370.0
+    }
+   },
+   "eligible_homes": 234,
+   "ev_share_available_09_17": 0.1557377049180328,
+   "evidence": "MODELLED_FROM_REAL_INPUTS (84 CEEW UP meters, 2020, repeated across 408 homes; devices modelled)",
+   "homes_by_dt": {
+    "DT-01": 200,
+    "DT-02": 128,
+    "DT-03": 80
+   },
+   "homes_total": 408,
+   "pv_systems": 61,
+   "status": "MODELLED",
+   "window": "any block where the device is available"
+  },
+  "water": {
+   "asset": "WTR-1",
+   "components": [
+    {
+     "component": "station auxiliaries",
+     "flexible": false,
+     "kwh_day": 192.0,
+     "peak_kw": 8.0,
+     "protected": false,
+     "reason": "not dispatchable in the model",
+     "type": "fixed"
+    },
+    {
+     "component": "pumps -> service reservoir",
+     "flexible": true,
+     "max_down_kw": 150.0,
+     "max_up_kw": 150.0,
+     "p_max_kw": 150.0,
+     "p_min_kw": 0.0,
+     "service": "reservoir never below 30 % (fire and service reserve); level restored by end of day; no pumping in maintenance hours",
+     "type": "tank",
+     "unmanaged_kwh_day": 712.5
+    }
+   ],
+   "control": "share of eligible flexible capacity (power range around today's schedule)",
+   "description": "Municipal water works pumping to a service reservoir",
+   "eligible_max_down_kw": 150.0,
+   "eligible_max_up_kw": 150.0,
+   "evidence": "SYNTHETIC_ASSUMED (City PoC configuration; aggregated operating model)",
+   "node": "DT-W1",
+   "pv_kwh_day": 729.9016000000001,
+   "status": "MODELLED"
+  }
+ },
+ "status": "FULL-SITE DEMONSTRATOR IMPLEMENTED - MODEL RESULTS GENERATED - READY FOR REVIEW"
+}

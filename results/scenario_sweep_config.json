@@ -1,0 +1,497 @@
+{
+ "generated": "2026-11-28 16:24",
+ "git_commit": "0b81e46eafd804f705ed9681117e50694393dd94",
+ "working_tree_dirty": false,
+ "scenarios": {
+  "original_dt4417": {
+   "name": "original_dt4417",
+   "description": "Accepted DT #4417: 250 kVA, 251 households from 84 real meters (cycle assignment)",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "density_low": {
+   "name": "density_low",
+   "description": "Lower household density: 0.6 homes/kVA (150 homes on 250 kVA)",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": null,
+   "homes_per_kva": 0.6,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "density_high": {
+   "name": "density_high",
+   "description": "Higher household density: 1.3 homes/kVA (325 homes on 250 kVA)",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": null,
+   "homes_per_kva": 1.3,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "ev_low": {
+   "name": "ev_low",
+   "description": "Low EV penetration: 5% of homes",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.05,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "ev_high": {
+   "name": "ev_high",
+   "description": "High EV penetration: 30% of homes",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.3,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "pv_low": {
+   "name": "pv_low",
+   "description": "Low rooftop PV: 5% of homes, 3 kWp",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.05,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "pv_high": {
+   "name": "pv_high",
+   "description": "High rooftop PV: 40% of homes, 3 kWp",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.4,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "enrol_25": {
+   "name": "enrol_25",
+   "description": "25% of homes with controllable devices take part",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 0.25,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "enrol_50": {
+   "name": "enrol_50",
+   "description": "50% of homes with controllable devices take part",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "cycle",
+   "shift_max_days": 7,
+   "scale_bound": 0.0,
+   "jitter_blocks": 0,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 0.5,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  },
+  "diversity_resample": {
+   "name": "diversity_resample",
+   "description": "Households resampled with replacement from the 84 meters, each home's load scaled by a factor in [0.85, 1.15] and shifted by up to +/-2 blocks (30 min)",
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "n_homes": 251,
+   "homes_per_kva": null,
+   "assignment": "resample",
+   "shift_max_days": 7,
+   "scale_bound": 0.15,
+   "jitter_blocks": 2,
+   "ev_share": 0.15,
+   "ev_e3w_share": 0.25,
+   "ev_p_e2w_kw": 0.6,
+   "ev_p_e3w_kw": 1.2,
+   "ev_need_e2w_kwh": [
+    1.5,
+    2.5
+   ],
+   "ev_need_e3w_kwh": [
+    5.0,
+    7.0
+   ],
+   "ev_arrive_h": [
+    18.0,
+    21.5
+   ],
+   "ev_depart_h": 7.5,
+   "pv_share": 0.15,
+   "pv_kwp": 3.0,
+   "pv_derate": 0.78,
+   "flex_ac": true,
+   "flex_pump": true,
+   "burst_share": 0.5,
+   "enrolment": 1.0,
+   "temp_offset_c": 0.0,
+   "price_year": 2024,
+   "seeds": {
+    "assignment": 4417,
+    "ev_fleet": 11,
+    "enrolment": 2026,
+    "diversity": 4418
+   }
+  }
+ },
+ "strategies": {
+  "baseline": "Unmanaged",
+  "tariff_diverse": "Tariff-only (diverse timers)",
+  "static_guarded": "Static rules (guarded)",
+  "suryasetu": "SuryaSetu"
+ },
+ "sample_days": {
+  "year": [
+   "2020-01-03",
+   "2020-01-17",
+   "2020-01-31",
+   "2020-02-14",
+   "2020-02-28",
+   "2020-03-13",
+   "2020-03-27",
+   "2020-04-10",
+   "2020-04-24",
+   "2020-05-08",
+   "2020-05-22",
+   "2020-06-05",
+   "2020-06-19",
+   "2020-07-03",
+   "2020-07-17",
+   "2020-07-31",
+   "2020-08-14",
+   "2020-08-28",
+   "2020-09-11",
+   "2020-09-25",
+   "2020-10-09",
+   "2020-10-23",
+   "2020-11-06",
+   "2020-11-20",
+   "2020-12-04",
+   "2020-12-18"
+  ],
+  "heavy": [
+   "2020-09-18",
+   "2020-09-22",
+   "2020-07-20",
+   "2020-07-21",
+   "2020-08-08",
+   "2020-07-19"
+  ]
+ },
+ "engine": {
+  "replan_blocks": 4,
+  "warm_days": 4,
+  "warm_replan_blocks": 12
+ },
+ "mv": "Stage 1 event-day design (suryasetu/mv_design.py, unchanged), sampled days as event days"
+}

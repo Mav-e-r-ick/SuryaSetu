@@ -1,0 +1,35 @@
+{
+ "cases": {
+  "C1_p00": {
+   "runtime_s": 7.5,
+   "residential_run_reused": false
+  },
+  "C1_p30": {
+   "runtime_s": 38.1,
+   "residential_run_reused": false
+  },
+  "C1_p60": {
+   "runtime_s": 69.6,
+   "residential_run_reused": false
+  },
+  "C1_p90": {
+   "runtime_s": 112.2,
+   "residential_run_reused": false
+  },
+  "C2": {
+   "runtime_s": 66.7,
+   "residential_run_reused": false
+  },
+  "C3": {
+   "runtime_s": 69.6,
+   "residential_run_reused": false
+  },
+  "C4": {
+   "runtime_s": 68.4,
+   "residential_run_reused": false
+  }
+ },
+ "unmanaged_s": 0.2,
+ "total_wall_s": 879.9,
+ "process_cpu_s": 870.5
+}

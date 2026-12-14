@@ -1,0 +1,556 @@
+{
+ "scenario": {
+  "title": "FDR-01 lateral BR-03 fault",
+  "event": "fail",
+  "component": "FDR-01/BR-03",
+  "start": "20:00",
+  "repair_hours": 3,
+  "ties_allowed": true,
+  "expect": "DT-03 homes interrupted (Engine 2 supply mask); DT-01/DT-02 supplied",
+  "repair_source": "3 h, in line with UP SoP urban overhead-line breakdown limits (S11-R04); scenario value",
+  "id": "R3"
+ },
+ "method": "multi_sector",
+ "date": "2020-06-20",
+ "feeder": "s4b_head_tight",
+ "labels": {
+  "network": "SYNTHETIC",
+  "switching_backup_repair": "ASSUMED",
+  "residential": "REAL meters (repeated) / MODELLED devices / SYNTHETIC feeder",
+  "weather": "REAL (NASA POWER)",
+  "metrics": "scenario-level, one representative day; not annual"
+ },
+ "trace": {
+  "component": "FDR-01/BR-03",
+  "isolating_device": "branch sectionaliser",
+  "affected_nodes": [
+   "FDR-01/BR-03",
+   "FDR-01/DT-03"
+  ],
+  "customer_groups": [
+   "RES:DT-03"
+  ],
+  "customers": 80,
+  "critical_groups": [],
+  "alternate_paths": [
+   {
+    "tie": "TIE-12",
+    "from_node": "PF-1",
+    "section": "SEC-PF2",
+    "candidates": [],
+    "usable": false,
+    "reasons": []
+   }
+  ],
+  "backup": []
+ },
+ "events": [
+  {
+   "block": 80,
+   "time": "20:00",
+   "component": "FDR-01/BR-03",
+   "type": "fault",
+   "trigger": "equipment failure",
+   "state_before": "AVAILABLE",
+   "state_after": "FAILED",
+   "action": "fault detected",
+   "result": "80 customers lose supply"
+  },
+  {
+   "block": 80,
+   "time": "20:00",
+   "component": "FDR-01/BR-03",
+   "type": "isolation",
+   "trigger": "",
+   "state_before": "FAILED",
+   "state_after": "ISOLATED",
+   "action": "branch sectionaliser opens",
+   "result": "faulted section and 1 downstream node(s) de-energised"
+  },
+  {
+   "block": 80,
+   "time": "20:00",
+   "component": "FDR-01/BR-03",
+   "type": "repair_start",
+   "trigger": "",
+   "state_before": "ISOLATED",
+   "state_after": "RESTORATION_PENDING",
+   "action": "repair / replacement started",
+   "result": "repair time 3 h (ASSUMED)"
+  },
+  {
+   "block": 92,
+   "time": "23:00",
+   "component": "FDR-01/BR-03",
+   "type": "repair_complete",
+   "trigger": "",
+   "state_before": "RESTORATION_PENDING",
+   "state_after": "RESTORED",
+   "action": "re-energise section",
+   "result": "remaining customers restored"
+  }
+ ],
+ "component_history": {
+  "FDR-01/BR-03": [
+   {
+    "block": 80,
+    "time": "20:00",
+    "before": "AVAILABLE",
+    "after": "FAILED",
+    "reason": "fault"
+   },
+   {
+    "block": 80,
+    "time": "20:00",
+    "before": "FAILED",
+    "after": "ISOLATED",
+    "reason": "cleared by branch sectionaliser"
+   },
+   {
+    "block": 80,
+    "time": "20:00",
+    "before": "ISOLATED",
+    "after": "RESTORATION_PENDING",
+    "reason": "repair crew dispatched"
+   },
+   {
+    "block": 92,
+    "time": "23:00",
+    "before": "RESTORATION_PENDING",
+    "after": "RESTORED",
+    "reason": "repair complete"
+   },
+   {
+    "block": 92,
+    "time": "23:00",
+    "before": "RESTORED",
+    "after": "AVAILABLE",
+    "reason": "returned to service"
+   }
+  ]
+ },
+ "proposals": [],
+ "transfer": null,
+ "supply_off": {
+  "FDR-01/BR-03": [
+   [
+    "20:00",
+    "23:00"
+   ]
+  ],
+  "FDR-01/DT-03": [
+   [
+    "20:00",
+    "23:00"
+   ]
+  ]
+ },
+ "backup": [],
+ "momentary": [],
+ "records": [
+  {
+   "event_id": "R3",
+   "record_id": "R3:RES:DT-03:0",
+   "component_id": "FDR-01/BR-03",
+   "customer_group": "RES:DT-03",
+   "sector": "residential",
+   "customers": 80,
+   "node": "FDR-01/DT-03",
+   "start_block": 80,
+   "end_block": 92,
+   "start": "20:00",
+   "end": "23:00",
+   "duration_min": 180.0,
+   "type": "sustained",
+   "cause": "failure of FDR-01/BR-03",
+   "unserved_kwh": 133.5829206687985,
+   "criticality": "normal",
+   "restoration_method": "repair of FDR-01/BR-03",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  }
+ ],
+ "metrics": {
+  "total_customers": 413,
+  "sustained_records": 1,
+  "momentary_events": 0,
+  "customer_interruptions": 80,
+  "distinct_customers_interrupted": 80,
+  "customer_hours_interrupted": 240.0,
+  "saidi_min_per_customer": 34.86682808716707,
+  "saifi_per_customer": 0.1937046004842615,
+  "caidi_min": 180.0,
+  "ens_kwh": 133.5829206687985,
+  "eens_kwh": null,
+  "eens_note": "not computed: no event-probability model (scenario metrics only)",
+  "max_restoration_min": 180.0,
+  "by_sector": {
+   "residential": {
+    "customers": 80,
+    "customer_hours": 240.0,
+    "ens_kwh": 133.5829206687985
+   }
+  },
+  "scope": "scenario-level, one representative day; not annual indices",
+  "critical": {
+   "HOS-1": {
+    "demand_kwh": 5016.843109059438,
+    "served_kwh": 5016.843109059438,
+    "availability_day": 1.0,
+    "window_demand_kwh": 0.0,
+    "window_served_kwh": 0.0,
+    "availability_window": null,
+    "unserved_critical_kwh": 0.0,
+    "blocks_with_unserved_critical": 0
+   }
+  }
+ },
+ "audit": {
+  "saidi": 34.86682808716707,
+  "saifi": 0.1937046004842615,
+  "caidi": 180.0,
+  "ci": 80.0,
+  "chi": 240.0,
+  "ens": 133.5829206687985
+ },
+ "audit_match": true,
+ "congestion": [
+  {
+   "component": "FDR-01",
+   "overload_kwh": 31.606,
+   "overload_hours": 3.0,
+   "residual_max_kw": 25.16,
+   "max_loading_pct": 109.5
+  }
+ ],
+ "residential_service": {
+  "ev_ready": 61,
+  "ev_n": 61,
+  "ev_short_kwh": 0.0,
+  "ev_short_kwh_nofault": 0.0,
+  "ac_warm_k_hours": 405.27,
+  "ac_warm_k_hours_nofault": 349.55,
+  "outage": {
+   "DT-03": {
+    "blocks": 12,
+    "base_unserved_kwh": 71.937,
+    "pv_not_generated_kwh": 0.0,
+    "svc_unserved_kwh": 53.535
+   }
+  },
+  "engine2_rerun": true
+ },
+ "sector_service": {
+  "IND-1": {
+   "sector": "industrial",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "process pumps (intermediate tank)": {
+     "kind": "buffer",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 127.05,
+     "recovery_met": true
+    },
+    "compressors (air receiver)": {
+     "kind": "buffer",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 14.81,
+     "recovery_met": true
+    },
+    "motors (granulation line)": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 0.0,
+     "requirements_met": true,
+     "recovery_met": true
+    },
+    "auxiliary (effluent treatment, fans)": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 7.5,
+     "requirements_met": true,
+     "recovery_met": true
+    }
+   }
+  },
+  "COM-1": {
+   "sector": "commercial",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "HVAC (building thermal mass)": {
+     "kind": "thermal",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 29.94,
+     "recovery_met": true,
+     "max_temp_c": 30.5
+    },
+    "refrigeration (cold rooms)": {
+     "kind": "thermal",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 30.0,
+     "recovery_met": true,
+     "max_temp_c": 3.0
+    }
+   }
+  },
+  "HOS-1": {
+   "sector": "institutional",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "discretionary HVAC (wards, admin)": {
+     "kind": "thermal",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 51.97,
+     "recovery_met": true,
+     "max_temp_c": 24.2
+    },
+    "laundry / CSSD batch": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 0.0,
+     "recovery_met": true
+    },
+    "water heating (insulated tank)": {
+     "kind": "tank",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 39.72,
+     "recovery_met": true
+    }
+   }
+  },
+  "WTR-1": {
+   "sector": "municipal",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "pumps -> service reservoir": {
+     "kind": "tank",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 147.3,
+     "recovery_met": true
+    }
+   }
+  },
+  "DEP-1": {
+   "sector": "transport",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": {
+    "vehicles": 16,
+    "ready": 16,
+    "ready_nofault": 16,
+    "short_kwh": 0.0
+   },
+   "components": {}
+  },
+  "BESS-1": {
+   "sector": "resource",
+   "supplied_all_day": true,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "battery": {
+     "kind": "battery",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 240.0,
+     "recovery_met": true
+    }
+   }
+  }
+ },
+ "total_customers": 413,
+ "customer_groups": [
+  {
+   "id": "RES:DT-01",
+   "node": "FDR-01/DT-01",
+   "count": 200,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-01"
+  },
+  {
+   "id": "RES:DT-02",
+   "node": "FDR-01/DT-02",
+   "count": 128,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-02"
+  },
+  {
+   "id": "RES:DT-03",
+   "node": "FDR-01/DT-03",
+   "count": 80,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-03"
+  },
+  {
+   "id": "IND-1",
+   "node": "IND-1-HT",
+   "count": 1,
+   "sector": "industrial",
+   "criticality": "process",
+   "ref": "IND-1"
+  },
+  {
+   "id": "COM-1",
+   "node": "DT-C1",
+   "count": 1,
+   "sector": "commercial",
+   "criticality": "normal",
+   "ref": "COM-1"
+  },
+  {
+   "id": "HOS-1",
+   "node": "DT-H1",
+   "count": 1,
+   "sector": "institutional",
+   "criticality": "critical",
+   "ref": "HOS-1"
+  },
+  {
+   "id": "WTR-1",
+   "node": "DT-W1",
+   "count": 1,
+   "sector": "municipal",
+   "criticality": "essential",
+   "ref": "WTR-1"
+  },
+  {
+   "id": "DEP-1",
+   "node": "DT-T1",
+   "count": 1,
+   "sector": "transport",
+   "criticality": "fleet",
+   "ref": "DEP-1"
+  }
+ ],
+ "backup_series": {
+  "HOS-1": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "runtime_s": 174.9,
+ "input_signature": "b732e361543870dd",
+ "provenance": {
+  "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+  "code_modified_since_commit": false,
+  "generated": "2026-12-03 21:41",
+  "cpu_s": 351.4
+ }
+}

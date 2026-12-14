@@ -1,0 +1,28 @@
+{
+ "bid_volume_relationship": {
+  "DAM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.912
+  },
+  "GDAM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.7245
+  },
+  "RTM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.8323
+  }
+ },
+ "generation_mix_relationship": {
+  "method": "month x hour climatology: Grid-India 2025-26 mix vs IEX DAM 2023-25 prices - NON-CONTEMPORANEOUS; association only, no causal claim",
+  "n_cells": 288,
+  "r2_demand_only": 0.0604,
+  "r2_demand_plus_solar_share": 0.5051,
+  "spearman_with_price": {
+   "demand": 0.0836,
+   "net_load": 0.8306,
+   "solar_share": -0.4462,
+   "thermal_share": 0.3751
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "phrase": "Delhi-contextualised synthetic city simulation",
+ "smart_meter": {
+  "delhi_route": "ACCESS CONTROLLED - APPROVAL REQUIRED",
+  "future_access_pathway": "IGC Energy Insights and Innovation Lab (Tata Power): approved researchers via the IGC Research Dataset Store; apply through the Lab's researcher contact; confirm Delhi (TPDDL) coverage, variables and licence before use",
+  "note": "Mathura/Bareilly (UP) meters are the existing project foundation, not Delhi data, and not an independent benchmark (the Stage 11C population is built from them)",
+  "status": "EXISTING PROJECT DATA ONLY"
+ },
+ "sources": [
+  {
+   "access_status": "ACCESS_CONTROLLED_APPROVAL_REQUIRED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-SM-01"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "REAL - MEASURED",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/processed/meters_15min.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-SM-02"
+  },
+  {
+   "access_status": "LOCAL_COPY_VERIFIED",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/krish-exe_Indian-Energy-Generation-Observatory/dashboard/data/downloads/state_supply_daily.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-EL-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-EL-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-TF-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-TF-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-WX-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-WX-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-03"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-04"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-05"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/solar/Mathura_2020.parquet"
+    },
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/solar/Bareilly_2020.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-WX-06"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-01"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-02"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-03"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "YES (ODbL attribution/share-alike)",
+   "source_id": "DCX-GEO-01"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "SYNTHETIC / ASSUMED",
+   "local_verification": [
+    {
+     "checksum_ok": false,
+     "exists": true,
+     "path": "cities/reference_city.json"
+    }
+   ],
+   "redistribution": "YES",
+   "source_id": "DCX-GEO-02"
+  }
+ ]
+}

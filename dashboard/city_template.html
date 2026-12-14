@@ -1,0 +1,243 @@
+<title>SuryaSetu City PoC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: control-room board. Sticky scenario/method bar, then nine numbered panels in grid order (the order is the
+   orchestration pipeline). Palette: grid-operator slate with a sodium-amber accent; semantic ok/warn/over. */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --fg:#17202a; --muted:#5b6876; --line:#d8dee5; --accent:#b8650a;
+  --ok:#1f7a4d; --warn:#b07a00; --over:#c0392b; --chip:#e9edf1;
+  --s-res:#3d6fb6; --s-ind:#7a4fa3; --s-com:#2a8c8c; --s-ins:#c2577a; --s-mun:#5b8f2a; --s-tra:#b8650a; --s-resrc:#6b7785;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1418; --panel:#161d23; --fg:#e4e9ee; --muted:#93a1ae; --line:#2a343d; --accent:#f0a040;
+  --ok:#4cc38a; --warn:#e2b33c; --over:#ff6b5b; --chip:#1f2830;
+  --s-res:#79a6ea; --s-ind:#b48ee0; --s-com:#5cc6c6; --s-ins:#ef8fb0; --s-mun:#97cf5d; --s-tra:#f0a040; --s-resrc:#9aa6b3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --panel:#161d23; --fg:#e4e9ee; --muted:#93a1ae; --line:#2a343d; --accent:#f0a040;
+  --ok:#4cc38a; --warn:#e2b33c; --over:#ff6b5b; --chip:#1f2830;
+  --s-res:#79a6ea; --s-ind:#b48ee0; --s-com:#5cc6c6; --s-ins:#ef8fb0; --s-mun:#97cf5d; --s-tra:#f0a040; --s-resrc:#9aa6b3; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+header.bar .in{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.01em}
+h1 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--fg);padding:4px 10px;border-radius:4px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.banner{margin:14px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:13px}
+.banner b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.panel{grid-column:span 12;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+@media(min-width:980px){.half{grid-column:span 6}}
+.panel h2{font-size:14px;margin:0 0 2px;font-weight:600;display:flex;gap:8px;align-items:baseline;text-wrap:balance}
+.panel h2 .n{font-family:var(--mono);color:var(--accent);font-size:12px}
+.panel p.sub{margin:0 0 10px;color:var(--muted);font-size:12.5px;max-width:80ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:10px}
+.tile .v{font:500 22px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.tile .d{font-size:12px;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+tr.sel td{background:var(--chip)}
+.wrapcell{white-space:normal;min-width:240px;text-align:left}
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .over{color:var(--over)} .mut{color:var(--muted)}
+.chart{position:relative;height:280px}
+svg text{fill:var(--fg);font-family:var(--sans)}
+.schem{overflow-x:auto}
+select{font:inherit;font-size:13px;background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+footer{margin-top:18px;color:var(--muted);font-size:12px}
+code{font-family:var(--mono);font-size:12px}
+</style>
+
+<header class="bar"><div class="in">
+  <h1>SuryaSetu City PoC <small id="date"></small></h1>
+  <div><div class="lbl">Scenario</div><div class="seg" id="scen"></div></div>
+  <div><div class="lbl">Method</div><div class="seg" id="meth"></div></div>
+</div></header>
+
+<div class="wrap">
+  <div class="banner"><b>Generated simulation results, not a live system.</b> Synthetic reference city and sector sites (assumed parameters); residential feeder = accepted Stage 4B engine on real CEEW 2020 meters (repeated) with modelled devices; weather real (NASA POWER). Active-power accounting only: no voltage, losses or power-flow validation. No live API, SCADA, charger or industrial integration. Stage 4D is for review; Stage 4E is deferred. <span id="prov"></span></div>
+  <div class="grid">
+    <section class="panel"><h2><span class="n">1</span>City overview</h2><p class="sub" id="purpose"></p><div class="tiles" id="tiles"></div></section>
+    <section class="panel"><h2><span class="n">2</span>Electrical hierarchy</h2><p class="sub">Schematic only (not geographic, not a power-flow result). Colour = maximum realised loading under the selected method: <span class="ok">≤ 90 %</span>, <span class="warn">90–100 %</span>, <span class="over">&gt; 100 %</span>. FDR-01 internals are Engine 2's own limits.</p><div class="schem" id="schem"></div></section>
+    <section class="panel half"><h2><span class="n">3</span>Sector-wise demand</h2><p class="sub">Realised net load by sector (stacked, kW) and the substation limit.</p><div class="chart"><canvas id="c3"></canvas></div></section>
+    <section class="panel half"><h2><span class="n">4</span>Renewables and storage</h2><p class="sub">PV generation (counted once, at its own node) and shared battery power / state of charge.</p><div class="chart"><canvas id="c4"></canvas></div></section>
+    <section class="panel half"><h2><span class="n">5</span>Forecast peak and constrained component</h2><p class="sub">Day-ahead identification from expected unmanaged loads and the residential persistence forecast.</p><div class="tbl" id="t5"></div><div class="chart" style="height:220px"><canvas id="c5"></canvas></div></section>
+    <section class="panel half"><h2><span class="n">6</span>Available and selected flexibility</h2><p class="sub">Indicative downward flexibility at each forecast constraint's peak block: only flexibility below the node counts. Then energy actually moved vs unmanaged under the selected method.</p><div class="tbl" id="t6a"></div><div class="tbl" id="t6b" style="margin-top:10px"></div></section>
+    <section class="panel"><h2><span class="n">7</span>Five-way comparison</h2><p class="sub">Identical inputs and seeds. Every limit is checked on realised simulated loads. Customer outcomes are shown next to network outcomes.</p><div class="tbl" id="t7"></div></section>
+    <section class="panel half"><h2><span class="n">8</span>Customer and sector constraint outcomes</h2><p class="sub">Selected method. "Protection" = energy execution added or removed against the plan to keep a service constraint when realised conditions differed.</p><div class="tbl" id="t8"></div></section>
+    <section class="panel half"><h2><span class="n">8b</span>Household bill change (residential)</h2><p class="sub">Homes with flexible devices, change in daily ToD bill vs unmanaged (₹/day; positive = pays more).</p><div class="chart" style="height:240px"><canvas id="c8"></canvas></div><p class="sub" id="e1"></p></section>
+    <section class="panel"><h2><span class="n">9</span>Residual network violations</h2><p class="sub">Every node still above its limit on realised loads, for every method. Pick a node to compare its loading across methods.</p><div class="row"><span class="lbl">Node</span><select id="nodeSel"></select></div><div class="chart"><canvas id="c9"></canvas></div><div class="tbl" id="t9" style="margin-top:10px"></div></section>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<script>/*CHARTJS*/</script>
+<script>
+const D = /*CITYDATA*/null;
+const METH = {unmanaged:"1 Unmanaged",tariff:"2 Tariff-only",static:"3 Static rules",residential_coord:"4 Residential coordination",multi_sector:"5 Multi-sector coordination"};
+const SECT = {residential:"--s-res",industrial:"--s-ind",commercial:"--s-com",institutional:"--s-ins",municipal:"--s-mun",transport:"--s-tra",resource:"--s-resrc"};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f0 = x => x==null?"–":Number(x).toLocaleString("en-IN",{maximumFractionDigits:0});
+const f1 = x => x==null?"–":Number(x).toLocaleString("en-IN",{maximumFractionDigits:1,minimumFractionDigits:1});
+const hh = i => String(Math.floor(i/4)).padStart(2,"0")+":"+String(i%4*15).padStart(2,"0");
+const T = Array.from({length:96},(_,i)=>hh(i));
+let S = null, M = "multi_sector", charts = {};
+function store(k,v){try{v===undefined?null:localStorage.setItem(k,v)}catch(e){} }
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function cls(p){return p==null?"mut":p>100+1e-6?"over":p>90?"warn":"ok"}
+function chart(id,cfg){charts[id]&&charts[id].destroy();if(typeof Chart==="undefined")return;
+  const g=css("--line"),fg=css("--muted");Chart.defaults.color=fg;Chart.defaults.font.family=css("--sans");
+  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},
+    plugins:{legend:{labels:{boxWidth:10,font:{size:11}}}},scales:{x:{ticks:{maxTicksLimit:12},grid:{color:g}},y:{grid:{color:g}}}},cfg.options||{});
+  charts[id]=new Chart(document.getElementById(id),cfg)}
+function table(el,head,rows,selIdx){document.getElementById(el).innerHTML="<table><thead><tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr></thead><tbody>"+
+  rows.map((r,i)=>`<tr${i===selIdx?' class="sel"':''}>`+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</tbody></table>"}
+function limited(r){return Object.entries(r.nodes).filter(([k,v])=>v.limit_kw!=null)}
+
+function render(){
+  const R=D.scenarios[S], r=R.methods[M], u=R.methods.unmanaged;
+  document.getElementById("date").textContent=`· ${R.date} · ${f1(R.weather.tmax_c)} °C max · feeder ${R.residential.feeder}`;
+  document.getElementById("purpose").textContent=(R.scenario.purpose||"")+". "+(R.scenario.capacity_note||"");
+  // 1 tiles
+  const L=limited(r), Lu=limited(u);
+  const ov=L.reduce((a,[k,v])=>a+v.overload_kwh,0), ovu=Lu.reduce((a,[k,v])=>a+v.overload_kwh,0);
+  const nb=L.filter(([k,v])=>v.binding).length, worst=Math.max(...L.map(([k,v])=>v.max_loading_pct));
+  const res=r.residential, fl=r.sectors.assets["DEP-1"].fleet||{};
+  const met=Object.values(r.sectors.assets).filter(a=>a.all_service_constraints_met).length, na=Object.keys(r.sectors.assets).length;
+  const tiles=[["City peak",f0(r.nodes["GRID-33"].peak_kw)+" kW",`unmanaged ${f0(u.nodes["GRID-33"].peak_kw)} kW`],
+    ["Overload energy",f1(ov)+" kWh",`unmanaged ${f1(ovu)} kWh, all limited nodes`],
+    ["Nodes over limit",`${nb} / ${L.length}`,`worst ${f0(worst)} % loading`],
+    ["Residential EVs ready",`${res.ev_ready} / ${res.ev_n}`,`${f1(res.ev_short_kwh)} kWh short`],
+    ["Fleet ready",`${fl.ready??"–"} / ${fl.vehicles??"–"}`,`${f1(fl.short_kwh)} kWh short`],
+    ["Sites, all services met",`${met} / ${na}`,`protection ${f1(Object.values(r.sectors.assets).reduce((a,x)=>a+x.service_protection_kwh,0))} kWh`],
+    ["Homes worse off",`${res.worse_off} / ${res.homes_with_devices}`,`${res.worse_off_material} by > ₹1/day`]];
+  document.getElementById("tiles").innerHTML=tiles.map(([a,b,c])=>`<div class="tile"><div class="lbl">${a}</div><div class="v">${b}</div><div class="d">${c}</div></div>`).join("");
+  schematic(R,r); sectors(R,r); resources(R,r); forecast(R); flex(R,r); compare(R); outcomes(R,r); residual(R);
+}
+
+function schematic(R,r){
+  const nodes=R.city.nodes.filter(n=>n.type!=="grid"), byP={};
+  const fdr=Object.keys(r.nodes).filter(k=>k.startsWith("FDR-01:"));
+  const all=[{id:"GRID-33",parent:null,type:"grid"},...nodes];
+  fdr.forEach(k=>{const id=k.split(":")[1];all.push({id:k,parent:id==="head"?null:"FDR-01:head",type:"engine2",label:id==="head"?"FDR-01 head":id})});
+  all.forEach(n=>{if(n.id==="FDR-01:head")n.parent="FDR-01"});
+  all.forEach(n=>{(byP[n.parent]=byP[n.parent]||[]).push(n)});
+  // layout: depth-first leaves get x slots
+  let x=0;const pos={};
+  function walk(n,d){const ch=byP[n.id]||[];if(!ch.length){pos[n.id]={x:x++,d}}else{ch.forEach(c=>walk(c,d+1));const xs=ch.map(c=>pos[c.id].x);pos[n.id]={x:(Math.min(...xs)+Math.max(...xs))/2,d}}}
+  walk(all[0],0);
+  const W=Math.max(x*92,640), dx=W/Math.max(x,1), dy=78, H=(Math.max(...Object.values(pos).map(p=>p.d))+1)*dy+10;
+  const assets={};R.city.assets.forEach(a=>(assets[a.node]=assets[a.node]||[]).push(a.id));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="City network schematic">`;
+  all.forEach(n=>{if(n.parent&&pos[n.parent]){const a=pos[n.parent],b=pos[n.id];s+=`<path d="M${a.x*dx+dx/2},${a.d*dy+30} V${b.d*dy+6} H${b.x*dx+dx/2} V${b.d*dy+12}" fill="none" stroke="${css("--line")}" stroke-width="1.5"/>`}});
+  all.forEach(n=>{const p=pos[n.id],v=r.nodes[n.id],c=v&&v.limit_kw!=null?cls(v.max_loading_pct):"mut";
+    const cx=p.x*dx+dx/2,cy=p.d*dy+20,col=css("--"+c)||css("--muted");
+    const lab=n.label||n.id, sub=v&&v.limit_kw!=null?`${f0(v.max_loading_pct)} %`:(n.type==="grid"?f0(r.nodes["GRID-33"].peak_kw)+" kW":"");
+    s+=`<rect x="${cx-40}" y="${cy-10}" width="80" height="22" rx="3" fill="${css("--panel")}" stroke="${col}" stroke-width="${c==="over"?2.5:1.5}"/>`+
+       `<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="10.5">${lab}</text>`+
+       `<text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="10.5" style="fill:${col}">${sub}</text>`;
+    if(assets[n.id])s+=`<text x="${cx}" y="${cy+38}" text-anchor="middle" font-size="9.5" style="fill:${css("--muted")}">${assets[n.id].join(", ")}</text>`});
+  document.getElementById("schem").innerHTML=s+"</svg>";
+}
+function sectors(R,r){
+  const bs=r.sectors.by_sector, ds=[{label:"residential (FDR-01)",data:r.residential.head_series,key:"residential"}];
+  Object.entries(bs).forEach(([k,v])=>ds.push({label:k,data:v,key:k}));
+  const lim=r.nodes["SS-1"].limit_kw;
+  chart("c3",{type:"line",data:{labels:T,datasets:[...ds.map(d=>({label:d.label,data:d.data,fill:true,stack:"s",pointRadius:0,borderWidth:1,borderColor:css(SECT[d.key]),backgroundColor:css(SECT[d.key])+"88"})),
+    {label:`SS-1 limit ${f0(lim)} kW`,data:T.map(()=>lim),borderColor:css("--over"),borderDash:[5,4],pointRadius:0,borderWidth:1.5,fill:false,stack:"lim"}]},
+    options:{scales:{y:{stacked:true,title:{display:true,text:"kW"}}}}});
+}
+function resources(R,r){
+  const pv=Object.values(R.pv_kw).reduce((a,v)=>a.map((x,i)=>x+v[i]),Array(96).fill(0));
+  const b=r.sectors.assets["BESS-1"].components.battery;
+  chart("c4",{type:"line",data:{labels:T,datasets:[
+    {label:"PV generation (kW)",data:pv,borderColor:css("--warn"),backgroundColor:css("--warn")+"33",fill:true,pointRadius:0,borderWidth:1.5},
+    {label:"Battery power (kW, + charge)",data:b.p_kw,borderColor:css("--s-res"),pointRadius:0,borderWidth:1.5},
+    {label:"Battery energy (kWh)",data:b.inventory,borderColor:css("--muted"),borderDash:[4,3],pointRadius:0,borderWidth:1.5,yAxisID:"y2"}]},
+    options:{scales:{y:{title:{display:true,text:"kW"}},y2:{position:"right",grid:{display:false},title:{display:true,text:"kWh"}}}}});
+}
+function forecast(R){
+  const c=R.forecast_constraints;
+  table("t5",["Component","Type","Forecast peak kW","Limit kW","At","Over kWh"],c.length?c.map(x=>[x.node,x.type.replace("_"," "),f0(x.forecast_peak_kw),f0(x.limit_kw),x.forecast_peak_time,f1(x.forecast_overload_kwh)]):[["No forecast constraint","","","","",""]]);
+  const k=c.length?c[0].node:"SS-1", fnode=R.forecast_nodes[k];
+  const ser=fnode?fnode.series:R.residential.forecast_head_kw, lim=c.length?c[0].limit_kw:(fnode&&fnode.limit_kw);
+  chart("c5",{type:"line",data:{labels:T,datasets:[{label:`${k} forecast (kW)`,data:ser,borderColor:css("--accent"),pointRadius:0,borderWidth:1.8},
+    {label:"limit",data:T.map(()=>lim),borderColor:css("--over"),borderDash:[5,4],pointRadius:0,borderWidth:1.2}]}});
+}
+function flex(R,r){
+  const rows=[];R.flexibility_eligibility.forEach(e=>{const el=Object.entries(e.eligible_down_kw).filter(([k,v])=>v>0.05),ne=Object.entries(e.not_electrically_relevant_down_kw).filter(([k,v])=>v>0.05);
+    rows.push([`${e.node} @ ${e.at}`,el.map(([k,v])=>`${k} ${f0(v)}`).join(", ")||"none",ne.map(([k,v])=>`${k} ${f0(v)}`).join(", ")||"none"])});
+  table("t6a",["Constraint","Counts (kW down)","Not electrically relevant (kW)"],rows.length?rows:[["No forecast constraint","",""]]);
+  const mv=Object.entries(r.sectors.assets).map(([k,a])=>[k,a.sector,f1(a.energy_moved_kwh)]);
+  mv.unshift(["FDR-01 households","residential (Engine 2)",f1(r.residential.device_kwh_moved)]);
+  table("t6b",["Site","Sector","Energy moved vs unmanaged (kWh)"],mv);
+}
+function compare(R){
+  const rows=Object.entries(R.methods).map(([m,r])=>{const L=limited(r),ov=L.reduce((a,[k,v])=>a+v.overload_kwh,0),hr=Math.max(0,...L.map(([k,v])=>v.overload_hours));
+    const fl=r.sectors.assets["DEP-1"].fleet||{},res=r.residential,bill=Object.values(r.sectors.assets).reduce((a,x)=>a+x.bill_rs,0);
+    const prot=Object.values(r.sectors.assets).reduce((a,x)=>a+x.service_protection_kwh,0);
+    const nb=L.filter(([k,v])=>v.binding).map(([k])=>k);
+    return [METH[m],f0(r.nodes["GRID-33"].peak_kw),f1(ov),f1(hr),f0(Math.max(...L.map(([k,v])=>v.max_loading_pct)))+" %",
+      nb.length?`<span class="over">${nb.join(", ")}</span>`:'<span class="ok">none</span>',
+      `${res.ev_ready}/${res.ev_n}`,`${fl.ready}/${fl.vehicles}`,f1(res.ac_warm_k_hours),`${res.worse_off} (${res.worse_off_material})`,f1(prot),f0(bill),
+      f1(r.plan_info.planned_violation_kwh??0),f0(r.runtime_s)+" s"]});
+  table("t7",["Method","City peak kW","Overload kWh","Max hours over (node)","Worst loading","Nodes over limit","Res. EVs ready","Fleet ready","AC warm K·h","Homes worse off (> ₹1)","Sector protection kWh","Sector bill ₹ (assumed tariff)","Planned infeasible kWh","Runtime"],rows,Object.keys(R.methods).indexOf(M));
+}
+function outcomes(R,r){
+  const rows=Object.entries(r.sectors.assets).map(([k,a])=>{const c=Object.values(a.components);
+    const th=c.filter(x=>x.kind==="thermal").map(x=>`${f1(x.max_temp_c)} °C max`).join("; ");
+    const rq=c.flatMap(x=>(x.requirements||[]).map(q=>q.met)).concat(c.map(x=>x.recovery?x.recovery.met:true));
+    const detail=[a.fleet?`fleet ${a.fleet.ready}/${a.fleet.vehicles} ready`:"",th,a.protected_loads.length?`protected ${a.protected_loads.map(p=>p.category).join(", ")}: served 100 %`:"",rq.length?`${rq.filter(Boolean).length}/${rq.length} quotas/recovery met`:""].filter(Boolean).join(" · ");
+    return [k,a.sector,a.all_service_constraints_met?'<span class="pill ok">met</span>':'<span class="pill over">not met</span>',f1(a.service_protection_kwh),`<div class="wrapcell">${detail}</div>`]});
+  const res=r.residential;
+  rows.unshift(["FDR-01",`residential`,res.ev_ready===res.ev_n?'<span class="pill ok">EVs ready</span>':`<span class="pill warn">${res.ev_n-res.ev_ready} EV short</span>`,"–",`AC warm ${f1(res.ac_warm_k_hours)} K·h · bill change mean ₹${f1(res.bill_change_rs_day.mean)}/day, max ₹${f1(res.bill_change_rs_day.max)}`]);
+  table("t8",["Site","Sector","Service","Protection kWh","Detail"],rows);
+  const h=res.bill_change_histogram;
+  chart("c8",{type:"bar",data:{labels:h.edges,datasets:[{label:`${METH[M]} (homes)`,data:h.counts,backgroundColor:h.edges.map((e,i)=>i<3?css("--ok"):i===3?css("--muted"):css("--over"))}]},options:{plugins:{legend:{display:false}}}});
+  const e=D.engine1_impact;
+  document.getElementById("e1").innerHTML=e&&e.worse_off?`Engine 1 evidence (DT #4417 demo day ${e.date}, ${e.replan_minutes}-min re-plans): ${e.worse_off.n} of ${e.homes_with_devices} homes worse off, ${e.worse_off_material.n||0} by more than ₹1/day (max ₹${f1(e.distribution_rs_day.max)}). Mean split for worse-off homes: time shift ₹${f1(e.worse_off.shift_effect_rs_day)}, extra energy ₹${f1(e.worse_off.energy_effect_rs_day)} per day.`:"";
+}
+function residual(R){
+  const sel=document.getElementById("nodeSel"), keys=Object.keys(R.methods.unmanaged.nodes).filter(k=>R.methods.unmanaged.nodes[k].limit_kw!=null);
+  const prev=sel.value; const bind=keys.filter(k=>Object.values(R.methods).some(r=>r.nodes[k].binding));
+  sel.innerHTML=keys.map(k=>`<option ${bind.includes(k)?'':''}value="${k}">${k}${bind.includes(k)?" (over limit somewhere)":""}</option>`).join("");
+  sel.value=keys.includes(prev)?prev:(bind[0]||keys[0]);
+  draw9(R);
+  const rows=R.residual_constraints.map(x=>[METH[x.method],x.node,f1(x.overload_kwh),f1(x.overload_hours),f1(x.residual_max_kw)]);
+  table("t9",["Method","Node","Overload kWh","Hours over","Max kW over"],rows.length?rows:[["None","","","",""]]);
+}
+function draw9(R){const k=document.getElementById("nodeSel").value,col=["--muted","--s-com","--s-ins","--s-res","--accent"];
+  const ds=Object.entries(R.methods).map(([m,r],i)=>({label:METH[m],data:r.nodes[k].series,borderColor:css(col[i]),pointRadius:0,borderWidth:m===M?2.6:1.2}));
+  const lim=R.methods.unmanaged.nodes[k].limit_kw;
+  ds.push({label:`limit ${f0(lim)} kW`,data:T.map(()=>lim),borderColor:css("--over"),borderDash:[5,4],pointRadius:0,borderWidth:1.2});
+  chart("c9",{type:"line",data:{labels:T,datasets:ds},options:{scales:{y:{title:{display:true,text:"kW"}}}}})}
+
+function init(){
+  if(!D){document.querySelector(".wrap").innerHTML="<p>No city results were injected. Run <code>python tools/city_run.py</code> then <code>python dashboard/build_city.py</code>.</p>";return}
+  const sc=Object.keys(D.scenarios); S=sc.includes(load("city.s"))?load("city.s"):sc[0]; M=METH[load("city.m")]?load("city.m"):"multi_sector";
+  const mk=(id,items,cur,on)=>{const el=document.getElementById(id);el.innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));on(b.dataset.k)}};
+  mk("scen",sc.map(k=>[k,k.replace("_"," ")]),S,k=>{S=k;store("city.s",k);render()});
+  mk("meth",Object.entries(METH),M,k=>{M=k;store("city.m",k);render()});
+  document.getElementById("nodeSel").onchange=()=>draw9(D.scenarios[S]);
+  const p=D.provenance||{};
+  document.getElementById("prov").textContent=`Built ${p.built||""} from results/city (commit ${(p.commit||"").slice(0,7)}).`;
+  document.getElementById("foot").innerHTML=`FDR-01 adapter acceptance: <b>${D.adapter_check?(D.adapter_check.pass?"PASS":"FAIL"):"not run"}</b> (bit-identical to the standalone Stage 4B runs on ${D.adapter_check?D.adapter_check.date:""}). Sources: <code>results/city/*.json</code> generated by <code>tools/city_run.py</code>; sector parameters <code>cities/reference_city.json</code> (synthetic / assumed). Limitations: <code>docs/CITY_POC_LIMITATIONS.md</code>.`;
+  render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+}
+init();
+</script>

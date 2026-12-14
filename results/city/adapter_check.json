@@ -1,0 +1,32 @@
+{
+ "feeder": "s4b_head_tight",
+ "date": "2020-06-20",
+ "commit": "20e4337b579ac2d4926a8b6e26737029ab4dd0b4",
+ "modes": {
+  "baseline": {
+   "direct_full_precision_identical": true,
+   "head_peak_kw": 315.42812211180467,
+   "wall_s": 0.5,
+   "stage4b_cache_identical_4dp": true
+  },
+  "tariff_diverse": {
+   "direct_full_precision_identical": true,
+   "head_peak_kw": 321.0824242502983,
+   "wall_s": 7.5,
+   "stage4b_cache_identical_4dp": true
+  },
+  "static_guarded": {
+   "direct_full_precision_identical": true,
+   "head_peak_kw": 286.2824242502983,
+   "wall_s": 7.7,
+   "stage4b_cache_identical_4dp": true
+  },
+  "coordinated": {
+   "direct_full_precision_identical": true,
+   "head_peak_kw": 290.3550346540409,
+   "wall_s": 351.5,
+   "stage4b_cache_identical_4dp": true
+  }
+ },
+ "pass": true
+}

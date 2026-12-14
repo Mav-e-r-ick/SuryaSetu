@@ -1,0 +1,345 @@
+{
+ "R2a__unmanaged": {
+  "grid_interruption": [
+   "19:00",
+   "23:00",
+   240.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 832.93,
+  "dg_served_kwh": 832.93,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 210.75,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 261.32,
+  "dg_fuel_recomputed_l": 261.32,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 173.27,
+  "ens_record_kwh": 173.27,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R2b__unmanaged": {
+  "grid_interruption": [
+   "19:00",
+   "19:45",
+   45.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 157.06,
+  "dg_served_kwh": 157.06,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 209.41,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 49.24,
+  "dg_fuel_recomputed_l": 49.24,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 39.34,
+  "ens_record_kwh": 39.34,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R4__unmanaged": {
+  "grid_interruption": [
+   "19:00",
+   "21:00",
+   120.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 414.65,
+  "dg_served_kwh": 414.65,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 209.41,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 130.17,
+  "dg_fuel_recomputed_l": 130.17,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 99.28,
+  "ens_record_kwh": 99.28,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R6a__unmanaged": {
+  "grid_interruption": [
+   "08:00",
+   "24:00",
+   960.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "08:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 3348.23,
+  "dg_served_kwh": 1910.36,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 1437.87,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 218.95,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 600.0,
+  "dg_fuel_recomputed_l": 600.0,
+  "dg_exhausted_at": "17:00",
+  "battery_check": null,
+  "noncritical_unserved_kwh": 1027.18,
+  "ens_record_kwh": 2465.05,
+  "critical_availability_window": 0.57055834835688,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)",
+   "laundry / CSSD batch",
+   "water heating (insulated tank)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R6b__unmanaged": {
+  "grid_interruption": [
+   "08:00",
+   "24:00",
+   960.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "08:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 3348.23,
+  "dg_served_kwh": 1910.36,
+  "battery_served_kwh": 304.0,
+  "critical_unserved_kwh": 1133.87,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 218.95,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 600.0,
+  "dg_fuel_recomputed_l": 600.0,
+  "dg_exhausted_at": "17:00",
+  "battery_check": {
+   "served_kwh": 304.0,
+   "energy_drawn_kwh": 320.0,
+   "served_equals_drawn_x_eff": true,
+   "soc_end_kwh": 40.0,
+   "reserve_kwh": 40.0,
+   "max_kw": 150.0
+  },
+  "noncritical_unserved_kwh": 1027.18,
+  "ens_record_kwh": 2161.05,
+  "critical_availability_window": 0.6613527223269455,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)",
+   "laundry / CSSD batch",
+   "water heating (insulated tank)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R2a__multi_sector": {
+  "grid_interruption": [
+   "19:00",
+   "23:00",
+   240.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 832.93,
+  "dg_served_kwh": 832.93,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 210.75,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 261.32,
+  "dg_fuel_recomputed_l": 261.32,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 174.63,
+  "ens_record_kwh": 174.63,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)",
+   "water heating (insulated tank)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R2b__multi_sector": {
+  "grid_interruption": [
+   "19:00",
+   "19:45",
+   45.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 157.06,
+  "dg_served_kwh": 157.06,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 209.41,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 49.24,
+  "dg_fuel_recomputed_l": 49.24,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 39.02,
+  "ens_record_kwh": 39.02,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R4__multi_sector": {
+  "grid_interruption": [
+   "19:00",
+   "21:00",
+   120.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "19:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 414.65,
+  "dg_served_kwh": 414.65,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 0.0,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 209.41,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 130.17,
+  "dg_fuel_recomputed_l": 130.17,
+  "dg_exhausted_at": null,
+  "battery_check": null,
+  "noncritical_unserved_kwh": 101.31,
+  "ens_record_kwh": 101.31,
+  "critical_availability_window": 1.0,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R6a__multi_sector": {
+  "grid_interruption": [
+   "08:00",
+   "24:00",
+   960.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "08:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 3348.23,
+  "dg_served_kwh": 1910.36,
+  "battery_served_kwh": 0.0,
+  "critical_unserved_kwh": 1437.87,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 218.95,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 600.0,
+  "dg_fuel_recomputed_l": 600.0,
+  "dg_exhausted_at": "17:00",
+  "battery_check": null,
+  "noncritical_unserved_kwh": 1028.25,
+  "ens_record_kwh": 2466.12,
+  "critical_availability_window": 0.57055834835688,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)",
+   "laundry / CSSD batch",
+   "water heating (insulated tank)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ },
+ "R6b__multi_sector": {
+  "grid_interruption": [
+   "08:00",
+   "24:00",
+   960.0
+  ],
+  "changeover_momentary": [
+   {
+    "time": "08:00",
+    "seconds": 15.0
+   }
+  ],
+  "critical_demand_window_kwh": 3348.23,
+  "dg_served_kwh": 1910.36,
+  "battery_served_kwh": 304.0,
+  "critical_unserved_kwh": 1133.87,
+  "balance_error_kwh": 0.0,
+  "dg_max_kw": 218.95,
+  "dg_rating_kw": 256.0,
+  "dg_fuel_used_l": 600.0,
+  "dg_fuel_recomputed_l": 600.0,
+  "dg_exhausted_at": "17:00",
+  "battery_check": {
+   "served_kwh": 304.0,
+   "energy_drawn_kwh": 320.0,
+   "served_equals_drawn_x_eff": true,
+   "soc_end_kwh": 40.0,
+   "reserve_kwh": 40.0,
+   "max_kw": 150.0
+  },
+  "noncritical_unserved_kwh": 1028.25,
+  "ens_record_kwh": 2162.12,
+  "critical_availability_window": 0.6613527223269455,
+  "discretionary_service_breaches": [
+   "discretionary HVAC (wards, admin)",
+   "laundry / CSSD batch",
+   "water heating (insulated tank)"
+  ],
+  "breaches_in_nofault": [],
+  "noncritical_fixed_load": "none: every fixed hospital load is declared critical; discretionary loads are the HVAC, laundry and hot-water stores"
+ }
+}

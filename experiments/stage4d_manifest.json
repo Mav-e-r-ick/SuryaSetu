@@ -1,0 +1,320 @@
+{
+  "name": "SuryaSetu Stage 4D reduced experiment set",
+  "frozen": "2026-11-30",
+  "label": "EXPERIMENTAL; SYNTHETIC / SIMULATED feeder with REAL - HISTORICAL CEEW 2020 household load; weather REAL with SYNTHETIC forecast error (W1); PV MODELLED; EV sessions SIMULATED. Nothing here is field-validated or production.",
+  "approval": "docs/STAGE4D_APPROVAL_2026-11-30.md",
+  "data_layer": "as-of history view ON for every Stage 4D arm (suryasetu/asof.py); realised inputs identical to Stage 4B (asserted per DT per day)",
+  "scenarios": [
+    "s4b_head_tight",
+    "s4b_head_insufficient",
+    "s4b_local_binding"
+  ],
+  "scenario_rationale": {
+    "s4b_head_tight": "shared feeder-head limit binds; flexibility can in principle meet it",
+    "s4b_head_insufficient": "shared head limit binds beyond available flexibility (insufficient-flexibility case)",
+    "s4b_local_binding": "transformer (local) limits bind on DT-01/DT-02; head has headroom",
+    "excluded": "s4b_branch_limit (Stage 4B/4C exceedance <= 0.9 kWh on 1 day: low information), s4b_low_enrolment, non-binding Stage 4A use cases: excluded by the reduced set; ordinary days act as non-binding controls"
+  },
+  "days": {
+    "rule": "every Stage 4B day of each load family inside the Stage 4C TEST period (1 Jun - 31 Dec 2020); Feb/May ordinary days excluded (training/validation era), same rule as Stage 4C",
+    "453688f74a21": {
+      "scenarios": [
+        "s4b_head_tight",
+        "s4b_head_insufficient"
+      ],
+      "stress": [
+        "2020-06-20",
+        "2020-06-22",
+        "2020-07-18",
+        "2020-07-19",
+        "2020-07-20",
+        "2020-09-22"
+      ],
+      "ordinary": [
+        "2020-08-15",
+        "2020-11-15"
+      ]
+    },
+    "783495e79b81": {
+      "scenarios": [
+        "s4b_local_binding"
+      ],
+      "stress": [
+        "2020-06-20",
+        "2020-06-23",
+        "2020-07-17",
+        "2020-07-18",
+        "2020-09-22",
+        "2020-09-23"
+      ],
+      "ordinary": [
+        "2020-08-15",
+        "2020-11-15"
+      ]
+    }
+  },
+  "seeds": {
+    "weather_forecast_error": [
+      4242,
+      "day index"
+    ],
+    "feeder_and_scenarios": "unchanged from Stage 4A/4B configs",
+    "household_overrides_and_non_ack": 4401
+  },
+  "weather_sigma_default_c": 1.0,
+  "arms": [
+    {
+      "id": "R1",
+      "forecast": "persistence_asof",
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": "all",
+      "days": "all"
+    },
+    {
+      "id": "R2",
+      "forecast": "regression_asof",
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": "all",
+      "days": "all",
+      "note": "Stage 4C regression with uniform DT-level AC rescaling, rerun on the as-of layer"
+    },
+    {
+      "id": "R5",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": "all",
+      "days": "all",
+      "note": "Stage 4D: as-of regression base + home-specific expected AC in the network expectation; conservative as-of per-home flexibility"
+    },
+    {
+      "id": "R6",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": {
+        "ev": true,
+        "margin_blocks": 1,
+        "band_cap_kh": null
+      },
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": "all",
+      "days": "all",
+      "note": "R5 + execution-time safety net (EV departure guarantee within network headroom)"
+    },
+    {
+      "id": "G1",
+      "forecast": "acdc",
+      "planner_guard": "G1",
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress",
+      "note": "planner hard per-household service constraints, network-gated"
+    },
+    {
+      "id": "G2",
+      "forecast": "acdc",
+      "planner_guard": "G2",
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress",
+      "note": "service-first objective (aggregate), network-gated"
+    },
+    {
+      "id": "C2",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": {
+        "ev": true,
+        "margin_blocks": 1,
+        "band_cap_kh": 2.0
+      },
+      "fallback": "l1",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress"
+    },
+    {
+      "id": "C4",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": {
+        "ev": true,
+        "margin_blocks": 1,
+        "band_cap_kh": 4.0
+      },
+      "fallback": "l1",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress"
+    },
+    {
+      "id": "C8",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": {
+        "ev": true,
+        "margin_blocks": 1,
+        "band_cap_kh": 8.0
+      },
+      "fallback": "l1",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress"
+    },
+    {
+      "id": "L8",
+      "forecast": "regression_asof",
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "lex",
+      "modes": [
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight",
+        "s4b_head_insufficient"
+      ],
+      "days": "stress",
+      "note": "Workstream 4: R2 with the lexicographic fallback; units with no relaxed re-plan (warm-up included) must reproduce R2 exactly"
+    },
+    {
+      "id": "W05R2",
+      "forecast": "regression_asof",
+      "weather_sigma_c": 0.5,
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress"
+    },
+    {
+      "id": "W20R2",
+      "forecast": "regression_asof",
+      "weather_sigma_c": 2.0,
+      "planner_guard": null,
+      "exec_guard": null,
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress"
+    },
+    {
+      "id": "O6",
+      "forecast": "acdc",
+      "planner_guard": null,
+      "exec_guard": {
+        "ev": true,
+        "margin_blocks": 1,
+        "band_cap_kh": null
+      },
+      "fallback": "l1",
+      "modes": [
+        "independent",
+        "coordinated"
+      ],
+      "scenarios": [
+        "s4b_head_tight"
+      ],
+      "days": "stress",
+      "household": {
+        "non_ack_share": 0.1,
+        "ev_override_share": 0.05,
+        "override_window_blocks": [
+          72,
+          80
+        ]
+      },
+      "note": "R6 with household non-acknowledgement and one-tap EV overrides"
+    }
+  ],
+  "quoted_not_rerun": {
+    "R0": "accepted Stage 4B persistence (independent and coordinated), results/feeder_opt_cache, same days",
+    "static_guarded": "Stage 4B (forecast-free), same days",
+    "unmanaged": "Stage 4B baseline, same days",
+    "stage4c_regression_feeder_aware_no_ac": "Stage 4C historical results (pre-as-of), results/forecast4c_cache, same days; labelled historical"
+  },
+  "comparison_methods": {
+    "pairing": "every arm vs R1 (persistence on the as-of layer) on the same scenario, day and mode; coordinated vs independent within an arm",
+    "network": "totals over the pre-registered days: overload energy (kWh), worst violation (% of the constraint's own limit; kW and kVA reported separately), hours above each limit, number of violated constraints; per-day sign counts (better/worse/equal)",
+    "stress_transfer": "per transformer and branch: change in exceedance energy, hours above and peak utilisation vs R1 and vs the same arm's independent mode",
+    "service": "EV readiness and unmet EV energy; execution-guard forced/blocked energy; planner network-forced service; AC band use per controlled zone (K.h/day above the household's own setting, within the 1 K band): mean, 95th percentile, maximum over zone-days",
+    "band_rule": "+10 % matched-persistence: arm mean zone band use <= 1.10 x R1 mean, same scenario/days/mode; zones with zero R1 use are counted and reported in absolute terms (no ratio). Caps 2/4/8 K.h/day are experimental thresholds, not comfort standards.",
+    "ac_forecast": "grouped validation by ORIGINAL AC meter (6 folds, monthly rolling cut-offs, live days only, test period); copies never used as independent households",
+    "statistics": "descriptive totals and paired per-day differences; no significance claims on 6-8 days"
+  },
+  "acceptance": {
+    "integrity": "all tests in tests/test_asof.py, tests/test_forecast4d.py pass; Stage 4B default path bit-identical",
+    "service": "EV readiness 100 % and unmet EV energy 0 kWh except sessions reported as physically or network-infeasible; 0 AC band-limit breaches (physics); band rule met",
+    "network": "improvement claimed only when service criteria hold AND overload energy is below R1 on the pre-registered set; worst violation reported, and explained if worse than independent with the same forecast",
+    "transfer": "no newly violated constraint; any transformer/branch with more exceedance than R1 disclosed"
+  },
+  "compute_estimate_cpu_hours": 16,
+  "amendment": {
+    "date": "2026-11-30",
+    "version": 2,
+    "reason": "pre-run smoke test (R6, uc_density family, 15 Aug) measured coordinated s4b_local_binding at ~450 s per scenario-day (relaxed on every re-plan) and independent at ~110 s; the v1 set projected to ~25 CPU-h against the approved ~14. Amended BEFORE any long run; the smoke unit (R6) is unchanged by the amendment.",
+    "changes": [
+      "G1, G2: coordinated mode only, s4b_head_tight only",
+      "C2, C4, C8: s4b_head_tight only",
+      "L8: s4b_head_tight and s4b_head_insufficient",
+      "W05R5, W20R5: removed (weather sensitivity kept for the Stage 4C regression forecast, W05R2/W20R2)"
+    ],
+    "v1_sha256": "238a6aa1189f5589f4ae02a1126f6b36c4ef6dc2d56c3c9127e0473a81b516c5"
+  }
+}

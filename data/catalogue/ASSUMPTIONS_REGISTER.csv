@@ -1,0 +1,53 @@
+assumption_id,parameter,value,units,applies_to,classification,basis_or_source,sensitivity_planned,owner_stage,notes
+A11-01,"City network topology (substation, feeders, DTs, connections)",cities/reference_city.json,-,whole city,SYNTHETIC / ASSUMED,City PoC design; no DISCOM network data,topology variants (11E),11A/B,Not a real network; schematic only
+A11-02,City node capacities,2500/1100/1100/1200/500/400/315/500/630/1000,kVA,"SS-1, PF-1..3, DTs, HT",SYNTHETIC / ASSUMED,sized against the unmanaged load (City PoC),stress scenarios S1-S3,11A,Active-power limit = kVA x 0.9 (ASSUMED pf)
+A11-03,Power factor at city nodes,0.9,-,city limits,ASSUMED,typical planning value,none yet,11A,Engine 2 internal limits keep its own 0.8
+A11-04,Isolating device at every component's supply end,present,-,all components,ASSUMED,simplest radial protection assumption,none,11B,No protection coordination modelled
+A11-05,Fault clearing / isolation time,instantaneous at 15-min resolution,min,all faults,ASSUMED,resolution of the model,none,11B,Protection operation not validated
+A11-06,PF-2 fault location,trunk between SS-1 breaker and SEC-PF2,-,R2,ASSUMED,scenario design,alternate locations (11E),11B,
+A11-07,Sectionaliser SEC-PF2,"normally closed; separates DT-H1, DT-T1 from the PF-2 trunk",-,R2,ASSUMED,scenario design,none,11B,
+A11-08,Tie TIE-12 PF-1 to PF-2 section,"normally open, 400 kVA, pf 0.9 (360 kW)",kVA,R2b,ASSUMED,authorised D2 (synthetic),tie rating sweep (11E),11B,Not a switching-feasibility study
+A11-09,Tie manual switching time,45,min,R2b,ASSUMED,typical manual field switching; no source,15-90 min sweep (11E),11B,
+A11-10,Transfer rule,"whole DT nodes, hospital first, expected loads, <=100% of tie/PF-1/SS-1 in every block; >90% = with conditions",-,tie transfers,ASSUMED,operator practice approximation,none,11B,Realised overload during a transfer is reported as congestion
+A11-11,DT failure repair (R1),8,h,DT-T1,FROM REGULATION (scenario value),UP SoP urban DT restoration limit (S11-R04),6/8/24 h (S11-R02..R05),11B,"Regulatory maximum, not measured duration"
+A11-12,Feeder repair (R2),4,h,PF-2,ASSUMED,no source found,2-8 h,11B,
+A11-13,Lateral repair (R3),3,h,FDR-01 BR-03,FROM REGULATION (scenario value),UP SoP urban OH line breakdown (S11-R04),2-6 h,11B,
+A11-14,Upstream interruption duration (R4),2,h,SS-1,ASSUMED,scenario design,1-6 h,11B,
+A11-15,Extended outage (R6),16,h,DT-H1,ASSUMED,stress case,8-48 h,11B,
+A11-16,Momentary / sustained boundary,5,min,all records,REAL - OFFICIAL / INDUSTRY,"MERC SoP (S11-R02), IEEE 1366 (S11-R12); Haryana 3 min (S11-R09)",3 min variant,11B,"Grid interruptions are 15-min resolved, so always sustained"
+A11-17,Hospital DG rating,320 kVA at pf 0.8 (256 kW),kVA,DG-H1,ASSUMED,sized above declared critical load (~210 kW),undersized variant in tests,11B,
+A11-18,DG start / changeover delay,15,s,DG-H1,REAL - INDUSTRY BENCHMARK,IS/ISO 8528-12 class 3 (S11-R22),none,11B,Recorded as a momentary critical-load event
+A11-19,DG fuel tank,600,L,DG-H1,ASSUMED,~9 h at critical load; within 8-24 h guidance (S11-R22),300-1500 L,11B,
+A11-20,DG fuel curve,0.0333 L/h per kW rated + 0.2728 L/h per kW output,L/h,DG-H1,REAL - INDUSTRY BENCHMARK (example),HOMER worked example (S11-R26),none,11B,"One example generator, not this site"
+A11-21,Diesel price,95.20,Rs/L,DG-H1,LITERATURE ESTIMATE,"Delhi retail, 3 Dec 2026 (S11-R28); bulk price differs (S11-R29)",bulk/retail,11D,Recorded only; economics is 11D
+A11-22,Diesel CO2,2.65,kg/L,DG-H1,MODELLED FROM REAL INPUTS,"IPCC 2006 74.1 tCO2/TJ, 43.0 TJ/Gg (S11-R27) x ASSUMED density 0.832 kg/L",none,11D,
+A11-23,Hospital critical load,150 kW critical + 60 kW critical-zone HVAC (+-3% realised),kW,HOS-1,SYNTHETIC / ASSUMED,City PoC sector model,none,11A,Essential-bus design ASSUMED: DG serves critical only
+A11-24,Shared battery BESS-1 island capability,none (grid-following),-,BESS-1,ASSUMED (default per brief),authorisation G,none,11B,
+A11-25,Hypothetical hospital battery BESS-H1,"grid-forming, islanding switch, 150 kW / 400 kWh, SOC 0.9 start, 0.1 reserve, 0.95 discharge eff.",-,R6b only,ASSUMED (hypothetical),scenario design,none,11B,Does not exist in the base city
+A11-26,Customer counts,408 homes (Engine 2) + 1 per facility (5),customers,metrics,MODELLED / SYNTHETIC,Engine 2 homes; facilities one customer each,facility counts (11C),11B,N_T = 413
+A11-27,ENS counterfactual,"same method without the fault, gross consumption excluding PV and battery, minus backup-served",kWh,ENS,MODELLING CONVENTION,documented in STAGE11_RELIABILITY_MODEL.md,none,11B,
+A11-28,No cold-load pickup,post-restoration demand follows device physics only,-,restoration,ASSUMED (limitation),not modelled,11E,Under-states restoration peak
+A11-29,Sector plans not re-optimised after a fault,pre-fault plan executed with service protection,-,multi_sector,ASSUMED (limitation),event-driven re-planning is 11E,11E,
+A11-30,Planner not warned of faults,faults unannounced; Engine 2 re-plans at restoration,-,Engine 2,MODELLING CONVENTION,,none,11B,
+A11-31,Customer personas and shares,"comfort_first 0.35, savings_first 0.30, ev_dependent 0.20, minimal_change 0.15",share,FDR-01 households with flexible devices,SYNTHETIC COHORT ASSUMPTION,No Indian survey gives persona shares; S11-C03/C04/C07 are context only,C1 sweep; persona table,11C,Not behavioural evidence
+A11-32,Residential participation levels,"0 / 30 / 60 / 90 % of 234 eligible households (nested seeded ranking, seed 11003)",share,FDR-01,SYNTHETIC COHORT ASSUMPTION,Approved D3,C1,11C,"S11-C03 reports 62 % survey intent, not participation"
+A11-33,Withdrawal / pending / override events,every 20th / 25th (offset) / 20th (offset) accepting household; overrides 18:00-20:00 AC,-,FDR-01,SYNTHETIC COHORT ASSUMPTION,Design choice to exercise the state machine,none,11C,S11-C04 shows overrides are real; rates not calibrated
+A11-34,AC individual comfort band,0.5 K or 1.0 K instantaneous (borrow = band x 0.22 kWh/K); never > 1 K,K,Engine 2 svc ACs,MODELLING CONVENTION,Approved D2; Engine 2 AC_KWH_PER_K,band levels,11C,"Daily K.h reported, not hard-enforced"
+A11-35,EV charger delay offers,"k = 1, 2, 4 blocks (15/30/60 min) after plug-in; standing setting; non-enrolled",blocks,household EVs,MODELLING CONVENTION,Approved D8,k,11C,Delivered energy decided by Engine 2 physics
+A11-36,Flexibility allowlist,"process pumps, compressors, granulation motors (IND-1) and cold rooms (COM-1) PROTECTED; auxiliary, mall HVAC, hospital discretionary, water pumps, depot vehicles ELIGIBLE; unlisted = not eligible",-,sector stores,SYNTHETIC / ASSUMED,Approved D4,allowlist variants,11C,No site engineering validation
+A11-37,BESS-1 utility resource,no consent; operating constraints bind; not outage backup,-,BESS-1,SYNTHETIC / ASSUMED,Approved D5,none,11C,
+A11-38,Facility decisions,"IND-1, COM-1, HOS-1, WTR-1 accept; DEP-1 pre-authorised (scope COORDINATED_SCHEDULE, expiry 2020-12-31)",-,sites,SYNTHETIC / ASSUMED,cities/choice_scenarios.json,C2 hospital refusal,11C,Not customer feedback
+A11-39,Decision times and planning point,"sites D-1 18:00, households D-1 20:00, pending D 07:00; day-ahead plan at 00:00",hh:mm,all,MODELLING CONVENTION,Approved: 00:00 planning point,none,11C,
+A11-40,Feasibility screening window and threshold,18:00-22:00; minimum reduction 1 kWh,h; kWh,sector stores,ASSUMED,Evening peak screening only; the LP plans the whole day,window,11C,A store with no expected use in the window passes
+A11-41,C3 process constraint,effluent treatment at its normal rate 17:00-23:00,kW,IND-1 auxiliary,SYNTHETIC / ASSUMED,Approved D9,none,11C,"Operational constraint, not a refusal"
+A11-42,C4 water service requirement,reservoir >= 85 % 16:00-23:00,% of 1500 m3,WTR-1,SYNTHETIC / ASSUMED,Approved D9,level,11C,
+A11-43,Economic gate,existing tariffs only; no incentive or payment,-,all offers,MODELLING CONVENTION,S11-C01 (ToD framing),none,11C,Bill effects reported ex post
+A11-50,Procurement ToD shape (P-TOD),"spread 0.10/0.25/0.40, mean-preserving",fraction,DISCOM procurement,SYNTHETIC / ASSUMED,no observed DISCOM marginal cost curve,OAT + joint,11D,
+A11-51,"Programme costs (devices, install, enrolment, platform, M&V, comms)",ECONOMIC_PARAMETERS.csv P_DEV_*..P_COMMS,INR,programme,SYNTHETIC / ASSUMED,no Indian DR programme cost source,OAT + joint,11D,wide ranges
+A11-52,BESS distribution premium,1.3/1.6/2.2 x utility-scale capex,multiplier,BESS-1,SYNTHETIC / ASSUMED,600 kWh unit vs utility-scale benchmark,OAT,11D,
+A11-53,Device ownership,DISCOM-funded base; customer-funded sensitivity,-,programme,OWNER DECISION Q4,Stage 11D brief,named case,11D,
+A11-54,BESS ownership,utility capex base; contracted capacity charge comparison,-,BESS-1,OWNER DECISION Q5,Stage 11D brief,named case,11D,
+A11-55,Scenario day = one programme event,1 event per scenario day for incentive accounting,-,incentives,MODELLING CONVENTION,no event calendar,none,11D,
+A11-56,kVAh conversion power factor,1.00/0.95/0.90,-,TPDDL C&I case,SYNTHETIC / ASSUMED,model is active power only,OAT,11D,
+A11-57,Site category mapping to TPDDL tariff,IND-1 industrial; COM-1 HOS-1 WTR-1 DEP-1 non-domestic,-,TPDDL case,SYNTHETIC / ASSUMED,"special categories (hospital, DJB, EV charging) not transcribed",none,11D,
+A11-58,Diesel tax share,0.30/0.38/0.45,fraction,society DG fuel,SYNTHETIC / ASSUMED,no primary tax breakdown,OAT,11D,

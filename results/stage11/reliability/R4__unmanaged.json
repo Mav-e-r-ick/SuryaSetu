@@ -1,0 +1,930 @@
+{
+ "scenario": {
+  "title": "Substation supply interruption (upstream)",
+  "event": "upstream_loss",
+  "component": "SS-1",
+  "start": "19:00",
+  "repair_hours": 2,
+  "ties_allowed": true,
+  "expect": "every customer interrupted; only the hospital DG serves declared critical load; grid-following PV and battery stop",
+  "repair_source": "ASSUMED 2 h upstream interruption",
+  "id": "R4"
+ },
+ "method": "unmanaged",
+ "date": "2020-06-20",
+ "feeder": "s4b_head_tight",
+ "labels": {
+  "network": "SYNTHETIC",
+  "switching_backup_repair": "ASSUMED",
+  "residential": "REAL meters (repeated) / MODELLED devices / SYNTHETIC feeder",
+  "weather": "REAL (NASA POWER)",
+  "metrics": "scenario-level, one representative day; not annual"
+ },
+ "trace": {
+  "component": "SS-1",
+  "isolating_device": "33 kV incomer",
+  "affected_nodes": [
+   "BESS-1-TX",
+   "DT-C1",
+   "DT-H1",
+   "DT-T1",
+   "DT-W1",
+   "FDR-01",
+   "FDR-01/BR-01",
+   "FDR-01/BR-02",
+   "FDR-01/BR-03",
+   "FDR-01/DT-01",
+   "FDR-01/DT-02",
+   "FDR-01/DT-03",
+   "IND-1-HT",
+   "PF-1",
+   "PF-2",
+   "PF-3",
+   "SS-1"
+  ],
+  "customer_groups": [
+   "RES:DT-01",
+   "RES:DT-02",
+   "RES:DT-03",
+   "IND-1",
+   "COM-1",
+   "HOS-1",
+   "WTR-1",
+   "DEP-1"
+  ],
+  "customers": 413,
+  "critical_groups": [
+   "HOS-1"
+  ],
+  "alternate_paths": [
+   {
+    "tie": "TIE-12",
+    "from_node": "PF-1",
+    "section": "SEC-PF2",
+    "candidates": [
+     "DT-H1",
+     "DT-T1"
+    ],
+    "usable": false,
+    "reasons": [
+     "the failed component SS-1 is upstream of the tie: both of its ends are de-energised",
+     "the alternate source PF-1 is itself de-energised"
+    ]
+   }
+  ],
+  "backup": [
+   {
+    "id": "DG-H1",
+    "type": "diesel_generator",
+    "node": "DT-H1",
+    "island_capable": true,
+    "serves": "critical",
+    "reason": null
+   },
+   {
+    "id": "BESS-1",
+    "type": "battery",
+    "node": "BESS-1-TX",
+    "island_capable": false,
+    "serves": "none",
+    "reason": "grid-following inverter / no islanding switch declared"
+   }
+  ]
+ },
+ "events": [
+  {
+   "block": 76,
+   "time": "19:00",
+   "component": "SS-1",
+   "type": "supply_loss",
+   "trigger": "upstream interruption",
+   "state_before": "AVAILABLE",
+   "state_after": "UNAVAILABLE",
+   "action": "none (upstream)",
+   "result": "413 customers de-energised"
+  },
+  {
+   "block": 76,
+   "time": "19:00",
+   "component": "TIE-12",
+   "type": "transfer_rejected",
+   "trigger": "",
+   "state_before": "OPEN",
+   "state_after": "OPEN",
+   "action": "no switching",
+   "result": "the failed component SS-1 is upstream of the tie: both of its ends are de-energised; the alternate source PF-1 is itself de-energised"
+  },
+  {
+   "block": 84,
+   "time": "21:00",
+   "component": "SS-1",
+   "type": "supply_restored",
+   "trigger": "",
+   "state_before": "UNAVAILABLE",
+   "state_after": "AVAILABLE",
+   "action": "upstream restored",
+   "result": "all de-energised customers resupplied"
+  }
+ ],
+ "component_history": {
+  "SS-1": [
+   {
+    "block": 76,
+    "time": "19:00",
+    "before": "AVAILABLE",
+    "after": "UNAVAILABLE",
+    "reason": "loss of upstream supply"
+   },
+   {
+    "block": 84,
+    "time": "21:00",
+    "before": "UNAVAILABLE",
+    "after": "AVAILABLE",
+    "reason": "upstream supply restored"
+   }
+  ]
+ },
+ "proposals": [
+  {
+   "kind": "tie_transfer",
+   "tie": "TIE-12",
+   "nodes": [
+    "DT-H1",
+    "DT-T1"
+   ],
+   "status": "INFEASIBLE",
+   "reasons": [
+    "the failed component SS-1 is upstream of the tie: both of its ends are de-energised",
+    "the alternate source PF-1 is itself de-energised"
+   ],
+   "checks": {
+    "topology": false
+   }
+  },
+  {
+   "kind": "backup",
+   "resource": "DG-H1",
+   "status": "FEASIBLE",
+   "reasons": [],
+   "checks": {
+    "capacity": true,
+    "topology": true,
+    "resource": true,
+    "critical_service": true,
+    "safety": "automatic mains-failure changeover ASSUMED"
+   }
+  },
+  {
+   "kind": "backup",
+   "resource": "BESS-1",
+   "status": "INFEASIBLE",
+   "reasons": [
+    "grid-following: stops when its connection is unsupplied; cannot form an island"
+   ]
+  }
+ ],
+ "transfer": null,
+ "supply_off": {
+  "SS-1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "PF-1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "PF-2": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "PF-3": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "DT-C1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "DT-W1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "BESS-1-TX": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "DT-H1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "DT-T1": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "IND-1-HT": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/BR-01": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/BR-02": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/BR-03": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/DT-01": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/DT-02": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ],
+  "FDR-01/DT-03": [
+   [
+    "19:00",
+    "21:00"
+   ]
+  ]
+ },
+ "backup": [
+  {
+   "id": "DG-H1",
+   "type": "diesel_generator",
+   "rated_kw": 256.0,
+   "served_kwh": 414.65007352692646,
+   "fuel_used_l": 130.17,
+   "fuel_left_l": 469.83,
+   "exhausted_at": null,
+   "running_hours": 2.0,
+   "capacity_short_kw": 0.0,
+   "fuel_cost_rs": 12391.82,
+   "co2_kg": 344.94,
+   "label": "ASSUMED rating and tank; start delay and fuel curve shape from cited sources (see source_* fields)"
+  },
+  {
+   "id": "BESS-1",
+   "type": "battery",
+   "island_capable": false,
+   "served_kwh": 0.0,
+   "status": "INFEASIBLE",
+   "reason": "grid-following: stops when its connection is unsupplied; cannot form an island"
+  }
+ ],
+ "momentary": [
+  {
+   "resource": "DG-H1",
+   "block": 76,
+   "time": "19:00",
+   "duration_s": 15.0,
+   "type": "momentary",
+   "note": "critical load unsupplied while the generator starts and transfers",
+   "customer_group": "HOS-1"
+  }
+ ],
+ "records": [
+  {
+   "event_id": "R4",
+   "record_id": "R4:RES:DT-01:0",
+   "component_id": "SS-1",
+   "customer_group": "RES:DT-01",
+   "sector": "residential",
+   "customers": 200,
+   "node": "FDR-01/DT-01",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 221.88780903380578,
+   "criticality": "normal",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:RES:DT-02:0",
+   "component_id": "SS-1",
+   "customer_group": "RES:DT-02",
+   "sector": "residential",
+   "customers": 128,
+   "node": "FDR-01/DT-02",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 133.16560162278938,
+   "criticality": "normal",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:RES:DT-03:0",
+   "component_id": "SS-1",
+   "customer_group": "RES:DT-03",
+   "sector": "residential",
+   "customers": 80,
+   "node": "FDR-01/DT-03",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 79.8374985796288,
+   "criticality": "normal",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:IND-1:0",
+   "component_id": "SS-1",
+   "customer_group": "IND-1",
+   "sector": "industrial",
+   "customers": 1,
+   "node": "IND-1-HT",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 1568.5544462453813,
+   "criticality": "process",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:COM-1:0",
+   "component_id": "SS-1",
+   "customer_group": "COM-1",
+   "sector": "commercial",
+   "customers": 1,
+   "node": "DT-C1",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 489.6744857528773,
+   "criticality": "normal",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:HOS-1:0",
+   "component_id": "SS-1",
+   "customer_group": "HOS-1",
+   "sector": "institutional",
+   "customers": 1,
+   "node": "DT-H1",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 99.28344644094079,
+   "criticality": "critical",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:WTR-1:0",
+   "component_id": "SS-1",
+   "customer_group": "WTR-1",
+   "sector": "municipal",
+   "customers": 1,
+   "node": "DT-W1",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 203.5,
+   "criticality": "essential",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  },
+  {
+   "event_id": "R4",
+   "record_id": "R4:DEP-1:0",
+   "component_id": "SS-1",
+   "customer_group": "DEP-1",
+   "sector": "transport",
+   "customers": 1,
+   "node": "DT-T1",
+   "start_block": 76,
+   "end_block": 84,
+   "start": "19:00",
+   "end": "21:00",
+   "duration_min": 120.0,
+   "type": "sustained",
+   "cause": "failure of SS-1",
+   "unserved_kwh": 136.55,
+   "criticality": "fleet",
+   "restoration_method": "upstream supply restored",
+   "assumptions": [
+    "switching, repair and backup parameters ASSUMED",
+    "15-minute resolution; isolation instantaneous"
+   ]
+  }
+ ],
+ "metrics": {
+  "total_customers": 413,
+  "sustained_records": 8,
+  "momentary_events": 1,
+  "customer_interruptions": 413,
+  "distinct_customers_interrupted": 413,
+  "customer_hours_interrupted": 826.0,
+  "saidi_min_per_customer": 120.0,
+  "saifi_per_customer": 1.0,
+  "caidi_min": 120.0,
+  "ens_kwh": 2932.4532876754233,
+  "eens_kwh": null,
+  "eens_note": "not computed: no event-probability model (scenario metrics only)",
+  "max_restoration_min": 120.0,
+  "by_sector": {
+   "residential": {
+    "customers": 408,
+    "customer_hours": 816.0,
+    "ens_kwh": 434.89090923622393
+   },
+   "industrial": {
+    "customers": 1,
+    "customer_hours": 2.0,
+    "ens_kwh": 1568.5544462453813
+   },
+   "commercial": {
+    "customers": 1,
+    "customer_hours": 2.0,
+    "ens_kwh": 489.6744857528773
+   },
+   "institutional": {
+    "customers": 1,
+    "customer_hours": 2.0,
+    "ens_kwh": 99.28344644094079
+   },
+   "municipal": {
+    "customers": 1,
+    "customer_hours": 2.0,
+    "ens_kwh": 203.5
+   },
+   "transport": {
+    "customers": 1,
+    "customer_hours": 2.0,
+    "ens_kwh": 136.55
+   }
+  },
+  "scope": "scenario-level, one representative day; not annual indices",
+  "critical": {
+   "HOS-1": {
+    "demand_kwh": 5016.843109059438,
+    "served_kwh": 5016.843109059438,
+    "availability_day": 1.0,
+    "window_demand_kwh": 414.65007352692646,
+    "window_served_kwh": 414.65007352692646,
+    "availability_window": 1.0,
+    "unserved_critical_kwh": 0.0,
+    "blocks_with_unserved_critical": 0
+   }
+  }
+ },
+ "audit": {
+  "saidi": 120.0,
+  "saifi": 1.0,
+  "caidi": 120.0,
+  "ci": 413.0,
+  "chi": 826.0,
+  "ens": 2932.4532876754233
+ },
+ "audit_match": true,
+ "congestion": [
+  {
+   "component": "FDR-01",
+   "overload_kwh": 93.315,
+   "overload_hours": 4.0,
+   "residual_max_kw": 50.23,
+   "max_loading_pct": 118.9
+  }
+ ],
+ "residential_service": {
+  "ev_ready": 61,
+  "ev_n": 61,
+  "ev_short_kwh": 0.0,
+  "ev_short_kwh_nofault": 0.0,
+  "ac_warm_k_hours": 317.06,
+  "ac_warm_k_hours_nofault": 0.0,
+  "outage": {
+   "DT-01": {
+    "blocks": 8,
+    "base_unserved_kwh": 146.038,
+    "pv_not_generated_kwh": 0.144,
+    "svc_unserved_kwh": 48.603
+   },
+   "DT-02": {
+    "blocks": 8,
+    "base_unserved_kwh": 85.852,
+    "pv_not_generated_kwh": 0.091,
+    "svc_unserved_kwh": 24.065
+   },
+   "DT-03": {
+    "blocks": 8,
+    "base_unserved_kwh": 44.04,
+    "pv_not_generated_kwh": 0.058,
+    "svc_unserved_kwh": 20.316
+   }
+  },
+  "engine2_rerun": true
+ },
+ "sector_service": {
+  "IND-1": {
+   "sector": "industrial",
+   "supplied_all_day": false,
+   "service_ok": false,
+   "fleet": null,
+   "components": {
+    "process pumps (intermediate tank)": {
+     "kind": "buffer",
+     "bounds_ok": false,
+     "bounds_ok_nofault": true,
+     "min_margin": -133.26,
+     "recovery_met": false
+    },
+    "compressors (air receiver)": {
+     "kind": "buffer",
+     "bounds_ok": false,
+     "bounds_ok_nofault": true,
+     "min_margin": -1277.01,
+     "recovery_met": false
+    },
+    "motors (granulation line)": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 0.0,
+     "requirements_met": true,
+     "recovery_met": false
+    },
+    "auxiliary (effluent treatment, fans)": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 7.5,
+     "requirements_met": true,
+     "recovery_met": false
+    }
+   }
+  },
+  "COM-1": {
+   "sector": "commercial",
+   "supplied_all_day": false,
+   "service_ok": false,
+   "fleet": null,
+   "components": {
+    "HVAC (building thermal mass)": {
+     "kind": "thermal",
+     "bounds_ok": false,
+     "bounds_ok_nofault": true,
+     "min_margin": -379.94,
+     "recovery_met": true,
+     "max_temp_c": 31.83
+    },
+    "refrigeration (cold rooms)": {
+     "kind": "thermal",
+     "bounds_ok": false,
+     "bounds_ok_nofault": true,
+     "min_margin": -70.24,
+     "recovery_met": true,
+     "max_temp_c": 9.68
+    }
+   }
+  },
+  "HOS-1": {
+   "sector": "institutional",
+   "supplied_all_day": false,
+   "service_ok": false,
+   "fleet": null,
+   "components": {
+    "discretionary HVAC (wards, admin)": {
+     "kind": "thermal",
+     "bounds_ok": false,
+     "bounds_ok_nofault": true,
+     "min_margin": -223.49,
+     "recovery_met": true,
+     "max_temp_c": 31.09
+    },
+    "laundry / CSSD batch": {
+     "kind": "production",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 0.0,
+     "recovery_met": true
+    },
+    "water heating (insulated tank)": {
+     "kind": "tank",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 35.31,
+     "recovery_met": true
+    }
+   }
+  },
+  "WTR-1": {
+   "sector": "municipal",
+   "supplied_all_day": false,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "pumps -> service reservoir": {
+     "kind": "tank",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 6.47,
+     "recovery_met": true
+    }
+   }
+  },
+  "DEP-1": {
+   "sector": "transport",
+   "supplied_all_day": false,
+   "service_ok": true,
+   "fleet": {
+    "vehicles": 16,
+    "ready": 16,
+    "ready_nofault": 16,
+    "short_kwh": 0.0
+   },
+   "components": {}
+  },
+  "BESS-1": {
+   "sector": "resource",
+   "supplied_all_day": false,
+   "service_ok": true,
+   "fleet": null,
+   "components": {
+    "battery": {
+     "kind": "battery",
+     "bounds_ok": true,
+     "bounds_ok_nofault": true,
+     "min_margin": 240.0,
+     "recovery_met": true
+    }
+   }
+  }
+ },
+ "total_customers": 413,
+ "customer_groups": [
+  {
+   "id": "RES:DT-01",
+   "node": "FDR-01/DT-01",
+   "count": 200,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-01"
+  },
+  {
+   "id": "RES:DT-02",
+   "node": "FDR-01/DT-02",
+   "count": 128,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-02"
+  },
+  {
+   "id": "RES:DT-03",
+   "node": "FDR-01/DT-03",
+   "count": 80,
+   "sector": "residential",
+   "criticality": "normal",
+   "ref": "RES:DT-03"
+  },
+  {
+   "id": "IND-1",
+   "node": "IND-1-HT",
+   "count": 1,
+   "sector": "industrial",
+   "criticality": "process",
+   "ref": "IND-1"
+  },
+  {
+   "id": "COM-1",
+   "node": "DT-C1",
+   "count": 1,
+   "sector": "commercial",
+   "criticality": "normal",
+   "ref": "COM-1"
+  },
+  {
+   "id": "HOS-1",
+   "node": "DT-H1",
+   "count": 1,
+   "sector": "institutional",
+   "criticality": "critical",
+   "ref": "HOS-1"
+  },
+  {
+   "id": "WTR-1",
+   "node": "DT-W1",
+   "count": 1,
+   "sector": "municipal",
+   "criticality": "essential",
+   "ref": "WTR-1"
+  },
+  {
+   "id": "DEP-1",
+   "node": "DT-T1",
+   "count": 1,
+   "sector": "transport",
+   "criticality": "fleet",
+   "ref": "DEP-1"
+  }
+ ],
+ "backup_series": {
+  "HOS-1": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   209.41,
+   209.41,
+   209.41,
+   209.41,
+   205.24,
+   205.24,
+   205.24,
+   205.24,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "runtime_s": 0.8,
+ "input_signature": "e6e1ecde7616ee78",
+ "provenance": {
+  "commit": "e2863778726698d7b4f118582bb96a2bed161961",
+  "code_modified_since_commit": false,
+  "generated": "2026-12-03 21:35",
+  "cpu_s": 7.6
+ }
+}

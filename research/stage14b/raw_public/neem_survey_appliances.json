@@ -1,0 +1,18 @@
+{"source":"https://neemdashboard.in/survey.php via public endpoint apis/getappsurvey.php (POST id), retrieved 2026-12-08 with the built-in browser",
+ "fields_note":"overall_own = % of surveyed households owning (as returned); overall_use = value returned by dashboard, units not stated in the API (consistent with annual operating hours: refrigerator 7719 of 8760 h); age1..age4_percent = appliance age buckets (bucket boundaries not stated in API). Pump overall_use=2 looks anomalous and is NOT used.",
+ "label":"SURVEY-REPORTED (NEEM RECS, 5,242 urban upper/middle SEC households)",
+ "appliances":{
+ "Television":{"id":1,"overall_own":96,"overall_use":2289,"age":[14,60,20,6]},
+ "Washing Machine":{"id":2,"overall_own":47,"overall_use":379,"age":[17,62,19,3]},
+ "Refrigerator":{"id":14,"overall_own":80,"overall_use":7719,"age":[14,58,24,4]},
+ "Air-Conditioner":{"id":25,"overall_own":31,"overall_use":1234,"age":[13,72,12,3]},
+ "Geyser":{"id":26,"overall_own":30,"overall_use":395,"age":[16,71,12,2]},
+ "Desert cooler":{"id":27,"overall_own":37,"overall_use":1815,"age":[16,71,13,0]},
+ "Immersion-Rod":{"id":29,"overall_own":8,"overall_use":589,"age":[36,62,2,0]},
+ "Ceiling-Fans":{"id":30,"overall_own":97,"overall_use":3694,"age":[15,58,19,8]},
+ "CFLs":{"id":31,"overall_own":78,"overall_use":2287,"age":[36,60,3,1]},
+ "LEDs":{"id":32,"overall_own":22,"overall_use":2113,"age":[43,53,3,1]},
+ "Tubelight":{"id":33,"overall_own":68,"overall_use":344,"age":[28,61,8,4]},
+ "Bulb":{"id":34,"overall_own":15,"overall_use":1251,"age":[41,44,11,5]},
+ "Inverter":{"id":38,"overall_own":16,"overall_use":1975,"age":[11,69,19,1]},
+ "Pump":{"id":39,"overall_own":38,"overall_use":2,"age":[40,0,0,60]}}}

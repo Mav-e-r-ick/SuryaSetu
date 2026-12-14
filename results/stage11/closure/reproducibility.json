@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "commit": "3439cb55ef88afc853b43b0d17b8e66868a78d24",
+  "generated": "2026-12-04 17:22",
+  "cpu_s": 632.0,
+  "seeds": {
+   "assets": {
+    "IND-1": 101,
+    "COM-1": 102,
+    "HOS-1": 103,
+    "WTR-1": 104,
+    "DEP-1": 105,
+    "BESS-1": 106
+   },
+   "depot_schedule_seed": 2026,
+   "engine2": "deterministic (enrolment seeds in the feeder configuration)"
+  }
+ },
+ "runs": {
+  "R1__unmanaged": {
+   "identical": true,
+   "hash_rerun": "25040bcf52c9b61b",
+   "hash_saved": "25040bcf52c9b61b",
+   "input_signature": "3b8de2d7a2ca3414",
+   "input_signature_saved": "3b8de2d7a2ca3414",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R2a__unmanaged": {
+   "identical": true,
+   "hash_rerun": "169ee9c0aec16696",
+   "hash_saved": "169ee9c0aec16696",
+   "input_signature": "68034af8d8ee420a",
+   "input_signature_saved": "68034af8d8ee420a",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R2b__unmanaged": {
+   "identical": true,
+   "hash_rerun": "d66f5f4d2ca0cd74",
+   "hash_saved": "d66f5f4d2ca0cd74",
+   "input_signature": "5820ca3a52b6c34d",
+   "input_signature_saved": "5820ca3a52b6c34d",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R3__unmanaged": {
+   "identical": true,
+   "hash_rerun": "01f1cdbae57c5050",
+   "hash_saved": "01f1cdbae57c5050",
+   "input_signature": "bf7839f58eee7124",
+   "input_signature_saved": "bf7839f58eee7124",
+   "engine2_rerun_with_supply_mask": true,
+   "engine2_reused": null
+  },
+  "R4__unmanaged": {
+   "identical": true,
+   "hash_rerun": "293b8f5a19b7bf08",
+   "hash_saved": "293b8f5a19b7bf08",
+   "input_signature": "e6e1ecde7616ee78",
+   "input_signature_saved": "e6e1ecde7616ee78",
+   "engine2_rerun_with_supply_mask": true,
+   "engine2_reused": null
+  },
+  "R6a__unmanaged": {
+   "identical": true,
+   "hash_rerun": "5a7c3d11e073e4f7",
+   "hash_saved": "5a7c3d11e073e4f7",
+   "input_signature": "0feed57f3ce33834",
+   "input_signature_saved": "0feed57f3ce33834",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R6b__unmanaged": {
+   "identical": true,
+   "hash_rerun": "77a6b158fab64e08",
+   "hash_saved": "77a6b158fab64e08",
+   "input_signature": "10919bbe266f6026",
+   "input_signature_saved": "10919bbe266f6026",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R1__multi_sector": {
+   "identical": true,
+   "hash_rerun": "9595a28c7fcf9569",
+   "hash_saved": "9595a28c7fcf9569",
+   "input_signature": "bda4c92853bb2063",
+   "input_signature_saved": "bda4c92853bb2063",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R2a__multi_sector": {
+   "identical": true,
+   "hash_rerun": "cb8bd4d9e906fd7e",
+   "hash_saved": "cb8bd4d9e906fd7e",
+   "input_signature": "844c0ae7e6a87623",
+   "input_signature_saved": "844c0ae7e6a87623",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R2b__multi_sector": {
+   "identical": true,
+   "hash_rerun": "d0653a2111ae56ef",
+   "hash_saved": "d0653a2111ae56ef",
+   "input_signature": "a2e7d62e744022ff",
+   "input_signature_saved": "a2e7d62e744022ff",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R3__multi_sector": {
+   "identical": true,
+   "hash_rerun": "025aaf0808206ffe",
+   "hash_saved": "025aaf0808206ffe",
+   "input_signature": "b732e361543870dd",
+   "input_signature_saved": "b732e361543870dd",
+   "engine2_rerun_with_supply_mask": true,
+   "engine2_reused": null
+  },
+  "R4__multi_sector": {
+   "identical": true,
+   "hash_rerun": "e9d8153324b4e3e4",
+   "hash_saved": "e9d8153324b4e3e4",
+   "input_signature": "d682a638dfe05680",
+   "input_signature_saved": "d682a638dfe05680",
+   "engine2_rerun_with_supply_mask": true,
+   "engine2_reused": null
+  },
+  "R6a__multi_sector": {
+   "identical": true,
+   "hash_rerun": "c8c1929a90a8ff25",
+   "hash_saved": "c8c1929a90a8ff25",
+   "input_signature": "2abb3c4e890a3e6a",
+   "input_signature_saved": "2abb3c4e890a3e6a",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  },
+  "R6b__multi_sector": {
+   "identical": true,
+   "hash_rerun": "da99b1b785fe76b1",
+   "hash_saved": "da99b1b785fe76b1",
+   "input_signature": "a8d5c6a4c15496cd",
+   "input_signature_saved": "a8d5c6a4c15496cd",
+   "engine2_rerun_with_supply_mask": false,
+   "engine2_reused": "no-fault run of the same method (FDR-01 fully supplied)"
+  }
+ },
+ "engine2_reuse_valid": {
+  "unmanaged": true,
+  "multi_sector": true
+ },
+ "all_identical": true
+}

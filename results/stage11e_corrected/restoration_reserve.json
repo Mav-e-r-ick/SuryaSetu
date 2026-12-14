@@ -1,0 +1,219 @@
+{
+ "cases": {
+  "S0": {
+   "bess1_charge_kw_in_pf1_excess_blocks": [],
+   "bess1_net_kw_in_pf1_excess_blocks": [],
+   "dt_h1_peak_kw": 318.1023,
+   "feasible": true,
+   "hospital_flexible_kw_in_tie_excess_blocks": {},
+   "hospital_flexible_unmanaged_kw_in_tie_excess_blocks": {},
+   "pf1_excess_blocks": [],
+   "pf1_excess_kwh": 0.0,
+   "pf1_limit_kw": 990.0,
+   "pf1_max_excess_kw": 0.0,
+   "pf1_plus_dt_h1_peak_kw": 902.3885,
+   "ss1_excess_after_transfer_kwh": 0.0,
+   "tie_excess_blocks": [],
+   "tie_excess_kwh": 0.0,
+   "tie_limit_kw": 360.0,
+   "tie_max_excess_kw": 0.0
+  },
+  "S6": {
+   "bess1_charge_kw_in_pf1_excess_blocks": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ],
+   "bess1_net_kw_in_pf1_excess_blocks": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ],
+   "dt_h1_peak_kw": 395.0,
+   "feasible": false,
+   "hospital_flexible_kw_in_tie_excess_blocks": {
+    "discretionary HVAC (wards, admin)": [
+     110.0,
+     110.0,
+     110.0,
+     83.595,
+     110.0,
+     110.0
+    ],
+    "laundry / CSSD batch": [
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0
+    ],
+    "water heating (insulated tank)": [
+     0.0,
+     13.4694,
+     0.0,
+     30.0,
+     30.0,
+     30.0
+    ]
+   },
+   "hospital_flexible_unmanaged_kw_in_tie_excess_blocks": {
+    "discretionary HVAC (wards, admin)": [
+     56.0483,
+     56.8258,
+     59.1258,
+     61.0958,
+     61.1983,
+     61.3008
+    ],
+    "laundry / CSSD batch": [
+     45.0,
+     45.0,
+     45.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "water heating (insulated tank)": [
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449
+    ]
+   },
+   "pf1_excess_blocks": [
+    "12:30",
+    "12:45",
+    "13:00",
+    "13:15"
+   ],
+   "pf1_excess_kwh": 129.6474,
+   "pf1_limit_kw": 990.0,
+   "pf1_max_excess_kw": 159.715,
+   "pf1_plus_dt_h1_peak_kw": 1149.715,
+   "ss1_excess_after_transfer_kwh": 0.0,
+   "tie_excess_blocks": [
+    "10:00",
+    "10:15",
+    "11:15",
+    "12:45",
+    "13:00",
+    "13:15"
+   ],
+   "tie_excess_kwh": 26.7661,
+   "tie_limit_kw": 360.0,
+   "tie_max_excess_kw": 35.0
+  },
+  "S8": {
+   "bess1_charge_kw_in_pf1_excess_blocks": [],
+   "bess1_net_kw_in_pf1_excess_blocks": [],
+   "dt_h1_peak_kw": 395.0,
+   "feasible": false,
+   "hospital_flexible_kw_in_tie_excess_blocks": {
+    "discretionary HVAC (wards, admin)": [
+     110.0,
+     110.0,
+     110.0,
+     110.0,
+     102.7246,
+     103.2671,
+     110.0,
+     110.0
+    ],
+    "laundry / CSSD batch": [
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0
+    ],
+    "water heating (insulated tank)": [
+     0.0,
+     30.0,
+     30.0,
+     30.0,
+     30.0,
+     30.0,
+     19.9483,
+     2.449
+    ]
+   },
+   "hospital_flexible_unmanaged_kw_in_tie_excess_blocks": {
+    "discretionary HVAC (wards, admin)": [
+     56.0483,
+     56.8258,
+     59.1258,
+     60.3133,
+     60.9933,
+     61.0958,
+     61.3008,
+     61.4033
+    ],
+    "laundry / CSSD batch": [
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     10.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "water heating (insulated tank)": [
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449,
+     2.449
+    ]
+   },
+   "pf1_excess_blocks": [],
+   "pf1_excess_kwh": 0.0,
+   "pf1_limit_kw": 990.0,
+   "pf1_max_excess_kw": 0.0,
+   "pf1_plus_dt_h1_peak_kw": 980.4646,
+   "ss1_excess_after_transfer_kwh": 0.0,
+   "tie_excess_blocks": [
+    "10:00",
+    "10:15",
+    "11:15",
+    "12:00",
+    "12:30",
+    "12:45",
+    "13:15",
+    "13:30"
+   ],
+   "tie_excess_kwh": 49.5972,
+   "tie_limit_kw": 360.0,
+   "tie_max_excess_kw": 35.0
+  }
+ },
+ "check_basis": "Stage 11E: whole-day envelope on expected schedules (more conservative in time coverage). Stage 11B GridModel: outage-window transfer check. Neither validates switching, protection or field restoration.",
+ "correction": "F01/F02 restoration reserve",
+ "correction_logic": "TIE-12 transfer of DT-H1 after a PF-2 fault: tie limit 400 kVA x 0.9; healthy PF-1 headroom = 990 kW - (PF-1 flow + DT-H1 flow); SS-1 unchanged (load moves within SS-1); checked in every block of the day on expected (planned) schedules",
+ "experiment": "STAGE11E",
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "original_outputs": {
+  "full_city_optimisation/full_city.json": "979cca5354afc69983494f23122a1690d987b64fc153a75f9fdd79c38ee1d0d4"
+ },
+ "prerequisite": {
+  "note": "a hospital-only constraint is insufficient (PF-1 headroom also binds); the reviewer's post-fault re-dispatch result is not an implemented capability; NOT_IMPLEMENTED - FUTURE PREREQUISITE for any pilot or resilience claim",
+  "option_a": "pre-outage emergency transferable-load reserve: protect TIE-12 capacity, healthy PF-1 headroom, the critical restoration load and an operating margin in every block",
+  "option_b": "post-fault recourse feasibility: show non-essential loads can be rescheduled or shed within the switching delay and service limits"
+ },
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "statement": "The full-city economic schedule is not automatically restoration-feasible. It is feasible under normal-operation limits but can reduce emergency hospital transfer capability. No Stage 11E resilience or restoration claim is justified from the optimised schedule.",
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents"
+}

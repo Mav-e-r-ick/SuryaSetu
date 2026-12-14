@@ -1,0 +1,117 @@
+{
+ "planned_kw": [
+  24.3,
+  22.3,
+  21.0,
+  21.7,
+  16.5,
+  15.4,
+  16.9,
+  16.2
+ ],
+ "window": "22:00-24:00",
+ "messages": [
+  {
+   "t": "22:33:03",
+   "side": "DISCOM VTN",
+   "what": "event queued for DT4417",
+   "window": "22:00-24:00",
+   "planned_kw": [
+    24.3,
+    22.3,
+    21.0,
+    21.7,
+    16.5,
+    15.4,
+    16.9,
+    16.2
+   ]
+  },
+  {
+   "t": "22:33:03",
+   "side": "DISCOM VTN",
+   "what": "registration request",
+   "ven_name": "SURYASETU-DT4417"
+  },
+  {
+   "t": "22:33:03",
+   "side": "DISCOM VTN",
+   "what": "report offered",
+   "resource": "DT4417",
+   "measurement": "RealPower",
+   "unit": "kW"
+  },
+  {
+   "t": "22:33:03",
+   "side": "SuryaSetu VEN",
+   "what": "event received",
+   "signal": "LOAD_DISPATCH",
+   "type": "delta",
+   "intervals": 8,
+   "first_kw": -24.3
+  },
+  {
+   "t": "22:33:03",
+   "side": "SuryaSetu VEN",
+   "what": "checked against plan: shift already scheduled, opting in"
+  },
+  {
+   "t": "22:33:03",
+   "side": "DISCOM VTN",
+   "what": "event response",
+   "ven": "ven-dt4417",
+   "event": "ee67d79a-faf6-4227-a500-d11591f4e714",
+   "opt": "optIn"
+  },
+  {
+   "t": "22:33:05",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 24.3
+  },
+  {
+   "t": "22:33:10",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 22.3
+  },
+  {
+   "t": "22:33:15",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 21.0
+  },
+  {
+   "t": "22:33:20",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 21.7
+  },
+  {
+   "t": "22:33:25",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 16.5
+  },
+  {
+   "t": "22:33:30",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 15.4
+  },
+  {
+   "t": "22:33:35",
+   "side": "DISCOM VTN",
+   "what": "delivered reduction received",
+   "resource": "DT4417",
+   "kw": 16.9
+  }
+ ],
+ "note": "Local run of openleadr (OpenADR 2.0b VTN and VEN), signatures disabled for the demo."
+}

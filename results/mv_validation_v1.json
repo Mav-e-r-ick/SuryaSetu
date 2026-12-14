@@ -1,0 +1,690 @@
+{
+ "label": "SIMULATED: real 2020 meters, modelled EVs/PV; true counterfactual known in simulation",
+ "window": "18:00-24:00",
+ "nominal_interval": 0.9,
+ "demo_day": {
+  "old": {
+   "method": "max(P50 forecast, 17-24h) - max(controlled, 17-24h)  [mv.verify deployable_baseline]",
+   "estimate_kw": 0.9767652781909248,
+   "true_kw": 15.354019679550674,
+   "recomputed_estimate_kw": 0.9767652781909248,
+   "recomputed_true_kw": 15.354019679550674
+  },
+  "new": {
+   "method": "event-day regression baseline on aligned 15-min blocks; 90% placebo prediction interval",
+   "peak_blocks": [
+    "22:15",
+    "22:45",
+    "23:00",
+    "23:15"
+   ],
+   "metrics": {
+    "window_avg_kw": {
+     "estimate": 1.1290562837274927,
+     "pi90": [
+      -13.197373678429248,
+      14.180381732449911
+     ],
+     "true": 12.666786770444006
+    },
+    "window_energy_kwh": {
+     "estimate": 6.7743377023649565,
+     "pi90": [
+      -79.1842420705755,
+      85.08229039469947
+     ],
+     "true": 76.00072062266403
+    },
+    "peak_interval_kw": {
+     "estimate": 8.690178316353617,
+     "pi90": [
+      -8.836205353169813,
+      24.93730317950906
+     ],
+     "true": 18.96105466966496
+    },
+    "rebound_kwh": {
+     "estimate": 381.52650178715135,
+     "pi90": [
+      171.23383048031297,
+      381.11545820193186
+     ],
+     "true": 114.81702418351594
+    },
+    "solar_added_kwh": {
+     "estimate": 183.55408299123954,
+     "pi90": [
+      65.1633682128537,
+      183.55408299123954
+     ],
+     "true": 62.76070590089657
+    },
+    "net_energy_kwh": {
+     "estimate": -374.7521640847864,
+     "pi90": [
+      -673.9431438458498,
+      -111.37828632047308
+     ],
+     "true": -19.32280737265457
+    }
+   },
+   "true_only": {
+    "peak_demand_change_kw": 15.354019679550674,
+    "rebound_peak_kw": -9.182003407385622
+   }
+  },
+  "note": "Same baseline and SuryaSetu runs as the original demo (results/p_demo.json). The new event-day estimate uses the uncontrolled 2020 year (EV 15%) as non-event days, so it measures 19 Jun as ONE event day: a single day's interval is wide; campaign averages (see event_day studies) are what a DISCOM would certify."
+ },
+ "event_day": {
+  "S1": {
+   "scenario": "S1",
+   "ev_share": 0.15,
+   "candidate_days": 52,
+   "event_days_per_campaign": 20,
+   "campaigns": 300,
+   "per_day": {
+    "window_avg_kw": {
+     "n": 6000,
+     "bias": 1.865759401865847,
+     "mae": 5.899509870607227,
+     "wape_pct": 37.91297174059599,
+     "mean_true": 15.560663276337744,
+     "coverage_pct": 87.31666666666666,
+     "mean_width": 27.181263462245948,
+     "median_width": 27.132445775719308
+    },
+    "window_energy_kwh": {
+     "n": 6000,
+     "bias": 11.19455641119508,
+     "mae": 35.39705922364336,
+     "wape_pct": 37.91297174059599,
+     "mean_true": 93.36397965802647,
+     "coverage_pct": 87.31666666666666,
+     "mean_width": 163.08758077347565,
+     "median_width": 162.79467465431583
+    },
+    "peak_interval_kw": {
+     "n": 6000,
+     "bias": 2.6831099180719056,
+     "mae": 7.9731691133263665,
+     "wape_pct": 35.8759508683371,
+     "mean_true": 22.224272584683504,
+     "coverage_pct": 92.33333333333333,
+     "mean_width": 34.44255142627477,
+     "median_width": 34.45758269191691
+    },
+    "rebound_kwh": {
+     "n": 6000,
+     "bias": 24.29187643688052,
+     "mae": 61.234530169011144,
+     "wape_pct": 57.68480561649946,
+     "mean_true": 106.15365608772436,
+     "coverage_pct": 60.56666666666667,
+     "mean_width": 209.83891937220955,
+     "median_width": 209.98533447803385
+    },
+    "solar_added_kwh": {
+     "n": 6000,
+     "bias": 19.310344203695784,
+     "mae": 40.064144685654306,
+     "wape_pct": 90.8188535151439,
+     "mean_true": 44.114347555569694,
+     "coverage_pct": 54.733333333333334,
+     "mean_width": 119.96127095870294,
+     "median_width": 119.74859572300366
+    },
+    "net_energy_kwh": {
+     "n": 6000,
+     "bias": 21.686044266283794,
+     "mae": 119.50656153739372,
+     "wape_pct": 1478.8441633369277,
+     "mean_true": -0.9841698926616015,
+     "coverage_pct": 91.41666666666667,
+     "mean_width": 578.6647232968456,
+     "median_width": 580.2834090600556
+    }
+   },
+   "campaign_mean": {
+    "window_avg_kw": {
+     "n": 300,
+     "bias": 1.8657594018658477,
+     "mae": 1.9856546327084428,
+     "wape_pct": 12.760732607895447,
+     "mean_true": 15.560663276337745,
+     "coverage_pct": 100.0,
+     "mean_width": 11.90343936684952,
+     "median_width": 11.917165871565363
+    },
+    "window_energy_kwh": {
+     "n": 300,
+     "bias": 11.194556411195082,
+     "mae": 11.913927796250654,
+     "wape_pct": 12.760732607895445,
+     "mean_true": 93.36397965802647,
+     "coverage_pct": 100.0,
+     "mean_width": 71.39107089731316,
+     "median_width": 71.5562329602334
+    },
+    "peak_interval_kw": {
+     "n": 300,
+     "bias": 2.6831099180719056,
+     "mae": 2.821109760340997,
+     "wape_pct": 12.693822709343683,
+     "mean_true": 22.224272584683504,
+     "coverage_pct": 100.0,
+     "mean_width": 16.056601624309085,
+     "median_width": 16.052854564168868
+    },
+    "rebound_kwh": {
+     "n": 300,
+     "bias": 24.291876436880525,
+     "mae": 24.614579353940805,
+     "wape_pct": 23.18768873452607,
+     "mean_true": 106.15365608772436,
+     "coverage_pct": 61.0,
+     "mean_width": 100.63534394858144,
+     "median_width": 100.68169376155218
+    },
+    "solar_added_kwh": {
+     "n": 300,
+     "bias": 19.310344203695784,
+     "mae": 19.356330727424865,
+     "wape_pct": 43.87763120159989,
+     "mean_true": 44.114347555569694,
+     "coverage_pct": 82.33333333333334,
+     "mean_width": 49.289471933827755,
+     "median_width": 49.25148316683092
+    },
+    "net_energy_kwh": {
+     "n": 300,
+     "bias": 21.686044266283794,
+     "mae": 29.263326080756432,
+     "wape_pct": 1661.8710070731372,
+     "mean_true": -0.9841698926616016,
+     "coverage_pct": 100.0,
+     "mean_width": 248.77068343539239,
+     "median_width": 248.87164230170475
+    }
+   },
+   "window_avg_by_load": {
+    "<60%": {
+     "n": 3358,
+     "mae_kw": 5.866350077483857,
+     "bias_kw": 4.154129943612142,
+     "coverage_pct": 86.56938653960691
+    },
+    "60-80%": {
+     "n": 1042,
+     "mae_kw": 5.3903037926462,
+     "bias_kw": 1.8316419286414498,
+     "coverage_pct": 90.01919385796545
+    },
+    ">=80%": {
+     "n": 1600,
+     "mae_kw": 6.300724444697021,
+     "bias_kw": -2.9147392681868003,
+     "coverage_pct": 87.125
+    }
+   },
+   "legacy_max_to_max": {
+    "n": 400,
+    "bias_kw": 0.36934501561967714,
+    "mae_kw": 8.227930961129129,
+    "mean_true_kw": 20.57277440431677
+   }
+  },
+  "S2": {
+   "scenario": "S2",
+   "ev_share": 0.0,
+   "candidate_days": 26,
+   "event_days_per_campaign": 20,
+   "campaigns": 300,
+   "per_day": {
+    "window_avg_kw": {
+     "n": 6000,
+     "bias": 0.4098390324585668,
+     "mae": 5.028630789352941,
+     "wape_pct": 2080.9502270849102,
+     "mean_true": 0.2341136373585257,
+     "coverage_pct": 91.75,
+     "mean_width": 26.66517067253149,
+     "median_width": 26.681675430911092
+    },
+    "window_energy_kwh": {
+     "n": 6000,
+     "bias": 2.459034194751401,
+     "mae": 30.171784736117647,
+     "wape_pct": 2080.9502270849107,
+     "mean_true": 1.4046818241511543,
+     "coverage_pct": 91.75,
+     "mean_width": 159.99102403518899,
+     "median_width": 160.09005258546654
+    },
+    "peak_interval_kw": {
+     "n": 6000,
+     "bias": 0.9560741503794508,
+     "mae": 6.6252785818381525,
+     "wape_pct": 837.4863963824964,
+     "mean_true": 0.7169683693555774,
+     "coverage_pct": 96.33333333333334,
+     "mean_width": 35.16062103135604,
+     "median_width": 35.16303503281771
+    },
+    "rebound_kwh": {
+     "n": 6000,
+     "bias": 60.24501500258474,
+     "mae": 63.44322900554959,
+     "wape_pct": 374.977432923121,
+     "mean_true": 16.91921258060266,
+     "coverage_pct": 84.98333333333333,
+     "mean_width": 212.16668082293899,
+     "median_width": 212.68882805707756
+    },
+    "solar_added_kwh": {
+     "n": 6000,
+     "bias": 32.91863984941564,
+     "mae": 35.98772399270456,
+     "wape_pct": 272.7331377121232,
+     "mean_true": 13.195215034958649,
+     "coverage_pct": 80.61666666666667,
+     "mean_width": 120.20136352330813,
+     "median_width": 119.80908751667633
+    },
+    "net_energy_kwh": {
+     "n": 6000,
+     "bias": -21.97250593999343,
+     "mae": 93.1805120082008,
+     "wape_pct": 1552.7590564557293,
+     "mean_true": -6.000964001516836,
+     "coverage_pct": 96.13333333333334,
+     "mean_width": 583.1392448693298,
+     "median_width": 582.4000422722152
+    }
+   },
+   "campaign_mean": {
+    "window_avg_kw": {
+     "n": 300,
+     "bias": 0.40983903245856673,
+     "mae": 0.7406970944379684,
+     "wape_pct": 316.383574573083,
+     "mean_true": 0.2341136373585257,
+     "coverage_pct": 100.0,
+     "mean_width": 11.938307863112241,
+     "median_width": 11.947127755275888
+    },
+    "window_energy_kwh": {
+     "n": 300,
+     "bias": 2.459034194751401,
+     "mae": 4.44418256662781,
+     "wape_pct": 316.383574573083,
+     "mean_true": 1.4046818241511543,
+     "coverage_pct": 100.0,
+     "mean_width": 71.58099019761957,
+     "median_width": 71.55187877487133
+    },
+    "peak_interval_kw": {
+     "n": 300,
+     "bias": 0.9560741503794509,
+     "mae": 1.1985492012990069,
+     "wape_pct": 167.1690485280797,
+     "mean_true": 0.7169683693555773,
+     "coverage_pct": 100.0,
+     "mean_width": 16.38134432080323,
+     "median_width": 16.37287531523993
+    },
+    "rebound_kwh": {
+     "n": 300,
+     "bias": 60.24501500258474,
+     "mae": 60.24501500258474,
+     "wape_pct": 356.07457921330064,
+     "mean_true": 16.919212580602657,
+     "coverage_pct": 100.0,
+     "mean_width": 102.62413000411948,
+     "median_width": 102.6161625650175
+    },
+    "solar_added_kwh": {
+     "n": 300,
+     "bias": 32.91863984941564,
+     "mae": 32.91863984941564,
+     "wape_pct": 249.47406891212367,
+     "mean_true": 13.195215034958649,
+     "coverage_pct": 100.0,
+     "mean_width": 50.16394494956316,
+     "median_width": 50.177849561943475
+    },
+    "net_energy_kwh": {
+     "n": 300,
+     "bias": -21.972505939993432,
+     "mae": 22.880826039107138,
+     "wape_pct": 381.2858406303331,
+     "mean_true": -6.000964001516835,
+     "coverage_pct": 100.0,
+     "mean_width": 251.8617651308551,
+     "median_width": 251.53002192531713
+    }
+   },
+   "window_avg_by_load": {
+    "<60%": {
+     "n": 3711,
+     "mae_kw": 4.443958956165014,
+     "bias_kw": 1.921270535007248,
+     "coverage_pct": 92.88601455133387
+    },
+    "60-80%": {
+     "n": 1369,
+     "mae_kw": 3.7368793846125765,
+     "bias_kw": 0.9795235417270647,
+     "coverage_pct": 100.0
+    },
+    ">=80%": {
+     "n": 920,
+     "mae_kw": 9.309201274189851,
+     "bias_kw": -6.534530966613964,
+     "coverage_pct": 74.89130434782608
+    }
+   },
+   "legacy_max_to_max": {
+    "n": 400,
+    "bias_kw": -1.838330717441506,
+    "mae_kw": 5.816773136046681,
+    "mean_true_kw": 0.7479703434755052
+   }
+  },
+  "S3": {
+   "scenario": "S3",
+   "ev_share": 0.3,
+   "candidate_days": 26,
+   "event_days_per_campaign": 20,
+   "campaigns": 300,
+   "per_day": {
+    "window_avg_kw": {
+     "n": 6000,
+     "bias": 0.6106814462426003,
+     "mae": 5.173682614145817,
+     "wape_pct": 17.896379751257058,
+     "mean_true": 28.909101651033154,
+     "coverage_pct": 89.41666666666667,
+     "mean_width": 27.398109957675167,
+     "median_width": 27.35578618146797
+    },
+    "window_energy_kwh": {
+     "n": 6000,
+     "bias": 3.664088677455603,
+     "mae": 31.04209568487491,
+     "wape_pct": 17.89637975125706,
+     "mean_true": 173.45460990619893,
+     "coverage_pct": 89.41666666666667,
+     "mean_width": 164.38865974605105,
+     "median_width": 164.13471708880783
+    },
+    "peak_interval_kw": {
+     "n": 6000,
+     "bias": 2.1301387428605394,
+     "mae": 6.949534378256315,
+     "wape_pct": 15.972934661497943,
+     "mean_true": 43.50818760317014,
+     "coverage_pct": 95.98333333333333,
+     "mean_width": 34.93517039450538,
+     "median_width": 34.97034253146784
+    },
+    "rebound_kwh": {
+     "n": 6000,
+     "bias": 36.75967906631376,
+     "mae": 60.81718496502666,
+     "wape_pct": 32.14446852392355,
+     "mean_true": 189.19953496746544,
+     "coverage_pct": 65.4,
+     "mean_width": 213.00670009923292,
+     "median_width": 212.38007874107495
+    },
+    "solar_added_kwh": {
+     "n": 6000,
+     "bias": 23.714357395048165,
+     "mae": 40.60806465791832,
+     "wape_pct": 53.72830764070349,
+     "mean_true": 75.58039037722169,
+     "coverage_pct": 66.21666666666667,
+     "mean_width": 120.20136352330813,
+     "median_width": 119.80908751667633
+    },
+    "net_energy_kwh": {
+     "n": 6000,
+     "bias": -21.42279204112405,
+     "mae": 92.00694255357081,
+     "wape_pct": 728.3376302401665,
+     "mean_true": 1.3815382544037118,
+     "coverage_pct": 96.13333333333334,
+     "mean_width": 588.6258714725315,
+     "median_width": 588.6023054787256
+    }
+   },
+   "campaign_mean": {
+    "window_avg_kw": {
+     "n": 300,
+     "bias": 0.6106814462426032,
+     "mae": 0.8348301131263196,
+     "wape_pct": 2.8877760478471477,
+     "mean_true": 28.90910165103315,
+     "coverage_pct": 100.0,
+     "mean_width": 12.0802538545569,
+     "median_width": 12.078128947985222
+    },
+    "window_energy_kwh": {
+     "n": 300,
+     "bias": 3.6640886774556263,
+     "mae": 5.008980678757925,
+     "wape_pct": 2.8877760478471517,
+     "mean_true": 173.4546099061989,
+     "coverage_pct": 100.0,
+     "mean_width": 72.38194254794233,
+     "median_width": 72.35375704689481
+    },
+    "peak_interval_kw": {
+     "n": 300,
+     "bias": 2.130138742860537,
+     "mae": 2.15046283376023,
+     "wape_pct": 4.942662409600212,
+     "mean_true": 43.50818760317014,
+     "coverage_pct": 100.0,
+     "mean_width": 16.52021284532965,
+     "median_width": 16.54158529318463
+    },
+    "rebound_kwh": {
+     "n": 300,
+     "bias": 36.75967906631376,
+     "mae": 36.75967906631376,
+     "wape_pct": 19.429053603453582,
+     "mean_true": 189.19953496746544,
+     "coverage_pct": 95.0,
+     "mean_width": 102.73738510808775,
+     "median_width": 102.74663494151491
+    },
+    "solar_added_kwh": {
+     "n": 300,
+     "bias": 23.714357395048168,
+     "mae": 23.714357395048168,
+     "wape_pct": 31.37633621193252,
+     "mean_true": 75.58039037722168,
+     "coverage_pct": 99.66666666666667,
+     "mean_width": 50.16394494956316,
+     "median_width": 50.17784956194349
+    },
+    "net_energy_kwh": {
+     "n": 300,
+     "bias": -21.422792041124048,
+     "mae": 22.35044179205221,
+     "wape_pct": 1262.833185567049,
+     "mean_true": 1.3815382544037118,
+     "coverage_pct": 100.0,
+     "mean_width": 252.9217992669895,
+     "median_width": 252.42814107553488
+    }
+   },
+   "window_avg_by_load": {
+    "<60%": {
+     "n": 3008,
+     "mae_kw": 4.7257733846710295,
+     "bias_kw": 3.8508256333952113,
+     "coverage_pct": 86.56914893617021
+    },
+    "60-80%": {
+     "n": 703,
+     "mae_kw": 4.305508673008318,
+     "bias_kw": -4.305508673008318,
+     "coverage_pct": 100.0
+    },
+    ">=80%": {
+     "n": 2289,
+     "mae_kw": 6.028919504875318,
+     "bias_kw": -2.137362267659391,
+     "coverage_pct": 89.90825688073394
+    }
+   },
+   "legacy_max_to_max": {
+    "n": 400,
+    "bias_kw": -0.5689472638473815,
+    "mae_kw": 6.291223734021481,
+    "mean_true_kw": 39.129410007949886
+   }
+  }
+ },
+ "holdout": {
+  "did": {
+   "window_avg_kw": {
+    "n": 75,
+    "bias": -0.2761524556411596,
+    "mae": 1.8735773028690408,
+    "wape_pct": 22.78828141720458,
+    "mean_true": 8.221670026659128,
+    "coverage_pct": 97.33333333333334,
+    "mean_width": 10.566148431951438,
+    "median_width": 9.667135851562561
+   },
+   "window_energy_kwh": {
+    "n": 75,
+    "bias": -1.6569147338469583,
+    "mae": 11.24146381721424,
+    "wape_pct": 22.78828141720458,
+    "mean_true": 49.330020159954756,
+    "coverage_pct": 97.33333333333334,
+    "mean_width": 63.396890591708626,
+    "median_width": 58.002815109375376
+   },
+   "peak_interval_kw": {
+    "n": 75,
+    "bias": 2.0894706542822057,
+    "mae": 3.4237411182312423,
+    "wape_pct": 30.916900677053285,
+    "mean_true": 11.074011441167402,
+    "coverage_pct": 96.0,
+    "mean_width": 15.800677716330123,
+    "median_width": 14.021478186675482
+   },
+   "rebound_kwh": {
+    "n": 75,
+    "bias": 19.9639574906664,
+    "mae": 25.095867335982792,
+    "wape_pct": 43.55490198373372,
+    "mean_true": 57.618927360587904,
+    "coverage_pct": 61.33333333333333,
+    "mean_width": 80.13362298452839,
+    "median_width": 74.63272618258733
+   },
+   "solar_added_kwh": {
+    "n": 75,
+    "bias": 10.747122222859637,
+    "mae": 14.196428097163386,
+    "wape_pct": 63.768603218914286,
+    "mean_true": 22.262410309392834,
+    "coverage_pct": 70.66666666666667,
+    "mean_width": 46.19321082107952,
+    "median_width": 44.564821788477104
+   },
+   "net_energy_kwh": {
+    "n": 75,
+    "bias": -6.820393912911672,
+    "mae": 37.976239027935605,
+    "wape_pct": 679.4130464491484,
+    "mean_true": -1.1334278385125225,
+    "coverage_pct": 86.66666666666667,
+    "mean_width": 134.66851071280038,
+    "median_width": 118.37127754454005
+   }
+  },
+  "simple": {
+   "window_avg_kw": {
+    "n": 75,
+    "bias": -0.9778782167832725,
+    "mae": 4.13285737799785,
+    "wape_pct": 50.26785755931432,
+    "mean_true": 8.221670026659128,
+    "coverage_pct": 81.33333333333333,
+    "mean_width": 14.337646027954008,
+    "median_width": 12.966831069632734
+   },
+   "window_energy_kwh": {
+    "n": 75,
+    "bias": -5.867269300699637,
+    "mae": 24.797144267987104,
+    "wape_pct": 50.267857559314336,
+    "mean_true": 49.330020159954756,
+    "coverage_pct": 81.33333333333333,
+    "mean_width": 86.02587616772406,
+    "median_width": 77.80098641779641
+   },
+   "peak_interval_kw": {
+    "n": 75,
+    "bias": 1.5918600848302404,
+    "mae": 5.10902978656743,
+    "wape_pct": 46.4116357333216,
+    "mean_true": 11.008079559883646,
+    "coverage_pct": 84.0,
+    "mean_width": 19.852740092265872,
+    "median_width": 17.819420512272266
+   },
+   "rebound_kwh": {
+    "n": 75,
+    "bias": 33.32321217651171,
+    "mae": 49.85917737008878,
+    "wape_pct": 86.53263719760446,
+    "mean_true": 57.618927360587904,
+    "coverage_pct": 72.0,
+    "mean_width": 151.08928998421487,
+    "median_width": 131.55829165780406
+   },
+   "solar_added_kwh": {
+    "n": 75,
+    "bias": 19.706731087322684,
+    "mae": 29.291757840782253,
+    "wape_pct": 131.57496171213606,
+    "mean_true": 22.262410309392834,
+    "coverage_pct": 88.0,
+    "mean_width": 98.27158997143137,
+    "median_width": 97.02928813815079
+   },
+   "net_energy_kwh": {
+    "n": 75,
+    "bias": -9.256243873955663,
+    "mae": 92.49407609766037,
+    "wape_pct": 1654.7631789915788,
+    "mean_true": -1.1334278385125225,
+    "coverage_pct": 89.33333333333333,
+    "mean_width": 288.18655330832934,
+    "median_width": 286.61348470269877
+   }
+  }
+ },
+ "ledger": {
+  "days": 13,
+  "ack_failure_rate": 0.1,
+  "window_means": {
+   "commanded_avg_kw": 16.204717341365466,
+   "acknowledged_avg_kw": 14.96773969341705,
+   "delivered_avg_kw": 14.330273887843422,
+   "delivery_ratio": 0.8854389136161699
+  },
+  "acknowledged_devices": 233.84615384615384,
+  "devices": 260,
+  "true_window_avg_kw": 14.33027388784343
+ }
+}

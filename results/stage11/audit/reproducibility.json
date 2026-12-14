@@ -1,0 +1,16 @@
+{
+ "method": "unmanaged",
+ "scenarios": [
+  "R1",
+  "R2a",
+  "R2b",
+  "R3",
+  "R4",
+  "R6a",
+  "R6b"
+ ],
+ "identical_to_saved": true,
+ "differing": [],
+ "note": "multi_sector checked on R3 (Engine 2 coordinated re-run with the supply mask)",
+ "multi_sector_R3_identical_to_saved": true
+}

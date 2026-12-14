@@ -1,0 +1,170 @@
+{
+ "R1__multi_sector": {
+  "recomputed": {
+   "saidi": 1.162227602905569,
+   "saifi": 0.002421307506053269,
+   "caidi": 480.0,
+   "ci": 1.0,
+   "chi": 8.0,
+   "ens": 270.54999999999995
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R1__unmanaged": {
+  "recomputed": {
+   "saidi": 1.162227602905569,
+   "saifi": 0.002421307506053269,
+   "caidi": 480.0,
+   "ci": 1.0,
+   "chi": 8.0,
+   "ens": 270.54999999999995
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R2a__multi_sector": {
+  "recomputed": {
+   "saidi": 1.162227602905569,
+   "saifi": 0.004842615012106538,
+   "caidi": 240.0,
+   "ci": 2.0,
+   "chi": 8.0,
+   "ens": 668.8419901576223
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R2a__unmanaged": {
+  "recomputed": {
+   "saidi": 1.162227602905569,
+   "saifi": 0.004842615012106538,
+   "caidi": 240.0,
+   "ci": 2.0,
+   "chi": 8.0,
+   "ens": 665.7962170793833
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R2b__multi_sector": {
+  "recomputed": {
+   "saidi": 0.6900726392251816,
+   "saifi": 0.004842615012106538,
+   "caidi": 142.5,
+   "ci": 2.0,
+   "chi": 4.75,
+   "ens": 533.2313481508195
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R2b__unmanaged": {
+  "recomputed": {
+   "saidi": 0.6900726392251816,
+   "saifi": 0.004842615012106538,
+   "caidi": 142.5,
+   "ci": 2.0,
+   "chi": 4.75,
+   "ens": 531.8728089841724
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R3__multi_sector": {
+  "recomputed": {
+   "saidi": 34.86682808716707,
+   "saifi": 0.1937046004842615,
+   "caidi": 180.0,
+   "ci": 80.0,
+   "chi": 240.0,
+   "ens": 133.5829206687985
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R3__unmanaged": {
+  "recomputed": {
+   "saidi": 34.86682808716707,
+   "saifi": 0.1937046004842615,
+   "caidi": 180.0,
+   "ci": 80.0,
+   "chi": 240.0,
+   "ens": 153.42687703506266
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R4__multi_sector": {
+  "recomputed": {
+   "saidi": 120.0,
+   "saifi": 1.0,
+   "caidi": 120.0,
+   "ci": 413.0,
+   "chi": 826.0,
+   "ens": 2806.762741026373
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R4__unmanaged": {
+  "recomputed": {
+   "saidi": 120.0,
+   "saifi": 1.0,
+   "caidi": 120.0,
+   "ci": 413.0,
+   "chi": 826.0,
+   "ens": 2932.4532876754233
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R6a__multi_sector": {
+  "recomputed": {
+   "saidi": 2.324455205811138,
+   "saifi": 0.002421307506053269,
+   "caidi": 960.0,
+   "ci": 1.0,
+   "chi": 16.0,
+   "ens": 2466.1184273351228
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R6a__unmanaged": {
+  "recomputed": {
+   "saidi": 2.324455205811138,
+   "saifi": 0.002421307506053269,
+   "caidi": 960.0,
+   "ci": 1.0,
+   "chi": 16.0,
+   "ens": 2465.045898054843
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R6b__multi_sector": {
+  "recomputed": {
+   "saidi": 2.324455205811138,
+   "saifi": 0.002421307506053269,
+   "caidi": 960.0,
+   "ci": 1.0,
+   "chi": 16.0,
+   "ens": 2162.1184273351228
+  },
+  "problems": [],
+  "ok": true
+ },
+ "R6b__unmanaged": {
+  "recomputed": {
+   "saidi": 2.324455205811138,
+   "saifi": 0.002421307506053269,
+   "caidi": 960.0,
+   "ci": 1.0,
+   "chi": 16.0,
+   "ens": 2161.045898054843
+  },
+  "problems": [],
+  "ok": true
+ }
+}

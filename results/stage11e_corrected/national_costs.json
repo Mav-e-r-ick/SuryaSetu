@@ -1,0 +1,76 @@
+{
+ "cases": {
+  "base": {
+   "conditional_value_crore_per_year": 64.1728,
+   "deliverable_coincident_gw": 0.1289,
+   "derate": 0.1482,
+   "factors": {
+    "acceptance": 0.8,
+    "availability": 0.7,
+    "coincidence": 0.7,
+    "heterogeneity": 0.7,
+    "participation": 0.6,
+    "seasonal_days": 200,
+    "technical_success": 0.9
+   },
+   "investment_crore": 1200.0,
+   "operating_days": 200,
+   "shifted_twh_moved_not_saved": 0.2806,
+   "software_crore_per_year": 120.0,
+   "theoretical_gw": 0.8699,
+   "value_minus_software_crore_per_year": -55.8272
+  },
+  "high": {
+   "conditional_value_crore_per_year": 370.942,
+   "deliverable_coincident_gw": 0.4967,
+   "derate": 0.571,
+   "factors": {
+    "acceptance": 0.95,
+    "availability": 0.9,
+    "coincidence": 0.85,
+    "heterogeneity": 0.9,
+    "participation": 0.9,
+    "seasonal_days": 300,
+    "technical_success": 0.97
+   },
+   "investment_crore": 1200.0,
+   "operating_days": 300,
+   "shifted_twh_moved_not_saved": 1.6222,
+   "software_crore_per_year": 120.0,
+   "theoretical_gw": 0.8699,
+   "value_minus_software_crore_per_year": 250.942
+  },
+  "low": {
+   "conditional_value_crore_per_year": 4.6773,
+   "deliverable_coincident_gw": 0.0157,
+   "derate": 0.018,
+   "factors": {
+    "acceptance": 0.6,
+    "availability": 0.5,
+    "coincidence": 0.5,
+    "heterogeneity": 0.5,
+    "participation": 0.3,
+    "seasonal_days": 120,
+    "technical_success": 0.8
+   },
+   "investment_crore": 1200.0,
+   "operating_days": 120,
+   "shifted_twh_moved_not_saved": 0.0205,
+   "software_crore_per_year": 120.0,
+   "theoretical_gw": 0.8699,
+   "value_minus_software_crore_per_year": -115.3227
+  }
+ },
+ "correction": "F11 national costs",
+ "correction_logic": "costs copied beside the conditional values (PPT-BCE-01 scaling module: Rs 1,20,000 capex and Rs 12,000/yr software per DT x 100,000 DTs)",
+ "experiment": "STAGE11E",
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "original_outputs": {
+  "national_sensitivity/national_scaling.json": "ff3ccba7c7e23cd2138f54466b1882ce41e8cca6745347f61cd574d8d507d452"
+ },
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "scope": "residential component only; no facility scaling; per-DT evening kW partly reflects removal of the synthetic FDR-01 head overload; all factors ASSUMED; CONDITIONAL illustration, not deployable flexibility",
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents"
+}

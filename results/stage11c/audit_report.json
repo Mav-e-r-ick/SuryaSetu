@@ -1,0 +1,26 @@
+{
+ "cases_checked": [
+  "C1_p00",
+  "C1_p30",
+  "C1_p60",
+  "C1_p90",
+  "C2",
+  "C3",
+  "C4"
+ ],
+ "clean": true,
+ "findings": [],
+ "nested_participation": [
+  true,
+  true
+ ],
+ "reproducibility": {
+  "C1_p00": true,
+  "C1_p30": true,
+  "C1_p60": true,
+  "C1_p90": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ }
+}

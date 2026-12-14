@@ -1,0 +1,33 @@
+%% Stage 4A module architecture: reused (grey) and new (green) modules
+flowchart LR
+    subgraph data["Data (REAL, unchanged)"]
+        CEEW["CEEW 2020 meters (84)"]
+        NASA["NASA POWER 2020 weather"]
+        IEX["IEX 2024 prices"]
+    end
+    subgraph reused["Reused engine (Stages 0-3)"]
+        RD["realdata.py / realdt.py<br/>RealDT, build(meter_subset=…)"]
+        SC["scenario.py<br/>Scenario per transformer"]
+        SIM["simulate.run_day<br/>(baseline mode)"]
+        MV["mv_design.home_net_kw<br/>(per-household meter net)"]
+    end
+    subgraph new["New in Stage 4A"]
+        CFG["feeders/*.json<br/>FeederConfig (validated schema)"]
+        NET["feeder.Network<br/>Feeder→Branch→Transformer→Phase→Household→Device"]
+        ACC["feeder.Network.day / FeederDay<br/>lossless active-power accounting"]
+        RUN["tools/feeder_run.py<br/>366-day runs → results/feeder/*.json"]
+    end
+    CEEW --> RD
+    NASA --> RD
+    IEX --> RD
+    CFG --> NET
+    SC --> NET
+    RD --> SC
+    NET --> ACC
+    SIM --> ACC
+    MV --> ACC
+    ACC --> RUN
+    classDef reusedC fill:#eceff1,stroke:#607d8b
+    classDef newC fill:#e8f5e9,stroke:#2e7d32
+    class RD,SC,SIM,MV reusedC
+    class CFG,NET,ACC,RUN newC

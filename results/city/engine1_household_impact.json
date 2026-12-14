@@ -1,0 +1,88 @@
+{
+ "source": "Engine 1 demo day, recomputed with run_prototype.chain and suryasetu.mv.household_bills",
+ "date": "2020-06-19",
+ "quick": true,
+ "replan_minutes": 60,
+ "homes": 251,
+ "homes_with_devices": 142,
+ "decomposition_check_max_abs_rs": 5.2735593669694936e-14,
+ "worse_off": {
+  "n": 78,
+  "mean_rs_day": 0.3552789045605613,
+  "max_rs_day": 2.108005574714568,
+  "shift_effect_rs_day": -0.07845283822574357,
+  "energy_effect_rs_day": 0.4337317427863047,
+  "energy_dominated": 74,
+  "with_override": 6,
+  "device_mix": {
+   "ac": 68,
+   "pump": 73,
+   "ev": 0,
+   "geyser": 0,
+   "inverter": 0
+  }
+ },
+ "worse_off_material": {
+  "n": 5,
+  "mean_rs_day": 1.8073763088980968,
+  "max_rs_day": 2.108005574714568,
+  "shift_effect_rs_day": 0.30930573697652874,
+  "energy_effect_rs_day": 1.498070571921567,
+  "energy_dominated": 4,
+  "with_override": 3,
+  "device_mix": {
+   "ac": 5,
+   "pump": 4,
+   "ev": 0,
+   "geyser": 0,
+   "inverter": 0
+  }
+ },
+ "better_off": {
+  "n": 49,
+  "mean_rs_day": -2.1116968841052546,
+  "max_rs_day": -0.14083513624034083,
+  "shift_effect_rs_day": -2.3689109044598284,
+  "energy_effect_rs_day": 0.2572140203545774,
+  "energy_dominated": 49,
+  "with_override": 0,
+  "device_mix": {
+   "ac": 28,
+   "pump": 33,
+   "ev": 38,
+   "geyser": 0,
+   "inverter": 0
+  }
+ },
+ "unchanged": 15,
+ "total_bill_change_rs_day": -75.74796624287328,
+ "no_loss_credit_rs_day": 27.72518107828421,
+ "distribution_rs_day": {
+  "p05": -4.243550690538548,
+  "p50": 0.035448838302812646,
+  "p95": 0.7763981369909838,
+  "max": 2.108005574714568,
+  "min": -9.111655043817052
+ },
+ "histogram": {
+  "edges": [
+   "<-5",
+   "-5..-1",
+   "-1..-0.01",
+   "~0",
+   "0.01..1",
+   "1..5",
+   ">5"
+  ],
+  "counts": [
+   5,
+   23,
+   21,
+   15,
+   73,
+   5,
+   0
+  ]
+ },
+ "note": "Tariff: Engine 1 household ToD (normal Rs 6.50/kWh ASSUMED; solar hours -20 %, 18-23 h +10 % [STD]). Stored energy above the baseline at day end is credited at the normal rate (mv.household_bills)."
+}

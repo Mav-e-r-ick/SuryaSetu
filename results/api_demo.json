@@ -1,0 +1,50 @@
+{
+ "calls": [
+  {
+   "call": "GET /v1/der-groups",
+   "status": 200,
+   "summary": "11 DER groups (transformers), 2812 homes"
+  },
+  {
+   "call": "GET /v1/der-groups/DT4417/forecast",
+   "status": 200,
+   "summary": "96 blocks P10/P50/P90; risk 85% at 00:00"
+  },
+  {
+   "call": "GET /v1/der-groups/DT4417/flexibility",
+   "status": 200,
+   "summary": "up to 59 kW movable in one block"
+  },
+  {
+   "call": "POST /v1/der-groups/DT4417/dispatch {\"start\": \"22:00\", \"end\": \"23:45\", \"kw\": 20}",
+   "status": 200,
+   "summary": "accepted: firm 20 kW over the window"
+  },
+  {
+   "call": "GET /v1/der-groups/DT4417/mv",
+   "status": 200,
+   "summary": "peak 188 -> 179 kW, verified"
+  },
+  {
+   "call": "GET /v1/households/hh_0e698245d468323b/plan?purpose=settlement",
+   "status": 401,
+   "summary": "refused: token missing or not allowed for this purpose"
+  },
+  {
+   "call": "GET /v1/households/hh_0e698245d468323b/plan?purpose=settlement  [x-api-token: demo-discom]",
+   "status": 200,
+   "summary": "allowed: DISCOM token + household consented to settlement"
+  },
+  {
+   "call": "GET /v1/households/hh_0e698245d468323b/plan?purpose=research  [x-api-token: demo-discom]",
+   "status": 401,
+   "summary": "refused: token missing or not allowed for this purpose"
+  },
+  {
+   "call": "GET /v1/households/hh_0e698245d468323b/plan?purpose=research  [x-api-token: demo-research]",
+   "status": 403,
+   "summary": "refused: household has not consented to 'research'"
+  }
+ ],
+ "sample": "{\n \"mRID\": \"DT4417\",\n \"program\": \"dt-peak-relief\",\n \"requested_kw\": 20.0,\n \"window\": [\n  \"22:00\",\n  \"23:45\"\n ],\n \"firm_kw\": 20.0,\n \"offered_kw\": [\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0\n ],\n \"best_effort_kw\": [\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0,\n  20.0\n ],\n \"status\": \"accepted\",\n \"energy_limited_kw\": 40.4,\n \"note\": \"firm = EV charging deferrable in each block + AC comfort and pump stores (energy-limited, used once) spread over the window; best_effort = per-block upper bound. Forecast-based, not a guarantee of delivery.\"\n}"
+}

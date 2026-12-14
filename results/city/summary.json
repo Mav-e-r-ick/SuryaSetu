@@ -1,0 +1,613 @@
+{
+ "S1_head": {
+  "purpose": "Head-level constraints: FDR-01 head (Engine 2) and the city primary feeder / substation in the evening",
+  "date": "2020-06-20",
+  "feeder": "s4b_head_tight",
+  "forecast_constraints": [
+   {
+    "node": "SS-1",
+    "type": "substation",
+    "forecast_peak_kw": 1745.8028979538503,
+    "limit_kw": 1665.0,
+    "forecast_peak_time": "21:15",
+    "forecast_overload_kwh": 92.46869624994491
+   },
+   {
+    "node": "PF-1",
+    "type": "primary_feeder",
+    "forecast_peak_kw": 623.9305850286802,
+    "limit_kw": 612.0,
+    "forecast_peak_time": "21:15",
+    "forecast_overload_kwh": 4.761339674244198
+   },
+   {
+    "node": "FDR-01:head",
+    "type": "engine2_feeder",
+    "forecast_peak_kw": 275.80726506733555,
+    "limit_kw": 265.2,
+    "forecast_peak_time": "00:00",
+    "forecast_overload_kwh": 5.184365995319567,
+    "note": "residential persistence forecast (Engine 2); transformer-level limits are identified inside Engine 2"
+   }
+  ],
+  "methods": {
+   "unmanaged": {
+    "city_peak_kw": 1762.3703978679428,
+    "total_overload_kwh": 262.92,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 118.9,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 1.7319479184152442e-14,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 0,
+     "worse_off_material": 0,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 0.2
+   },
+   "tariff": {
+    "city_peak_kw": 2196.3926630612564,
+    "total_overload_kwh": 1394.6,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 132.1,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 101,
+     "worse_off_material": 1,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 136.35,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 3.4
+   },
+   "static": {
+    "city_peak_kw": 1880.385928434141,
+    "total_overload_kwh": 334.5,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 124.8,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 101,
+     "worse_off_material": 1,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 124.73,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 3.7
+   },
+   "residential_coord": {
+    "city_peak_kw": 1728.4036285468378,
+    "total_overload_kwh": 115.6,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "SS-1"
+    ],
+    "worst_loading_pct": 109.5,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 4.440892098500626e-16,
+     "ac_warm_k_hours": 349.546649848365,
+     "worse_off": 129,
+     "worse_off_material": 4,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 162.9
+   },
+   "multi_sector": {
+    "city_peak_kw": 1673.693209605894,
+    "total_overload_kwh": 32.73,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "SS-1"
+    ],
+    "worst_loading_pct": 109.4,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 296.44181179036775,
+     "worse_off": 126,
+     "worse_off_material": 3,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 122.13,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 164.5
+   }
+  },
+  "provenance": {
+   "commit": "c5b2aea09e676460ec896dd6e1aed422c761bcb6",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 19:33",
+   "command": "python tools/city_run.py "
+  }
+ },
+ "S2_local": {
+  "purpose": "Local constraints: FDR-01 transformers DT-01/DT-02 over rating (Engine 2) and the depot transformer",
+  "date": "2020-06-20",
+  "feeder": "s4b_local_binding",
+  "forecast_constraints": [
+   {
+    "node": "DT-T1",
+    "type": "dt",
+    "forecast_peak_kw": 429.7055289674681,
+    "limit_kw": 360.0,
+    "forecast_peak_time": "22:45",
+    "forecast_overload_kwh": 72.29709454376122
+   }
+  ],
+  "methods": {
+   "unmanaged": {
+    "city_peak_kw": 1853.1117646190637,
+    "total_overload_kwh": 169.48,
+    "nodes_overloaded": [
+     "DT-T1",
+     "FDR-01:DT-01",
+     "FDR-01:DT-02"
+    ],
+    "worst_loading_pct": 125.7,
+    "residential": {
+     "ev_n": 82,
+     "ev_ready": 82,
+     "ev_short_kwh": 1.9984014443252818e-14,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 0,
+     "worse_off_material": 0,
+     "homes_with_devices": 311
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 0.2
+   },
+   "tariff": {
+    "city_peak_kw": 2299.144662057432,
+    "total_overload_kwh": 243.51,
+    "nodes_overloaded": [
+     "DT-T1",
+     "FDR-01:DT-01",
+     "FDR-01:DT-02",
+     "SS-1"
+    ],
+    "worst_loading_pct": 125.5,
+    "residential": {
+     "ev_n": 82,
+     "ev_ready": 82,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 140,
+     "worse_off_material": 0,
+     "homes_with_devices": 311
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 136.35,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 5.2
+   },
+   "static": {
+    "city_peak_kw": 1951.986920314139,
+    "total_overload_kwh": 151.94,
+    "nodes_overloaded": [
+     "DT-T1",
+     "FDR-01:DT-01",
+     "FDR-01:DT-02"
+    ],
+    "worst_loading_pct": 123.3,
+    "residential": {
+     "ev_n": 82,
+     "ev_ready": 82,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 140,
+     "worse_off_material": 0,
+     "homes_with_devices": 311
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 124.73,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 4.8
+   },
+   "residential_coord": {
+    "city_peak_kw": 1811.2727270579812,
+    "total_overload_kwh": 104.69,
+    "nodes_overloaded": [
+     "DT-T1",
+     "FDR-01:DT-01",
+     "FDR-01:DT-02"
+    ],
+    "worst_loading_pct": 117.9,
+    "residential": {
+     "ev_n": 82,
+     "ev_ready": 82,
+     "ev_short_kwh": 4.440892098500626e-16,
+     "ac_warm_k_hours": 897.1031418193563,
+     "worse_off": 170,
+     "worse_off_material": 24,
+     "homes_with_devices": 311
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 241.8
+   },
+   "multi_sector": {
+    "city_peak_kw": 1825.6154087111704,
+    "total_overload_kwh": 27.51,
+    "nodes_overloaded": [
+     "FDR-01:DT-01",
+     "FDR-01:DT-02"
+    ],
+    "worst_loading_pct": 117.8,
+    "residential": {
+     "ev_n": 82,
+     "ev_ready": 82,
+     "ev_short_kwh": 4.440892098500626e-16,
+     "ac_warm_k_hours": 897.1031418193563,
+     "worse_off": 170,
+     "worse_off_material": 24,
+     "homes_with_devices": 311
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 122.13,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 0.5
+   }
+  },
+  "provenance": {
+   "commit": "c5b2aea09e676460ec896dd6e1aed422c761bcb6",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 19:38",
+   "command": "python tools/city_run.py "
+  }
+ },
+ "S3_insufficient": {
+  "purpose": "Insufficient flexibility: limits below what the available flexibility can reach; residual must be reported",
+  "date": "2020-06-20",
+  "feeder": "s4b_head_insufficient",
+  "forecast_constraints": [
+   {
+    "node": "SS-1",
+    "type": "substation",
+    "forecast_peak_kw": 1745.8028979538503,
+    "limit_kw": 1350.0,
+    "forecast_peak_time": "21:15",
+    "forecast_overload_kwh": 2132.7922288436785
+   },
+   {
+    "node": "PF-1",
+    "type": "primary_feeder",
+    "forecast_peak_kw": 623.9305850286802,
+    "limit_kw": 540.0,
+    "forecast_peak_time": "21:15",
+    "forecast_overload_kwh": 86.00831329195992
+   },
+   {
+    "node": "FDR-01:head",
+    "type": "engine2_feeder",
+    "forecast_peak_kw": 275.80726506733555,
+    "limit_kw": 224.4,
+    "forecast_peak_time": "00:00",
+    "forecast_overload_kwh": 146.09739053850865,
+    "note": "residential persistence forecast (Engine 2); transformer-level limits are identified inside Engine 2"
+   }
+  ],
+  "methods": {
+   "unmanaged": {
+    "city_peak_kw": 1762.3703978679428,
+    "total_overload_kwh": 3172.87,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 140.6,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 1.7319479184152442e-14,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 0,
+     "worse_off_material": 0,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 0.2
+   },
+   "tariff": {
+    "city_peak_kw": 2196.3926630612564,
+    "total_overload_kwh": 4093.08,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 162.7,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 101,
+     "worse_off_material": 1,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 136.35,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 4.1
+   },
+   "static": {
+    "city_peak_kw": 1880.385928434141,
+    "total_overload_kwh": 2901.94,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 141.4,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 0.0,
+     "worse_off": 101,
+     "worse_off_material": 1,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 124.73,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 3.7
+   },
+   "residential_coord": {
+    "city_peak_kw": 1734.7990711690275,
+    "total_overload_kwh": 2956.64,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 130.6,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 0.0,
+     "ac_warm_k_hours": 782.5035540192184,
+     "worse_off": 137,
+     "worse_off_material": 47,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 0.0,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 262.9
+   },
+   "multi_sector": {
+    "city_peak_kw": 1715.9652627189114,
+    "total_overload_kwh": 2211.1,
+    "nodes_overloaded": [
+     "FDR-01:head",
+     "PF-1",
+     "SS-1"
+    ],
+    "worst_loading_pct": 127.1,
+    "residential": {
+     "ev_n": 61,
+     "ev_ready": 61,
+     "ev_short_kwh": 2.220446049250313e-16,
+     "ac_warm_k_hours": 1263.6949123402146,
+     "worse_off": 142,
+     "worse_off_material": 36,
+     "homes_with_devices": 234
+    },
+    "sector_service_all_met": {
+     "IND-1": true,
+     "COM-1": true,
+     "HOS-1": true,
+     "WTR-1": true,
+     "DEP-1": true,
+     "BESS-1": true
+    },
+    "service_protection_kwh": 132.43,
+    "fleet_ready": {
+     "vehicles": 16,
+     "ready": 16,
+     "short_kwh": 0.0
+    },
+    "runtime_s": 332.8
+   }
+  },
+  "provenance": {
+   "commit": "c5b2aea09e676460ec896dd6e1aed422c761bcb6",
+   "code_modified_since_commit": false,
+   "generated": "2026-12-03 19:48",
+   "command": "python tools/city_run.py "
+  }
+ }
+}

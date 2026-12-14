@@ -1,0 +1,431 @@
+{
+ "appraisal": {
+  "gate": {
+   "metrics": [
+    "NPV",
+    "BCR",
+    "payback"
+   ],
+   "reasons": [
+    "only scenario-day (2020-06-20) flows exist; no representative-year cash flows (D9 deferred)",
+    "no reinforcement plan: capacity deferral NOT_ASSESSED, so no avoided-investment stream",
+    "programme costs are ASSUMED ranges (no Indian DR programme cost source)"
+   ],
+   "status": "NOT_COMPUTED"
+  },
+  "hypothetical_bess": {
+   "note": "BESS-H1 does not exist in the base city; HYPOTHETICAL cost of availability",
+   "route_a": {
+    "base": {
+     "annual_cost_inr": 1026515.0428,
+     "annualised_capex_inr": 932675.0428,
+     "capex_inr": 6256000.0,
+     "capex_inr_per_kwh": 15640.0,
+     "daily_equivalent_inr": 2812.37,
+     "life_y": 12,
+     "om_inr_per_year": 93840.0,
+     "rate": 0.095
+    },
+    "high": {
+     "annual_cost_inr": 1759110.7617,
+     "annualised_capex_inr": 1544060.7617,
+     "capex_inr": 8602000.0,
+     "capex_inr_per_kwh": 21505.0,
+     "daily_equivalent_inr": 4819.4815,
+     "life_y": 10,
+     "om_inr_per_year": 215050.0,
+     "rate": 0.095
+    },
+    "low": {
+     "annual_cost_inr": 625954.1192,
+     "annualised_capex_inr": 575124.1192,
+     "capex_inr": 5083000.0,
+     "capex_inr_per_kwh": 12707.5,
+     "daily_equivalent_inr": 1714.9428,
+     "life_y": 15,
+     "om_inr_per_year": 50830.0,
+     "rate": 0.08
+    }
+   }
+  }
+ },
+ "city_context": {
+  "disclaimer": "This is a Delhi-contextualised synthetic city simulation. It is not a validated digital twin of Delhi's or TPDDL's actual distribution network: substations, feeders, transformers, facilities and their connections are synthetic, and no TPDDL feeder name, rating, coordinate or asset connection is used or implied.",
+  "pack": "results/stage11d/context/delhi_context.json",
+  "phrase": "Delhi-contextualised synthetic city simulation"
+ },
+ "counterfactual": {
+  "id": "R6a__multi_sector"
+ },
+ "customer_ledger": {
+  "households": {
+   "by_category": {
+    "outage_damage": 0.0
+   },
+   "net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  },
+  "note": "household outage damage is a HYPOTHETICAL WTP-based sensitivity",
+  "sites": {
+   "by_category": {
+    "dg_fuel": 0.0,
+    "fuel_tax": 0.0
+   },
+   "net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  }
+ },
+ "data_provenance": {
+  "upstream_status": {
+   "stage11b": "CLOSURE-AUDITED, NOT FORMALLY ACCEPTED (inputs: PROVISIONAL - SCENARIO LEVEL)",
+   "stage11c": "INDEPENDENT REVIEW B (ACCEPT WITH CONDITIONS); FORMAL OWNER ACCEPTANCE NOT RECORDED"
+  }
+ },
+ "discom_ledger": {
+  "note": "utility repair and crew costs not computed (no data)",
+  "scenario_day": {
+   "by_category": {},
+   "net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  }
+ },
+ "flows": [
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "category": "dg_fuel",
+   "counterfactual": "R6a__multi_sector",
+   "evidence": "MODELLED",
+   "id": "dg_fuel",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "fuel ex-tax (resource)",
+   "parameters": [
+    "P_DIESEL_RETAIL",
+    "P_DIESEL_TAX"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "CUSTOMER_SITES",
+   "physical_basis": {
+    "key": "dg_litres",
+    "quantity": 0.0,
+    "source": "results/stage11/reliability/R6b__multi_sector.json#backup",
+    "unit": "litres"
+   },
+   "scenario": "E10",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "category": "fuel_tax",
+   "counterfactual": "R6a__multi_sector",
+   "evidence": "MODELLED",
+   "id": "dg_fuel_tax",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "tax share of fuel (transfer)",
+   "parameters": [
+    "P_DIESEL_RETAIL",
+    "P_DIESEL_TAX"
+   ],
+   "payee": "GOVERNMENT",
+   "payer": "CUSTOMER_SITES",
+   "physical_basis": {
+    "key": "dg_litres_tax",
+    "quantity": 0.0,
+    "source": "results/stage11/reliability/R6b__multi_sector.json#backup",
+    "unit": "litres"
+   },
+   "scenario": "E10",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "category": "outage_damage",
+   "counterfactual": "R6a__multi_sector",
+   "evidence": "HYPOTHETICAL",
+   "id": "household_outage_damage",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "WTP-based household VoLL, other city/years; HYPOTHETICAL sensitivity",
+   "parameters": [
+    "P_VOLL_HH"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "CUSTOMER_HOUSEHOLDS",
+   "physical_basis": {
+    "key": "residential_ens",
+    "quantity": 0.0,
+    "source": "results/stage11/reliability/R6b__multi_sector.json#metrics.by_sector",
+    "unit": "kWh ENS"
+   },
+   "scenario": "E10",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 1026515.0428,
+    "high": 1759110.7617,
+    "low": 625954.1192
+   },
+   "category": "bess_capex",
+   "counterfactual": "R6a__multi_sector",
+   "evidence": "HYPOTHETICAL",
+   "id": "bess_h1_capex",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "",
+   "parameters": [
+    "P_BESS_*",
+    "P_DISC_SOCIETY"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "CUSTOMER_SITES",
+   "physical_basis": {
+    "key": "bess_h1",
+    "quantity": 400,
+    "source": "cities/reference_city_reliability.json#BESS-H1",
+    "unit": "kWh installed"
+   },
+   "scenario": "E10",
+   "temporal_basis": "ANNUALISED_COST"
+  }
+ ],
+ "labels": {
+  "city": "Delhi-contextualised synthetic city simulation",
+  "reliability": "PROVISIONAL - SCENARIO LEVEL"
+ },
+ "limitations": [
+  "Delhi-contextualised synthetic city simulation; not a validated model of TPDDL's network",
+  "scenario-day economics for 2020-06-20 only; nothing is annualised from the day",
+  "active power only; no network losses, voltage or reactive power",
+  "household behaviour is SYNTHETIC (personas), built on 84 Uttar Pradesh meters (2020)",
+  "retail tariffs ASSUMED (base) or TPDDL FY2020-21 schedule (currency in 2025-26 not verified)",
+  "programme costs are ASSUMED ranges; no Indian DR programme cost source",
+  "procurement: P-FLAT values timing at zero; P-TOD is an ASSUMED shape; P-IEX internal only",
+  "Stage 11B/11C are not formally accepted: inputs are provisional, reviewed scenario-level results",
+  "PROVISIONAL - SCENARIO LEVEL (Stage 11B not formally accepted)",
+  "non-household ENS and hospital critical unserved energy are not monetised"
+ ],
+ "metadata": {
+  "confidence": "LOW: scenario-level outages; Stage 11B not formally accepted",
+  "internal_only": false,
+  "parameter_case": "base (low/high columns)",
+  "price_basis": "n/a (outage resilience)",
+  "run": {
+   "branch": "stage11d",
+   "commit": "cdd3368c4fe438f0083102ccc59be066567ffa8f",
+   "dirty": false,
+   "parameters_sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1",
+   "schema": "11D-1.0"
+  },
+  "schema_version": "11D-1.0",
+  "temporal_basis": "SCENARIO_DAY (one outage day); no annual EENS"
+ },
+ "physical": {
+  "counterfactual": {
+   "backup": [
+    {
+     "exhausted_at": "17:00",
+     "fuel_used_l": 600.0,
+     "id": "DG-H1",
+     "served_kwh": 1910.358,
+     "type": "diesel_generator"
+    }
+   ],
+   "critical": {
+    "HOS-1": {
+     "availability_window": 0.5706,
+     "unserved_critical_kwh": 1437.867
+    }
+   },
+   "customer_hours": 16.0,
+   "customer_hours_by_sector": {
+    "institutional": 16.0
+   },
+   "eens": "not computed (no failure-frequency model; one outage day)",
+   "ens_by_sector_kwh": {
+    "institutional": 2466.118
+   },
+   "ens_kwh": 2466.118,
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "saidi_min": 2.3245,
+   "saifi": 0.0024,
+   "supply_off_intervals": {
+    "DT-H1": [
+     [
+      "08:00",
+      "24:00"
+     ]
+    ]
+   }
+  },
+  "delta": {
+   "critical_unserved_kwh": {
+    "HOS-1": -304.0
+   },
+   "customer_hours": 0.0,
+   "dg_litres": 0.0,
+   "dg_tco2": 0.0,
+   "ens_by_sector_kwh": {
+    "institutional": -304.0
+   },
+   "ens_kwh": -304.0
+  },
+  "scenario": {
+   "backup": [
+    {
+     "exhausted_at": "17:00",
+     "fuel_used_l": 600.0,
+     "id": "DG-H1",
+     "served_kwh": 1910.358,
+     "type": "diesel_generator"
+    },
+    {
+     "exhausted_at": null,
+     "fuel_used_l": null,
+     "id": "BESS-H1",
+     "served_kwh": 304.0,
+     "type": "battery"
+    }
+   ],
+   "critical": {
+    "HOS-1": {
+     "availability_window": 0.6614,
+     "unserved_critical_kwh": 1133.867
+    }
+   },
+   "customer_hours": 16.0,
+   "customer_hours_by_sector": {
+    "institutional": 16.0
+   },
+   "eens": "not computed (no failure-frequency model; one outage day)",
+   "ens_by_sector_kwh": {
+    "institutional": 2162.118
+   },
+   "ens_kwh": 2162.118,
+   "label": "PROVISIONAL - SCENARIO LEVEL",
+   "saidi_min": 2.3245,
+   "saifi": 0.0024,
+   "supply_off_intervals": {
+    "DT-H1": [
+     [
+      "08:00",
+      "24:00"
+     ]
+    ]
+   }
+  }
+ },
+ "reconciliation": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "detail": "one-sided: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "2 society ledger = RESOURCE flows only",
+   "detail": "transfer categories: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "5 a physical quantity is monetised once per ledger",
+   "detail": "duplicates: []",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "7 DG CO2 = litres x documented factor",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "11 no scenario-day annualisation (no representative-year flows created)",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "12 NPV/BCR/payback gated (NOT_COMPUTED without representative cash flows)",
+   "detail": "",
+   "ok": true,
+   "tolerance": "NOT_COMPUTED",
+   "value": "NOT_COMPUTED"
+  }
+ ],
+ "scenario": {
+  "id": "E10",
+  "source": "R6b__multi_sector",
+  "title": "Hospital generator limitation: hypothetical BESS-H1 (R6b vs R6a)"
+ },
+ "sensitivity": {
+  "diesel_tax": {
+   "base": 0.38,
+   "high": 0.45,
+   "low": 0.3
+  },
+  "household_voll": {
+   "base": 127.5,
+   "high": 127.5,
+   "low": 8.3
+  }
+ },
+ "society_ledger": {
+  "annualised": {
+   "by_category": {
+    "bess_capex": 1026515.0428
+   },
+   "net_cost": {
+    "base": 1026515.0428,
+    "high": 1759110.7617,
+    "low": 625954.1192
+   }
+  },
+  "dg_tco2": 0.0,
+  "non_monetised": {
+   "critical": "hospital critical unserved energy: physical only, never monetised",
+   "sectors": [
+    "institutional"
+   ]
+  },
+  "scenario_day": {
+   "by_category": {
+    "dg_fuel": 0.0,
+    "outage_damage": 0.0
+   },
+   "net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   }
+  }
+ }
+}

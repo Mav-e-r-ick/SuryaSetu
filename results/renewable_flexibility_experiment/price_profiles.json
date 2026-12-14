@@ -1,0 +1,1832 @@
+{
+ "assumptions": [
+  "solar window = blocks with all-India solar >= 50 % of the month's mean daily peak (Grid-India 2025-26)",
+  "evening window = 5-h contiguous window with the highest monthly mean DAM price starting 14:00-23:00",
+  "night = 23:00-05:00 excluding the other windows; morning = the remainder",
+  "seasons: summer Mar-Jun, monsoon Jul-Sep, winter Oct-Feb"
+ ],
+ "bid_volume_relationship": {
+  "DAM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.912
+  },
+  "GDAM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.7245
+  },
+  "RTM": {
+   "note": "contemporaneous within the market; correlation is not causation",
+   "spearman_price_vs_sell_bids": -0.8323
+  }
+ },
+ "coverage": {
+  "DAM": {
+   "calendar_days": 1005,
+   "complete_days": 1005,
+   "days_present": 1005,
+   "days_with_missing_blocks": 0,
+   "duplicate_rows": 0,
+   "first": "2023-01-01",
+   "last": "2025-10-01",
+   "market": "DAM",
+   "missing_dates": 0,
+   "price_max": 12.0,
+   "price_min": 0.05,
+   "resolution": "15 min",
+   "timestamp_convention": "block start, IST",
+   "units": "INR/kWh; GW"
+  },
+  "GDAM": {
+   "calendar_days": 1005,
+   "complete_days": 1005,
+   "days_present": 1005,
+   "days_with_missing_blocks": 0,
+   "duplicate_rows": 0,
+   "first": "2023-01-01",
+   "last": "2025-10-01",
+   "market": "GDAM",
+   "missing_dates": 0,
+   "price_max": 12.0,
+   "price_min": 0.1988,
+   "resolution": "15 min",
+   "timestamp_convention": "block start, IST",
+   "units": "INR/kWh; GW"
+  },
+  "RTM": {
+   "calendar_days": 1003,
+   "complete_days": 990,
+   "days_present": 1003,
+   "days_with_missing_blocks": 13,
+   "duplicate_rows": 0,
+   "first": "2023-01-01",
+   "last": "2025-09-29",
+   "market": "RTM",
+   "missing_dates": 0,
+   "price_max": 12.0,
+   "price_min": 0.0003,
+   "resolution": "15 min",
+   "timestamp_convention": "block start, IST",
+   "units": "INR/kWh; GW"
+  }
+ },
+ "data_provenance": "IEX DAM/G-DAM/RTM 15-min (third-party copy, internal licence) + Grid-India PSP 15-min mix (third-party copy) + CERC MMC 2023-24 (qualitative)",
+ "energy_balance": "n/a (market analysis)",
+ "evidence_class": "REAL - MEASURED market records (aggregated); generation-mix relationship NON-CONTEMPORANEOUS",
+ "experiment": "PPT-BCE-01",
+ "generation_mix_relationship": {
+  "method": "month x hour climatology: Grid-India 2025-26 mix vs IEX DAM 2023-25 prices - NON-CONTEMPORANEOUS; association only, no causal claim",
+  "n_cells": 288,
+  "r2_demand_only": 0.0604,
+  "r2_demand_plus_solar_share": 0.5051,
+  "spearman_with_price": {
+   "demand": 0.0836,
+   "net_load": 0.8306,
+   "solar_share": -0.4462,
+   "thermal_share": 0.3751
+  }
+ },
+ "geographic_scope": "all-India exchange (IEX) and all-India generation",
+ "limitations": [
+  "third-party data copy; IEX terms -> no raw curves published",
+  "generation mix does not overlap the price period",
+  "exchange prices are not DISCOM average cost"
+ ],
+ "market_differences": {
+  "evening": {
+   "dam": 7.7662,
+   "days": 990,
+   "gdam": 8.1182,
+   "gdam_minus_dam": 0.352,
+   "rtm": 6.8978,
+   "rtm_minus_dam": -0.8684
+  },
+  "morning": {
+   "dam": 4.8608,
+   "days": 990,
+   "gdam": 5.5346,
+   "gdam_minus_dam": 0.6738,
+   "rtm": 4.6692,
+   "rtm_minus_dam": -0.1917
+  },
+  "night": {
+   "dam": 4.495,
+   "days": 990,
+   "gdam": 5.1026,
+   "gdam_minus_dam": 0.6076,
+   "rtm": 4.1038,
+   "rtm_minus_dam": -0.3912
+  },
+  "solar": {
+   "dam": 3.3763,
+   "days": 990,
+   "gdam": 3.6713,
+   "gdam_minus_dam": 0.295,
+   "rtm": 3.5571,
+   "rtm_minus_dam": 0.1808
+  }
+ },
+ "night_vs_evening": {
+  "share_days_night_above_solar_by_rs3": 0.1711,
+  "share_days_night_cheaper_than_evening": 0.9542
+ },
+ "periods": {
+  "DAM": {
+   "all": {
+    "evening": {
+     "energy_gwh": 28797.7076,
+     "max": 12.0,
+     "mean": 7.7639,
+     "mean_volume_gw": 5.7309,
+     "median": 10.0,
+     "min": 2.135,
+     "n_blocks": 20100,
+     "p10": 3.9922,
+     "p90": 10.0,
+     "share_low": 0.0037,
+     "share_very_high": 0.5355,
+     "volatility_cv": 0.3456,
+     "volume_weighted_mean": 7.4594
+    },
+    "morning": {
+     "energy_gwh": 39340.8863,
+     "max": 12.0,
+     "mean": 4.8669,
+     "mean_volume_gw": 6.9455,
+     "median": 3.9499,
+     "min": 0.1994,
+     "n_blocks": 22657,
+     "p10": 2.8998,
+     "p90": 10.0,
+     "share_low": 0.1375,
+     "share_very_high": 0.1368,
+     "volatility_cv": 0.5021,
+     "volume_weighted_mean": 4.8846
+    },
+    "night": {
+     "energy_gwh": 31702.2979,
+     "max": 11.5,
+     "mean": 4.3737,
+     "mean_volume_gw": 5.9838,
+     "median": 3.5506,
+     "min": 1.6106,
+     "n_blocks": 21192,
+     "p10": 2.54,
+     "p90": 9.8488,
+     "share_low": 0.2783,
+     "share_very_high": 0.1058,
+     "volatility_cv": 0.5119,
+     "volume_weighted_mean": 4.2134
+    },
+    "solar": {
+     "energy_gwh": 57264.5165,
+     "max": 12.0,
+     "mean": 3.3327,
+     "mean_volume_gw": 6.9699,
+     "median": 3.0493,
+     "min": 0.05,
+     "n_blocks": 32864,
+     "p10": 1.6996,
+     "p90": 5.0,
+     "share_low": 0.4744,
+     "share_very_high": 0.0396,
+     "volatility_cv": 0.5687,
+     "volume_weighted_mean": 3.4301
+    }
+   },
+   "monsoon": {
+    "evening": {
+     "energy_gwh": 7131.7513,
+     "max": 10.0,
+     "mean": 8.5424,
+     "mean_volume_gw": 5.1679,
+     "median": 10.0,
+     "min": 2.5102,
+     "n_blocks": 5520,
+     "p10": 4.55,
+     "p90": 10.0,
+     "share_low": 0.0018,
+     "share_very_high": 0.6906,
+     "volatility_cv": 0.2669,
+     "volume_weighted_mean": 8.3341
+    },
+    "morning": {
+     "energy_gwh": 10201.7702,
+     "max": 10.0,
+     "mean": 4.3244,
+     "mean_volume_gw": 6.8216,
+     "median": 3.5873,
+     "min": 0.1994,
+     "n_blocks": 5982,
+     "p10": 2.6982,
+     "p90": 8.0,
+     "share_low": 0.2105,
+     "share_very_high": 0.0924,
+     "volatility_cv": 0.487,
+     "volume_weighted_mean": 4.2664
+    },
+    "night": {
+     "energy_gwh": 8017.5753,
+     "max": 10.0,
+     "mean": 4.8306,
+     "mean_volume_gw": 5.6264,
+     "median": 3.9114,
+     "min": 1.9992,
+     "n_blocks": 5700,
+     "p10": 2.919,
+     "p90": 10.0,
+     "share_low": 0.1198,
+     "share_very_high": 0.1451,
+     "volatility_cv": 0.4884,
+     "volume_weighted_mean": 4.7152
+    },
+    "solar": {
+     "energy_gwh": 14864.8043,
+     "max": 10.0,
+     "mean": 2.7731,
+     "mean_volume_gw": 6.3976,
+     "median": 2.52,
+     "min": 0.05,
+     "n_blocks": 9294,
+     "p10": 1.101,
+     "p90": 4.3005,
+     "share_low": 0.6573,
+     "share_very_high": 0.0255,
+     "volatility_cv": 0.6074,
+     "volume_weighted_mean": 2.8023
+    }
+   },
+   "summer": {
+    "evening": {
+     "energy_gwh": 8751.0033,
+     "max": 12.0,
+     "mean": 7.9261,
+     "mean_volume_gw": 4.782,
+     "median": 10.0,
+     "min": 2.6509,
+     "n_blocks": 7320,
+     "p10": 4.2477,
+     "p90": 10.0,
+     "share_low": 0.0033,
+     "share_very_high": 0.5526,
+     "volatility_cv": 0.3141,
+     "volume_weighted_mean": 7.6538
+    },
+    "morning": {
+     "energy_gwh": 13419.9393,
+     "max": 12.0,
+     "mean": 4.7327,
+     "mean_volume_gw": 6.3813,
+     "median": 4.1,
+     "min": 0.3001,
+     "n_blocks": 8412,
+     "p10": 2.9354,
+     "p90": 8.0085,
+     "share_low": 0.1155,
+     "share_very_high": 0.0917,
+     "volatility_cv": 0.4395,
+     "volume_weighted_mean": 4.7024
+    },
+    "night": {
+     "energy_gwh": 9235.7946,
+     "max": 11.5,
+     "mean": 5.3004,
+     "mean_volume_gw": 5.4488,
+     "median": 4.4094,
+     "min": 2.0,
+     "n_blocks": 6780,
+     "p10": 3.21,
+     "p90": 10.0,
+     "share_low": 0.0543,
+     "share_very_high": 0.1587,
+     "volatility_cv": 0.437,
+     "volume_weighted_mean": 5.2006
+    },
+    "solar": {
+     "energy_gwh": 21911.9273,
+     "max": 12.0,
+     "mean": 2.9304,
+     "mean_volume_gw": 6.9429,
+     "median": 2.9506,
+     "min": 0.0993,
+     "n_blocks": 12624,
+     "p10": 1.6996,
+     "p90": 4.0004,
+     "share_low": 0.5274,
+     "share_very_high": 0.0027,
+     "volatility_cv": 0.3865,
+     "volume_weighted_mean": 2.9912
+    }
+   },
+   "winter": {
+    "evening": {
+     "energy_gwh": 12914.953,
+     "max": 12.0,
+     "mean": 7.0085,
+     "mean_volume_gw": 7.1157,
+     "median": 6.001,
+     "min": 2.135,
+     "n_blocks": 7260,
+     "p10": 3.5983,
+     "p90": 10.0,
+     "share_low": 0.0055,
+     "share_very_high": 0.4004,
+     "volatility_cv": 0.4203,
+     "volume_weighted_mean": 6.8446
+    },
+    "morning": {
+     "energy_gwh": 15719.1768,
+     "max": 12.0,
+     "mean": 5.3962,
+     "mean_volume_gw": 7.6094,
+     "median": 4.0,
+     "min": 1.8702,
+     "n_blocks": 8263,
+     "p10": 2.9806,
+     "p90": 10.0,
+     "share_low": 0.107,
+     "share_very_high": 0.2148,
+     "volatility_cv": 0.5321,
+     "volume_weighted_mean": 5.4414
+    },
+    "night": {
+     "energy_gwh": 14448.928,
+     "max": 10.77,
+     "mean": 3.3536,
+     "mean_volume_gw": 6.634,
+     "median": 2.9403,
+     "min": 1.6106,
+     "n_blocks": 8712,
+     "p10": 2.2723,
+     "p90": 4.3997,
+     "share_low": 0.5564,
+     "share_very_high": 0.0389,
+     "volatility_cv": 0.4745,
+     "volume_weighted_mean": 3.304
+    },
+    "solar": {
+     "energy_gwh": 20487.7848,
+     "max": 12.0,
+     "mean": 4.2717,
+     "mean_volume_gw": 7.4869,
+     "median": 3.501,
+     "min": 0.4964,
+     "n_blocks": 10946,
+     "p10": 2.3806,
+     "p90": 8.57,
+     "share_low": 0.2581,
+     "share_very_high": 0.094,
+     "volatility_cv": 0.5522,
+     "volume_weighted_mean": 4.3549
+    }
+   }
+  },
+  "GDAM": {
+   "all": {
+    "evening": {
+     "energy_gwh": 2308.5244,
+     "max": 12.0,
+     "mean": 8.1076,
+     "mean_volume_gw": 0.4594,
+     "median": 10.0,
+     "min": 2.2499,
+     "n_blocks": 20100,
+     "p10": 4.5082,
+     "p90": 10.0,
+     "share_low": 0.0007,
+     "share_very_high": 0.5517,
+     "volatility_cv": 0.2944,
+     "volume_weighted_mean": 7.5657
+    },
+    "morning": {
+     "energy_gwh": 3410.8315,
+     "max": 12.0,
+     "mean": 5.5372,
+     "mean_volume_gw": 0.6022,
+     "median": 4.6009,
+     "min": 0.1998,
+     "n_blocks": 22657,
+     "p10": 3.5001,
+     "p90": 10.0,
+     "share_low": 0.0355,
+     "share_very_high": 0.1607,
+     "volatility_cv": 0.4223,
+     "volume_weighted_mean": 4.7917
+    },
+    "night": {
+     "energy_gwh": 2538.703,
+     "max": 12.0,
+     "mean": 5.0013,
+     "mean_volume_gw": 0.4792,
+     "median": 4.2007,
+     "min": 2.5008,
+     "n_blocks": 21192,
+     "p10": 3.4006,
+     "p90": 10.0,
+     "share_low": 0.0212,
+     "share_very_high": 0.119,
+     "volatility_cv": 0.4079,
+     "volume_weighted_mean": 4.64
+    },
+    "solar": {
+     "energy_gwh": 8879.0351,
+     "max": 12.0,
+     "mean": 3.6299,
+     "mean_volume_gw": 1.0807,
+     "median": 3.3453,
+     "min": 0.1988,
+     "n_blocks": 32864,
+     "p10": 1.8415,
+     "p90": 5.3196,
+     "share_low": 0.3909,
+     "share_very_high": 0.0392,
+     "volatility_cv": 0.5166,
+     "volume_weighted_mean": 2.8355
+    }
+   },
+   "monsoon": {
+    "evening": {
+     "energy_gwh": 782.2419,
+     "max": 10.0,
+     "mean": 8.7598,
+     "mean_volume_gw": 0.5668,
+     "median": 10.0,
+     "min": 3.3003,
+     "n_blocks": 5520,
+     "p10": 5.1005,
+     "p90": 10.0,
+     "share_low": 0.0,
+     "share_very_high": 0.6893,
+     "volatility_cv": 0.2255,
+     "volume_weighted_mean": 8.3221
+    },
+    "morning": {
+     "energy_gwh": 1234.2541,
+     "max": 10.0,
+     "mean": 4.8687,
+     "mean_volume_gw": 0.8253,
+     "median": 4.2508,
+     "min": 0.3,
+     "n_blocks": 5982,
+     "p10": 3.079,
+     "p90": 9.0004,
+     "share_low": 0.0801,
+     "share_very_high": 0.102,
+     "volatility_cv": 0.4174,
+     "volume_weighted_mean": 4.1402
+    },
+    "night": {
+     "energy_gwh": 918.7496,
+     "max": 10.0,
+     "mean": 5.4275,
+     "mean_volume_gw": 0.6447,
+     "median": 4.4844,
+     "min": 2.6,
+     "n_blocks": 5700,
+     "p10": 3.5006,
+     "p90": 10.0,
+     "share_low": 0.0165,
+     "share_very_high": 0.1732,
+     "volatility_cv": 0.4225,
+     "volume_weighted_mean": 4.8977
+    },
+    "solar": {
+     "energy_gwh": 3033.0246,
+     "max": 10.0,
+     "mean": 3.0848,
+     "mean_volume_gw": 1.3054,
+     "median": 2.7993,
+     "min": 0.1999,
+     "n_blocks": 9294,
+     "p10": 1.4996,
+     "p90": 5.0006,
+     "share_low": 0.5624,
+     "share_very_high": 0.0188,
+     "volatility_cv": 0.5371,
+     "volume_weighted_mean": 2.3969
+    }
+   },
+   "summer": {
+    "evening": {
+     "energy_gwh": 672.3934,
+     "max": 12.0,
+     "mean": 8.0837,
+     "mean_volume_gw": 0.3674,
+     "median": 10.0,
+     "min": 3.3999,
+     "n_blocks": 7320,
+     "p10": 4.8,
+     "p90": 10.0,
+     "share_low": 0.0,
+     "share_very_high": 0.5423,
+     "volatility_cv": 0.2798,
+     "volume_weighted_mean": 7.6048
+    },
+    "morning": {
+     "energy_gwh": 1203.1729,
+     "max": 12.0,
+     "mean": 5.5206,
+     "mean_volume_gw": 0.5721,
+     "median": 4.9009,
+     "min": 0.1998,
+     "n_blocks": 8412,
+     "p10": 3.55,
+     "p90": 10.0,
+     "share_low": 0.0344,
+     "share_very_high": 0.1279,
+     "volatility_cv": 0.386,
+     "volume_weighted_mean": 4.8461
+    },
+    "night": {
+     "energy_gwh": 658.4857,
+     "max": 12.0,
+     "mean": 5.6658,
+     "mean_volume_gw": 0.3885,
+     "median": 4.9991,
+     "min": 2.5008,
+     "n_blocks": 6780,
+     "p10": 3.9509,
+     "p90": 10.0,
+     "share_low": 0.004,
+     "share_very_high": 0.164,
+     "volatility_cv": 0.3701,
+     "volume_weighted_mean": 5.369
+    },
+    "solar": {
+     "energy_gwh": 3345.3082,
+     "max": 12.0,
+     "mean": 3.2932,
+     "mean_volume_gw": 1.06,
+     "median": 3.2495,
+     "min": 0.1988,
+     "n_blocks": 12624,
+     "p10": 1.9993,
+     "p90": 4.5,
+     "share_low": 0.4146,
+     "share_very_high": 0.0076,
+     "volatility_cv": 0.3784,
+     "volume_weighted_mean": 2.7776
+    }
+   },
+   "winter": {
+    "evening": {
+     "energy_gwh": 853.8891,
+     "max": 12.0,
+     "mean": 7.6357,
+     "mean_volume_gw": 0.4705,
+     "median": 7.5007,
+     "min": 2.2499,
+     "n_blocks": 7260,
+     "p10": 4.2008,
+     "p90": 10.0,
+     "share_low": 0.0019,
+     "share_very_high": 0.4566,
+     "volatility_cv": 0.349,
+     "volume_weighted_mean": 6.8418
+    },
+    "morning": {
+     "energy_gwh": 973.4045,
+     "max": 12.0,
+     "mean": 6.0381,
+     "mean_volume_gw": 0.4712,
+     "median": 4.9604,
+     "min": 1.0009,
+     "n_blocks": 8263,
+     "p10": 3.7002,
+     "p90": 10.0,
+     "share_low": 0.0044,
+     "share_very_high": 0.2366,
+     "volatility_cv": 0.4321,
+     "volume_weighted_mean": 5.5507
+    },
+    "night": {
+     "energy_gwh": 961.4677,
+     "max": 11.0001,
+     "mean": 4.2054,
+     "mean_volume_gw": 0.4414,
+     "median": 3.9007,
+     "min": 2.5009,
+     "n_blocks": 8712,
+     "p10": 3.2009,
+     "p90": 5.2009,
+     "share_low": 0.0378,
+     "share_very_high": 0.0484,
+     "volatility_cv": 0.3497,
+     "volume_weighted_mean": 3.8946
+    },
+    "solar": {
+     "energy_gwh": 2500.7024,
+     "max": 12.0,
+     "mean": 4.4812,
+     "mean_volume_gw": 0.9138,
+     "median": 3.9996,
+     "min": 0.496,
+     "n_blocks": 10946,
+     "p10": 2.5007,
+     "p90": 8.0009,
+     "share_low": 0.218,
+     "share_very_high": 0.093,
+     "volatility_cv": 0.515,
+     "volume_weighted_mean": 3.4449
+    }
+   }
+  },
+  "RTM": {
+   "all": {
+    "evening": {
+     "energy_gwh": 19332.0179,
+     "max": 12.0,
+     "mean": 6.8978,
+     "mean_volume_gw": 3.9055,
+     "median": 5.9999,
+     "min": 0.0995,
+     "n_blocks": 19800,
+     "p10": 3.4999,
+     "p90": 10.0,
+     "share_low": 0.0376,
+     "share_very_high": 0.4141,
+     "volatility_cv": 0.4214,
+     "volume_weighted_mean": 6.6021
+    },
+    "morning": {
+     "energy_gwh": 22617.0923,
+     "max": 12.0,
+     "mean": 4.6666,
+     "mean_volume_gw": 4.0529,
+     "median": 3.8847,
+     "min": 0.0087,
+     "n_blocks": 22322,
+     "p10": 2.5996,
+     "p90": 10.0,
+     "share_low": 0.1852,
+     "share_very_high": 0.1174,
+     "volatility_cv": 0.5159,
+     "volume_weighted_mean": 4.4382
+    },
+    "night": {
+     "energy_gwh": 18930.3966,
+     "max": 12.0,
+     "mean": 4.0156,
+     "mean_volume_gw": 3.6265,
+     "median": 3.4505,
+     "min": 0.0838,
+     "n_blocks": 20880,
+     "p10": 2.2654,
+     "p90": 6.5104,
+     "share_low": 0.307,
+     "share_very_high": 0.0745,
+     "volatility_cv": 0.5128,
+     "volume_weighted_mean": 3.985
+    },
+    "solar": {
+     "energy_gwh": 41193.2053,
+     "max": 12.0,
+     "mean": 3.5105,
+     "mean_volume_gw": 5.0908,
+     "median": 3.1963,
+     "min": 0.0003,
+     "n_blocks": 32367,
+     "p10": 1.6735,
+     "p90": 5.5005,
+     "share_low": 0.4269,
+     "share_very_high": 0.0437,
+     "volatility_cv": 0.5667,
+     "volume_weighted_mean": 3.1823
+    }
+   },
+   "monsoon": {
+    "evening": {
+     "energy_gwh": 5819.6039,
+     "max": 10.0,
+     "mean": 7.2647,
+     "mean_volume_gw": 4.2634,
+     "median": 7.9998,
+     "min": 0.0995,
+     "n_blocks": 5460,
+     "p10": 3.5957,
+     "p90": 10.0,
+     "share_low": 0.03,
+     "share_very_high": 0.4872,
+     "volatility_cv": 0.3889,
+     "volume_weighted_mean": 6.7476
+    },
+    "morning": {
+     "energy_gwh": 7141.2259,
+     "max": 10.0,
+     "mean": 4.1934,
+     "mean_volume_gw": 4.8268,
+     "median": 3.6029,
+     "min": 0.01,
+     "n_blocks": 5918,
+     "p10": 2.3363,
+     "p90": 7.0003,
+     "share_low": 0.265,
+     "share_very_high": 0.0782,
+     "volatility_cv": 0.5049,
+     "volume_weighted_mean": 3.9668
+    },
+    "night": {
+     "energy_gwh": 6115.2489,
+     "max": 10.0,
+     "mean": 4.3912,
+     "mean_volume_gw": 4.3401,
+     "median": 3.6503,
+     "min": 0.0838,
+     "n_blocks": 5636,
+     "p10": 2.6704,
+     "p90": 10.0,
+     "share_low": 0.2117,
+     "share_very_high": 0.1086,
+     "volatility_cv": 0.5109,
+     "volume_weighted_mean": 4.209
+    },
+    "solar": {
+     "energy_gwh": 14504.4021,
+     "max": 10.0,
+     "mean": 2.8586,
+     "mean_volume_gw": 6.3104,
+     "median": 2.6801,
+     "min": 0.0009,
+     "n_blocks": 9194,
+     "p10": 0.9996,
+     "p90": 4.4997,
+     "share_low": 0.6193,
+     "share_very_high": 0.0278,
+     "volatility_cv": 0.61,
+     "volume_weighted_mean": 2.5858
+    }
+   },
+   "summer": {
+    "evening": {
+     "energy_gwh": 7358.928,
+     "max": 12.0,
+     "mean": 6.8926,
+     "mean_volume_gw": 4.1111,
+     "median": 6.0005,
+     "min": 0.399,
+     "n_blocks": 7160,
+     "p10": 3.5003,
+     "p90": 10.0,
+     "share_low": 0.0391,
+     "share_very_high": 0.4112,
+     "volatility_cv": 0.4104,
+     "volume_weighted_mean": 6.7111
+    },
+    "morning": {
+     "energy_gwh": 8496.2884,
+     "max": 12.0,
+     "mean": 4.4002,
+     "mean_volume_gw": 4.1284,
+     "median": 3.9007,
+     "min": 0.0087,
+     "n_blocks": 8232,
+     "p10": 2.2499,
+     "p90": 7.4998,
+     "share_low": 0.2263,
+     "share_very_high": 0.078,
+     "volatility_cv": 0.4897,
+     "volume_weighted_mean": 4.219
+    },
+    "night": {
+     "energy_gwh": 6180.4718,
+     "max": 12.0,
+     "mean": 4.6558,
+     "mean_volume_gw": 3.7299,
+     "median": 3.9434,
+     "min": 0.4999,
+     "n_blocks": 6628,
+     "p10": 2.8507,
+     "p90": 9.9997,
+     "share_low": 0.1359,
+     "share_very_high": 0.1059,
+     "volatility_cv": 0.4642,
+     "volume_weighted_mean": 4.6058
+    },
+    "solar": {
+     "energy_gwh": 15443.0739,
+     "max": 12.0,
+     "mean": 3.1329,
+     "mean_volume_gw": 5.0026,
+     "median": 3.0201,
+     "min": 0.0003,
+     "n_blocks": 12348,
+     "p10": 1.6642,
+     "p90": 4.5554,
+     "share_low": 0.4716,
+     "share_very_high": 0.0062,
+     "volatility_cv": 0.4347,
+     "volume_weighted_mean": 2.9435
+    }
+   },
+   "winter": {
+    "evening": {
+     "energy_gwh": 6153.4859,
+     "max": 12.0,
+     "mean": 6.6239,
+     "mean_volume_gw": 3.4281,
+     "median": 5.4001,
+     "min": 0.9997,
+     "n_blocks": 7180,
+     "p10": 3.4204,
+     "p90": 10.0,
+     "share_low": 0.0419,
+     "share_very_high": 0.3614,
+     "volatility_cv": 0.4547,
+     "volume_weighted_mean": 6.3342
+    },
+    "morning": {
+     "energy_gwh": 6979.578,
+     "max": 12.0,
+     "mean": 5.2774,
+     "mean_volume_gw": 3.4163,
+     "median": 4.0009,
+     "min": 0.4898,
+     "n_blocks": 8172,
+     "p10": 3.028,
+     "p90": 10.0,
+     "share_low": 0.086,
+     "share_very_high": 0.1854,
+     "volatility_cv": 0.512,
+     "volume_weighted_mean": 5.1873
+    },
+    "night": {
+     "energy_gwh": 6634.6759,
+     "max": 12.0,
+     "mean": 3.2774,
+     "mean_volume_gw": 3.0802,
+     "median": 2.9999,
+     "min": 0.3999,
+     "n_blocks": 8616,
+     "p10": 1.9837,
+     "p90": 4.409,
+     "share_low": 0.5009,
+     "share_very_high": 0.0281,
+     "volatility_cv": 0.4765,
+     "volume_weighted_mean": 3.2001
+    },
+    "solar": {
+     "energy_gwh": 11245.7293,
+     "max": 12.0,
+     "mean": 4.495,
+     "mean_volume_gw": 4.1555,
+     "median": 3.72,
+     "min": 0.2499,
+     "n_blocks": 10825,
+     "p10": 2.5003,
+     "p90": 9.0,
+     "share_low": 0.2126,
+     "share_very_high": 0.1,
+     "volatility_cv": 0.5285,
+     "volume_weighted_mean": 4.2798
+    }
+   }
+  }
+ },
+ "physical_constraints": "n/a",
+ "price_market_type": "DAM; G-DAM (GREEN_MARKET_PRICE_REFERENCE - NOT TOTAL_DISCOM_PROCUREMENT_COST); RTM",
+ "reference_period": "prices 2023-01-01..2025-10-01; generation 2025-10-13..2026-10-12",
+ "schema_version": "RF-1.0",
+ "source_year": "2023-2026",
+ "spreads": {
+  "DAM": {
+   "all": {
+    "capturable_spread": {
+     "max": 9.6572,
+     "mean": 6.0186,
+     "median": 6.4974,
+     "min": 0.0,
+     "n_days": 1005,
+     "p10": 2.8204,
+     "p25": 4.832,
+     "p75": 7.5464,
+     "p90": 8.1985,
+     "share_ge_ppt_5": 0.7303,
+     "share_le_0": 0.008
+    },
+    "evening_minus_night": {
+     "max": 8.9171,
+     "mean": 3.2642,
+     "median": 3.4155,
+     "min": -0.7875,
+     "n_days": 1005,
+     "p10": 0.6968,
+     "p25": 1.7406,
+     "p75": 4.6672,
+     "p90": 5.76,
+     "share_ge_ppt_5": 0.198,
+     "share_le_0": 0.0458
+    },
+    "mean_spread": {
+     "max": 9.1104,
+     "mean": 4.3849,
+     "median": 3.9112,
+     "min": -0.3584,
+     "n_days": 1005,
+     "p10": 1.6224,
+     "p25": 2.6292,
+     "p75": 6.5386,
+     "p90": 7.3319,
+     "share_ge_ppt_5": 0.4179,
+     "share_le_0": 0.01
+    },
+    "night_minus_solar": {
+     "max": 8.2783,
+     "mean": 1.1207,
+     "median": 1.235,
+     "min": -7.1323,
+     "n_days": 1005,
+     "p10": -1.7328,
+     "p25": -0.2342,
+     "p75": 2.4501,
+     "p90": 3.9855,
+     "share_ge_ppt_5": 0.0478,
+     "share_le_0": 0.2905
+    }
+   },
+   "monsoon": {
+    "capturable_spread": {
+     "max": 9.625,
+     "mean": 6.7638,
+     "median": 7.3137,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 3.8287,
+     "p25": 5.8422,
+     "p75": 8.0389,
+     "p90": 8.6009,
+     "share_ge_ppt_5": 0.808,
+     "share_le_0": 0.0145
+    },
+    "evening_minus_night": {
+     "max": 6.7546,
+     "mean": 3.7026,
+     "median": 4.0359,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 0.7824,
+     "p25": 2.2251,
+     "p75": 5.3942,
+     "p90": 5.9412,
+     "share_ge_ppt_5": 0.3116,
+     "share_le_0": 0.0507
+    },
+    "mean_spread": {
+     "max": 9.1104,
+     "mean": 5.7687,
+     "median": 6.4956,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 2.936,
+     "p25": 4.4099,
+     "p75": 7.2098,
+     "p90": 7.7205,
+     "share_ge_ppt_5": 0.6884,
+     "share_le_0": 0.0145
+    },
+    "night_minus_solar": {
+     "max": 7.039,
+     "mean": 2.066,
+     "median": 1.815,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 0.8589,
+     "p25": 1.2489,
+     "p75": 2.5927,
+     "p90": 3.5544,
+     "share_ge_ppt_5": 0.029,
+     "share_le_0": 0.0145
+    }
+   },
+   "monthly_mean": {
+    "1": {
+     "capturable_spread": 5.8265,
+     "evening_minus_night": 5.3107,
+     "mean_spread": 2.5099,
+     "night_minus_solar": -2.8008
+    },
+    "10": {
+     "capturable_spread": 4.9939,
+     "evening_minus_night": 2.0344,
+     "mean_spread": 3.5484,
+     "night_minus_solar": 1.514
+    },
+    "11": {
+     "capturable_spread": 4.9377,
+     "evening_minus_night": 2.7842,
+     "mean_spread": 2.7867,
+     "night_minus_solar": 0.0025
+    },
+    "12": {
+     "capturable_spread": 5.3494,
+     "evening_minus_night": 3.826,
+     "mean_spread": 2.5448,
+     "night_minus_solar": -1.2813
+    },
+    "2": {
+     "capturable_spread": 5.2033,
+     "evening_minus_night": 3.5345,
+     "mean_spread": 2.4392,
+     "night_minus_solar": -1.0953
+    },
+    "3": {
+     "capturable_spread": 4.4128,
+     "evening_minus_night": 2.0067,
+     "mean_spread": 2.7853,
+     "night_minus_solar": 0.7786
+    },
+    "4": {
+     "capturable_spread": 6.2278,
+     "evening_minus_night": 1.6818,
+     "mean_spread": 5.2531,
+     "night_minus_solar": 3.5713
+    },
+    "5": {
+     "capturable_spread": 6.8253,
+     "evening_minus_night": 3.3152,
+     "mean_spread": 5.791,
+     "night_minus_solar": 2.4758
+    },
+    "6": {
+     "capturable_spread": 7.2169,
+     "evening_minus_night": 3.1725,
+     "mean_spread": 6.1664,
+     "night_minus_solar": 2.9939
+    },
+    "7": {
+     "capturable_spread": 7.054,
+     "evening_minus_night": 3.9394,
+     "mean_spread": 6.2397,
+     "night_minus_solar": 2.3003
+    },
+    "8": {
+     "capturable_spread": 6.745,
+     "evening_minus_night": 3.5601,
+     "mean_spread": 5.73,
+     "night_minus_solar": 2.1699
+    },
+    "9": {
+     "capturable_spread": 6.4834,
+     "evening_minus_night": 3.6053,
+     "mean_spread": 5.3218,
+     "night_minus_solar": 1.7165
+    }
+   },
+   "summer": {
+    "capturable_spread": {
+     "max": 9.6572,
+     "mean": 6.1617,
+     "median": 6.954,
+     "min": 0.9504,
+     "n_days": 366,
+     "p10": 2.3941,
+     "p25": 4.6828,
+     "p75": 7.7754,
+     "p90": 8.2602,
+     "share_ge_ppt_5": 0.7186,
+     "share_le_0": 0.0
+    },
+    "evening_minus_night": {
+     "max": 5.9508,
+     "mean": 2.546,
+     "median": 2.5314,
+     "min": -0.7875,
+     "n_days": 366,
+     "p10": 0.2691,
+     "p25": 1.0792,
+     "p75": 3.8314,
+     "p90": 4.7653,
+     "share_ge_ppt_5": 0.071,
+     "share_le_0": 0.0601
+    },
+    "mean_spread": {
+     "max": 8.2783,
+     "mean": 4.9873,
+     "median": 5.7825,
+     "min": -0.3584,
+     "n_days": 366,
+     "p10": 1.7173,
+     "p25": 3.0712,
+     "p75": 6.723,
+     "p90": 7.4238,
+     "share_ge_ppt_5": 0.5874,
+     "share_le_0": 0.0027
+    },
+    "night_minus_solar": {
+     "max": 8.2783,
+     "mean": 2.4413,
+     "median": 2.08,
+     "min": -1.4223,
+     "n_days": 366,
+     "p10": 0.3087,
+     "p25": 1.0272,
+     "p75": 3.5505,
+     "p90": 5.0434,
+     "share_ge_ppt_5": 0.1066,
+     "share_le_0": 0.0519
+    }
+   },
+   "winter": {
+    "capturable_spread": {
+     "max": 8.2461,
+     "mean": 5.3077,
+     "median": 5.8689,
+     "min": 0.0,
+     "n_days": 363,
+     "p10": 2.462,
+     "p25": 4.4514,
+     "p75": 6.4963,
+     "p90": 7.0745,
+     "share_ge_ppt_5": 0.6832,
+     "share_le_0": 0.011
+    },
+    "evening_minus_night": {
+     "max": 8.9171,
+     "mean": 3.655,
+     "median": 3.6874,
+     "min": -0.7342,
+     "n_days": 363,
+     "p10": 0.9909,
+     "p25": 2.4634,
+     "p75": 4.8991,
+     "p90": 6.0382,
+     "share_ge_ppt_5": 0.2397,
+     "share_le_0": 0.0275
+    },
+    "mean_spread": {
+     "max": 7.3412,
+     "mean": 2.7253,
+     "median": 2.8239,
+     "min": -0.2039,
+     "n_days": 363,
+     "p10": 1.0836,
+     "p25": 2.0067,
+     "p75": 3.3614,
+     "p90": 3.8121,
+     "share_ge_ppt_5": 0.0413,
+     "share_le_0": 0.0138
+    },
+    "night_minus_solar": {
+     "max": 5.2444,
+     "mean": -0.9297,
+     "median": -0.7696,
+     "min": -7.1323,
+     "n_days": 363,
+     "p10": -3.3203,
+     "p25": -1.9212,
+     "p75": 0.0484,
+     "p90": 0.9783,
+     "share_ge_ppt_5": 0.0028,
+     "share_le_0": 0.741
+    }
+   }
+  },
+  "GDAM": {
+   "all": {
+    "capturable_spread": {
+     "max": 9.4992,
+     "mean": 5.9225,
+     "median": 6.2605,
+     "min": 0.0,
+     "n_days": 1005,
+     "p10": 3.0714,
+     "p25": 4.9762,
+     "p75": 7.2936,
+     "p90": 7.998,
+     "share_ge_ppt_5": 0.7463,
+     "share_le_0": 0.008
+    },
+    "evening_minus_night": {
+     "max": 8.5623,
+     "mean": 3.0034,
+     "median": 3.0781,
+     "min": -0.7147,
+     "n_days": 1005,
+     "p10": 0.6875,
+     "p25": 1.7124,
+     "p75": 4.1723,
+     "p90": 5.3155,
+     "share_ge_ppt_5": 0.1294,
+     "share_le_0": 0.0537
+    },
+    "mean_spread": {
+     "max": 8.8688,
+     "mean": 4.4363,
+     "median": 4.1657,
+     "min": -0.6968,
+     "n_days": 1005,
+     "p10": 1.8335,
+     "p25": 2.9032,
+     "p75": 6.2558,
+     "p90": 7.1809,
+     "share_ge_ppt_5": 0.408,
+     "share_le_0": 0.01
+    },
+    "night_minus_solar": {
+     "max": 7.7773,
+     "mean": 1.4329,
+     "median": 1.5358,
+     "min": -7.6851,
+     "n_days": 1005,
+     "p10": -1.1468,
+     "p25": 0.1663,
+     "p75": 2.6844,
+     "p90": 3.9398,
+     "share_ge_ppt_5": 0.0488,
+     "share_le_0": 0.2159
+    }
+   },
+   "monsoon": {
+    "capturable_spread": {
+     "max": 9.2405,
+     "mean": 6.5608,
+     "median": 7.0332,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 4.1196,
+     "p25": 5.5328,
+     "p75": 7.9048,
+     "p90": 8.3568,
+     "share_ge_ppt_5": 0.808,
+     "share_le_0": 0.0109
+    },
+    "evening_minus_night": {
+     "max": 6.5284,
+     "mean": 3.3308,
+     "median": 3.4692,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 0.7339,
+     "p25": 2.0693,
+     "p75": 4.7508,
+     "p90": 5.6453,
+     "share_ge_ppt_5": 0.2246,
+     "share_le_0": 0.0725
+    },
+    "mean_spread": {
+     "max": 8.7719,
+     "mean": 5.6739,
+     "median": 6.0329,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 3.3562,
+     "p25": 4.5473,
+     "p75": 7.0462,
+     "p90": 7.6536,
+     "share_ge_ppt_5": 0.6812,
+     "share_le_0": 0.0109
+    },
+    "night_minus_solar": {
+     "max": 7.6057,
+     "mean": 2.343,
+     "median": 2.101,
+     "min": 0.0,
+     "n_days": 276,
+     "p10": 1.1134,
+     "p25": 1.5794,
+     "p75": 2.7551,
+     "p90": 3.9559,
+     "share_ge_ppt_5": 0.0326,
+     "share_le_0": 0.0109
+    }
+   },
+   "monthly_mean": {
+    "1": {
+     "capturable_spread": 6.0335,
+     "evening_minus_night": 4.9285,
+     "mean_spread": 2.848,
+     "night_minus_solar": -2.0805
+    },
+    "10": {
+     "capturable_spread": 5.1802,
+     "evening_minus_night": 2.1676,
+     "mean_spread": 4.0697,
+     "night_minus_solar": 1.9022
+    },
+    "11": {
+     "capturable_spread": 4.8542,
+     "evening_minus_night": 2.1959,
+     "mean_spread": 3.0496,
+     "night_minus_solar": 0.8537
+    },
+    "12": {
+     "capturable_spread": 5.334,
+     "evening_minus_night": 3.3117,
+     "mean_spread": 2.8789,
+     "night_minus_solar": -0.4328
+    },
+    "2": {
+     "capturable_spread": 5.8646,
+     "evening_minus_night": 3.6851,
+     "mean_spread": 3.0494,
+     "night_minus_solar": -0.6357
+    },
+    "3": {
+     "capturable_spread": 4.2978,
+     "evening_minus_night": 1.9403,
+     "mean_spread": 2.7381,
+     "night_minus_solar": 0.7978
+    },
+    "4": {
+     "capturable_spread": 5.8681,
+     "evening_minus_night": 1.6518,
+     "mean_spread": 4.8702,
+     "night_minus_solar": 3.2184
+    },
+    "5": {
+     "capturable_spread": 6.4528,
+     "evening_minus_night": 2.7984,
+     "mean_spread": 5.6434,
+     "night_minus_solar": 2.845
+    },
+    "6": {
+     "capturable_spread": 6.7271,
+     "evening_minus_night": 2.9397,
+     "mean_spread": 5.9198,
+     "night_minus_solar": 2.9801
+    },
+    "7": {
+     "capturable_spread": 6.7837,
+     "evening_minus_night": 3.3654,
+     "mean_spread": 5.8926,
+     "night_minus_solar": 2.5272
+    },
+    "8": {
+     "capturable_spread": 6.5761,
+     "evening_minus_night": 3.43,
+     "mean_spread": 5.753,
+     "night_minus_solar": 2.323
+    },
+    "9": {
+     "capturable_spread": 6.3148,
+     "evening_minus_night": 3.1926,
+     "mean_spread": 5.3661,
+     "night_minus_solar": 2.1734
+    }
+   },
+   "summer": {
+    "capturable_spread": {
+     "max": 9.4992,
+     "mean": 5.8289,
+     "median": 6.5759,
+     "min": 0.7964,
+     "n_days": 366,
+     "p10": 2.3148,
+     "p25": 4.0947,
+     "p75": 7.4615,
+     "p90": 7.9882,
+     "share_ge_ppt_5": 0.694,
+     "share_le_0": 0.0
+    },
+    "evening_minus_night": {
+     "max": 5.5237,
+     "mean": 2.3331,
+     "median": 2.3213,
+     "min": -0.7147,
+     "n_days": 366,
+     "p10": 0.3403,
+     "p25": 1.0967,
+     "p75": 3.5076,
+     "p90": 4.348,
+     "share_ge_ppt_5": 0.0191,
+     "share_le_0": 0.0628
+    },
+    "mean_spread": {
+     "max": 8.8688,
+     "mean": 4.783,
+     "median": 5.3731,
+     "min": -0.5737,
+     "n_days": 366,
+     "p10": 1.3945,
+     "p25": 2.905,
+     "p75": 6.5741,
+     "p90": 7.2305,
+     "share_ge_ppt_5": 0.5656,
+     "share_le_0": 0.0027
+    },
+    "night_minus_solar": {
+     "max": 7.7773,
+     "mean": 2.4498,
+     "median": 2.2836,
+     "min": -1.7802,
+     "n_days": 366,
+     "p10": 0.2553,
+     "p25": 0.9835,
+     "p75": 3.3962,
+     "p90": 5.0478,
+     "share_ge_ppt_5": 0.1066,
+     "share_le_0": 0.041
+    }
+   },
+   "winter": {
+    "capturable_spread": {
+     "max": 8.2635,
+     "mean": 5.5315,
+     "median": 5.8996,
+     "min": 0.0,
+     "n_days": 363,
+     "p10": 3.3329,
+     "p25": 5.0106,
+     "p75": 6.5105,
+     "p90": 7.0346,
+     "share_ge_ppt_5": 0.7521,
+     "share_le_0": 0.0138
+    },
+    "evening_minus_night": {
+     "max": 8.5623,
+     "mean": 3.4303,
+     "median": 3.391,
+     "min": 0.0,
+     "n_days": 363,
+     "p10": 1.2705,
+     "p25": 2.3634,
+     "p75": 4.4419,
+     "p90": 5.7225,
+     "share_ge_ppt_5": 0.168,
+     "share_le_0": 0.0303
+    },
+    "mean_spread": {
+     "max": 7.052,
+     "mean": 3.1458,
+     "median": 3.1035,
+     "min": -0.6968,
+     "n_days": 363,
+     "p10": 1.8715,
+     "p25": 2.5491,
+     "p75": 3.7244,
+     "p90": 4.3656,
+     "share_ge_ppt_5": 0.0413,
+     "share_le_0": 0.0165
+    },
+    "night_minus_solar": {
+     "max": 5.2205,
+     "mean": -0.2846,
+     "median": -0.1337,
+     "min": -7.6851,
+     "n_days": 363,
+     "p10": -2.5797,
+     "p25": -1.2659,
+     "p75": 0.6477,
+     "p90": 1.8224,
+     "share_ge_ppt_5": 0.0028,
+     "share_le_0": 0.5482
+    }
+   }
+  },
+  "RTM": {
+   "all": {
+    "capturable_spread": {
+     "max": 9.9505,
+     "mean": 5.2771,
+     "median": 5.7004,
+     "min": 0.0,
+     "n_days": 990,
+     "p10": 2.2124,
+     "p25": 3.4006,
+     "p75": 7.0474,
+     "p90": 7.8532,
+     "share_ge_ppt_5": 0.5768,
+     "share_le_0": 0.0081
+    },
+    "evening_minus_night": {
+     "max": 9.1389,
+     "mean": 2.794,
+     "median": 2.7076,
+     "min": -3.6071,
+     "n_days": 990,
+     "p10": 0.1698,
+     "p25": 1.0651,
+     "p75": 4.3719,
+     "p90": 5.7105,
+     "share_ge_ppt_5": 0.1768,
+     "share_le_0": 0.0848
+    },
+    "mean_spread": {
+     "max": 8.4348,
+     "mean": 3.3407,
+     "median": 2.9564,
+     "min": -1.2471,
+     "n_days": 990,
+     "p10": 0.8609,
+     "p25": 1.7727,
+     "p75": 4.9501,
+     "p90": 6.488,
+     "share_ge_ppt_5": 0.2455,
+     "share_le_0": 0.0283
+    },
+    "night_minus_solar": {
+     "max": 8.7036,
+     "mean": 0.5467,
+     "median": 0.6583,
+     "min": -9.1389,
+     "n_days": 990,
+     "p10": -1.8413,
+     "p25": -0.5061,
+     "p75": 1.6068,
+     "p90": 2.9342,
+     "share_ge_ppt_5": 0.0253,
+     "share_le_0": 0.3354
+    }
+   },
+   "monsoon": {
+    "capturable_spread": {
+     "max": 9.9505,
+     "mean": 5.8616,
+     "median": 6.4017,
+     "min": 0.0,
+     "n_days": 273,
+     "p10": 3.0598,
+     "p25": 3.9083,
+     "p75": 7.5853,
+     "p90": 8.2655,
+     "share_ge_ppt_5": 0.6374,
+     "share_le_0": 0.0147
+    },
+    "evening_minus_night": {
+     "max": 7.3941,
+     "mean": 2.8663,
+     "median": 2.6087,
+     "min": -2.8111,
+     "n_days": 273,
+     "p10": 0.0722,
+     "p25": 1.1292,
+     "p75": 4.7441,
+     "p90": 6.0191,
+     "share_ge_ppt_5": 0.2271,
+     "share_le_0": 0.0952
+    },
+    "mean_spread": {
+     "max": 8.4348,
+     "mean": 4.4063,
+     "median": 4.4697,
+     "min": 0.0,
+     "n_days": 273,
+     "p10": 1.9881,
+     "p25": 2.6415,
+     "p75": 6.0902,
+     "p90": 7.0316,
+     "share_ge_ppt_5": 0.4286,
+     "share_le_0": 0.0147
+    },
+    "night_minus_solar": {
+     "max": 8.7036,
+     "mean": 1.54,
+     "median": 1.197,
+     "min": -2.6125,
+     "n_days": 273,
+     "p10": 0.3217,
+     "p25": 0.7387,
+     "p75": 1.9489,
+     "p90": 3.0587,
+     "share_ge_ppt_5": 0.0403,
+     "share_le_0": 0.044
+    }
+   },
+   "monthly_mean": {
+    "1": {
+     "capturable_spread": 4.822,
+     "evening_minus_night": 4.7676,
+     "mean_spread": 1.9471,
+     "night_minus_solar": -2.8204
+    },
+    "10": {
+     "capturable_spread": 4.3628,
+     "evening_minus_night": 1.8277,
+     "mean_spread": 2.5294,
+     "night_minus_solar": 0.7017
+    },
+    "11": {
+     "capturable_spread": 4.3136,
+     "evening_minus_night": 2.6105,
+     "mean_spread": 2.117,
+     "night_minus_solar": -0.4935
+    },
+    "12": {
+     "capturable_spread": 4.7765,
+     "evening_minus_night": 3.9526,
+     "mean_spread": 2.1664,
+     "night_minus_solar": -1.7862
+    },
+    "2": {
+     "capturable_spread": 4.8743,
+     "evening_minus_night": 2.9968,
+     "mean_spread": 1.9636,
+     "night_minus_solar": -1.0332
+    },
+    "3": {
+     "capturable_spread": 4.0862,
+     "evening_minus_night": 1.6656,
+     "mean_spread": 2.2377,
+     "night_minus_solar": 0.5721
+    },
+    "4": {
+     "capturable_spread": 5.5474,
+     "evening_minus_night": 1.7992,
+     "mean_spread": 4.1013,
+     "night_minus_solar": 2.3021
+    },
+    "5": {
+     "capturable_spread": 5.8569,
+     "evening_minus_night": 2.6499,
+     "mean_spread": 4.0779,
+     "night_minus_solar": 1.428
+    },
+    "6": {
+     "capturable_spread": 6.3161,
+     "evening_minus_night": 2.6074,
+     "mean_spread": 4.6316,
+     "night_minus_solar": 2.0242
+    },
+    "7": {
+     "capturable_spread": 6.3509,
+     "evening_minus_night": 3.0581,
+     "mean_spread": 5.03,
+     "night_minus_solar": 1.9719
+    },
+    "8": {
+     "capturable_spread": 5.7005,
+     "evening_minus_night": 2.9233,
+     "mean_spread": 4.2302,
+     "night_minus_solar": 1.3069
+    },
+    "9": {
+     "capturable_spread": 5.5203,
+     "evening_minus_night": 2.6056,
+     "mean_spread": 3.9403,
+     "night_minus_solar": 1.3347
+    }
+   },
+   "summer": {
+    "capturable_spread": {
+     "max": 9.4173,
+     "mean": 5.4479,
+     "median": 6.1526,
+     "min": 0.8204,
+     "n_days": 358,
+     "p10": 2.3423,
+     "p25": 3.3182,
+     "p75": 7.249,
+     "p90": 7.991,
+     "share_ge_ppt_5": 0.581,
+     "share_le_0": 0.0
+    },
+    "evening_minus_night": {
+     "max": 6.4884,
+     "mean": 2.1847,
+     "median": 1.8229,
+     "min": -3.6071,
+     "n_days": 358,
+     "p10": 0.0,
+     "p25": 0.7978,
+     "p75": 3.5776,
+     "p90": 4.9223,
+     "share_ge_ppt_5": 0.095,
+     "share_le_0": 0.1201
+    },
+    "mean_spread": {
+     "max": 7.9735,
+     "mean": 3.755,
+     "median": 3.7604,
+     "min": -0.8636,
+     "n_days": 358,
+     "p10": 1.0719,
+     "p25": 1.8983,
+     "p75": 5.682,
+     "p90": 6.5425,
+     "share_ge_ppt_5": 0.3408,
+     "share_le_0": 0.014
+    },
+    "night_minus_solar": {
+     "max": 7.0897,
+     "mean": 1.5703,
+     "median": 1.2051,
+     "min": -1.8481,
+     "n_days": 358,
+     "p10": 0.0256,
+     "p25": 0.5255,
+     "p75": 2.3052,
+     "p90": 3.5616,
+     "share_ge_ppt_5": 0.0391,
+     "share_le_0": 0.0922
+    }
+   },
+   "winter": {
+    "capturable_spread": {
+     "max": 8.3006,
+     "mean": 4.6622,
+     "median": 5.1276,
+     "min": 0.0,
+     "n_days": 359,
+     "p10": 1.7874,
+     "p25": 2.819,
+     "p75": 6.2695,
+     "p90": 7.0342,
+     "share_ge_ppt_5": 0.5265,
+     "share_le_0": 0.0111
+    },
+    "evening_minus_night": {
+     "max": 9.1389,
+     "mean": 3.3465,
+     "median": 3.3689,
+     "min": -1.7859,
+     "n_days": 359,
+     "p10": 0.6259,
+     "p25": 1.6051,
+     "p75": 4.7673,
+     "p90": 6.0032,
+     "share_ge_ppt_5": 0.2201,
+     "share_le_0": 0.0418
+    },
+    "mean_spread": {
+     "max": 6.7298,
+     "mean": 2.1172,
+     "median": 2.1163,
+     "min": -1.2471,
+     "n_days": 359,
+     "p10": 0.34,
+     "p25": 1.1461,
+     "p75": 3.0901,
+     "p90": 3.8006,
+     "share_ge_ppt_5": 0.0111,
+     "share_le_0": 0.0529
+    },
+    "night_minus_solar": {
+     "max": 4.1302,
+     "mean": -1.2293,
+     "median": -0.9491,
+     "min": -9.1389,
+     "n_days": 359,
+     "p10": -3.5108,
+     "p25": -1.9994,
+     "p75": -0.1757,
+     "p90": 0.6404,
+     "share_ge_ppt_5": 0.0,
+     "share_le_0": 0.7994
+    }
+   }
+  }
+ },
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min (aggregated to periods)",
+ "uncertainty": "period statistics over 1,003-1,005 days; climatology relationship indicative only",
+ "windows": {
+  "1": {
+   "evening": "16:00-21:00",
+   "solar": "09:15-16:30",
+   "solar_blocks": 29
+  },
+  "10": {
+   "evening": "17:30-22:30",
+   "solar": "08:30-16:30",
+   "solar_blocks": 32
+  },
+  "11": {
+   "evening": "16:15-21:15",
+   "solar": "08:45-16:15",
+   "solar_blocks": 30
+  },
+  "12": {
+   "evening": "16:00-21:00",
+   "solar": "09:00-16:15",
+   "solar_blocks": 29
+  },
+  "2": {
+   "evening": "16:30-21:30",
+   "solar": "09:00-16:45",
+   "solar_blocks": 31
+  },
+  "3": {
+   "evening": "18:15-23:15",
+   "solar": "08:45-17:00",
+   "solar_blocks": 33
+  },
+  "4": {
+   "evening": "19:30-00:30",
+   "solar": "08:15-17:00",
+   "solar_blocks": 35
+  },
+  "5": {
+   "evening": "19:45-00:45",
+   "solar": "08:15-17:00",
+   "solar_blocks": 35
+  },
+  "6": {
+   "evening": "20:00-01:00",
+   "solar": "08:15-17:00",
+   "solar_blocks": 35
+  },
+  "7": {
+   "evening": "19:00-00:00",
+   "solar": "08:30-17:00",
+   "solar_blocks": 34
+  },
+  "8": {
+   "evening": "19:00-00:00",
+   "solar": "08:30-17:00",
+   "solar_blocks": 34
+  },
+  "9": {
+   "evening": "18:30-23:30",
+   "solar": "08:30-16:45",
+   "solar_blocks": 33
+  }
+ }
+}

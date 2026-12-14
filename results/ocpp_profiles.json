@@ -1,0 +1,1690 @@
+[
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-025",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417025,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 16200,
+      "limit": 160
+     },
+     {
+      "startPeriod": 17100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 65700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-030",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417030,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 820
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-036",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417036,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 410
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 350
+     },
+     {
+      "startPeriod": 71100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 74700,
+      "limit": 320
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-038",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417038,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 13500,
+      "limit": 580
+     },
+     {
+      "startPeriod": 14400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-048",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417048,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 21600,
+      "limit": 310
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 67500,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 72900,
+      "limit": 600
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-051",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417051,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 740
+     },
+     {
+      "startPeriod": 24300,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-054",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417054,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 56700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-069",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417069,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 460
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 65700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 180
+     },
+     {
+      "startPeriod": 71100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-070",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417070,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 20
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 67500,
+      "limit": 600
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 100
+     },
+     {
+      "startPeriod": 74700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-074",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417074,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 18900,
+      "limit": 100
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 72900,
+      "limit": 600
+     },
+     {
+      "startPeriod": 74700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-079",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417079,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 9000,
+      "limit": 20
+     },
+     {
+      "startPeriod": 9900,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 220
+     },
+     {
+      "startPeriod": 77400,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-083",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417083,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 310
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 56700,
+      "limit": 40
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-116",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417116,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 14400,
+      "limit": 310
+     },
+     {
+      "startPeriod": 15300,
+      "limit": 0
+     },
+     {
+      "startPeriod": 17100,
+      "limit": 290
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-117",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417117,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 25200,
+      "limit": 180
+     },
+     {
+      "startPeriod": 26100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 54900,
+      "limit": 350
+     },
+     {
+      "startPeriod": 55800,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-125",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417125,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 25200,
+      "limit": 10
+     },
+     {
+      "startPeriod": 26100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 55800,
+      "limit": 70
+     },
+     {
+      "startPeriod": 56700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-127",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417127,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 30
+     },
+     {
+      "startPeriod": 18900,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 56700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-134",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417134,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 26100,
+      "limit": 400
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-137",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417137,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 640
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     },
+     {
+      "startPeriod": 65700,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 67500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-147",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417147,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 12600,
+      "limit": 10
+     },
+     {
+      "startPeriod": 13500,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 57600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-151",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417151,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 290
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 65700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 0
+     },
+     {
+      "startPeriod": 69300,
+      "limit": 440
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 74700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-152",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417152,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 48600,
+      "limit": 500
+     },
+     {
+      "startPeriod": 49500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-155",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417155,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 320
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-156",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417156,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 18900,
+      "limit": 470
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 560
+     },
+     {
+      "startPeriod": 71100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-159",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417159,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-166",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417166,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-170",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417170,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-173",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417173,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 54900,
+      "limit": 500
+     },
+     {
+      "startPeriod": 55800,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-174",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417174,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 1130
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 65700,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 480
+     },
+     {
+      "startPeriod": 77400,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-175",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417175,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 66600,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-204",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417204,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 71100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-206",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417206,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 13500,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 15300,
+      "limit": 300
+     },
+     {
+      "startPeriod": 16200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 77400,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-207",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417207,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 17100,
+      "limit": 310
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 68400,
+      "limit": 10
+     },
+     {
+      "startPeriod": 69300,
+      "limit": 0
+     },
+     {
+      "startPeriod": 70200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 30
+     },
+     {
+      "startPeriod": 72900,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-227",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417227,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 300
+     },
+     {
+      "startPeriod": 18900,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 69300,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 72900,
+      "limit": 840
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-228",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417228,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 600
+     },
+     {
+      "startPeriod": 53100,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-231",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417231,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 22500,
+      "limit": 280
+     },
+     {
+      "startPeriod": 23400,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 71100,
+      "limit": 600
+     },
+     {
+      "startPeriod": 72000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 72900,
+      "limit": 40
+     },
+     {
+      "startPeriod": 73800,
+      "limit": 600
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 220
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-238",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417238,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 19800,
+      "limit": 300
+     },
+     {
+      "startPeriod": 20700,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 74700,
+      "limit": 320
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 40
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-246",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417246,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 43200,
+      "limit": 1200
+     },
+     {
+      "startPeriod": 56700,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ },
+ {
+  "connectorId": 1,
+  "charge_point": "dt4417-ev-248",
+  "csChargingProfiles": {
+   "chargingProfileId": 4417248,
+   "stackLevel": 1,
+   "chargingProfilePurpose": "TxDefaultProfile",
+   "chargingProfileKind": "Absolute",
+   "chargingSchedule": {
+    "startSchedule": "2020-06-19T00:00:00+05:30",
+    "duration": 86400,
+    "chargingRateUnit": "W",
+    "chargingSchedulePeriod": [
+     {
+      "startPeriod": 0,
+      "limit": 0
+     },
+     {
+      "startPeriod": 17100,
+      "limit": 20
+     },
+     {
+      "startPeriod": 18000,
+      "limit": 600
+     },
+     {
+      "startPeriod": 27000,
+      "limit": 0
+     },
+     {
+      "startPeriod": 75600,
+      "limit": 600
+     },
+     {
+      "startPeriod": 76500,
+      "limit": 530
+     },
+     {
+      "startPeriod": 77400,
+      "limit": 0
+     }
+    ],
+    "minChargingRate": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,414 @@
+{
+ "label": "EXPERIMENTAL; SYNTHETIC / SIMULATED feeder with REAL - HISTORICAL CEEW 2020 household load; weather REAL with SYNTHETIC forecast error (W1); PV MODELLED; EV sessions SIMULATED. Nothing here is field-validated or production.",
+ "manifest_sha256": "5d77a35dde367653f12227a36f07bf7d423a270c4aea0aa2dd0552fe85c594b3",
+ "git_commit": "59293be",
+ "ridge_alpha": {
+  "three_dt_reference": {
+   "chosen": 0.3,
+   "validation": {
+    "0.3": 7.040142070904395,
+    "3.0": 7.132302839019481,
+    "30.0": 8.0625308692435,
+    "300.0": 12.925091216941318
+   }
+  },
+  "uc_density_mix": {
+   "chosen": 0.3,
+   "validation": {
+    "0.3": 8.58701139738667,
+    "3.0": 8.774638916287559,
+    "30.0": 10.088670486054,
+    "300.0": 16.876360076947126
+   }
+  }
+ },
+ "ac_forecast_evaluation": {
+  "meters": 36,
+  "folds": 6,
+  "meter_days": 6300,
+  "usable": 6144,
+  "insufficient_history": 156,
+  "hot_meter_days": 1197,
+  "hot_definition": "test days with daily max temperature >= 37.4 C (top 20 %)",
+  "models": {
+   "C_home_specific": {
+    "daily_bias_kwh": {
+     "all": 0.14871005900732276,
+     "hot": -0.09432202972725585
+    },
+    "block_mae_kw": {
+     "all": 0.15680409338739446,
+     "hot": 0.2526484631560479
+    },
+    "block_rmse_kw": 0.3271797306661899,
+    "per_meter_mae_kw": {
+     "p10": 0.055595152661122096,
+     "p50": 0.13908915797102733,
+     "p90": 0.31505151867701575,
+     "max": 0.5488352111387722
+    },
+    "per_meter_daily_bias_kwh": {
+     "p10": -0.3346676344821845,
+     "p50": 0.2349823152236521,
+     "p90": 0.4208582157137575,
+     "max": 0.6273719161840349,
+     "min": -0.9741516659944065
+    },
+    "over_forecast_kwh_per_meter_day": 1.9560041501523948
+   },
+   "A_q30": {
+    "daily_bias_kwh": {
+     "all": -1.790593175880713,
+     "hot": -3.597937921441488
+    },
+    "block_mae_kw": {
+     "all": 0.12318994696179793,
+     "hot": 0.21448679976165297
+    },
+    "block_rmse_kw": 0.3545671565758606,
+    "per_meter_mae_kw": {
+     "p10": 0.03477983972569693,
+     "p50": 0.09439232424662379,
+     "p90": 0.26830737922225395,
+     "max": 0.4056117743086548
+    },
+    "per_meter_daily_bias_kwh": {
+     "p10": -3.673305425643483,
+     "p50": -1.6950154014977357,
+     "p90": -0.4889796723207739,
+     "max": -0.27342232680942824,
+     "min": -5.4556864467377855
+    },
+    "over_forecast_kwh_per_meter_day": 0.5829827756012188
+   },
+   "A_median": {
+    "daily_bias_kwh": {
+     "all": -0.6903004579999106,
+     "hot": -1.803382834436725
+    },
+    "block_mae_kw": {
+     "all": 0.12304824442897673,
+     "hot": 0.20043096413853517
+    },
+    "block_rmse_kw": 0.3517224415874416,
+    "per_meter_mae_kw": {
+     "p10": 0.03811391113978441,
+     "p50": 0.10184037114534555,
+     "p90": 0.2560975002296487,
+     "max": 0.4039214704400645
+    },
+    "per_meter_daily_bias_kwh": {
+     "p10": -1.4920235354927873,
+     "p50": -0.5107638542439247,
+     "p90": -0.20499619692287993,
+     "max": 0.9620104449039156,
+     "min": -3.06730824922329
+    },
+    "over_forecast_kwh_per_meter_day": 1.1314287041477655
+   },
+   "A_mean7": {
+    "daily_bias_kwh": {
+     "all": 0.05849127094839959,
+     "hot": -0.8948905349281353
+    },
+    "block_mae_kw": {
+     "all": 0.1468316622507272,
+     "hot": 0.22992071455679092
+    },
+    "block_rmse_kw": 0.3194858617255011,
+    "per_meter_mae_kw": {
+     "p10": 0.053732377365833014,
+     "p50": 0.13094980416677643,
+     "p90": 0.29651890511373513,
+     "max": 0.4361685309291878
+    },
+    "per_meter_daily_bias_kwh": {
+     "p10": -0.09259512922440077,
+     "p50": 0.05600167859768093,
+     "p90": 0.22301014441609718,
+     "max": 0.2911144120873421,
+     "min": -0.3680952091056569
+    },
+    "over_forecast_kwh_per_meter_day": 1.791225582482926
+   },
+   "B_stage4c_dt_ratio": {
+    "daily_bias_kwh": {
+     "all": -0.1438340325544085,
+     "hot": -0.38940039882911526
+    },
+    "block_mae_kw": {
+     "all": 0.16545356857102972,
+     "hot": 0.2934319122893513
+    },
+    "block_rmse_kw": 0.44925565156457203,
+    "per_meter_mae_kw": {
+     "p10": 0.03609876500635885,
+     "p50": 0.12581388304227237,
+     "p90": 0.365794536116418,
+     "max": 0.7226099055003915
+    },
+    "per_meter_daily_bias_kwh": {
+     "p10": -1.5501612596727559,
+     "p50": -0.4600559417737826,
+     "p90": 1.658760356509286,
+     "max": 7.192532582655056,
+     "min": -3.6087673157798985
+    },
+    "over_forecast_kwh_per_meter_day": 1.9135258065751521
+   }
+  },
+  "p_on_calibration": {
+   "brier": 0.09738476106575548,
+   "brier_climatology": 0.24332417382134333,
+   "deciles": [
+    {
+     "bin": 0.0,
+     "n": 1578,
+     "mean_p": 0.061217703520702896,
+     "observed": 0.052598225602027884
+    },
+    {
+     "bin": 0.1,
+     "n": 440,
+     "mean_p": 0.13369940045812212,
+     "observed": 0.18636363636363637
+    },
+    {
+     "bin": 0.2,
+     "n": 187,
+     "mean_p": 0.24964978475130167,
+     "observed": 0.37433155080213903
+    },
+    {
+     "bin": 0.3,
+     "n": 125,
+     "mean_p": 0.3426969255532051,
+     "observed": 0.424
+    },
+    {
+     "bin": 0.4,
+     "n": 172,
+     "mean_p": 0.45155877971027436,
+     "observed": 0.4883720930232558
+    },
+    {
+     "bin": 0.5,
+     "n": 157,
+     "mean_p": 0.5514564786660457,
+     "observed": 0.554140127388535
+    },
+    {
+     "bin": 0.6,
+     "n": 192,
+     "mean_p": 0.6522348269804167,
+     "observed": 0.59375
+    },
+    {
+     "bin": 0.7,
+     "n": 234,
+     "mean_p": 0.7551269982990416,
+     "observed": 0.6923076923076923
+    },
+    {
+     "bin": 0.8,
+     "n": 543,
+     "mean_p": 0.8582222280867979,
+     "observed": 0.7937384898710865
+    },
+    {
+     "bin": 0.9,
+     "n": 2516,
+     "mean_p": 0.9362230562264809,
+     "observed": 0.9570747217806042
+    }
+   ]
+  },
+  "dt_aggregate": {
+   "three_dt_reference": {
+    "DT-01": {
+     "actual_daily_kwh_mean": 397.57360053121624,
+     "actual_daily_kwh_mean_originals": 79.45775654400202,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -142.55599682938274,
+       "mae_all_homes": 143.67483793342504,
+       "hot_bias_all_homes": -239.97492295611042,
+       "bias_originals": -29.610259725076855,
+       "mae_originals": 30.36827746219585,
+       "hot_bias_originals": -61.05999054777067
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": 2.7978429756679195,
+       "mae_all_homes": 35.37860802190613,
+       "hot_bias_all_homes": 5.624144201430032,
+       "bias_originals": 0.42548679865487143,
+       "mae_originals": 17.97133796126173,
+       "hot_bias_originals": -7.021522144187814
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -6.667357376626142,
+       "mae_all_homes": 75.78064181956049,
+       "hot_bias_all_homes": -1.3483376695101001,
+       "bias_originals": -0.9482935183853684,
+       "mae_originals": 18.08679722188291,
+       "hot_bias_originals": -11.391925987442507
+      }
+     }
+    },
+    "DT-02": {
+     "actual_daily_kwh_mean": 209.7512117494768,
+     "actual_daily_kwh_mean_originals": 42.15592272624931,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -103.84393728710363,
+       "mae_all_homes": 104.90969522317575,
+       "hot_bias_all_homes": -183.89713484669147,
+       "bias_originals": -21.332053713751172,
+       "mae_originals": 21.76070418536106,
+       "hot_bias_originals": -41.57823022458442
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": -15.40351288236162,
+       "mae_all_homes": 36.27548145142174,
+       "hot_bias_all_homes": -19.61834808489146,
+       "bias_originals": -2.873216052209406,
+       "mae_originals": 14.22451719326656,
+       "hot_bias_originals": -3.9605031898636556
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -4.697609485471377,
+       "mae_all_homes": 57.0428002318332,
+       "hot_bias_all_homes": -3.079123902910946,
+       "bias_originals": -1.4864922883086342,
+       "mae_originals": 14.194615679391182,
+       "hot_bias_originals": -7.739452141830433
+      }
+     }
+    },
+    "DT-03": {
+     "actual_daily_kwh_mean": 121.39837512467926,
+     "actual_daily_kwh_mean_originals": 26.32579415893861,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -50.07817973973596,
+       "mae_all_homes": 50.13671992755381,
+       "hot_bias_all_homes": -87.28153005148783,
+       "bias_originals": -10.62861164410677,
+       "mae_originals": 11.469026586420348,
+       "hot_bias_originals": -21.558988347129763
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": -1.8576113804236598,
+       "mae_all_homes": 19.0116086985193,
+       "hot_bias_all_homes": -7.3795699502402625,
+       "bias_originals": 0.6582070979971553,
+       "mae_originals": 8.104051328147055,
+       "hot_bias_originals": -0.6796680516403595
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -0.8708579239373954,
+       "mae_all_homes": 31.70593254530169,
+       "hot_bias_all_homes": -4.533188189299876,
+       "bias_originals": 0.03319537939960934,
+       "mae_originals": 8.227157887227655,
+       "hot_bias_originals": -4.4176697222712935
+      }
+     }
+    }
+   },
+   "uc_density_mix": {
+    "DT-01": {
+     "actual_daily_kwh_mean": 586.3259406397207,
+     "actual_daily_kwh_mean_originals": 84.55075652545719,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -228.6847470084362,
+       "mae_all_homes": 229.1568217612176,
+       "hot_bias_all_homes": -374.02910624856867,
+       "bias_originals": -34.16394101492017,
+       "mae_originals": 34.83611950039446,
+       "hot_bias_originals": -67.50213934158863
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": -1.4880846745675098,
+       "mae_all_homes": 54.68633507678072,
+       "hot_bias_all_homes": 0.3409362442787475,
+       "bias_originals": -0.3121549801072039,
+       "mae_originals": 20.501613602527776,
+       "hot_bias_originals": -8.551118715584774
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -3.34279290103944,
+       "mae_all_homes": 119.92222331228045,
+       "hot_bias_all_homes": 13.567452127360678,
+       "bias_originals": -0.109925753590156,
+       "mae_originals": 20.39101050384813,
+       "hot_bias_originals": -9.315473554658611
+      }
+     }
+    },
+    "DT-02": {
+     "actual_daily_kwh_mean": 302.4767693106747,
+     "actual_daily_kwh_mean_originals": 47.73775674374861,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -133.74765343195367,
+       "mae_all_homes": 133.83744785351175,
+       "hot_bias_all_homes": -239.45167186416168,
+       "bias_originals": -21.409984999832428,
+       "mae_originals": 21.86218219189861,
+       "hot_bias_originals": -43.301551148572635
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": -16.590336976844274,
+       "mae_all_homes": 39.71810766180636,
+       "hot_bias_all_homes": -19.133925526945596,
+       "bias_originals": -1.9259737161001327,
+       "mae_originals": 13.29133108257586,
+       "hot_bias_originals": -3.6063934342903465
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -10.82119739301475,
+       "mae_all_homes": 76.05998429161208,
+       "hot_bias_all_homes": -13.050049219445572,
+       "bias_originals": -1.890176402687706,
+       "mae_originals": 14.096560684144553,
+       "hot_bias_originals": -9.448933556041032
+      }
+     }
+    },
+    "DT-03": {
+     "actual_daily_kwh_mean": 94.75954834002758,
+     "actual_daily_kwh_mean_originals": 15.650960159984148,
+     "models": {
+      "A_q30_asof": {
+       "bias_all_homes": -36.355499555205355,
+       "mae_all_homes": 36.75852387715305,
+       "hot_bias_all_homes": -67.33328601021407,
+       "bias_originals": -5.996999068182206,
+       "mae_originals": 6.776899991609226,
+       "hot_bias_originals": -13.393518629323607
+      },
+      "B_stage4c_dt_ratio": {
+       "bias_all_homes": -0.6313629737844824,
+       "mae_all_homes": 13.249805363240736,
+       "hot_bias_all_homes": -9.022076468276056,
+       "bias_originals": 0.6705413036836049,
+       "mae_originals": 6.42260090133137,
+       "hot_bias_originals": -0.4127562554301534
+      },
+      "D_home_specific_expected": {
+       "bias_all_homes": -2.8418617665456245,
+       "mae_all_homes": 26.31044104766553,
+       "hot_bias_all_homes": -15.106820763989168,
+       "bias_originals": -0.40148827101653195,
+       "mae_originals": 5.400466329329735,
+       "hot_bias_originals": -4.784640740844585
+      }
+     }
+    }
+   }
+  }
+ },
+ "note": "original meters only; copies never used as independent households; grouped folds by meter"
+}

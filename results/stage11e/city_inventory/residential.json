@@ -1,0 +1,130 @@
+{
+ "asset_or_sector": "residential",
+ "capacity_constraints": "active-power proxy kVA x pf (A11E-07)",
+ "counterfactual": "n/a (inventory)",
+ "evidence_class": "see per-asset evidence_class",
+ "experiment": "STAGE11E",
+ "financial_ledger": "n/a",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "inventory": {
+  "DT-01": {
+   "available_enrolled": {
+    "ac": 87,
+    "ev": 30,
+    "pump": 89
+   },
+   "baseline_kwh_18_23": {
+    "ac": 150.654,
+    "ev": 56.7072,
+    "pump": 7.1657
+   },
+   "baseline_kwh_day": 2552.4719,
+   "devices": {
+    "ac": 87,
+    "ev": 30,
+    "pump": 89
+   },
+   "ev_share_available_09_17": 0.1333,
+   "homes": 200,
+   "participation": "Engine 2 scenario enrolment 1.0: every controllable device enrolled (ASSUMED); comfort: AC 1 K borrow band, store decay; no consent model in this experiment",
+   "pv_kwh_day": 320.2443,
+   "pv_systems": 30,
+   "rated_kw": {
+    "ac": 139.2,
+    "ev": 21.6,
+    "pump": 178.0
+   }
+  },
+  "DT-02": {
+   "available_enrolled": {
+    "ac": 59,
+    "ev": 19,
+    "pump": 64
+   },
+   "baseline_kwh_18_23": {
+    "ac": 90.5805,
+    "ev": 49.2501,
+    "pump": 7.1898
+   },
+   "baseline_kwh_day": 1853.6966,
+   "devices": {
+    "ac": 59,
+    "ev": 19,
+    "pump": 64
+   },
+   "ev_share_available_09_17": 0.2368,
+   "homes": 128,
+   "participation": "Engine 2 scenario enrolment 1.0: every controllable device enrolled (ASSUMED); comfort: AC 1 K borrow band, store decay; no consent model in this experiment",
+   "pv_kwh_day": 202.8214,
+   "pv_systems": 19,
+   "rated_kw": {
+    "ac": 94.4,
+    "ev": 16.8,
+    "pump": 128.0
+   }
+  },
+  "DT-03": {
+   "available_enrolled": {
+    "ac": 27,
+    "ev": 12,
+    "pump": 32
+   },
+   "baseline_kwh_18_23": {
+    "ac": 70.1595,
+    "ev": 27.1139,
+    "pump": 5.852
+   },
+   "baseline_kwh_day": 902.1521,
+   "devices": {
+    "ac": 27,
+    "ev": 12,
+    "pump": 32
+   },
+   "ev_share_available_09_17": 0.0833,
+   "homes": 80,
+   "participation": "Engine 2 scenario enrolment 1.0: every controllable device enrolled (ASSUMED); comfort: AC 1 K borrow band, store decay; no consent model in this experiment",
+   "pv_kwh_day": 128.0977,
+   "pv_systems": 12,
+   "rated_kw": {
+    "ac": 43.2,
+    "ev": 9.0,
+    "pump": 64.0
+   }
+  },
+  "all_408": {
+   "available": {
+    "ac": 173,
+    "ev": 61,
+    "pump": 185
+   },
+   "devices": {
+    "ac": 173,
+    "ev": 61,
+    "pump": 185
+   },
+   "homes": 408,
+   "homes_with_flexible_devices": 234,
+   "pv_systems": 61
+  }
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "active power only: no voltage, reactive power, losses, impedance, phase balance or protection",
+  "every rating SYNTHETIC / ASSUMED (configuration label)",
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "none",
+ "physical_energy_balance": "n/a",
+ "price_basis": "none",
+ "procurement_cost": "n/a",
+ "scenario_id": "INVENTORY",
+ "schema_version": "11E-1.0",
+ "service_requirements": "n/a",
+ "status": "NEW EXPERIMENT - NOT A FORMALLY ACCEPTED PROJECT STAGE",
+ "temporal_basis": "2020-06-20 reference day (loads); configuration static"
+}

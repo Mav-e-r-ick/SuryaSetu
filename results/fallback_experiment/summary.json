@@ -1,0 +1,425 @@
+{
+ "label": "EXPERIMENTAL objective comparison; SYNTHETIC / SIMULATED. Production objective unchanged (l1). Active-power accounting only; kVA = kW / pf (A18). Percentages are of each constraint's own configured limit.",
+ "git_commit": "c724d0e",
+ "exp_version": 2,
+ "scenarios": {
+  "three_dt_reference": {
+   "independent": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "uc_head_constraint": {
+   "independent": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "s4b_head_tight": {
+   "independent": {
+    "max_violation_pct": 9.544381598793375,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 78.59835000000007,
+    "hours_above": 9.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 9.48533182503771,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 77.40012500000009,
+    "hours_above": 9.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 9.48533182503771,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 77.40012500000009,
+    "hours_above": 9.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 9.48533182503771,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 77.40012500000009,
+    "hours_above": 9.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "s4b_head_insufficient": {
+   "independent": {
+    "max_violation_pct": 29.461541889483073,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 1483.2832999999996,
+    "hours_above": 51.5,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 30.55690730837789,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 1392.0672749999997,
+    "hours_above": 52.75,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 47
+   },
+   "minimax": {
+    "max_violation_pct": 26.02161319073084,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 1399.4563999999996,
+    "hours_above": 52.5,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 48
+   },
+   "lex": {
+    "max_violation_pct": 26.504411764705882,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 1394.9843749999998,
+    "hours_above": 52.75,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 49
+   }
+  },
+  "s4b_branch_limit": {
+   "independent": {
+    "max_violation_pct": 1.1674278846153838,
+    "worst": "branch:BR-02",
+    "exceedance_kwh": 0.4856499999999997,
+    "hours_above": 0.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 1.2969951923076883,
+    "worst": "branch:BR-02",
+    "exceedance_kwh": 0.5395499999999984,
+    "hours_above": 0.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 1.2969951923076883,
+    "worst": "branch:BR-02",
+    "exceedance_kwh": 0.5395499999999984,
+    "hours_above": 0.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 1.2969951923076883,
+    "worst": "branch:BR-02",
+    "exceedance_kwh": 0.5395499999999984,
+    "hours_above": 0.25,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "uc_heavy_light": {
+   "independent": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "s4b_local_binding": {
+   "independent": {
+    "max_violation_pct": 19.370000000000005,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 247.92924999999974,
+    "hours_above": 20.75,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 247.09684999999976,
+    "hours_above": 20.25,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 247.09684999999976,
+    "hours_above": 20.25,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 247.09684999999976,
+    "hours_above": 20.25,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "uc_density_mix": {
+   "independent": {
+    "max_violation_pct": 19.370000000000005,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 247.92924999999974,
+    "hours_above": 20.75,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 246.58234999999976,
+    "hours_above": 20.0,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 246.58234999999976,
+    "hours_above": 20.0,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 19.894949999999994,
+    "worst": "transformer:DT-01",
+    "exceedance_kwh": 246.58234999999976,
+    "hours_above": 20.0,
+    "n_violated": 2,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "uc_ev_mix": {
+   "independent": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "uc_pv_mix": {
+   "independent": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "minimax": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   },
+   "lex": {
+    "max_violation_pct": 0.0,
+    "worst": null,
+    "exceedance_kwh": 0.0,
+    "hours_above": 0.0,
+    "n_violated": 0,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 0
+   }
+  },
+  "s4b_low_enrolment": {
+   "independent": {
+    "max_violation_pct": 16.95901206636503,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 411.9464250000003,
+    "hours_above": 21.5,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": null
+   },
+   "l1": {
+    "max_violation_pct": 15.772775263951722,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 402.9240000000002,
+    "hours_above": 21.75,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 26
+   },
+   "minimax": {
+    "max_violation_pct": 15.09977375565611,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 404.78065000000026,
+    "hours_above": 21.75,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 26
+   },
+   "lex": {
+    "max_violation_pct": 15.165648567119169,
+    "worst": "head:FDR-01",
+    "exceedance_kwh": 404.5665750000002,
+    "hours_above": 21.75,
+    "n_violated": 1,
+    "ev_readiness_pct": 100.0,
+    "relaxed_replans": 26
+   }
+  }
+ }
+}

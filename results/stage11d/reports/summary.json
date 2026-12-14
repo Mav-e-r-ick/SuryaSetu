@@ -1,0 +1,4258 @@
+{
+ "breakeven": {
+  "participation__P-FLAT": {
+   "note": "participation at which the scenario day's DISCOM benefit covers a 1/365 share of the annual programme cost; a threshold under assumptions, not a forecast",
+   "points": [
+    {
+     "discom_day_net_benefit": -9.699,
+     "net_of_daily_availability_cost": -777.5901,
+     "participation": 0.3
+    },
+    {
+     "discom_day_net_benefit": -32.218,
+     "net_of_daily_availability_cost": -1101.6606,
+     "participation": 0.6
+    },
+    {
+     "discom_day_net_benefit": -64.2311,
+     "net_of_daily_availability_cost": -1472.8188,
+     "participation": 0.9
+    }
+   ],
+   "reached": []
+  },
+  "participation__P-TOD": {
+   "note": "participation at which the scenario day's DISCOM benefit covers a 1/365 share of the annual programme cost; a threshold under assumptions, not a forecast",
+   "points": [
+    {
+     "discom_day_net_benefit": -2.4475,
+     "net_of_daily_availability_cost": -770.3386,
+     "participation": 0.3
+    },
+    {
+     "discom_day_net_benefit": 0.6758,
+     "net_of_daily_availability_cost": -1068.7667,
+     "participation": 0.6
+    },
+    {
+     "discom_day_net_benefit": -10.5381,
+     "net_of_daily_availability_cost": -1419.1258,
+     "participation": 0.9
+    }
+   ],
+   "reached": []
+  }
+ },
+ "context": {
+  "electricity": {
+   "days": 364,
+   "energy_met_mu_total": 40017.65,
+   "june": {
+    "days": 30,
+    "max_demand_mw": 8603.0,
+    "mean_daily_energy_mu": 144.708
+   },
+   "max_demand_date": "2026-06-29",
+   "max_demand_met_mw": 8603.0,
+   "mean_daily_energy_mu": 109.939,
+   "official_annual": {
+    "atc_loss_fy2025": {
+     "BRPL": 0.067,
+     "BYPL": 0.0715,
+     "TPDDL": 0.057
+    },
+    "category_share_fy2024": {
+     "agriculture": 0.001,
+     "commercial": 0.26,
+     "domestic": 0.56,
+     "industrial": 0.09
+    },
+    "fy2024_consumption_mu": 32319,
+    "fy2026_requirement_mu": 38482,
+    "peak_mw_29_june_2026": 8748,
+    "peak_mw_june_2025": 8442,
+    "source": "S11-D13 IEEFA-Ember (secondary compilation)"
+   },
+   "period": "2025-10-13..2026-10-12",
+   "shortage_mu_total": 0.01,
+   "source": "DCX-EL-01 Grid-India PSP Delhi rows (official, third-party copy)"
+  },
+  "sector": {
+   "delhi_fy2024_share": {
+    "agriculture": 0.001,
+    "commercial": 0.26,
+    "domestic": 0.56,
+    "industrial": 0.09
+   },
+   "delhi_mean_daily_energy_kwh": 109939000.0,
+   "finding": "The synthetic city is industry-heavy (one large factory) while Delhi's consumption is domestic-led (~56 %). The synthetic city is ~0.03 % of a mean Delhi day. No scaling is applied: this is a contextual benchmark, not a validation.",
+   "scale_ratio": 0.0003,
+   "synthetic_day_energy_kwh": 34313.2,
+   "synthetic_grouped": {
+    "commercial": 0.2944,
+    "domestic": 0.1357,
+    "industrial": 0.5181,
+    "other": 0.0518
+   },
+   "synthetic_reference_day_share": {
+    "COM-1 (commercial)": 0.1103,
+    "DEP-1 (transport (EV depot))": 0.0458,
+    "HOS-1 (commercial (institutional))": 0.1841,
+    "IND-1 (industrial)": 0.5181,
+    "WTR-1 (public utility (municipal water))": 0.0059,
+    "domestic": 0.1357
+   }
+  },
+  "shape": {
+   "meters_weekday_peak_hour": "00:00",
+   "note": "circular check: the synthetic population is built from these same meters (plus modelled EVs, pumps and ACs); it shows internal consistency, not Delhi validity",
+   "shape_correlation": 0.8846,
+   "synthetic_head_peak_hour": "00:00"
+  },
+  "smart_meter": {
+   "delhi_route": "ACCESS CONTROLLED - APPROVAL REQUIRED",
+   "future_access_pathway": "IGC Energy Insights and Innovation Lab (Tata Power): approved researchers via the IGC Research Dataset Store; apply through the Lab's researcher contact; confirm Delhi (TPDDL) coverage, variables and licence before use",
+   "note": "Mathura/Bareilly (UP) meters are the existing project foundation, not Delhi data, and not an independent benchmark (the Stage 11C population is built from them)",
+   "status": "EXISTING PROJECT DATA ONLY"
+  },
+  "weather": {
+   "sim_tmax_vs_delhi_june_normal_c": 4.19,
+   "statement": "The simulation day's temperature is from Mathura/Bareilly reanalysis. It is compared with Delhi's June normal only as context; Delhi's own 2020-06-20 observations were not obtained. A pre-monsoon June day is the hottest, highest-cooling season in Delhi; no causal demand relationship is inferred."
+  }
+ },
+ "normal": {
+  "E2__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -646.5289,
+    "high": -736.7497,
+    "low": -316.6082
+   },
+   "grid_tco2": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": -62.1797,
+   "procurement_delta": {
+    "base": -264.2637,
+    "high": -287.892,
+    "low": -262.3983
+   },
+   "shifted_kwh": 329.0124,
+   "sites_day_bill_change": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   },
+   "society_day_net_benefit": {
+    "base": 264.2637,
+    "high": 287.892,
+    "low": 262.3983
+   },
+   "title": "Sites coordinated without the utility battery",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": -305.8547,
+      "high": -313.8996,
+      "low": -279.2141
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": -570.1184,
+      "high": -601.7916,
+      "low": -541.6125
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E2__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -314.2952,
+    "high": -218.3124,
+    "low": -184.3726
+   },
+   "grid_tco2": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": -62.1797,
+   "procurement_delta": {
+    "base": -596.4974,
+    "high": -806.3292,
+    "low": -394.6339
+   },
+   "shifted_kwh": 329.0124,
+   "sites_day_bill_change": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   },
+   "society_day_net_benefit": {
+    "base": 596.4974,
+    "high": 806.3292,
+    "low": 394.6339
+   },
+   "title": "Sites coordinated without the utility battery",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": 26.3791,
+      "high": 204.5376,
+      "low": -146.9785
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": -570.1184,
+      "high": -601.7916,
+      "low": -541.6125
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E3__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "annualised_society_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -61.5554,
+    "high": -66.9991,
+    "low": -24.7533
+   },
+   "grid_tco2": {
+    "base": 0.0106,
+    "high": 0.0143,
+    "low": 0.0076
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 14.8802,
+   "procurement_delta": {
+    "base": 63.241,
+    "high": 68.8955,
+    "low": 62.7946
+   },
+   "shifted_kwh": 334.3476,
+   "sites_day_bill_change": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   },
+   "society_day_net_benefit": {
+    "base": -63.241,
+    "high": -68.8955,
+    "low": -62.7946
+   },
+   "title": "Sites coordinated with the utility battery",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 690000.0,
+      "high": 1299000.0,
+      "low": 444000.0
+     },
+     "discom_day_net_benefit": {
+      "base": -61.5554,
+      "high": -66.9991,
+      "low": -24.7533
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    },
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     },
+     "discom_day_net_benefit": {
+      "base": -108.715,
+      "high": -116.8959,
+      "low": -105.9949
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": -45.4741,
+      "high": -48.0004,
+      "low": -43.2004
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    }
+   }
+  },
+  "E3__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "annualised_society_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 4101.3345
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 4118.667
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 400.5455,
+    "high": 692.6093,
+    "low": 156.131
+   },
+   "grid_tco2": {
+    "base": 0.0106,
+    "high": 0.0143,
+    "low": 0.0076
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 14.8802,
+   "procurement_delta": {
+    "base": -398.8599,
+    "high": -690.713,
+    "low": -118.0897
+   },
+   "shifted_kwh": 334.3476,
+   "sites_day_bill_change": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   },
+   "society_day_net_benefit": {
+    "base": 398.8599,
+    "high": 690.713,
+    "low": 118.0897
+   },
+   "title": "Sites coordinated with the utility battery",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 690000.0,
+      "high": 1299000.0,
+      "low": 444000.0
+     },
+     "discom_day_net_benefit": {
+      "base": 400.5455,
+      "high": 692.6093,
+      "low": 156.131
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    },
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     },
+     "discom_day_net_benefit": {
+      "base": 353.3858,
+      "high": 642.7126,
+      "low": 74.8894
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": -45.4741,
+      "high": -48.0004,
+      "low": -43.2004
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    }
+   }
+  },
+  "E3b__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "annualised_society_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 2808.2827
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 584.9735,
+    "high": 669.7505,
+    "low": 291.8548
+   },
+   "grid_tco2": {
+    "base": 0.0547,
+    "high": 0.0741,
+    "low": 0.0395
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 77.0599,
+   "procurement_delta": {
+    "base": 327.5047,
+    "high": 356.7875,
+    "low": 325.1929
+   },
+   "shifted_kwh": 87.9908,
+   "sites_day_bill_change": {
+    "base": 912.4782,
+    "high": 1026.538,
+    "low": 617.0477
+   },
+   "society_day_net_benefit": {
+    "base": -327.5047,
+    "high": -356.7875,
+    "low": -325.1929
+   },
+   "title": "Battery increment (E3 vs E2)",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 690000.0,
+      "high": 1299000.0,
+      "low": 444000.0
+     },
+     "discom_day_net_benefit": {
+      "base": 584.9735,
+      "high": 669.7505,
+      "low": 291.8548
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 912.4782,
+      "high": 1026.538,
+      "low": 617.0477
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    },
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     },
+     "discom_day_net_benefit": {
+      "base": 197.1396,
+      "high": 197.0037,
+      "low": 173.2192
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 524.6443,
+      "high": 553.7912,
+      "low": 498.4121
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    }
+   }
+  },
+  "E3b__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "annualised_society_cost": {
+    "base": 1642771.0146,
+    "high": 2958587.6217,
+    "low": 996163.7557
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 2298.094
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 714.8406,
+    "high": 910.9218,
+    "low": 340.5036
+   },
+   "grid_tco2": {
+    "base": 0.0547,
+    "high": 0.0741,
+    "low": 0.0395
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 77.0599,
+   "procurement_delta": {
+    "base": 197.6376,
+    "high": 115.6162,
+    "low": 276.5442
+   },
+   "shifted_kwh": 87.9908,
+   "sites_day_bill_change": {
+    "base": 912.4782,
+    "high": 1026.538,
+    "low": 617.0477
+   },
+   "society_day_net_benefit": {
+    "base": -197.6376,
+    "high": -115.6162,
+    "low": -276.5442
+   },
+   "title": "Battery increment (E3 vs E2)",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 690000.0,
+      "high": 1299000.0,
+      "low": 444000.0
+     },
+     "discom_day_net_benefit": {
+      "base": 714.8406,
+      "high": 910.9218,
+      "low": 340.5036
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 912.4782,
+      "high": 1026.538,
+      "low": 617.0477
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    },
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     },
+     "discom_day_net_benefit": {
+      "base": 327.0067,
+      "high": 438.175,
+      "low": 221.8679
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 524.6443,
+      "high": 553.7912,
+      "low": 498.4121
+     },
+     "society_annualised_cost": {
+      "base": 1642771.0146,
+      "high": 2958587.6217,
+      "low": 996163.7557
+     }
+    }
+   }
+  },
+  "E4_full_p60__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   },
+   "annualised_society_cost": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -93.7734,
+    "high": -12111.1644,
+    "low": -48.3555
+   },
+   "grid_tco2": {
+    "base": 0.0178,
+    "high": 0.0241,
+    "low": 0.0128
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 25.0792,
+   "procurement_delta": {
+    "base": 106.5866,
+    "high": 116.1167,
+    "low": 105.8342
+   },
+   "shifted_kwh": 352.9821,
+   "sites_day_bill_change": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   },
+   "society_day_net_benefit": {
+    "base": -106.5866,
+    "high": -116.1167,
+    "low": -105.8342
+   },
+   "title": "Whole coordinated city at 60 % (C1_p60 vs unmanaged)",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 1080346.5218,
+      "high": 2412744.48,
+      "low": 581190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": -93.7734,
+      "high": -12111.1644,
+      "low": -48.3555
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    },
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1910143.3307,
+      "high": 3687350.6309,
+      "low": 1089006.7932
+     },
+     "discom_day_net_benefit": {
+      "base": -93.7734,
+      "high": -12111.1644,
+      "low": -48.3555
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     },
+     "discom_day_net_benefit": {
+      "base": -118.1909,
+      "high": -12115.194,
+      "low": -126.4547
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": -45.4741,
+      "high": -48.0004,
+      "low": -43.2004
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    }
+   }
+  },
+  "E4_full_p60__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   },
+   "annualised_society_cost": {
+    "base": 2033117.5363,
+    "high": 4072332.1017,
+    "low": 1133354.5165
+   },
+   "breakeven": {
+    "bess_equivalent_full_cycles_day": 0.4098,
+    "bess_wear_cost_of_day_rs": {
+     "base": 610.4552,
+     "high": 1322.0171,
+     "low": 390.596
+    },
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 5067.3218
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 232.5921,
+     "30": 58.148,
+     "365": 707.4675,
+     "60": 116.296
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 5234.4879
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 401.2213,
+    "high": -11294.0113,
+    "low": 145.1306
+   },
+   "grid_tco2": {
+    "base": 0.0178,
+    "high": 0.0241,
+    "low": 0.0128
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 25.0792,
+   "procurement_delta": {
+    "base": -388.4081,
+    "high": -701.0364,
+    "low": -87.6518
+   },
+   "shifted_kwh": 352.9821,
+   "sites_day_bill_change": {
+    "base": 1.6856,
+    "high": 1.8963,
+    "low": 38.0412
+   },
+   "society_day_net_benefit": {
+    "base": 388.4081,
+    "high": 701.0364,
+    "low": 87.6518
+   },
+   "title": "Whole coordinated city at 60 % (C1_p60 vs unmanaged)",
+   "variants": {
+    "bess_contracted": {
+     "bess_owner_annualised_net_cost": {
+      "base": 952771.0146,
+      "high": 1659587.6217,
+      "low": 552163.7557
+     },
+     "discom_annualised_cost": {
+      "base": 1080346.5218,
+      "high": 2412744.48,
+      "low": 581190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": 401.2213,
+      "high": -11294.0113,
+      "low": 145.1306
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    },
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 1910143.3307,
+      "high": 3687350.6309,
+      "low": 1089006.7932
+     },
+     "discom_day_net_benefit": {
+      "base": 401.2213,
+      "high": -11294.0113,
+      "low": 145.1306
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 1.6856,
+      "high": 1.8963,
+      "low": 38.0412
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     },
+     "discom_day_net_benefit": {
+      "base": 376.8038,
+      "high": -11298.041,
+      "low": 67.0313
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": -45.4741,
+      "high": -48.0004,
+      "low": -43.2004
+     },
+     "society_annualised_cost": {
+      "base": 2033117.5363,
+      "high": 4072332.1017,
+      "low": 1133354.5165
+     }
+    }
+   }
+  },
+  "E4_p30__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "annualised_society_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -9.699,
+    "high": -5912.1723,
+    "low": -9.8105
+   },
+   "grid_tco2": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   },
+   "households_day_bill_change": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 5.9802,
+   "procurement_delta": {
+    "base": 25.416,
+    "high": 27.6885,
+    "low": 25.2366
+   },
+   "shifted_kwh": 14.6192,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -25.416,
+    "high": -27.6885,
+    "low": -25.2366
+   },
+   "title": "Residential participation 30 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 216831.5107,
+      "high": 589584.5964,
+      "low": 74472.0729
+     },
+     "discom_day_net_benefit": {
+      "base": -9.699,
+      "high": -5912.1723,
+      "low": -9.8105
+     },
+     "households_annualised_cost": {
+      "base": 63448.7376,
+      "high": 198631.804,
+      "low": 22849.4094
+     },
+     "households_day_net_cost": {
+      "base": 15.717,
+      "high": -5884.4838,
+      "low": 15.4261
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     },
+     "discom_day_net_benefit": {
+      "base": -7.4117,
+      "high": -5901.6823,
+      "low": -13.2337
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 18.0043,
+      "high": -5873.9938,
+      "low": 12.0029
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     }
+    }
+   }
+  },
+  "E4_p30__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "annualised_society_cost": {
+    "base": 280280.2483,
+    "high": 788216.4004,
+    "low": 97321.4824
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -2.4475,
+    "high": -5898.0684,
+    "low": -7.1444
+   },
+   "grid_tco2": {
+    "base": 0.0042,
+    "high": 0.0057,
+    "low": 0.0031
+   },
+   "households_day_bill_change": {
+    "base": 15.717,
+    "high": 15.5162,
+    "low": 15.4261
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 5.9802,
+   "procurement_delta": {
+    "base": 18.1645,
+    "high": 13.5846,
+    "low": 22.5705
+   },
+   "shifted_kwh": 14.6192,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -18.1645,
+    "high": -13.5846,
+    "low": -22.5705
+   },
+   "title": "Residential participation 30 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 216831.5107,
+      "high": 589584.5964,
+      "low": 74472.0729
+     },
+     "discom_day_net_benefit": {
+      "base": -2.4475,
+      "high": -5898.0684,
+      "low": -7.1444
+     },
+     "households_annualised_cost": {
+      "base": 63448.7376,
+      "high": 198631.804,
+      "low": 22849.4094
+     },
+     "households_day_net_cost": {
+      "base": 15.717,
+      "high": -5884.4838,
+      "low": 15.4261
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     },
+     "discom_day_net_benefit": {
+      "base": -0.1602,
+      "high": -5887.5784,
+      "low": -10.5676
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 18.0043,
+      "high": -5873.9938,
+      "low": 12.0029
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 280280.2483,
+      "high": 788216.4004,
+      "low": 97321.4824
+     }
+    }
+   }
+  },
+  "E4_p60__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "annualised_society_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -32.218,
+    "high": -12044.1653,
+    "low": -23.6022
+   },
+   "grid_tco2": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 10.199,
+   "procurement_delta": {
+    "base": 43.3456,
+    "high": 47.2213,
+    "low": 43.0397
+   },
+   "shifted_kwh": 34.9505,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -43.3456,
+    "high": -47.2213,
+    "low": -43.0397
+   },
+   "title": "Residential participation 60 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 267372.3161,
+      "high": 728763.0092,
+      "low": 92843.0375
+     },
+     "discom_day_net_benefit": {
+      "base": -32.218,
+      "high": -12044.1653,
+      "low": -23.6022
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": -9.4758,
+      "high": -11998.2982,
+      "low": -20.4598
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    }
+   }
+  },
+  "E4_p60__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "annualised_society_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 577575.3088
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.3918,
+     "30": 0.0979,
+     "365": 1.1917,
+     "60": 0.1959
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 0.6758,
+    "high": -11986.6207,
+    "low": -11.0004
+   },
+   "grid_tco2": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 10.199,
+   "procurement_delta": {
+    "base": 10.4518,
+    "high": -10.3233,
+    "low": 30.4379
+   },
+   "shifted_kwh": 34.9505,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -10.4518,
+    "high": 10.3233,
+    "low": -30.4379
+   },
+   "title": "Residential participation 60 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 267372.3161,
+      "high": 728763.0092,
+      "low": 92843.0375
+     },
+     "discom_day_net_benefit": {
+      "base": 0.6758,
+      "high": -11986.6207,
+      "low": -11.0004
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": 23.418,
+      "high": -11940.7536,
+      "low": -7.858
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    }
+   }
+  },
+  "E4_p90__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   },
+   "annualised_society_cost": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -64.2311,
+    "high": -18285.105,
+    "low": -50.2912
+   },
+   "grid_tco2": {
+    "base": 0.0139,
+    "high": 0.0188,
+    "low": 0.01
+   },
+   "households_day_bill_change": {
+    "base": 19.0149,
+    "high": 5.5842,
+    "low": 32.3672
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 19.5873,
+   "procurement_delta": {
+    "base": 83.246,
+    "high": 90.6892,
+    "low": 82.6584
+   },
+   "shifted_kwh": 50.6416,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -83.246,
+    "high": -90.6892,
+    "low": -82.6584
+   },
+   "title": "Residential participation 90 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 321894.2926,
+      "high": 878080.2395,
+      "low": 112833.8711
+     },
+     "discom_day_net_benefit": {
+      "base": -64.2311,
+      "high": -18285.105,
+      "low": -50.2912
+     },
+     "households_annualised_cost": {
+      "base": 192240.2049,
+      "high": 601824.7195,
+      "low": 69303.2523
+     },
+     "households_day_net_cost": {
+      "base": 19.0149,
+      "high": -18194.4158,
+      "low": 32.3672
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     },
+     "discom_day_net_benefit": {
+      "base": -27.1822,
+      "high": -18209.7082,
+      "low": -45.2825
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 56.0638,
+      "high": -18119.019,
+      "low": 37.3759
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     }
+    }
+   }
+  },
+  "E4_p90__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   },
+   "annualised_society_cost": {
+    "base": 514134.4975,
+    "high": 1479904.9591,
+    "low": 182137.1234
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -10.5381,
+    "high": -18190.0574,
+    "low": -29.8094
+   },
+   "grid_tco2": {
+    "base": 0.0139,
+    "high": 0.0188,
+    "low": 0.01
+   },
+   "households_day_bill_change": {
+    "base": 19.0149,
+    "high": 5.5842,
+    "low": 32.3672
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 19.5873,
+   "procurement_delta": {
+    "base": 29.553,
+    "high": -4.3584,
+    "low": 62.1766
+   },
+   "shifted_kwh": 50.6416,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -29.553,
+    "high": 4.3584,
+    "low": -62.1766
+   },
+   "title": "Residential participation 90 % (vs 0 %)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 321894.2926,
+      "high": 878080.2395,
+      "low": 112833.8711
+     },
+     "discom_day_net_benefit": {
+      "base": -10.5381,
+      "high": -18190.0574,
+      "low": -29.8094
+     },
+     "households_annualised_cost": {
+      "base": 192240.2049,
+      "high": 601824.7195,
+      "low": 69303.2523
+     },
+     "households_day_net_cost": {
+      "base": 19.0149,
+      "high": -18194.4158,
+      "low": 32.3672
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     },
+     "discom_day_net_benefit": {
+      "base": 26.5108,
+      "high": -18114.6606,
+      "low": -24.8007
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 56.0638,
+      "high": -18119.019,
+      "low": 37.3759
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 514134.4975,
+      "high": 1479904.9591,
+      "low": 182137.1234
+     }
+    }
+   }
+  },
+  "E5__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   },
+   "grid_tco2": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 0.0,
+   "procurement_delta": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "shifted_kwh": 8.4001,
+   "sites_day_bill_change": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   },
+   "society_day_net_benefit": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   },
+   "title": "Hospital refusal (C2 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": 0.0167,
+      "high": 0.0176,
+      "low": 0.0158
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 0.0167,
+      "high": 0.0176,
+      "low": 0.0158
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E5__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -1.7991,
+    "high": -0.5761,
+    "low": -0.916
+   },
+   "grid_tco2": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 0.0,
+   "procurement_delta": {
+    "base": -2.8581,
+    "high": -4.6632,
+    "low": -1.1215
+   },
+   "shifted_kwh": 8.4001,
+   "sites_day_bill_change": {
+    "base": -4.6572,
+    "high": -5.2393,
+    "low": -2.0375
+   },
+   "society_day_net_benefit": {
+    "base": 2.8581,
+    "high": 4.6632,
+    "low": 1.1215
+   },
+   "title": "Hospital refusal (C2 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": 2.8748,
+      "high": 4.6808,
+      "low": 1.1374
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 0.0167,
+      "high": 0.0176,
+      "low": 0.0158
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E6__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 0.0,
+    "high": -0.0,
+    "low": 0.0
+   },
+   "grid_tco2": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 0.0,
+   "procurement_delta": {
+    "base": -0.0,
+    "high": 0.0,
+    "low": -0.0
+   },
+   "shifted_kwh": 23.4548,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": 0.0,
+    "high": -0.0,
+    "low": 0.0
+   },
+   "title": "Factory process constraint (C3 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": 0.0,
+      "high": -0.0,
+      "low": 0.0
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E6__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   },
+   "grid_tco2": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 0.0,
+   "procurement_delta": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "shifted_kwh": 23.4548,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -0.0,
+    "high": -0.0,
+    "low": -0.0
+   },
+   "title": "Factory process constraint (C3 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": -0.0,
+      "high": -0.0,
+      "low": -0.0
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E7__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 0.44,
+    "high": 5.7447,
+    "low": -6.8575
+   },
+   "grid_tco2": {
+    "base": 0.0246,
+    "high": 0.0334,
+    "low": 0.0178
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 34.7092,
+   "procurement_delta": {
+    "base": 147.514,
+    "high": 160.7035,
+    "low": 146.4727
+   },
+   "shifted_kwh": 107.8671,
+   "sites_day_bill_change": {
+    "base": 147.954,
+    "high": 166.4482,
+    "low": 139.6152
+   },
+   "society_day_net_benefit": {
+    "base": -147.514,
+    "high": -160.7035,
+    "low": -146.4727
+   },
+   "title": "Water-service constraint (C4 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": 51.3431,
+      "high": 49.2012,
+      "low": 42.4415
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 198.8571,
+      "high": 209.9047,
+      "low": 188.9142
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E7__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "annualised_society_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "breakeven": {
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -228.5685,
+    "high": -354.7111,
+    "low": -97.7629
+   },
+   "grid_tco2": {
+    "base": 0.0246,
+    "high": 0.0334,
+    "low": 0.0178
+   },
+   "households_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "internal": false,
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": 34.7092,
+   "procurement_delta": {
+    "base": 376.5224,
+    "high": 521.1593,
+    "low": 237.3781
+   },
+   "shifted_kwh": 107.8671,
+   "sites_day_bill_change": {
+    "base": 147.954,
+    "high": 166.4482,
+    "low": 139.6152
+   },
+   "society_day_net_benefit": {
+    "base": -376.5224,
+    "high": -521.1593,
+    "low": -237.3781
+   },
+   "title": "Water-service constraint (C4 vs C1_p60)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": null,
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_day_net_benefit": {
+      "base": -177.6653,
+      "high": -311.2546,
+      "low": -48.4638
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "sites_day_net_cost": {
+      "base": 198.8571,
+      "high": 209.9047,
+      "low": 188.9142
+     },
+     "society_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     }
+    }
+   }
+  },
+  "E8__P-FLAT": {
+   "annualised_discom_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "annualised_society_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.0,
+     "30": 0.0,
+     "365": 0.0,
+     "60": 0.0
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": -32.218,
+    "high": -12044.1653,
+    "low": -23.6022
+   },
+   "grid_tco2": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 10.199,
+   "procurement_delta": {
+    "base": 43.3456,
+    "high": 47.2213,
+    "low": 43.0397
+   },
+   "shifted_kwh": 34.9505,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -43.3456,
+    "high": -47.2213,
+    "low": -43.0397
+   },
+   "title": "EV charging coordination (EV view of C1_p60 vs C1_p00; depot DEP-1 in C1_p00 vs E1)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 267372.3161,
+      "high": 728763.0092,
+      "low": 92843.0375
+     },
+     "discom_day_net_benefit": {
+      "base": -32.218,
+      "high": -12044.1653,
+      "low": -23.6022
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": -9.4758,
+      "high": -11998.2982,
+      "low": -20.4598
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    }
+   }
+  },
+  "E8__P-TOD": {
+   "annualised_discom_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "annualised_society_cost": {
+    "base": 390346.5218,
+    "high": 1113744.48,
+    "low": 137190.7608
+   },
+   "breakeven": {
+    "discom_days_per_year_to_recover_availability_cost": {
+     "note": "threshold, not a forecast of how often such days occur",
+     "status": "EXCEEDS_365_DAYS",
+     "value": 577575.3088
+    },
+    "max_affordable_annual_cost_per_device_if_d_days": {
+     "120": 0.3918,
+     "30": 0.0979,
+     "365": 1.1917,
+     "60": 0.1959
+    },
+    "note": "thresholds under stated assumptions, not forecasts of how often such days occur",
+    "society_days_per_year_to_recover_resource_cost": {
+     "note": "the scenario day produces no net benefit, so no number of such days recovers the cost",
+     "status": "NO_FINITE_BREAKEVEN",
+     "value": null
+    }
+   },
+   "checks_ok": true,
+   "discom_day_net_benefit": {
+    "base": 0.6758,
+    "high": -11986.6207,
+    "low": -11.0004
+   },
+   "grid_tco2": {
+    "base": 0.0072,
+    "high": 0.0098,
+    "low": 0.0052
+   },
+   "households_day_bill_change": {
+    "base": 11.1276,
+    "high": 3.056,
+    "low": 19.4375
+   },
+   "internal": false,
+   "label": "TIMING SHIFT WITH LOSSES",
+   "net_change_kwh": 10.199,
+   "procurement_delta": {
+    "base": 10.4518,
+    "high": -10.3233,
+    "low": 30.4379
+   },
+   "shifted_kwh": 34.9505,
+   "sites_day_bill_change": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "society_day_net_benefit": {
+    "base": -10.4518,
+    "high": 10.3233,
+    "low": -30.4379
+   },
+   "title": "EV charging coordination (EV view of C1_p60 vs C1_p00; depot DEP-1 in C1_p00 vs E1)",
+   "variants": {
+    "bess_contracted": null,
+    "customer_funded_devices": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 267372.3161,
+      "high": 728763.0092,
+      "low": 92843.0375
+     },
+     "discom_day_net_benefit": {
+      "base": 0.6758,
+      "high": -11986.6207,
+      "low": -11.0004
+     },
+     "households_annualised_cost": {
+      "base": 122974.2057,
+      "high": 384981.4708,
+      "low": 44347.7234
+     },
+     "households_day_net_cost": {
+      "base": 11.1276,
+      "high": -11996.944,
+      "low": 19.4375
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    },
+    "tpddl_tariffs": {
+     "bess_owner_annualised_net_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "discom_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     },
+     "discom_day_net_benefit": {
+      "base": 23.418,
+      "high": -11940.7536,
+      "low": -7.858
+     },
+     "households_annualised_cost": {
+      "base": 0,
+      "high": 0,
+      "low": 0
+     },
+     "households_day_net_cost": {
+      "base": 33.8698,
+      "high": -11951.0769,
+      "low": 22.5799
+     },
+     "sites_day_net_cost": {
+      "base": 0.0,
+      "high": 0.0,
+      "low": 0.0
+     },
+     "society_annualised_cost": {
+      "base": 390346.5218,
+      "high": 1113744.48,
+      "low": 137190.7608
+     }
+    }
+   }
+  }
+ },
+ "reliability": {
+  "E10": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": -304.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0.0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "institutional": -304.0
+    },
+    "ens_kwh": -304.0
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": 0.6614,
+      "unserved_critical_kwh": 1133.867
+     }
+    },
+    "ens_kwh": 2162.118
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": 0.0
+    },
+    "net_cost": {
+     "base": 0.0,
+     "high": 0.0,
+     "low": 0.0
+    }
+   },
+   "title": "Hospital generator limitation: hypothetical BESS-H1 (R6b vs R6a)"
+  },
+  "E11_R4": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0.0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "commercial": -1.908,
+     "industrial": 0.537,
+     "institutional": 2.022,
+     "municipal": -75.0,
+     "residential": -51.34,
+     "transport": 0.0
+    },
+    "ens_kwh": -125.69
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": 1.0,
+      "unserved_critical_kwh": 0.0
+     }
+    },
+    "ens_kwh": 2806.763
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": -6545.85
+    },
+    "net_cost": {
+     "base": -6545.85,
+     "high": -6545.85,
+     "low": -426.122
+    }
+   },
+   "title": "Extended upstream outage R4"
+  },
+  "E11_R6a": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0.0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "institutional": 1.072
+    },
+    "ens_kwh": 1.072
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": 0.5706,
+      "unserved_critical_kwh": 1437.867
+     }
+    },
+    "ens_kwh": 2466.118
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": 0.0
+    },
+    "net_cost": {
+     "base": 0.0,
+     "high": 0.0,
+     "low": 0.0
+    }
+   },
+   "title": "Extended hospital outage R6a (DG only)"
+  },
+  "E9": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "transport": 0.0
+    },
+    "ens_kwh": 0.0
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": null,
+      "unserved_critical_kwh": 0.0
+     }
+    },
+    "ens_kwh": 270.55
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": 0.0
+    },
+    "net_cost": {
+     "base": 0.0,
+     "high": 0.0,
+     "low": 0.0
+    }
+   },
+   "title": "DT outage R1 (depot transformer, 8 h)"
+  },
+  "R2a": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0.0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "institutional": 1.364,
+     "transport": 1.682
+    },
+    "ens_kwh": 3.046
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": 1.0,
+      "unserved_critical_kwh": 0.0
+     }
+    },
+    "ens_kwh": 668.842
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": 0.0
+    },
+    "net_cost": {
+     "base": 0.0,
+     "high": 0.0,
+     "low": 0.0
+    }
+   },
+   "title": "Comparison row: PF-2 failure, tie unavailable"
+  },
+  "R2b": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0.0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "institutional": -0.323,
+     "transport": 1.682
+    },
+    "ens_kwh": 1.358
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": 1.0,
+      "unserved_critical_kwh": 0.0
+     }
+    },
+    "ens_kwh": 533.231
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": 0.0
+    },
+    "net_cost": {
+     "base": 0.0,
+     "high": 0.0,
+     "low": 0.0
+    }
+   },
+   "title": "Comparison row: PF-2 failure, tie available"
+  },
+  "R3": {
+   "checks_ok": true,
+   "delta": {
+    "critical_unserved_kwh": {
+     "HOS-1": 0.0
+    },
+    "customer_hours": 0.0,
+    "dg_litres": 0,
+    "dg_tco2": 0.0,
+    "ens_by_sector_kwh": {
+     "residential": -19.844
+    },
+    "ens_kwh": -19.844
+   },
+   "scenario": {
+    "critical": {
+     "HOS-1": {
+      "availability_window": null,
+      "unserved_critical_kwh": 0.0
+     }
+    },
+    "ens_kwh": 133.583
+   },
+   "society_day": {
+    "by_category": {
+     "dg_fuel": 0.0,
+     "outage_damage": -2530.11
+    },
+    "net_cost": {
+     "base": -2530.11,
+     "high": -2530.11,
+     "low": -164.7052
+    }
+   },
+   "title": "Comparison row: FDR-01 lateral fault"
+  }
+ },
+ "sensitivity": {
+  "E3b__P-TOD": {
+   "availability_cost_annual": {
+    "joint": {
+     "base": 1642771.0146,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 996163.7557,
+     "optimistic_case": {
+      "P_BESS_AUGMENT": "low",
+      "P_BESS_DIST_PREMIUM": "low",
+      "P_BESS_LIFE": "high",
+      "P_BESS_OM": "low",
+      "P_BESS_RESIDUAL": "high",
+      "P_DISC_DISCOM": "low"
+     },
+     "pessimistic": 2958587.6217,
+     "pessimistic_case": {
+      "P_BESS_AUGMENT": "high",
+      "P_BESS_DIST_PREMIUM": "high",
+      "P_BESS_LIFE": "low",
+      "P_BESS_OM": "high",
+      "P_BESS_RESIDUAL": "low",
+      "P_DISC_DISCOM": "high"
+     }
+    },
+    "oat": {
+     "base": 1642771.0146,
+     "metric": "availability_cost_annual",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2258810.145,
+       "low": 1334751.4493,
+       "name": "Distribution-scale premium on BESS capex (600 kWh unit)",
+       "param": "P_BESS_DIST_PREMIUM",
+       "rank": 1,
+       "risk_bearer": "BESS owner",
+       "swing": 924058.6957
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 1488737.6934,
+       "low": 1800679.2815,
+       "name": "BESS project life",
+       "param": "P_BESS_LIFE",
+       "rank": 2,
+       "risk_bearer": "BESS owner",
+       "swing": 311941.5881
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 1784400.3989,
+       "low": 1506085.4369,
+       "name": "DISCOM cost of capital (nominal)",
+       "param": "P_DISC_DISCOM",
+       "rank": 3,
+       "risk_bearer": "DISCOM",
+       "swing": 278314.9621
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 1720047.5763,
+       "low": 1565494.4528,
+       "name": "Mid-life augmentation (fraction of capex)",
+       "param": "P_BESS_AUGMENT",
+       "rank": 4,
+       "risk_bearer": "BESS owner",
+       "swing": 154553.1234
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 1736611.0146,
+       "low": 1595851.0146,
+       "name": "BESS O&M",
+       "param": "P_BESS_OM",
+       "rank": 5,
+       "risk_bearer": "BESS owner",
+       "swing": 140760.0
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 1622113.4118,
+       "low": 1663428.6173,
+       "name": "Residual value at end of life (fraction of capex)",
+       "param": "P_BESS_RESIDUAL",
+       "rank": 6,
+       "risk_bearer": "BESS owner",
+       "swing": 41315.2056
+      }
+     ]
+    }
+   },
+   "consistency_base": {
+    "availability_cost_annual": 1642771.0146,
+    "bess_annual": 1642771.0146,
+    "bess_wear_day": 610.4552,
+    "devices": 0,
+    "discom_day_benefit": 714.8406,
+    "grid_tco2": 0.0547,
+    "households_day_bill_change": 0.0,
+    "incentives": 0.0,
+    "net_change_kwh": 77.0599,
+    "procurement_delta": 197.6376,
+    "programme_annual": 0.0,
+    "sites_day_bill_change": 912.4782,
+    "society_day_benefit": -197.6376
+   },
+   "discom_day_benefit": {
+    "joint": {
+     "base": 714.8406,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 911.7379,
+     "optimistic_case": {
+      "P_CI_BASE": "high",
+      "P_CI_PEAK_PREM": "high",
+      "P_CI_SOLAR_DISC": "high",
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "high"
+     },
+     "pessimistic": 315.7772,
+     "pessimistic_case": {
+      "P_CI_BASE": "low",
+      "P_CI_PEAK_PREM": "low",
+      "P_CI_SOLAR_DISC": "low",
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "low"
+     }
+    },
+    "oat": {
+     "base": 714.8406,
+     "metric": "discom_day_benefit",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 828.9004,
+       "low": 600.7809,
+       "name": "C&I energy charge (ASSUMED city tariff)",
+       "param": "P_CI_BASE",
+       "rank": 1,
+       "risk_bearer": "sites",
+       "swing": 228.1196
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 796.862,
+       "low": 635.934,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 160.928
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 714.8406,
+       "low": 584.0072,
+       "name": "C&I peak premium (18-22)",
+       "param": "P_CI_PEAK_PREM",
+       "rank": 3,
+       "risk_bearer": "sites",
+       "swing": 130.8334
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 714.8406,
+       "low": 638.3933,
+       "name": "C&I solar-hour discount (09-17)",
+       "param": "P_CI_SOLAR_DISC",
+       "rank": 4,
+       "risk_bearer": "sites",
+       "swing": 76.4474
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": 697.1695,
+       "low": 716.2357,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 5,
+       "risk_bearer": "DISCOM",
+       "swing": 19.0662
+      }
+     ]
+    }
+   },
+   "society_day_benefit": {
+    "joint": {
+     "base": -197.6376,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": -114.8001,
+     "optimistic_case": {
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "high"
+     },
+     "pessimistic": -301.2705,
+     "pessimistic_case": {
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "low"
+     }
+    },
+    "oat": {
+     "base": -197.6376,
+     "metric": "society_day_benefit",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": -115.6162,
+       "low": -276.5442,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 160.928
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": -215.3087,
+       "low": -196.2425,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 19.0662
+      }
+     ]
+    }
+   },
+   "spread_required": {
+    "discom_day_benefit": {
+     "at_zero_spread": 584.9735,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 575.1259,
+     "spread_for_zero": -1.0171,
+     "target": "discom_day_benefit"
+    },
+    "society_day_benefit": {
+     "at_zero_spread": -327.5047,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 575.1259,
+     "spread_for_zero": 0.5694,
+     "target": "society_day_benefit"
+    }
+   }
+  },
+  "E4_full_p60__P-TOD": {
+   "availability_cost_annual": {
+    "joint": {
+     "base": 2033117.5363,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 1133354.5165,
+     "optimistic_case": {
+      "P_BESS_AUGMENT": "low",
+      "P_BESS_DIST_PREMIUM": "low",
+      "P_BESS_LIFE": "high",
+      "P_BESS_OM": "low",
+      "P_BESS_RESIDUAL": "high",
+      "P_COMMS": "low",
+      "P_DEV_AC": "low",
+      "P_DEV_EV": "low",
+      "P_DEV_LIFE": "high",
+      "P_DEV_PUMP": "low",
+      "P_DISC_DISCOM": "low",
+      "P_ENROL": "low",
+      "P_GATEWAY": "low",
+      "P_INSTALL": "low",
+      "P_MV_SETTLE": "low",
+      "P_PLATFORM_FIXED": "low"
+     },
+     "pessimistic": 4072332.1017,
+     "pessimistic_case": {
+      "P_BESS_AUGMENT": "high",
+      "P_BESS_DIST_PREMIUM": "high",
+      "P_BESS_LIFE": "low",
+      "P_BESS_OM": "high",
+      "P_BESS_RESIDUAL": "low",
+      "P_COMMS": "high",
+      "P_DEV_AC": "high",
+      "P_DEV_EV": "high",
+      "P_DEV_LIFE": "low",
+      "P_DEV_PUMP": "high",
+      "P_DISC_DISCOM": "high",
+      "P_ENROL": "high",
+      "P_GATEWAY": "high",
+      "P_INSTALL": "high",
+      "P_MV_SETTLE": "high",
+      "P_PLATFORM_FIXED": "high"
+     }
+    },
+    "oat": {
+     "base": 2033117.5363,
+     "metric": "availability_cost_annual",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2649156.6668,
+       "low": 1725097.9711,
+       "name": "Distribution-scale premium on BESS capex (600 kWh unit)",
+       "param": "P_BESS_DIST_PREMIUM",
+       "rank": 1,
+       "risk_bearer": "BESS owner",
+       "swing": 924058.6957
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2283117.5363,
+       "low": 1933117.5363,
+       "name": "Platform / IT annual cost attributable to this feeder",
+       "param": "P_PLATFORM_FIXED",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 350000.0
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 1879084.2152,
+       "low": 2191025.8033,
+       "name": "BESS project life",
+       "param": "P_BESS_LIFE",
+       "rank": 3,
+       "risk_bearer": "BESS owner",
+       "swing": 311941.5881
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2182374.9705,
+       "low": 1888951.7505,
+       "name": "DISCOM cost of capital (nominal)",
+       "param": "P_DISC_DISCOM",
+       "rank": 4,
+       "risk_bearer": "DISCOM",
+       "swing": 293423.22
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2110394.098,
+       "low": 1955840.9746,
+       "name": "Mid-life augmentation (fraction of capex)",
+       "param": "P_BESS_AUGMENT",
+       "rank": 5,
+       "risk_bearer": "BESS owner",
+       "swing": 154553.1234
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 2126957.5363,
+       "low": 1986197.5363,
+       "name": "BESS O&M",
+       "param": "P_BESS_OM",
+       "rank": 6,
+       "risk_bearer": "BESS owner",
+       "swing": 140760.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2000730.4891,
+       "low": 2110064.2682,
+       "name": "Device life",
+       "param": "P_DEV_LIFE",
+       "rank": 7,
+       "risk_bearer": "DISCOM",
+       "swing": 109333.7791
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2107637.5363,
+       "low": 2004137.5363,
+       "name": "Communications per device",
+       "param": "P_COMMS",
+       "rank": 8,
+       "risk_bearer": "DISCOM",
+       "swing": 103500.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2100617.5363,
+       "low": 2006117.5363,
+       "name": "M&V + settlement + administration + support per participating household",
+       "param": "P_MV_SETTLE",
+       "rank": 9,
+       "risk_bearer": "DISCOM",
+       "swing": 94500.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2076949.9265,
+       "low": 2011201.3413,
+       "name": "AC controller (IR / relay) per device",
+       "param": "P_DEV_AC",
+       "rank": 10,
+       "risk_bearer": "DISCOM",
+       "swing": 65748.5852
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2076138.2155,
+       "low": 2013041.2194,
+       "name": "Pump / geyser relay per device",
+       "param": "P_DEV_PUMP",
+       "rank": 11,
+       "risk_bearer": "DISCOM",
+       "swing": 63096.9962
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2061121.5634,
+       "low": 2016315.1201,
+       "name": "Installation visit per device",
+       "param": "P_INSTALL",
+       "rank": 12,
+       "risk_bearer": "DISCOM",
+       "swing": 44806.4433
+      },
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": 2012459.9336,
+       "low": 2053775.1391,
+       "name": "Residual value at end of life (fraction of capex)",
+       "param": "P_BESS_RESIDUAL",
+       "rank": 13,
+       "risk_bearer": "BESS owner",
+       "swing": 41315.2056
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2051381.0322,
+       "low": 2025812.138,
+       "name": "Customer acquisition and enrolment per participating household",
+       "param": "P_ENROL",
+       "rank": 14,
+       "risk_bearer": "DISCOM",
+       "swing": 25568.8942
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2049351.7549,
+       "low": 2025000.427,
+       "name": "Edge gateway / telemetry per distribution transformer",
+       "param": "P_GATEWAY",
+       "rank": 15,
+       "risk_bearer": "DISCOM",
+       "swing": 24351.3279
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 2041234.6456,
+       "low": 2029329.552,
+       "name": "EV smart controller (per device)",
+       "param": "P_DEV_EV",
+       "rank": 16,
+       "risk_bearer": "DISCOM",
+       "swing": 11905.0936
+      }
+     ]
+    }
+   },
+   "consistency_base": {
+    "availability_cost_annual": 2033117.5363,
+    "bess_annual": 1642771.0146,
+    "bess_wear_day": 610.4552,
+    "devices": 207,
+    "discom_day_benefit": 401.2213,
+    "grid_tco2": 0.0178,
+    "households_day_bill_change": 11.1276,
+    "incentives": 0.0,
+    "net_change_kwh": 25.0792,
+    "procurement_delta": -388.4081,
+    "programme_annual": 390346.5218,
+    "sites_day_bill_change": 1.6856,
+    "society_day_benefit": 388.4081
+   },
+   "discom_day_benefit": {
+    "joint": {
+     "base": 401.2213,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 832.0649,
+     "optimistic_case": {
+      "P_CI_BASE": "high",
+      "P_CI_PEAK_PREM": "low",
+      "P_CI_SOLAR_DISC": "low",
+      "P_INCENTIVE_EVENT": "low",
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "high",
+      "P_RES_NORMAL": "low",
+      "P_RES_PEAK_PREM": "low",
+      "P_RES_SOLAR_DISC": "low"
+     },
+     "pessimistic": -11908.436,
+     "pessimistic_case": {
+      "P_CI_BASE": "low",
+      "P_CI_PEAK_PREM": "high",
+      "P_CI_SOLAR_DISC": "high",
+      "P_INCENTIVE_EVENT": "high",
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "low",
+      "P_RES_NORMAL": "high",
+      "P_RES_PEAK_PREM": "high",
+      "P_RES_SOLAR_DISC": "high"
+     }
+    },
+    "oat": {
+     "base": 401.2213,
+     "metric": "discom_day_benefit",
+     "tornado": [
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": -11598.7787,
+       "low": 401.2213,
+       "name": "Participation incentive per participating household per event",
+       "param": "P_INCENTIVE_EVENT",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 12000.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 713.8496,
+       "low": 100.465,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 613.3845
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": 435.9496,
+       "low": 398.4796,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 3,
+       "risk_bearer": "DISCOM",
+       "swing": 37.47
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 401.2213,
+       "low": 429.415,
+       "name": "C&I peak premium (18-22)",
+       "param": "P_CI_PEAK_PREM",
+       "rank": 4,
+       "risk_bearer": "sites",
+       "swing": 28.1937
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 393.1497,
+       "low": 409.5312,
+       "name": "Household normal energy charge (ASSUMED tariff)",
+       "param": "P_RES_NORMAL",
+       "rank": 5,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 393.1497,
+       "low": 409.5312,
+       "name": "Household peak premium (18-23)",
+       "param": "P_RES_PEAK_PREM",
+       "rank": 6,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 393.1497,
+       "low": 409.5312,
+       "name": "Household solar-hour discount (09-17)",
+       "param": "P_RES_SOLAR_DISC",
+       "rank": 7,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": 401.2213,
+       "low": 414.8177,
+       "name": "C&I solar-hour discount (09-17)",
+       "param": "P_CI_SOLAR_DISC",
+       "rank": 8,
+       "risk_bearer": "sites",
+       "swing": 13.5964
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 401.432,
+       "low": 401.0106,
+       "name": "C&I energy charge (ASSUMED city tariff)",
+       "param": "P_CI_BASE",
+       "rank": 9,
+       "risk_bearer": "sites",
+       "swing": 0.4214
+      }
+     ]
+    }
+   },
+   "society_day_benefit": {
+    "joint": {
+     "base": 388.4081,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 763.7173,
+     "optimistic_case": {
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "high"
+     },
+     "pessimistic": 87.0331,
+     "pessimistic_case": {
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "low"
+     }
+    },
+    "oat": {
+     "base": 388.4081,
+     "metric": "society_day_benefit",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 701.0364,
+       "low": 87.6518,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 613.3845
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": 423.1364,
+       "low": 385.6664,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 37.47
+      }
+     ]
+    }
+   },
+   "spread_required": {
+    "discom_day_benefit": {
+     "at_zero_spread": -93.7734,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 2192.1195,
+     "spread_for_zero": 0.0428,
+     "target": "discom_day_benefit"
+    },
+    "society_day_benefit": {
+     "at_zero_spread": -106.5866,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 2192.1195,
+     "spread_for_zero": 0.0486,
+     "target": "society_day_benefit"
+    }
+   }
+  },
+  "E4_p60__P-TOD": {
+   "availability_cost_annual": {
+    "joint": {
+     "base": 390346.5218,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 137190.7608,
+     "optimistic_case": {
+      "P_COMMS": "low",
+      "P_DEV_AC": "low",
+      "P_DEV_EV": "low",
+      "P_DEV_LIFE": "high",
+      "P_DEV_PUMP": "low",
+      "P_DISC_DISCOM": "low",
+      "P_ENROL": "low",
+      "P_GATEWAY": "low",
+      "P_INSTALL": "low",
+      "P_MV_SETTLE": "low",
+      "P_PLATFORM_FIXED": "low"
+     },
+     "pessimistic": 1113744.48,
+     "pessimistic_case": {
+      "P_COMMS": "high",
+      "P_DEV_AC": "high",
+      "P_DEV_EV": "high",
+      "P_DEV_LIFE": "low",
+      "P_DEV_PUMP": "high",
+      "P_DISC_DISCOM": "high",
+      "P_ENROL": "high",
+      "P_GATEWAY": "high",
+      "P_INSTALL": "high",
+      "P_MV_SETTLE": "high",
+      "P_PLATFORM_FIXED": "high"
+     }
+    },
+    "oat": {
+     "base": 390346.5218,
+     "metric": "availability_cost_annual",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 640346.5218,
+       "low": 290346.5218,
+       "name": "Platform / IT annual cost attributable to this feeder",
+       "param": "P_PLATFORM_FIXED",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 350000.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 357959.4745,
+       "low": 467293.2536,
+       "name": "Device life",
+       "param": "P_DEV_LIFE",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 109333.7791
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 464866.5218,
+       "low": 361366.5218,
+       "name": "Communications per device",
+       "param": "P_COMMS",
+       "rank": 3,
+       "risk_bearer": "DISCOM",
+       "swing": 103500.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 457846.5218,
+       "low": 363346.5218,
+       "name": "M&V + settlement + administration + support per participating household",
+       "param": "P_MV_SETTLE",
+       "rank": 4,
+       "risk_bearer": "DISCOM",
+       "swing": 94500.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 434178.9119,
+       "low": 368430.3267,
+       "name": "AC controller (IR / relay) per device",
+       "param": "P_DEV_AC",
+       "rank": 5,
+       "risk_bearer": "DISCOM",
+       "swing": 65748.5852
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 433367.201,
+       "low": 370270.2048,
+       "name": "Pump / geyser relay per device",
+       "param": "P_DEV_PUMP",
+       "rank": 6,
+       "risk_bearer": "DISCOM",
+       "swing": 63096.9962
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 418350.5488,
+       "low": 373544.1056,
+       "name": "Installation visit per device",
+       "param": "P_INSTALL",
+       "rank": 7,
+       "risk_bearer": "DISCOM",
+       "swing": 44806.4433
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 408610.0177,
+       "low": 383041.1234,
+       "name": "Customer acquisition and enrolment per participating household",
+       "param": "P_ENROL",
+       "rank": 8,
+       "risk_bearer": "DISCOM",
+       "swing": 25568.8942
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 406580.7404,
+       "low": 382229.4125,
+       "name": "Edge gateway / telemetry per distribution transformer",
+       "param": "P_GATEWAY",
+       "rank": 9,
+       "risk_bearer": "DISCOM",
+       "swing": 24351.3279
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 397974.5716,
+       "low": 382866.3136,
+       "name": "DISCOM cost of capital (nominal)",
+       "param": "P_DISC_DISCOM",
+       "rank": 10,
+       "risk_bearer": "DISCOM",
+       "swing": 15108.258
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 398463.6311,
+       "low": 386558.5374,
+       "name": "EV smart controller (per device)",
+       "param": "P_DEV_EV",
+       "rank": 11,
+       "risk_bearer": "DISCOM",
+       "swing": 11905.0936
+      }
+     ]
+    }
+   },
+   "consistency_base": {
+    "availability_cost_annual": 390346.5218,
+    "bess_annual": 0.0,
+    "devices": 207,
+    "discom_day_benefit": 0.6758,
+    "grid_tco2": 0.0072,
+    "households_day_bill_change": 11.1276,
+    "incentives": 0.0,
+    "net_change_kwh": 10.199,
+    "procurement_delta": 10.4518,
+    "programme_annual": 390346.5218,
+    "sites_day_bill_change": 0.0,
+    "society_day_benefit": -10.4518
+   },
+   "discom_day_benefit": {
+    "joint": {
+     "base": 0.6758,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 29.688,
+     "optimistic_case": {
+      "P_INCENTIVE_EVENT": "low",
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "high",
+      "P_RES_NORMAL": "low",
+      "P_RES_PEAK_PREM": "low",
+      "P_RES_SOLAR_DISC": "low"
+     },
+     "pessimistic": -12030.1034,
+     "pessimistic_case": {
+      "P_INCENTIVE_EVENT": "high",
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "low",
+      "P_RES_NORMAL": "high",
+      "P_RES_PEAK_PREM": "high",
+      "P_RES_SOLAR_DISC": "high"
+     }
+    },
+    "oat": {
+     "base": 0.6758,
+     "metric": "discom_day_benefit",
+     "tornado": [
+      {
+       "classification": "REAL - INDUSTRY BENCHMARK",
+       "confidence": "M",
+       "high": -11999.3242,
+       "low": 0.6758,
+       "name": "Participation incentive per participating household per event",
+       "param": "P_INCENTIVE_EVENT",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 12000.0
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 21.4509,
+       "low": -19.3103,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 40.7612
+      },
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": -7.3958,
+       "low": 8.9857,
+       "name": "Household normal energy charge (ASSUMED tariff)",
+       "param": "P_RES_NORMAL",
+       "rank": 3,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": -7.3958,
+       "low": 8.9857,
+       "name": "Household peak premium (18-23)",
+       "param": "P_RES_PEAK_PREM",
+       "rank": 4,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "H",
+       "high": -7.3958,
+       "low": 8.9857,
+       "name": "Household solar-hour discount (09-17)",
+       "param": "P_RES_SOLAR_DISC",
+       "rank": 5,
+       "risk_bearer": "customer",
+       "swing": 16.3815
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": -0.2587,
+       "low": 0.7496,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 6,
+       "risk_bearer": "DISCOM",
+       "swing": 1.0083
+      }
+     ]
+    }
+   },
+   "society_day_benefit": {
+    "joint": {
+     "base": -10.4518,
+     "note": "directions chosen per parameter from its own effect on the metric (internally consistent); not probabilities",
+     "optimistic": 10.2505,
+     "optimistic_case": {
+      "P_PROC_FLAT": "low",
+      "P_PROC_TOD_SPREAD": "high"
+     },
+     "pessimistic": -33.1594,
+     "pessimistic_case": {
+      "P_PROC_FLAT": "high",
+      "P_PROC_TOD_SPREAD": "low"
+     }
+    },
+    "oat": {
+     "base": -10.4518,
+     "metric": "society_day_benefit",
+     "tornado": [
+      {
+       "classification": "SYNTHETIC / ASSUMED",
+       "confidence": "L",
+       "high": 10.3233,
+       "low": -30.4379,
+       "name": "Procurement ToD spread (evening premium / solar discount)",
+       "param": "P_PROC_TOD_SPREAD",
+       "rank": 1,
+       "risk_bearer": "DISCOM",
+       "swing": 40.7612
+      },
+      {
+       "classification": "REAL - OFFICIAL STATISTICS",
+       "confidence": "M",
+       "high": -11.3863,
+       "low": -10.378,
+       "name": "Flat procurement price (IEX DAM annual average)",
+       "param": "P_PROC_FLAT",
+       "rank": 2,
+       "risk_bearer": "DISCOM",
+       "swing": 1.0083
+      }
+     ]
+    }
+   },
+   "spread_required": {
+    "discom_day_benefit": {
+     "at_zero_spread": -32.218,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 145.6729,
+     "spread_for_zero": 0.2212,
+     "target": "discom_day_benefit"
+    },
+    "society_day_benefit": {
+     "at_zero_spread": -43.3456,
+     "note": "ASSUMED P-TOD shape; a threshold, not an observed spread",
+     "slope_per_unit_spread": 145.6729,
+     "spread_for_zero": 0.2976,
+     "target": "society_day_benefit"
+    }
+   }
+  }
+ },
+ "zero_participation_check": {
+  "check": "9 zero participation: residential flows and energy changes are zero",
+  "detail": "",
+  "ok": true,
+  "tolerance": 0.0,
+  "value": 0.0
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "11D-scenarios-1",
+ "date": "2020-06-20",
+ "label": "Delhi-contextualised synthetic city simulation; scenario-day economics (2020-06-20); not annual",
+ "bess": {"id": "BESS-1", "energy_kwh": 600, "power_kw": 250, "usable_kwh": 480, "s0_kwh": 300},
+ "normal_operation": [
+  {"id": "E2", "title": "Sites coordinated without the utility battery", "scenario": "E2_sites_no_bess", "counterfactual": "E1_unmanaged", "programme": false, "bess": false},
+  {"id": "E3", "title": "Sites coordinated with the utility battery", "scenario": "E3_sites_with_bess", "counterfactual": "E1_unmanaged", "programme": false, "bess": true},
+  {"id": "E3b", "title": "Battery increment (E3 vs E2)", "scenario": "E3_sites_with_bess", "counterfactual": "E2_sites_no_bess", "programme": false, "bess": true},
+  {"id": "E4_p30", "title": "Residential participation 30 % (vs 0 %)", "scenario": "C1_p30", "counterfactual": "C1_p00", "programme": true, "bess": false},
+  {"id": "E4_p60", "title": "Residential participation 60 % (vs 0 %)", "scenario": "C1_p60", "counterfactual": "C1_p00", "programme": true, "bess": false},
+  {"id": "E4_p90", "title": "Residential participation 90 % (vs 0 %)", "scenario": "C1_p90", "counterfactual": "C1_p00", "programme": true, "bess": false},
+  {"id": "E4_full_p60", "title": "Whole coordinated city at 60 % (C1_p60 vs unmanaged)", "scenario": "C1_p60", "counterfactual": "E1_unmanaged", "programme": true, "bess": true},
+  {"id": "E5", "title": "Hospital refusal (C2 vs C1_p60)", "scenario": "C2", "counterfactual": "C1_p60", "programme": false, "bess": false},
+  {"id": "E6", "title": "Factory process constraint (C3 vs C1_p60)", "scenario": "C3", "counterfactual": "C1_p60", "programme": false, "bess": false},
+  {"id": "E7", "title": "Water-service constraint (C4 vs C1_p60)", "scenario": "C4", "counterfactual": "C1_p60", "programme": false, "bess": false},
+  {"id": "E8", "title": "EV charging coordination (EV view of C1_p60 vs C1_p00; depot DEP-1 in C1_p00 vs E1)", "scenario": "C1_p60", "counterfactual": "C1_p00", "programme": true, "bess": false, "view": "ev"}
+ ],
+ "reliability": [
+  {"id": "E9", "title": "DT outage R1 (depot transformer, 8 h)", "scenario_case": "R1", "scenario_method": "multi_sector", "counterfactual_case": "R1", "counterfactual_method": "unmanaged"},
+  {"id": "E10", "title": "Hospital generator limitation: hypothetical BESS-H1 (R6b vs R6a)", "scenario_case": "R6b", "scenario_method": "multi_sector", "counterfactual_case": "R6a", "counterfactual_method": "multi_sector", "hypothetical_bess_kwh": 400},
+  {"id": "E11_R4", "title": "Extended upstream outage R4", "scenario_case": "R4", "scenario_method": "multi_sector", "counterfactual_case": "R4", "counterfactual_method": "unmanaged"},
+  {"id": "E11_R6a", "title": "Extended hospital outage R6a (DG only)", "scenario_case": "R6a", "scenario_method": "multi_sector", "counterfactual_case": "R6a", "counterfactual_method": "unmanaged"},
+  {"id": "R2a", "title": "Comparison row: PF-2 failure, tie unavailable", "scenario_case": "R2a", "scenario_method": "multi_sector", "counterfactual_case": "R2a", "counterfactual_method": "unmanaged"},
+  {"id": "R2b", "title": "Comparison row: PF-2 failure, tie available", "scenario_case": "R2b", "scenario_method": "multi_sector", "counterfactual_case": "R2b", "counterfactual_method": "unmanaged"},
+  {"id": "R3", "title": "Comparison row: FDR-01 lateral fault", "scenario_case": "R3", "scenario_method": "multi_sector", "counterfactual_case": "R3", "counterfactual_method": "unmanaged"}
+ ],
+ "price_bases": ["P-FLAT", "P-TOD", "P-IEX"],
+ "internal_bases": ["P-IEX"],
+ "tariff_cases": {"households": ["ASSUMED", "TPDDL_DOM"], "sites": ["ASSUMED", "TPDDL"]},
+ "ownership": {"devices": ["DISCOM", "CUSTOMER"], "bess": ["A", "B"]},
+ "base_case": {"price_basis": "P-FLAT", "households": "ASSUMED", "sites": "ASSUMED", "devices": "DISCOM", "bess": "A"}
+}

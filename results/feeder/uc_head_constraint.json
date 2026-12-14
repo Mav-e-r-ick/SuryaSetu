@@ -1,0 +1,369 @@
+{
+ "label": "SIMULATED, ACTIVE-POWER ACCOUNTING (lossless; no voltage, losses, reactive flow or unbalance). Unmanaged load. SYNTHETIC FEEDER: illustrative topology and ratings; households from real CEEW 2020 meters; EVs, PV, devices modelled",
+ "name": "uc_head_constraint",
+ "description": "Feeder-level aggregate constraint: reference loads with head capacity 0.75 x sum of ratings (382.5 kVA)",
+ "git_commit": "1cd4be48863cd2e715c7cd3105bbf9d09386a316",
+ "working_tree_dirty": false,
+ "days": 366,
+ "config": {
+  "name": "uc_head_constraint",
+  "feeder": {
+   "id": "FDR-01",
+   "head_capacity_kva": 382.5,
+   "head_power_factor": 0.8,
+   "voltage_kv": 11.0,
+   "description": "Common supply point (11 kV feeder head); capacity = sum of DT ratings (illustrative)"
+  },
+  "branches": [
+   {
+    "id": "BR-01",
+    "parent": "FDR-01",
+    "description": "Main section 1"
+   },
+   {
+    "id": "BR-02",
+    "parent": "FDR-01",
+    "description": "Main section 2"
+   },
+   {
+    "id": "BR-03",
+    "parent": "BR-02",
+    "description": "Lateral off section 2"
+   }
+  ],
+  "transformers": [
+   {
+    "id": "DT-01",
+    "branch": "BR-01",
+    "rating_kva": 250.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "round_robin"
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 1.0,
+     "seeds": {
+      "assignment": 4417,
+      "ev_fleet": 11,
+      "enrolment": 2026,
+      "diversity": 4418
+     }
+    },
+    "description": "DT-01, 250 kVA (illustrative)"
+   },
+   {
+    "id": "DT-02",
+    "branch": "BR-02",
+    "rating_kva": 160.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "fractions",
+     "fractions": {
+      "A": 0.4,
+      "B": 0.35,
+      "C": 0.25
+     }
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 1.0,
+     "seeds": {
+      "assignment": 5417,
+      "ev_fleet": 12,
+      "enrolment": 2027,
+      "diversity": 5418
+     }
+    },
+    "description": "DT-02, 160 kVA (illustrative)"
+   },
+   {
+    "id": "DT-03",
+    "branch": "BR-03",
+    "rating_kva": 100.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "round_robin"
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 1.0,
+     "seeds": {
+      "assignment": 6417,
+      "ev_fleet": 13,
+      "enrolment": 2028,
+      "diversity": 6418
+     }
+    },
+    "description": "DT-03, 100 kVA (illustrative)"
+   }
+  ],
+  "description": "Feeder-level aggregate constraint: reference loads with head capacity 0.75 x sum of ratings (382.5 kVA)",
+  "data_label": "SYNTHETIC FEEDER: illustrative topology and ratings; households from real CEEW 2020 meters; EVs, PV, devices modelled",
+  "meter_policy": "disjoint",
+  "meter_seed": 4400,
+  "source_note": "Illustrative parameters chosen for this prototype; not a utility feeder."
+ },
+ "inventory": {
+  "DT-01": {
+   "branch": "BR-01",
+   "path": [
+    "DT-01",
+    "BR-01",
+    "FDR-01"
+   ],
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "capacity_limit_pu": 1.0,
+   "households": 200,
+   "homes_per_kva": 0.8,
+   "real_meters_used": 41,
+   "repeated_households": 159,
+   "phase_households": {
+    "A": 67,
+    "B": 67,
+    "C": 66
+   },
+   "enrolled_households": 115,
+   "devices": {
+    "ev": 30,
+    "ac": 87,
+    "pump": 89,
+    "pv": 30
+   },
+   "available_controllable_devices": {
+    "ev": 30,
+    "ac": 87,
+    "pump": 89
+   },
+   "ev_share": 0.15,
+   "pv_share": 0.15,
+   "enrolment": 1.0
+  },
+  "DT-02": {
+   "branch": "BR-02",
+   "path": [
+    "DT-02",
+    "BR-02",
+    "FDR-01"
+   ],
+   "rating_kva": 160.0,
+   "power_factor": 0.8,
+   "capacity_limit_pu": 1.0,
+   "households": 128,
+   "homes_per_kva": 0.8,
+   "real_meters_used": 26,
+   "repeated_households": 102,
+   "phase_households": {
+    "A": 51,
+    "B": 45,
+    "C": 32
+   },
+   "enrolled_households": 77,
+   "devices": {
+    "ev": 19,
+    "ac": 59,
+    "pump": 64,
+    "pv": 19
+   },
+   "available_controllable_devices": {
+    "ev": 19,
+    "ac": 59,
+    "pump": 64
+   },
+   "ev_share": 0.15,
+   "pv_share": 0.15,
+   "enrolment": 1.0
+  },
+  "DT-03": {
+   "branch": "BR-03",
+   "path": [
+    "DT-03",
+    "BR-03",
+    "BR-02",
+    "FDR-01"
+   ],
+   "rating_kva": 100.0,
+   "power_factor": 0.8,
+   "capacity_limit_pu": 1.0,
+   "households": 80,
+   "homes_per_kva": 0.8,
+   "real_meters_used": 17,
+   "repeated_households": 63,
+   "phase_households": {
+    "A": 27,
+    "B": 27,
+    "C": 26
+   },
+   "enrolled_households": 42,
+   "devices": {
+    "ev": 12,
+    "ac": 27,
+    "pump": 32,
+    "pv": 12
+   },
+   "available_controllable_devices": {
+    "ev": 12,
+    "ac": 27,
+    "pump": 32
+   },
+   "ev_share": 0.15,
+   "pv_share": 0.15,
+   "enrolment": 1.0
+  }
+ },
+ "transformers": {
+  "DT-01": {
+   "max_loading_pct": 86.9649578775342,
+   "mean_loading_pct": 26.36126445800816,
+   "mean_daily_max_pct": 49.155784766832454,
+   "hours_above_80": 6.0,
+   "hours_above_90": 0.0,
+   "hours_above_100": 0.0,
+   "hours_above_limit": 0.0,
+   "days_peak_above_limit": 0,
+   "peak_kw": 173.92991575506844,
+   "median_peak_hour": 21.75,
+   "reverse_flow_hours": 556.75,
+   "min_kw": -40.00244287134709,
+   "phase_max_loading_pct": {
+    "A": 85.98600083221683,
+    "B": 101.35869417938228,
+    "C": 85.29000009605662
+   },
+   "phase_peak_share_ratio_mean": 1.1098777950991288,
+   "energy_mwh_yr": {
+    "base": 426.7336144950462,
+    "pv": -120.95228816043749,
+    "ev": 30.78755316727055,
+    "ac": 103.03968538816274,
+    "pump": 11.741876266770065,
+    "net": 451.35044115681205,
+    "import_": 457.23256757754973,
+    "export": 5.882126420737666
+   }
+  },
+  "DT-02": {
+   "max_loading_pct": 98.56232894698248,
+   "mean_loading_pct": 25.244006320724527,
+   "mean_daily_max_pct": 49.41412250038786,
+   "hours_above_80": 11.5,
+   "hours_above_90": 1.5,
+   "hours_above_100": 0.0,
+   "hours_above_limit": 0.0,
+   "days_peak_above_limit": 0,
+   "peak_kw": 126.15978105213757,
+   "median_peak_hour": 21.25,
+   "reverse_flow_hours": 565.5,
+   "min_kw": -20.80536590337968,
+   "phase_max_loading_pct": {
+    "A": 118.49011015604518,
+    "B": 104.73750094883145,
+    "C": 77.8593743336387
+   },
+   "phase_peak_share_ratio_mean": 1.2551606255669632,
+   "energy_mwh_yr": {
+    "base": 262.23297264235185,
+    "pv": -76.60311583494375,
+    "ev": 27.398042322835476,
+    "ac": 55.855759759306906,
+    "pump": 8.899547003254295,
+    "net": 277.7832058928048,
+    "import_": 280.8073479199987,
+    "export": 3.0241420271938906
+   }
+  },
+  "DT-03": {
+   "max_loading_pct": 84.29689951486569,
+   "mean_loading_pct": 19.521847999458164,
+   "mean_daily_max_pct": 46.04859293698919,
+   "hours_above_80": 1.25,
+   "hours_above_90": 0.0,
+   "hours_above_100": 0.0,
+   "hours_above_limit": 0.0,
+   "days_peak_above_limit": 0,
+   "peak_kw": 67.43751961189255,
+   "median_peak_hour": 21.5,
+   "reverse_flow_hours": 1052.0,
+   "min_kw": -15.785170363663518,
+   "phase_max_loading_pct": {
+    "A": 94.30500079784542,
+    "B": 108.57569875000964,
+    "C": 92.3850004300475
+   },
+   "phase_peak_share_ratio_mean": 1.1904227911240075,
+   "energy_mwh_yr": {
+    "base": 129.87794943047456,
+    "pv": -48.380915264174995,
+    "ev": 13.27589189790025,
+    "ac": 28.107650251470506,
+    "pump": 4.94940600078553,
+    "net": 127.82998231645583,
+    "import_": 132.50695628912413,
+    "export": 4.676973972668291
+   }
+  }
+ },
+ "branches": {
+  "BR-01": {
+   "peak_kw": 173.92991575506844,
+   "transformers": [
+    "DT-01"
+   ],
+   "median_peak_hour": 21.75
+  },
+  "BR-02": {
+   "peak_kw": 183.57978099506613,
+   "transformers": [
+    "DT-02",
+    "DT-03"
+   ],
+   "median_peak_hour": 21.5
+  },
+  "BR-03": {
+   "peak_kw": 67.43751961189255,
+   "transformers": [
+    "DT-03"
+   ],
+   "median_peak_hour": 21.5
+  }
+ },
+ "head": {
+  "peak_kw": 318.74064386462237,
+  "peak_kva": 398.42580483077796,
+  "capacity_kva": 382.5,
+  "max_utilisation_pct": 104.16360910608576,
+  "mean_utilisation_pct": 32.71321347041496,
+  "hours_above_capacity": 5.5,
+  "hours_above_90pct": 118.0,
+  "hours_above_80pct": 439.25,
+  "days_above_capacity": 12,
+  "hours_head_over_while_all_tx_within": 5.5,
+  "hours_some_tx_over_while_head_within": 0.0,
+  "median_peak_hour": 21.5,
+  "reverse_flow_hours": 602.5,
+  "coincidence_factor_annual": 0.8672572523204816,
+  "coincidence_factor_daily_mean": 0.9662335646975928,
+  "energy_import_mwh_yr": 868.1317013829477,
+  "energy_export_mwh_yr": 11.16807201687497
+ },
+ "accounting_checks": {
+  "max_balance_residual_kw": 1.7053025658242404e-13,
+  "max_engine_difference_kw": 5.684341886080802e-14
+ },
+ "array_sha256": {
+  "transformer": "6f0497a16b752b84f406f1bdd0a601d29fbaf7b6b905623632769540f0d00030",
+  "phase": "b4fab085799e6a18c3501b17fe3da985a003f02e56e22029e01b6154869e7e59",
+  "branch": "9b4d6304847f114adaf6549bec2348b5d02e092228408147386f6544e8107163",
+  "head": "b5f1d3a1f27b9a64fd190b4ff9401af09c73bd9e480067331742a7e64d42c706"
+ }
+}

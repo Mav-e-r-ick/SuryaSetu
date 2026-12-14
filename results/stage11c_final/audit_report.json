@@ -1,0 +1,288 @@
+{
+ "cases_checked": [
+  "C1_p00",
+  "C1_p30",
+  "C1_p60",
+  "C1_p90",
+  "C2",
+  "C3",
+  "C4"
+ ],
+ "clean": true,
+ "findings": [],
+ "nested_participation": [
+  true,
+  true
+ ],
+ "reproducibility": {
+  "C1_p00": true,
+  "C1_p30": true,
+  "C1_p60": true,
+  "C1_p90": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "results_dir": "results/stage11c_final",
+ "summaries": {
+  "C1_p00": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 0,
+   "bill": {
+    "higher_bill_homes": 0,
+    "higher_by_more_than_rs1": 0,
+    "lower_bill_homes": 0,
+    "max_increase_rs_day": 0.0,
+    "mean_rs_day": 0.0,
+    "median_rs_day": 0.0,
+    "p05": 0.0,
+    "p95": 0.0,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 0,
+    "homes_over_1Kh_warmer": 0,
+    "homes_warmer_than_unmanaged": 0,
+    "households_assessed": 234,
+    "max_deviation_k": 0.0,
+    "max_home_dK_hours": 0.0,
+    "max_home_k_hours": 0.0,
+    "mean_dK_hours": 0.0,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 0.0,
+    "max_start_debt_k": 0.0,
+    "recovering_devices": 0,
+    "recovery_kwh": 0,
+    "withdrawn_ac": 0,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 0,
+    "withdrawn_households": 0
+   }
+  },
+  "C1_p30": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 45,
+   "bill": {
+    "higher_bill_homes": 45,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 12,
+    "max_increase_rs_day": 4.8065,
+    "mean_rs_day": 0.0672,
+    "median_rs_day": 0.0,
+    "p05": -0.0064,
+    "p95": 0.4111,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 6,
+    "homes_over_1Kh_warmer": 19,
+    "homes_warmer_than_unmanaged": 25,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 23.0244,
+    "max_home_k_hours": 23.0244,
+    "mean_dK_hours": 0.6773,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 0.0852,
+    "max_start_debt_k": 0.4091,
+    "recovering_devices": 3,
+    "recovery_kwh": 0.09,
+    "withdrawn_ac": 3,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 1,
+    "withdrawn_households": 3
+   }
+  },
+  "C1_p60": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 81,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "C1_p90": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 129,
+   "bill": {
+    "higher_bill_homes": 125,
+    "higher_by_more_than_rs1": 9,
+    "lower_bill_homes": 42,
+    "max_increase_rs_day": 4.8449,
+    "mean_rs_day": 0.0813,
+    "median_rs_day": 0.0304,
+    "p05": -0.312,
+    "p95": 0.7004,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 43,
+    "homes_warmer_than_unmanaged": 70,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 21.5856,
+    "max_home_k_hours": 21.5856,
+    "mean_dK_hours": 1.167,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 2.2564,
+    "max_start_debt_k": 0.7015,
+    "recovering_devices": 7,
+    "recovery_kwh": 0.2338,
+    "withdrawn_ac": 7,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 10
+   }
+  },
+  "C2": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 81,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "C3": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 81,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "C4": {
+   "ac_devices_audited": 173,
+   "ac_with_band_limit": 81,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  }
+ }
+}

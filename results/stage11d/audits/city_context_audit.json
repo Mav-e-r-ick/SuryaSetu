@@ -1,0 +1,35 @@
+{
+ "access_controlled": [
+  "DCX-SM-01"
+ ],
+ "clean": true,
+ "downloaded_and_inspected": [
+  "DCX-SM-02",
+  "DCX-EL-01",
+  "DCX-WX-06"
+ ],
+ "findings": [],
+ "not_downloaded": [
+  "DCX-WX-04",
+  "DCX-WX-05",
+  "DCX-TR-01",
+  "DCX-TR-02",
+  "DCX-TR-03",
+  "DCX-GEO-01"
+ ],
+ "read_online_only": [
+  "DCX-EL-02",
+  "DCX-TF-01",
+  "DCX-TF-02",
+  "DCX-WX-01",
+  "DCX-WX-02",
+  "DCX-WX-03"
+ ],
+ "smart_meter": {
+  "delhi_route": "ACCESS CONTROLLED - APPROVAL REQUIRED",
+  "future_access_pathway": "IGC Energy Insights and Innovation Lab (Tata Power): approved researchers via the IGC Research Dataset Store; apply through the Lab's researcher contact; confirm Delhi (TPDDL) coverage, variables and licence before use",
+  "note": "Mathura/Bareilly (UP) meters are the existing project foundation, not Delhi data, and not an independent benchmark (the Stage 11C population is built from them)",
+  "status": "EXISTING PROJECT DATA ONLY"
+ },
+ "sources": 17
+}

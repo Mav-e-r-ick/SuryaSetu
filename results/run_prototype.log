@@ -1,0 +1,179 @@
+[    21s] DT #4417: 270 real homes (worst real block of 2020 at 98% of 250 kVA) {'homes': 270, 'real_meters': 84, 'repeats': 186, 'ac_controllers': 114, 'pump_relays': 122, 'ac_homes': 90, 'ev_homes': 40, 'pv_homes': 40, 'meena_meter': 'BR24', 'meena_city': 'Bareilly'}
+[    51s] forecast backtest on DT #4417: WAPE 14.2%, P10-P90 coverage 78%
+[    51s] data stage written
+[    59s] forecast: P50 91% at 23:15 (P10 79%, P90 99%)
+[   174s] demo day SuryaSetu: 96 re-plans, 91s solver
+[   213s] demo runs done
+[   249s] growth +10%: 100% -> 85%, outage min/home 0 -> 0
+[   285s] growth +20%: 108% -> 97%, outage min/home 180 -> 0
+[   319s] growth +30%: 116% -> 105%, outage min/home 180 -> 60
+[   336s] scenario Only 60% of devices enrolled: 184 -> 165 kW
+[   364s] scenario Milder real day (29 Apr): 117 -> 81 kW
+[   398s] scenario Monsoon, least sun (13 Aug): 147 -> 119 kW
+[   434s] scenario Hottest June Sunday (28 Jun): 184 -> 149 kW
+[   466s] scenario Coldest January day (16 Jan): 98 -> 65 kW
+[   470s] ops: 270 meters read over DLMS, 270 usable; 4 work orders
+[   470s] DEMO 2020-06-19: peak 184 kW (92%) at 22:45 -> 157 kW (78%) = -27 kW; offline -21; battery -31; hh worse off 54; LoL -50%
+[   998s] EV 0% (0 EVs): worst 83% -> 81%
+[   998s] EV 15% (40 EVs): worst 98% -> 81%
+[   998s] EV 30% (81 EVs): worst 110% -> 82%
+[   998s] EV 45% (122 EVs): worst 125% -> 88%
+[  1040s] annual 2020-01-03 Tmax 20: peak 84 -> 49 kW (EV-only 51, rules 59)
+[  1040s] annual 2020-01-10 Tmax 19: peak 96 -> 61 kW (EV-only 62, rules 71)
+[  1076s] annual 2020-01-17 Tmax 19: peak 103 -> 68 kW (EV-only 68, rules 71)
+[  1082s] annual 2020-01-24 Tmax 22: peak 94 -> 59 kW (EV-only 59, rules 70)
+[  1115s] annual 2020-01-31 Tmax 21: peak 93 -> 59 kW (EV-only 59, rules 75)
+[  1119s] annual 2020-02-07 Tmax 21: peak 88 -> 52 kW (EV-only 54, rules 75)
+[  1153s] annual 2020-02-14 Tmax 28: peak 82 -> 51 kW (EV-only 52, rules 67)
+[  1155s] annual 2020-02-21 Tmax 24: peak 77 -> 44 kW (EV-only 45, rules 67)
+[  1191s] annual 2020-02-28 Tmax 27: peak 69 -> 38 kW (EV-only 39, rules 54)
+[  1191s] annual 2020-03-06 Tmax 25: peak 69 -> 43 kW (EV-only 43, rules 51)
+[  1225s] annual 2020-03-13 Tmax 27: peak 72 -> 43 kW (EV-only 43, rules 51)
+[  1228s] annual 2020-03-20 Tmax 32: peak 76 -> 47 kW (EV-only 49, rules 53)
+[  1261s] annual 2020-03-27 Tmax 29: peak 81 -> 56 kW (EV-only 57, rules 63)
+[  1263s] annual 2020-04-03 Tmax 33: peak 90 -> 66 kW (EV-only 66, rules 65)
+[  1297s] annual 2020-04-10 Tmax 37: peak 102 -> 74 kW (EV-only 74, rules 71)
+[  1299s] annual 2020-04-17 Tmax 37: peak 113 -> 87 kW (EV-only 88, rules 84)
+[  1333s] annual 2020-04-24 Tmax 38: peak 113 -> 89 kW (EV-only 90, rules 80)
+[  1335s] annual 2020-05-01 Tmax 39: peak 112 -> 78 kW (EV-only 79, rules 76)
+[  1371s] annual 2020-05-08 Tmax 39: peak 104 -> 82 kW (EV-only 82, rules 76)
+[  1373s] annual 2020-05-15 Tmax 42: peak 97 -> 65 kW (EV-only 66, rules 65)
+[  1408s] annual 2020-05-22 Tmax 44: peak 153 -> 123 kW (EV-only 123, rules 121)
+[  1411s] annual 2020-05-29 Tmax 40: peak 134 -> 112 kW (EV-only 113, rules 112)
+[  1443s] annual 2020-06-05 Tmax 36: peak 132 -> 115 kW (EV-only 116, rules 113)
+[  1452s] annual 2020-06-12 Tmax 42: peak 175 -> 147 kW (EV-only 155, rules 153)
+[  1486s] annual 2020-06-19 Tmax 43: peak 184 -> 157 kW (EV-only 165, rules 164)
+[  1496s] annual 2020-06-26 Tmax 40: peak 173 -> 145 kW (EV-only 152, rules 149)
+[  1527s] annual 2020-07-03 Tmax 41: peak 168 -> 145 kW (EV-only 144, rules 142)
+[  1539s] annual 2020-07-10 Tmax 40: peak 177 -> 146 kW (EV-only 152, rules 150)
+[  1569s] annual 2020-07-17 Tmax 38: peak 194 -> 159 kW (EV-only 165, rules 163)
+[  1583s] annual 2020-07-24 Tmax 35: peak 171 -> 140 kW (EV-only 143, rules 141)
+[  1609s] annual 2020-07-31 Tmax 35: peak 153 -> 129 kW (EV-only 133, rules 129)
+[  1623s] annual 2020-08-07 Tmax 35: peak 162 -> 133 kW (EV-only 134, rules 132)
+[  1649s] annual 2020-08-14 Tmax 32: peak 153 -> 121 kW (EV-only 125, rules 123)
+[  1664s] annual 2020-08-21 Tmax 31: peak 145 -> 122 kW (EV-only 122, rules 121)
+[  1691s] annual 2020-08-28 Tmax 32: peak 160 -> 133 kW (EV-only 135, rules 131)
+[  1707s] annual 2020-09-04 Tmax 35: peak 167 -> 136 kW (EV-only 138, rules 138)
+[  1736s] annual 2020-09-11 Tmax 37: peak 163 -> 130 kW (EV-only 131, rules 131)
+[  1750s] annual 2020-09-18 Tmax 38: peak 148 -> 122 kW (EV-only 120, rules 118)
+[  1776s] annual 2020-09-25 Tmax 37: peak 176 -> 142 kW (EV-only 148, rules 146)
+[  1793s] annual 2020-10-02 Tmax 37: peak 159 -> 128 kW (EV-only 130, rules 130)
+[  1816s] annual 2020-10-09 Tmax 36: peak 141 -> 110 kW (EV-only 113, rules 112)
+[  1835s] annual 2020-10-16 Tmax 37: peak 114 -> 89 kW (EV-only 87, rules 86)
+[  1854s] annual 2020-10-23 Tmax 35: peak 97 -> 66 kW (EV-only 66, rules 72)
+[  1873s] annual 2020-10-30 Tmax 33: peak 78 -> 53 kW (EV-only 53, rules 67)
+[  1893s] annual 2020-11-06 Tmax 32: peak 73 -> 46 kW (EV-only 46, rules 58)
+[  1918s] annual 2020-11-13 Tmax 31: peak 71 -> 40 kW (EV-only 40, rules 56)
+[  1939s] annual 2020-11-20 Tmax 27: peak 70 -> 40 kW (EV-only 40, rules 52)
+[  1963s] annual 2020-11-27 Tmax 28: peak 68 -> 39 kW (EV-only 39, rules 51)
+[  1980s] annual 2020-12-04 Tmax 29: peak 68 -> 41 kW (EV-only 42, rules 51)
+[  2003s] annual 2020-12-11 Tmax 30: peak 74 -> 57 kW (EV-only 55, rules 65)
+[  2024s] annual 2020-12-18 Tmax 22: peak 88 -> 58 kW (EV-only 58, rules 56)
+[  2050s] annual 2020-12-25 Tmax 24: peak 86 -> 57 kW (EV-only 58, rules 59)
+[  2050s] ANNUAL: peak cut 28.7 kW mean (27%), top-20% days 29.9 kW; into solar 69 kWh/d; IEX saving Rs 2.15 L/yr; LoL -43%; EV-only cut 27.3 kW
+[  2258s] pilot DT #4402: 100 kVA, 104 real homes, EV 10%
+[  2258s] pilot DT #4405: 160 kVA, 165 real homes, EV 5%
+[  2258s] pilot DT #4409: 160 kVA, 178 real homes, EV 20%
+[  2258s] pilot DT #4411: 200 kVA, 213 real homes, EV 15%
+[  2258s] pilot DT #4420: 250 kVA, 286 real homes, EV 25%
+[  2258s] pilot DT #4423: 250 kVA, 262 real homes, EV 10%
+[  2258s] pilot DT #4431: 315 kVA, 355 real homes, EV 20%
+[  2258s] pilot DT #4436: 315 kVA, 362 real homes, EV 30%
+[  2258s] pilot DT #4440: 400 kVA, 439 real homes, EV 15%
+[  2258s] pilot DT #4444: 400 kVA, 429 real homes, EV 10%
+[  4175s] pilot DT #4402: worst 91% -> 86%, cut 5 kW, Rs 0.36 L/yr
+[  4175s] pilot DT #4405: worst 85% -> 77%, cut 6 kW, Rs 0.48 L/yr
+[  4175s] pilot DT #4409: worst 105% -> 84%, cut 23 kW, Rs 1.48 L/yr
+[  4175s] pilot DT #4411: worst 93% -> 78%, cut 22 kW, Rs 1.46 L/yr
+[  4175s] pilot DT #4420: worst 110% -> 82%, cut 48 kW, Rs 3.18 L/yr
+[  4175s] pilot DT #4423: worst 87% -> 78%, cut 17 kW, Rs 1.20 L/yr
+[  4175s] pilot DT #4431: worst 97% -> 78%, cut 45 kW, Rs 2.91 L/yr
+[  4175s] pilot DT #4436: worst 114% -> 84%, cut 70 kW, Rs 4.41 L/yr
+[  4175s] pilot DT #4440: worst 94% -> 81%, cut 43 kW, Rs 2.96 L/yr
+[  4175s] pilot DT #4444: worst 87% -> 80%, cut 27 kW, Rs 1.76 L/yr
+[  4175s] PILOT: 10 DTs, 2793 homes, 473 EVs; overloaded 3 -> 0; Rs 20.2 L/yr on Rs 8.1 L of EV kit
+[  4930s] explorer EV 0% full: cut 2 kW, Rs 0.09 L/yr, payback None
+[  4930s] explorer EV 15% full: cut 30 kW, Rs 1.85 L/yr, payback 71.80369834195385
+[  4930s] explorer EV 15% evonly: cut 28 kW, Rs 1.79 L/yr, payback 6.505021532123314
+[  4930s] explorer EV 30% full: cut 50 kW, Rs 3.35 L/yr, payback 31.033679528529944
+[  4930s] explorer EV 30% evonly: cut 49 kW, Rs 3.30 L/yr, payback 6.277035751017495
+[  4930s] explorer EV 45% full: cut 69 kW, Rs 4.81 L/yr, payback 21.765346421415302
+[  4930s] explorer EV 45% evonly: cut 69 kW, Rs 4.74 L/yr, payback 6.33025681888669
+[  4930s] done
+If you provide a 'ven_lookup' to your OpenADRServer() init, OpenLEADR can automatically issue ReregistrationRequests for VENs that don't exist in your system. Please see https://openleadr.org/docs/server.html#things-you-should-implement.
+[DISCOM VTN] event queued for DT4417 {'window': '22:00-24:00', 'planned_kw': [27.5, 21.1, 23.5, 28.2, 30.8, 29.7, 31.3, 27.6]}
+
+********************************************************************************
+                       Your VTN Server is now running at                        
+                   http://127.0.0.1:8089/OpenADR2/Simple/2.0b                   
+********************************************************************************
+
+You did not provide a 'report_duration' parameter to 'add_report'. This parameter should indicate the size of the data buffer that can be built up. It will now default to 3600 seconds, which may or may not be appropriate for your use case.
+/usr/local/lib/python3.13/dist-packages/openleadr/service/vtn_service.py:159: FutureWarning: functools.partial will be a method descriptor in future Python versions; wrap it in staticmethod() if you want to preserve the old behavior
+  msg = self._create_message(response_type, **response_payload)
+[DISCOM VTN] registration request {'ven_name': 'SURYASETU-DT4417'}
+[DISCOM VTN] report offered {'resource': 'DT4417', 'measurement': 'RealPower', 'unit': 'kW'}
+[SuryaSetu VEN] event received {'signal': 'LOAD_DISPATCH', 'type': 'delta', 'intervals': 8, 'first_kw': -27.5}
+[SuryaSetu VEN] checked against plan: shift already scheduled, opting in 
+[DISCOM VTN] event response {'ven': 'ven-dt4417', 'event': 'c46386ee-1511-4d51-91cc-c8f200c0fd75', 'opt': 'optIn'}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 27.5}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 21.1}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 23.5}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 28.2}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 30.8}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 29.7}
+[DISCOM VTN] delivered reduction received {'resource': 'DT4417', 'kw': 31.3}
+saved 13 messages
+200 GET /v1/der-groups -> 11 DER groups (transformers), 3063 homes
+200 GET /v1/der-groups/DT4417/forecast -> 96 blocks P10/P50/P90; risk 91% at 23:15
+200 GET /v1/der-groups/DT4417/flexibility -> up to 76 kW movable in one block
+200 POST /v1/der-groups/DT4417/dispatch {"start": "22:00", "end": "23:45", "kw": 20} -> accepted: firm 20 kW over the window
+200 GET /v1/der-groups/DT4417/mv -> peak 184 -> 157 kW, verified
+200 GET /v1/households/hh_f0029895bf3130db/plan?purpose=settlement -> allowed: consented to settlement
+403 GET /v1/households/hh_f0029895bf3130db/plan?purpose=research -> refused: household has not consented to 'research'
+SOURCED    Midday price fell to ₹1.85/unit on 3 May 2026                          | Real IEX snapshot 24 May 2026: midday 1.38–3.29 ₹/kWh
+SOURCED    4.2 GW short at 10:39 PM on 25 Apr 2026                                | DT #4417's real homes also peak late: 22:45 on the demo day
+SOURCED    2.3 TWh of solar curtailed                                             | —
+SOURCED    Midday–evening price gap tripled since 2019, ₹2.5 → ₹7.5/kWh           | Real IEX DAM, evening (18–23 h) minus midday (10–16 h), yearly mean: 2023 ₹3.29, 2024 ₹3.71, 2025 ₹4.95
+PROVEN     Evening units bought at ₹9–10                                          | Real IEX 24 May 2026: 19 of 24 blocks from 18:00 at ≥ ₹9 (cap ₹10). Not every day: the 2025 evening average wa
+SOURCED    27.9 GW new coal proposals in 2025; 107 GW in pre-construction         | —
+SOURCED    50 lakh rooftop-solar homes                                            | 40 of 270 homes on DT #4417 have modelled 3 kWp rooftop PV (real irradiance)
+SOURCED    1.3 million DT failures a year                                         | —
+UPDATE     DISCOM accumulated losses ₹6.47 lakh crore                             | Newer figure: ₹6.9 lakh crore
+UPDATE     5.28 crore smart meters installed                                      | Newer figure: 7.24 crore (30 Jun 2026)
+DIFFERENT  DT #4417, 250 kVA, about 150 homes                                     | 250 kVA kept. Real homes draw less than the deck assumed, so the DT carries 270 real homes before its worst re
+DIFFERENT  DT #4417 forecast at 92% loading at 19:30                              | 19 Jun 2020: P50 91% at 23:15 (P10–P90 79–99%); the real peak came at 22:45, 92%
+PARTIAL    Edge node at the DT reads RDSS smart meters (15-min), DLMS/COSEM (IS 1 | All 270 meters on DT #4417 read as a DLMS/COSEM block load profile (OBIS 1.0.99.1.0.255) from simulated meters
+BUILT      Secure, consent-tagged data lake                                       | Households stored under keyed pseudonyms; reads filtered by purpose (grid operations / settlement / research) 
+PARTIAL    Smart relays on pumps, geysers, inverter chargers, EV chargers, AC pre | Controlled: 114 ACs and 122 pump/geyser relays, measured inside real meters; 40 EV chargers (modelled). Invert
+PROVEN     Scheduler moves use into solar hours, away from 6–11 PM, within comfor | 19 Jun 2020: 82 kWh out of 6–11 PM, +78 kWh in solar hours. Pumps and geysers only run earlier, never later; A
+PROVEN     Rolling optimiser every 15 minutes                                     | 96 re-plans on the demo day, each a 24-h LP over 276 devices
+PROVEN     Optimiser balances power-purchase cost, IEC 60076-7 ageing and comfort | Objective = IEX cost + IEC 60076-7 ageing + overload guard + households' ToD bills + comfort; hot-spot 96 → 85
+PROVEN     Optional shared battery at the DT adds firm backup                     | 50 kWh / 25 kW battery in the optimiser: peak −31 kW with it vs −27 kW without on 19 Jun 2020
+PARTIAL    DISCOM console; dispatchable MW over OpenADR                           | Live OpenADR 2.0b VTN↔VEN exchange from the demo-day result: registration, LOAD_DISPATCH event, opt-in, 7 deli
+PARTIAL    Household app, WhatsApp and IVR                                        | Meena's view on her real meter (BR24, Bareilly); WhatsApp thread and IVR script generated in Hindi and English
+BUILT      Lineman app                                                            | Field view with 7 work orders generated from the run: pre-peak checks from the forecast, transformers still ov
+PARTIAL    EcoStruxure ADMS / DERMS API                                           | DER API (FastAPI, OpenAPI spec) exposing each transformer as a DER group: forecast, per-block flexibility, dis
+PARTIAL    Data from Grid-India schedules, Global Energy Monitor, PM Surya Ghar r | Grid-India 15-min all-India generation and state supply (2025-10-13 to 2026-10-12, 364 days, real) drive SLDC 
+DIFFERENT  ≈45 kW (≈25%) less evening peak per 250 kVA DT                         | Year on real data: −29 kW mean (27%), −30 kW (17%) on the heaviest fifth of days; 19 Jun 2020: −27 kW (15%); w
+DIFFERENT  110 kWh/day moved into solar hours                                     | Year mean: 69 kWh/day added in solar hours; 111 kWh/day out of 6–11 PM
+PROVEN     ₹1.65 lakh/yr DISCOM savings                                           | ₹5 spread × 300 days: ₹1.67 L; real IEX 2024 prices × 365 days: ₹2.15 L; net of the households' ToD discount a
+PROVEN     Payback ≈9 months on ₹1.2 lakh hardware                                | On the deck's ₹1.2 L kit and ₹5 spread: 9.3 months. Bottom-up kit for this DT (276 devices, ₹4.12 L): 50 month
+DIFFERENT  4.5 GW of evening flexibility at 1 lakh DTs (> 4.2 GW shortfall)       | 2.9 GW (year mean), 2.8 GW (Apr–Sep)
+DIFFERENT  3.3 TWh/yr absorbed in solar hours (> 2.3 TWh curtailed)               | 2.5 TWh/yr
+PROVEN     ₹1,650 cr/yr DISCOM savings at 1 lakh DTs                              | ₹2,026 cr (₹5 spread, 365 d); ₹2,153 cr (real IEX)
+PROVEN     ~3 Mt CO₂/yr avoided, upper bound (0.92 t/MWh)                         | ~3.7 Mt with the deck's upper-bound method; ~0.73 Mt using the real Grid-India mix of each 15-min block (eveni
+SOURCED    Under 8% of DT meters already installed                                | 1 lakh = 1.9% of the 52.5 lakh DT meters sanctioned under RDSS
+PROVEN     Households: 10–20% ToD savings on the use they shift                   | Year: 14% of the value of shifted use; 19 Jun 2020: 12%. Homes more than ₹1 worse off on a day: 0.4 of 149 on 
+PROVEN     Households pay nothing                                                 | No-loss settlement: any home whose ToD bill rises is credited the difference; ₹3,062/yr per DT out of ₹215,313
+PROVEN     Households: fewer outages                                              | 19 Jun 2020: 0 → 0 min. As the same real homes' load grows: +10% load: 0 → 0 outage min/home; +20% load: 180 →
+PROVEN     DISCOMs: longer transformer life                                       | Insulation life used per year 148 → 84 h (−43%); hot-spot max 96 → 85 °C
+PROVEN     DISCOMs: deferred upgrades                                             | Hours above 80% rating per year 153 → 0; at +20% load the DT peaks at 108% without and 97% with SuryaSetu; EV 
+PROVEN     Falls back to local rules when offline                                 | 19 Jun 2020: −21 kW with no cloud; year mean −24 kW
+PARTIAL    DISCOMs pay per verified kW; households pay nothing                    | M&V against a deployable regression baseline (the forecaster's P50): verification error +14% vs the replayed c
+PROVEN     Pilot: 10 DTs, ~1,500 homes, ~₹12 L hardware, ~₹16.5 L/yr savings      | 10 more transformers (100–400 kVA, 5–30% EV homes), 2,793 real homes: on their worst real day 3 were above nam
+PARTIAL    MVP: digital twin of one DT and 150 homes, plus a live relay on a real | DT #4417 running on 270 real homes' meters, real weather and real prices; relay firmware and MQTT replay ready
+PROVEN     Per-transformer forecast with uncertainty bands                        | 19 Jun 2020: error 5%, P10–P90 covered 99% of blocks (target 80%); backtest on DT #4417, Jun–Dec 2020: 14% err
+DIFFERENT  0.3 kW shiftable evening load per home (0.74 kWh/day)                  | Measured in real UP homes: AC + pump/geyser-type spikes 0.42–0.48 kWh/home/day in summer evenings, and it can 
+{'SOURCED': 8, 'PROVEN': 17, 'UPDATE': 2, 'DIFFERENT': 7, 'PARTIAL': 8, 'BUILT': 2}
+wrote dashboard/console.html and dashboard/index.html 305 KB

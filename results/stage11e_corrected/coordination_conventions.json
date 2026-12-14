@@ -1,0 +1,47 @@
+{
+ "correction": "F08 coordination conventions",
+ "correction_logic": "coordination value = integrated value - sum of standalone values; two standalone conventions",
+ "experiment": "STAGE11E",
+ "integrated_s6_overload_kwh": 0.0,
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "network_aware_reported": {
+  "coordination_value_rs": 443.3684,
+  "independent_combined_overload_kwh": 798.7922,
+  "independent_combined_rs": 7254.6693,
+  "integrated_overload_kwh": 0.0,
+  "integrated_rs": 7698.0377,
+  "note": "each standalone LP minimises network violation first, so each bears part of the shared pre-existing overload; standalone schedules individually retain residual overload (they do not each respect every limit)",
+  "unmanaged_overload_kwh": 279.9382
+ },
+ "network_blind_alternative": {
+  "combined_overload_kwh": 1299.7735,
+  "combined_overloads": {
+   "DT-02": 0.0849,
+   "FDR-01": 92.7311,
+   "IND-1-HT": 181.125,
+   "PF-1": 160.3505,
+   "SS-1": 865.4821
+  },
+  "coordination_value_rs": -430.2564,
+  "standalone_rs": {
+   "bess": 659.2076,
+   "commercial": 342.2855,
+   "industrial": 3083.0998,
+   "institutional": 361.3767,
+   "municipal": 659.1717,
+   "residential": 694.0487,
+   "transport": 2329.1042
+  },
+  "sum_rs": 8128.2941
+ },
+ "original_outputs": {
+  "coordination_value/coordination_value.json": "7dcf9371f4f85549a4efc8882f7e12bb71b979e67563e2665a1e850b10dcb4fd",
+  "strategy_comparison/strategies_S1_head-P-DAM.json": "b7ec3c359f67833d8b6b09b1d8f9ccba65ef83519ac3e12a9d6473d5911f8b87"
+ },
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "shapley_note": "Shapley shares are mathematical attribution under the chosen coalition game, not financial ownership or commercial entitlement; zero interaction on the default network is genuine",
+ "statement": "The robust finding is physical: independently optimised sector schedules are not jointly network-feasible under the congested scenario, while integrated optimisation produces a feasible combined schedule. The reported Rs 443/day coordination value is convention-dependent because network-aware standalone optimisations each bear part of the shared pre-existing overload.",
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents"
+}

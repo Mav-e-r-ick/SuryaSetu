@@ -1,0 +1,428 @@
+{
+ "claims": [
+  {
+   "group": "Problem",
+   "where": "Slide 2 \u00b7 description",
+   "claim": "Midday price fell to \u20b91.85/unit on 3 May 2026",
+   "deck": "\u20b91.85",
+   "prototype": "Real IEX snapshot 24 May 2026: midday 1.38\u20133.29 \u20b9/kWh",
+   "status": "SOURCED",
+   "evidence": "Business Standard / Grid-India (deck); consistent with the real 24 May 2026 IEX snapshot"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 2 \u00b7 description",
+   "claim": "4.2 GW short at 10:39 PM on 25 Apr 2026",
+   "deck": "4.2 GW",
+   "prototype": "DT #4417's real homes also peak late: 00:00 on the demo day",
+   "status": "SOURCED",
+   "evidence": "Business Standard / Grid-India (deck)"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 2 \u00b7 description",
+   "claim": "2.3 TWh of solar curtailed",
+   "deck": "2.3 TWh (2025)",
+   "prototype": "\u2014",
+   "status": "SOURCED",
+   "evidence": "Ember via Argus; the source covers May\u2013Dec 2025, so say \u201cMay\u2013Dec 2025\u201d"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 3 \u00b7 description",
+   "claim": "Midday\u2013evening price gap tripled since 2019, \u20b92.5 \u2192 \u20b97.5/kWh",
+   "deck": "\u20b92.5 \u2192 \u20b97.5 (June 2019 \u2192 June 2025)",
+   "prototype": "Real IEX DAM, evening (18\u201323 h) minus midday (10\u201316 h), yearly mean: 2023 \u20b93.29, 2024 \u20b93.71, 2025 \u20b94.95",
+   "status": "SOURCED",
+   "evidence": "Deck chart (Ember). Our real data has no 2019; it confirms the gap widened about 50% from 2023 to 2025"
+  },
+  {
+   "group": "Problem",
+   "where": "Description",
+   "claim": "Evening units bought at \u20b99\u201310",
+   "deck": "\u20b99\u201310",
+   "prototype": "Real IEX 24 May 2026: 19 of 24 blocks from 18:00 at \u2265 \u20b99 (cap \u20b910). Not every day: the 2025 evening average was \u20b97.11, and the demo date in 2025 peaked at \u20b93.83",
+   "status": "VERIFIED",
+   "evidence": "IEX DAM (real)"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 4 \u00b7 description",
+   "claim": "27.9 GW new coal proposals in 2025; 107 GW in pre-construction",
+   "deck": "27.9 / 107 GW",
+   "prototype": "\u2014",
+   "status": "SOURCED",
+   "evidence": "Global Energy Monitor, Boom and Bust Coal 2026 (deck)"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 3 \u00b7 description",
+   "claim": "50 lakh rooftop-solar homes",
+   "deck": "50 lakh",
+   "prototype": "38 of 251 homes on DT #4417 have modelled 3 kWp rooftop PV (real irradiance)",
+   "status": "SOURCED",
+   "evidence": "Deck (Aug 2026)"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 4 \u00b7 description",
+   "claim": "1.3 million DT failures a year",
+   "deck": "1.3 M",
+   "prototype": "\u2014",
+   "status": "SOURCED",
+   "evidence": "Business Standard, 17 Nov 2025 (government committee)"
+  },
+  {
+   "group": "Problem",
+   "where": "Description",
+   "claim": "DISCOM accumulated losses \u20b96.47 lakh crore",
+   "deck": "\u20b96.47 lakh cr",
+   "prototype": "Newer figure: \u20b96.9 lakh crore",
+   "status": "UPDATE",
+   "evidence": "Ministry of Power document cited by Zerodha Daily Brief, 9 Jul 2026"
+  },
+  {
+   "group": "Problem",
+   "where": "Slide 4 \u00b7 description",
+   "claim": "5.28 crore smart meters installed",
+   "deck": "5.28 cr (Dec 2025)",
+   "prototype": "Newer figure: 7.24 crore (30 Jun 2026)",
+   "status": "UPDATE",
+   "evidence": "Parliament reply via T&D India (from the project research doc)"
+  },
+  {
+   "group": "Transformer",
+   "where": "Slide 6, 9",
+   "claim": "DT #4417, 250 kVA, about 150 homes",
+   "deck": "250 kVA \u00b7 ~150 homes",
+   "prototype": "250 kVA kept. Real homes draw less than the deck assumed, so the DT carries 251 real homes before its worst real block of 2020 reaches 97% of rating (150 real homes would load it to about 55%)",
+   "status": "DIFFERENT",
+   "evidence": "84 real CEEW meters (Mathura, Bareilly), each used once before any repeats; repeats are the same home on a day 1\u20137 days away; no reading is scaled"
+  },
+  {
+   "group": "Transformer",
+   "where": "Slide 6",
+   "claim": "DT #4417 forecast at 92% loading at 19:30",
+   "deck": "92% at 19:30",
+   "prototype": "19 Jun 2020: P50 85% at 00:00 (P10\u2013P90 79\u201390%); the real peak came at 00:00, 94%",
+   "status": "DIFFERENT",
+   "evidence": "Level matches; the time does not. Real UP homes peak at 22:00\u201323:30 on late-night cooling, not 19:30. Forecaster trained on the DT's own 56 real days before the demo day"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 5, 7 \u00b7 description",
+   "claim": "Edge node at the DT reads RDSS smart meters (15-min), DLMS/COSEM (IS 16444)",
+   "deck": "15-min reads",
+   "prototype": "All 251 meters on DT #4417 read as a DLMS/COSEM block load profile (OBIS 1.0.99.1.0.255) from simulated meters serving the real readings; 96-block alignment and quality checks (236 usable); PDUs decode in the Gurux DLMS translator",
+   "status": "PARTIAL",
+   "evidence": "suryasetu/dlms.py; HDLC/association/security and a physical meter not done"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7",
+   "claim": "Secure, consent-tagged data lake",
+   "deck": "consent-tagged",
+   "prototype": "Households stored under keyed pseudonyms; reads filtered by purpose (grid operations / settlement / research) and logged: grid_operations: 251 returned, 0 refused; research: 69 returned, 182 refused",
+   "status": "BUILT",
+   "evidence": "suryasetu/lake.py (Parquet, DPDP-style purpose limitation); encryption at rest and key management not done"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 5 \u00b7 description",
+   "claim": "Smart relays on pumps, geysers, inverter chargers, EV chargers, AC pre-cooling",
+   "deck": "5 load types",
+   "prototype": "Controlled: 108 ACs and 114 pump/geyser relays, measured inside real meters; 38 EV chargers (modelled). Inverter charging is inside the meters but cannot be separated, so it stays uncontrolled. ESP32 relay firmware; software relay over MQTT",
+   "status": "PARTIAL",
+   "evidence": "firmware/relay_esp32: relay in parallel with the household switch (it can only add a pre-run), default open, no-clock = hands off, MQTT credentials/TLS; host-compiled against stubs, not yet flashed or bench-tested on a load"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 5 \u00b7 description",
+   "claim": "Scheduler moves use into solar hours, away from 6\u201311 PM, within comfort limits",
+   "deck": "within comfort limits",
+   "prototype": "19 Jun 2020: 61 kWh out of 6\u201311 PM, +63 kWh in solar hours. Pumps and geysers only run earlier, never later; ACs pre-cool only while the household runs them and may sit at most 1 \u00b0C above its own setting, and any cooling borrowed that way is paid back afterwards (3.7 \u00b0C\u00b7h per AC home that night); EV charge missed 0.0 kWh",
+   "status": "MODELLED",
+   "evidence": "simulate.py rolling optimiser; one-tap overrides absorbed. AC and pump/geyser loads are split out of whole-home meters by a heuristic (no appliance-level ground truth)"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7 \u00b7 description",
+   "claim": "Rolling optimiser every 15 minutes",
+   "deck": "every 15 min",
+   "prototype": "96 re-plans on the demo day (15 min), each a 24-h LP over 260 devices; to keep run time down the year replay re-plans every 60 min and the pilot cluster every 120 min (fewer re-plans = a smaller cut, so those results are conservative on this point)",
+   "status": "BUILT",
+   "evidence": "suryasetu/optimiser.py (HiGHS LP)"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 8 \u00b7 description",
+   "claim": "Optimiser balances power-purchase cost, IEC 60076-7 ageing and comfort",
+   "deck": "3 objectives",
+   "prototype": "Objective = IEX cost + IEC 60076-7 ageing + overload guard + households' ToD bills + comfort; hot-spot 99 \u2192 93 \u00b0C",
+   "status": "BUILT",
+   "evidence": "optimiser.py, thermal.py"
+  },
+  {
+   "group": "Solution",
+   "where": "Description",
+   "claim": "Optional shared battery at the DT adds firm backup",
+   "deck": "optional",
+   "prototype": "50 kWh / 25 kW battery in the optimiser: peak \u221226 kW with it vs \u22129 kW without on 19 Jun 2020",
+   "status": "MODELLED",
+   "evidence": "Simulation only; backup during outages is not modelled"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 5, 7 \u00b7 description",
+   "claim": "DISCOM console; dispatchable MW over OpenADR",
+   "deck": "OpenADR 2.0b",
+   "prototype": "Live OpenADR 2.0b VTN\u2194VEN exchange from the demo-day result: registration, LOAD_DISPATCH event, opt-in, 7 delivered-kW reports; console with DT heat-map",
+   "status": "PARTIAL",
+   "evidence": "tools/openadr_live.py (openleadr, local); heat-map of 11 transformers all run on real homes"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7",
+   "claim": "Household app, WhatsApp and IVR",
+   "deck": "app, WhatsApp, IVR",
+   "prototype": "Meena's view on her real meter (BR24, Bareilly); WhatsApp thread and IVR script generated in Hindi and English from her plan, reply grammar 1/2/3",
+   "status": "PARTIAL",
+   "evidence": "suryasetu/messages.py; sending needs a WhatsApp Business API and IVR vendor"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7",
+   "claim": "Lineman app",
+   "deck": "lineman app",
+   "prototype": "Field view with 7 work orders generated from the run: pre-peak checks from the forecast, transformers still overloaded in the pilot, meter comms gaps from DLMS checks, rooftop back-feed, relays on local rules",
+   "status": "BUILT",
+   "evidence": "Console tab; two of the event types (relay silent, meter gaps) are simulated"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7 \u00b7 description",
+   "claim": "EcoStruxure ADMS / DERMS API",
+   "deck": "integration",
+   "prototype": "DER API (FastAPI, OpenAPI spec) exposing each transformer as a DER group: forecast, per-block flexibility, dispatch, M&V, consent-checked household plan; GET /v1/der-groups/DT4417/flexibility \u2192 up to 59 kW movable in one block; POST /v1/der-groups/DT4417/dispatch \u2192 accepted: firm 20 kW over the window",
+   "status": "PARTIAL",
+   "evidence": "suryasetu/api.py; shaped for EcoStruxure ADMS/DERMS, not certified; no sandbox access"
+  },
+  {
+   "group": "Solution",
+   "where": "Slide 7",
+   "claim": "Data from Grid-India schedules, Global Energy Monitor, PM Surya Ghar registry",
+   "deck": "sources",
+   "prototype": "Grid-India 15-min all-India generation and state supply (2025-10-13 to 2026-10-12, 364 days, real) drive SLDC event days (55) and the CO\u2082 of each block; PM Surya Ghar state figures (MNRE, 20 Jul 2026) and RDSS meters rank pilot states. Global Energy Monitor was not reachable; the real CEA/Grid-India generation mix replaces it for the CO\u2082 baseline",
+   "status": "PARTIAL",
+   "evidence": "suryasetu/gridfeeds.py"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "\u224845 kW (\u224825%) less evening peak per 250 kVA DT",
+   "deck": "45 kW \u00b7 25%",
+   "prototype": "Year on real data: \u221219 kW mean (19%), \u221218 kW (10%) on the heaviest fifth of days, 10% on the 16 days whose uncontrolled peak is \u2265 150 kW (ratio of mean peaks 16%); 19 Jun 2020: \u22129 kW (5%); with the shared battery \u221226 kW",
+   "status": "DIFFERENT",
+   "evidence": "Peak measured over the whole day: the real peak runs past midnight. EV charging gives most of it; real AC and pump/geyser load adds little (EV-only kit: \u221218 kW mean)"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "110 kWh/day moved into solar hours",
+   "deck": "110 kWh/day",
+   "prototype": "Year mean: 42 kWh/day added in solar hours; 82 kWh/day out of 6\u201311 PM",
+   "status": "DIFFERENT",
+   "evidence": "52 real days of 2020, one a week"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "\u20b91.65 lakh/yr DISCOM savings",
+   "deck": "\u20b91.65 L/yr (\u20b95 spread \u00d7 300 days)",
+   "prototype": "\u20b95 spread \u00d7 300 days: \u20b91.23 L; real IEX 2024 prices \u00d7 365 days: \u20b91.39 L; net of the households' ToD discount and no-loss credits: \u20b91.04 L (95% interval of the real-price figure \u20b91.17\u20131.61 L). The \u20b95 spread \u00d7 300 days is the deck's method; the real-price line is the one to quote",
+   "status": "DIFFERENT",
+   "evidence": "real IEX 2024 prices on the year replay"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "Payback \u22489 months on \u20b91.2 lakh hardware",
+   "deck": "\u22489 months",
+   "prototype": "Deck method (\u20b91.2 L kit, \u20b95 spread \u00d7 300 d): 13.0 months. Real-price waterfall, EV-only kit (\u20b90.68 L): gross \u20b9138k \u2212 ToD revenue \u20b934k \u2212 credits \u20b90k = verified \u20b9104k \u2212 incentives & cloud \u20b946k \u2192 payback 14 months before the SuryaSetu fee, 31 months after a 30% fee. Full kit (260 devices, \u20b93.89 L): does not pay back before fee, does not pay back after",
+   "status": "DIFFERENT",
+   "evidence": "suryasetu/economics.py: device prices tagged PRICE/ASSUME; real IEX 2024 savings. A \u20b91.2 L budget buys the EV-first kit, which delivers most of the peak cut; controlling every AC and pump as well costs far more than it adds"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "4.5 GW of evening flexibility at 1 lakh DTs (> 4.2 GW shortfall)",
+   "deck": "4.5 GW",
+   "prototype": "1.9 GW (year mean), 1.7 GW (Apr\u2013Sep)",
+   "status": "DIFFERENT",
+   "evidence": "per-DT year mean \u00d7 1 lakh"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9 \u00b7 description",
+   "claim": "3.3 TWh/yr absorbed in solar hours (> 2.3 TWh curtailed)",
+   "deck": "3.3 TWh/yr",
+   "prototype": "1.5 TWh/yr",
+   "status": "DIFFERENT",
+   "evidence": "into-solar kWh/day \u00d7 365 \u00d7 1 lakh"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9",
+   "claim": "\u20b91,650 cr/yr DISCOM savings at 1 lakh DTs",
+   "deck": "\u20b91,650 cr",
+   "prototype": "\u20b91,493 cr (\u20b95 spread, 365 d); \u20b91,387 cr (real IEX)",
+   "status": "DIFFERENT",
+   "evidence": ""
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9",
+   "claim": "~3 Mt CO\u2082/yr avoided",
+   "deck": "~3 Mt (0.92 t/MWh on every shifted kWh)",
+   "prototype": "~0.25 Mt/yr at 1 lakh DTs, using the real Grid-India intensity of each 15-min block (evening ~0.74, midday ~0.53, night ~0.76 t/MWh). Moving a kWh to midday saves only the difference in intensity; moving it to late night (EVs) can ADD CO\u2082",
+   "status": "CORRECTED",
+   "evidence": "The deck applied 0.92 t/MWh to every shifted kWh (~2.7 Mt by that method); that method is withdrawn"
+  },
+  {
+   "group": "Impact",
+   "where": "Slide 9",
+   "claim": "Under 8% of DT meters already installed",
+   "deck": "< 8%",
+   "prototype": "CEA reports 42% of distribution transformers metered (T&D India); the deck's < 8% should be restated as communicating smart DT meters under RDSS, or replaced by the CEA figure. 1 lakh DTs = 1.9% of the 52.5 lakh DT meters sanctioned under RDSS",
+   "status": "UPDATE",
+   "evidence": "CEA via T&D India; sanctioned count from the project research doc. The investor tab uses the CEA 42%"
+  },
+  {
+   "group": "Beneficiaries",
+   "where": "Slide 5 \u00b7 description",
+   "claim": "Households: 10\u201320% ToD savings on the use they shift",
+   "deck": "10\u201320%",
+   "prototype": "Year: 10% of the value of shifted use; 19 Jun 2020: 6%. Homes more than \u20b91 worse off on a day: 0.9 of 142 on average (worst \u20b93.83); a no-loss credit refunds every rupee, \u20b94,743/yr per DT",
+   "status": "DIFFERENT",
+   "evidence": "MoP ToD rules: solar hours \u221220%, peak +10% (domestic). Energy stored across midnight is counted in the day it is used"
+  },
+  {
+   "group": "Feasibility",
+   "where": "Description",
+   "claim": "Households pay nothing",
+   "deck": "pay nothing",
+   "prototype": "No-loss settlement: any home whose ToD bill rises is credited the difference; \u20b94,743/yr per DT out of \u20b9138,683/yr purchase savings",
+   "status": "DESIGN RULE",
+   "evidence": "A settlement rule (mv.py), not evidence; its cost is subtracted in the DISCOM waterfall"
+  },
+  {
+   "group": "Beneficiaries",
+   "where": "Slide 5 \u00b7 description",
+   "claim": "Households: fewer outages",
+   "deck": "fewer outages",
+   "prototype": "19 Jun 2020: 0 \u2192 0 min. As the same real homes' load grows: +10% load: 120 \u2192 0 outage min/home; +20% load: 180 \u2192 120 outage min/home; +30% load: 360 \u2192 240 outage min/home. Year: 0 \u2192 0 overload outage min/home; expected DT-failure outage 144 \u2192 101 min/home",
+   "status": "MODELLED",
+   "evidence": "SCENARIO, assumption-driven: suryasetu/reliability.py treats \u2265100% for 30 min as a 60-min load relief and \u2265120% as a 2-h trip, and failure risk as proportional to IEC ageing. At today's real load there are few or no overload outages to avoid"
+  },
+  {
+   "group": "Beneficiaries",
+   "where": "Slide 5 \u00b7 description",
+   "claim": "DISCOMs: longer transformer life",
+   "deck": "longer life",
+   "prototype": "Insulation life used per year 237 \u2192 166 h (\u221230%); hot-spot max 99 \u2192 91 \u00b0C",
+   "status": "MODELLED",
+   "evidence": "IEC 60076-7, real 2020 temperatures; depends on the home count per DT and pf 0.8"
+  },
+  {
+   "group": "Beneficiaries",
+   "where": "Description",
+   "claim": "DISCOMs: deferred upgrades",
+   "deck": "deferred upgrades",
+   "prototype": "Hours above 80% rating per year 260 \u2192 79; at +20% load the DT peaks at 112% without and 107% with SuryaSetu; EV hosting on the heaviest real days: within nameplate up to 5% EV homes without SuryaSetu, 45% with it",
+   "status": "MODELLED",
+   "evidence": "SCENARIO: load-growth test on the demo day and EV hosting sweep (EVs modelled, stochastic and hidden from the planner)"
+  },
+  {
+   "group": "Feasibility",
+   "where": "Slide 7 \u00b7 description",
+   "claim": "Falls back to local rules when offline",
+   "deck": "local rules",
+   "prototype": "19 Jun 2020: \u221211 kW with no cloud; year mean \u221216 kW",
+   "status": "MODELLED",
+   "evidence": "edge.py rules (pumps in staggered solar slots, EVs as late as possible before departure), mirrored in the ESP32 firmware"
+  },
+  {
+   "group": "Feasibility",
+   "where": "Description",
+   "claim": "DISCOMs pay per verified kW; households pay nothing",
+   "deck": "business model",
+   "prototype": "SIMULATED, not field-validated. Transformer-level M&V (Stage 1 event-day baseline) is eligible only for events committed day-ahead with a recorded forecast. In simulation a 20-day random campaign recovers the 15.6 kW evening reduction with +1.9 kW bias, 90% interval 5.0 kW wide, 90.7% coverage; with day-ahead forecast selection +1.4 kW bias, 96% coverage. Intraday-triggered (-3.2 kW, 50%) and realised-peak-selected events (-9.7 kW, 0%) are not certified. Same-day adjustments are not used for settlement. Household holdout is a proposed pilot method. A single day cannot be certified at transformer level",
+   "status": "PARTIAL",
+   "evidence": "mv_design.py (unchanged), mv_policy.py; docs/STAGE1_MV_REPORT.md, docs/STAGE35_MV_HEAVY_REPORT.md; the payment itself needs a DISCOM contract",
+   "superseded": [
+    {
+     "date": "2026-11-29",
+     "old_status": "PARTIAL",
+     "old_prototype": "M&V against a deployable regression baseline (the forecaster's P50): verification error -24% vs the replayed counterfactual",
+     "reason": "Stage 1: a P50 forecast is not a regression baseline and max-to-max comparison is biased. Stage 3.5: transformer-level estimates are biased when event days are chosen on same-day or realised load, so eligibility is restricted to day-ahead committed events (docs/CLAIMS_REVISION_LOG.md)"
+    }
+   ]
+  },
+  {
+   "group": "Feasibility",
+   "where": "Slide 9",
+   "claim": "Pilot: 10 DTs, ~1,500 homes, ~\u20b912 L hardware, ~\u20b916.5 L/yr savings",
+   "deck": "10 DTs \u00b7 \u20b912 L \u00b7 \u20b916.5 L/yr",
+   "prototype": "10 more transformers (100\u2013400 kVA, 5\u201330% EV homes), 2,561 real homes: on their worst real day 3 were above nameplate without SuryaSetu, 0 with it; \u20b913.7 L/yr at real IEX prices on an EV-first kit of \u20b97.5 L",
+   "status": "DIFFERENT",
+   "evidence": "run_prototype.py --stage pilot; 12 real days per DT x 365/12"
+  },
+  {
+   "group": "Feasibility",
+   "where": "Slide 9",
+   "claim": "MVP: digital twin of one DT and 150 homes, plus a live relay on a real load",
+   "deck": "twin + live relay",
+   "prototype": "DT #4417 running on 251 real homes' meters, real weather and real prices; relay firmware and MQTT replay ready",
+   "status": "PARTIAL",
+   "evidence": "Bench test on a real load still to do"
+  },
+  {
+   "group": "Caveat",
+   "where": "Slide 5, 7",
+   "claim": "Per-transformer forecast with uncertainty bands",
+   "deck": "96 blocks",
+   "prototype": "19 Jun 2020: error 6%, P10\u2013P90 covered 77% of blocks (target 80%); backtest on DT #4417, Jun\u2013Dec 2020: 10% error, 79% coverage, peak hour within 1 h on 79% of days, with forecast (not measured) weather",
+   "status": "VERIFIED",
+   "evidence": "The year replay plans on the previous 7 days' load (no ML) and still holds the DT under its rating"
+  },
+  {
+   "group": "Caveat",
+   "where": "Slide 9 assumption",
+   "claim": "0.3 kW shiftable evening load per home (0.74 kWh/day)",
+   "deck": "0.3 kW/home",
+   "prototype": "Measured in real UP homes: AC + pump/geyser-type spikes 0.42\u20130.48 kWh/home/day in summer evenings, and it can move only a little (pre-cooling decays ~20%/h); EV charging closes the gap",
+   "status": "DIFFERENT",
+   "evidence": "suryasetu/households.py on CEEW meters"
+  },
+  {
+   "group": "Caveat",
+   "where": "All impact numbers",
+   "claim": "How much rests on modelled EVs",
+   "deck": "\u2014",
+   "prototype": "Mean peak cut on the heaviest real days by EV share: 0% EV homes: \u22124 kW; 5% EV homes: \u221211 kW; 15% EV homes: \u221226 kW; 30% EV homes: \u221244 kW; 45% EV homes: \u221262 kW. two-wheelers only (15%): \u221219 kW; every EV identical every day (15%): \u221226 kW",
+   "status": "MODELLED",
+   "evidence": "The 2020 meters contain no EV charging. EVs vary day to day (arrival \u00b145 min, energy \u00d70.6\u20131.4) and the planner sees only each vehicle's usual pattern until it plugs in. Real charge-session data from one RWA or e-rickshaw depot is the next step"
+  }
+ ],
+ "counts": {
+  "SOURCED": 7,
+  "VERIFIED": 2,
+  "UPDATE": 3,
+  "DIFFERENT": 12,
+  "PARTIAL": 8,
+  "BUILT": 4,
+  "MODELLED": 7,
+  "CORRECTED": 1,
+  "DESIGN RULE": 1
+ }
+}

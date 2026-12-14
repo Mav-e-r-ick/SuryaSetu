@@ -1,0 +1,2819 @@
+{
+ "name": "s4b_low_enrolment",
+ "description": "Low household enrolment (25 % on every transformer) under the 0.65 x head limit",
+ "label": "SYNTHETIC / SIMULATED (handbook labels): synthetic feeder; household loads REAL - HISTORICAL (84 CEEW 2020 meters, repeated); EV, PV, devices, enrolment SIMULATED; costs MODELLED / ESTIMATED. Active-power accounting only (no voltage, current, losses, reactive power, unbalance or thermal state). Limits in kW = configured kVA x power factor (ASSUMPTION A18/A20). 80/90/100 % thresholds are project screening indicators, not statutory limits (A21)",
+ "limits": {
+  "head:FDR-01": {
+   "limit_kw": 265.2,
+   "limit_kva": 331.5,
+   "power_factor": 0.8,
+   "transformers": [
+    "DT-01",
+    "DT-02",
+    "DT-03"
+   ]
+  }
+ },
+ "transformer_limits": {
+  "DT-01": {
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "limit_kw": 200.0
+  },
+  "DT-02": {
+   "rating_kva": 160.0,
+   "power_factor": 0.8,
+   "limit_kw": 128.0
+  },
+  "DT-03": {
+   "rating_kva": 100.0,
+   "power_factor": 0.8,
+   "limit_kw": 80.0
+  }
+ },
+ "days": {
+  "stress": [
+   "2020-06-20",
+   "2020-06-22",
+   "2020-07-18",
+   "2020-07-19",
+   "2020-07-20",
+   "2020-09-22"
+  ],
+  "ordinary": [
+   "2020-02-15",
+   "2020-05-15",
+   "2020-08-15",
+   "2020-11-15"
+  ]
+ },
+ "strategies": {
+  "baseline": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 165.7046,
+      "peak_loading_pct": 82.85229999999999,
+      "hours_above_80": 2.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 0.0,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 4.1744385725905886e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 15154.165256980137,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 126.1598,
+      "peak_loading_pct": 98.56234375,
+      "hours_above_80": 2.75,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 21.765150000000006,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 0.0,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 5.218048215738236e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 9830.517132262199,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 65.216,
+      "peak_loading_pct": 81.51999999999998,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 0.0,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 8.659739592076221e-15,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 4920.453994926297,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 165.7046,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 183.5798,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 65.216,
+      "peak_export_kw": 4.7805,
+      "reverse_flow_hours": 2.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4464.132908333334,
+     "export_kwh_day": -0.0,
+     "peak_kw": 318.74060000000003,
+     "peak_kva": 398.42575,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 23.25,
+     "exceedance_kw_max": 53.54060000000004,
+     "exceedance_kva_max": 66.92575000000005,
+     "peak_reduction_kw_mean": 0.0,
+     "flex_kwh_day": 0.0,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 1.0258460747536446e-13,
+     "cost_rs_day": 29905.136384168633,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 23.25,
+      "max_kw": 53.54060000000004,
+      "max_kva": 66.92575000000005
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Unmanaged load exceeds a configured limit. head:FDR-01 exceeded for 23.25 h, up to 53.5 kW (66.9 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 66.9 kVA at head:FDR-01."
+   },
+   "ordinary": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 141.0973,
+      "peak_loading_pct": 70.54865,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 4.761299999999977,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 0.0,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 2.842170943040401e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 6278.412965129715,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 75.116,
+      "peak_loading_pct": 58.684375,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 0.0,
+      "ev_n": 76,
+      "ev_ready": 76,
+      "ev_short_kwh": 4.0190073491430667e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 3740.8709043523813,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 56.7998,
+      "peak_loading_pct": 70.99974999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 0.0,
+      "ev_n": 48,
+      "ev_ready": 48,
+      "ev_short_kwh": 6.661338147750939e-15,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 2267.0869297739064,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 141.0973,
+      "peak_export_kw": 33.9357,
+      "reverse_flow_hours": 8.5,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 124.8439,
+      "peak_export_kw": 26.9711,
+      "reverse_flow_hours": 7.75,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 56.7998,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 12.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 2124.0642937499997,
+     "export_kwh_day": 53.5505375,
+     "peak_kw": 259.9558,
+     "peak_kva": 324.94475,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 0.0,
+     "exceedance_kw_max": 0.0,
+     "exceedance_kva_max": 0.0,
+     "peak_reduction_kw_mean": 0.0,
+     "flex_kwh_day": 0.0,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 7.527312106958561e-14,
+     "cost_rs_day": 12286.370799256003,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [],
+    "all_limits_met": true
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 165.7046,
+      "peak_loading_pct": 82.85229999999999,
+      "hours_above_80": 2.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 4.761299999999977,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 0.0,
+      "ev_n": 300,
+      "ev_ready": 300,
+      "ev_short_kwh": 7.016609515630989e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 11603.864340239967,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 126.1598,
+      "peak_loading_pct": 98.56234375,
+      "hours_above_80": 2.75,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 21.765150000000006,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 0.0,
+      "ev_n": 190,
+      "ev_ready": 190,
+      "ev_short_kwh": 9.237055564881302e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 7394.658641098271,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 65.216,
+      "peak_loading_pct": 81.51999999999998,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.0,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 0.0,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 1.532107773982716e-14,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 0.0,
+      "window_avg_cut_kw": 0.0,
+      "solar_added_kwh_day": 0.0,
+      "cost_rs_day": 3859.10716886534,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 165.7046,
+      "peak_export_kw": 33.9357,
+      "reverse_flow_hours": 8.5,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 183.5798,
+      "peak_export_kw": 26.9711,
+      "reverse_flow_hours": 7.75,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 65.216,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 14.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 3528.1054625000006,
+     "export_kwh_day": 21.420215,
+     "peak_kw": 318.74060000000003,
+     "peak_kva": 398.42575,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 23.25,
+     "exceedance_kw_max": 53.54060000000004,
+     "exceedance_kva_max": 66.92575000000005,
+     "peak_reduction_kw_mean": 0.0,
+     "flex_kwh_day": 0.0,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 1.7785772854495008e-13,
+     "cost_rs_day": 22857.63015020358,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 23.25,
+      "max_kw": 53.54060000000004,
+      "max_kva": 66.92575000000005
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Unmanaged load exceeds a configured limit. head:FDR-01 exceeded for 23.25 h, up to 53.5 kW (66.9 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 66.9 kVA at head:FDR-01."
+   }
+  },
+  "tariff_diverse": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 161.5046,
+      "peak_loading_pct": 80.7523,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.0781333333333216,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 23.388567694399626,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.341942175636966,
+      "window_avg_cut_kw": 2.440989300327512,
+      "solar_added_kwh_day": 12.099328688481227,
+      "cost_rs_day": 15089.723570239914,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 124.3918,
+      "peak_loading_pct": 97.18109374999999,
+      "hours_above_80": 2.75,
+      "hours_above_90": 0.75,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 1.993000000000002,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 14.387,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 21.574262092120478,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 12.87466956647586,
+      "window_avg_cut_kw": 2.0568787018972468,
+      "solar_added_kwh_day": 16.76447125353303,
+      "cost_rs_day": 9730.42842229155,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.29,
+      "peak_loading_pct": 80.3625,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.7433333333333323,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.512387367993429,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.185882654898957,
+      "window_avg_cut_kw": 0.6193443034014434,
+      "solar_added_kwh_day": 3.491582393850394,
+      "cost_rs_day": 4903.4340475664585,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 161.5046,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 182.4118,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.29,
+      "peak_export_kw": 4.7805,
+      "reverse_flow_hours": 1.5,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4465.8321,
+     "export_kwh_day": -0.0,
+     "peak_kw": 316.0601,
+     "peak_kva": 395.07512499999996,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 22.25,
+     "exceedance_kw_max": 50.86009999999999,
+     "exceedance_kva_max": 63.575124999999986,
+     "peak_reduction_kw_mean": 5.640416666666681,
+     "flex_kwh_day": 52.47521715451353,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29723.58604009792,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 22.25,
+      "max_kw": 50.86009999999999,
+      "max_kva": 63.575124999999986
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Limit violated under this strategy (it has no transformer or feeder information). head:FDR-01 exceeded for 22.25 h, up to 50.9 kW (63.6 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 63.6 kVA at head:FDR-01."
+   },
+   "ordinary": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 143.5693,
+      "peak_loading_pct": 71.78465,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 1.9598749999999985,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 7.233299999999986,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 24.90058349149441,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 19.14782341644248,
+      "window_avg_cut_kw": 2.4973300726258576,
+      "solar_added_kwh_day": 13.336730047131535,
+      "cost_rs_day": 6232.1271894519705,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 70.892,
+      "peak_loading_pct": 55.384375,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.3936750000000018,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 20.205027595490964,
+      "ev_n": 76,
+      "ev_ready": 76,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 16.68595565632729,
+      "window_avg_cut_kw": 1.9230538231293235,
+      "solar_added_kwh_day": 17.97945732846537,
+      "cost_rs_day": 3698.192377852475,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 55.5998,
+      "peak_loading_pct": 69.49974999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 1.014999999999998,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.651624130378968,
+      "ev_n": 48,
+      "ev_ready": 48,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.853571596744651,
+      "window_avg_cut_kw": 0.5640026473235396,
+      "solar_added_kwh_day": 4.2661606617635925,
+      "cost_rs_day": 2253.1233537763123,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 143.5693,
+      "peak_export_kw": 28.8649,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 122.4439,
+      "peak_export_kw": 20.5151,
+      "reverse_flow_hours": 6.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 55.5998,
+      "peak_export_kw": 13.1022,
+      "reverse_flow_hours": 11.25,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 2123.053975,
+     "export_kwh_day": 41.75916875,
+     "peak_kw": 263.0278,
+     "peak_kva": 328.78475,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 0.0,
+     "exceedance_kw_max": 0.0,
+     "exceedance_kva_max": 0.0,
+     "peak_reduction_kw_mean": 6.335150000000002,
+     "flex_kwh_day": 52.75723521736434,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 12183.442921080758,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [],
+    "all_limits_met": true
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 161.5046,
+      "peak_loading_pct": 80.7523,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.6308299999999925,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 7.233299999999986,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 23.99337401323754,
+      "ev_n": 300,
+      "ev_ready": 300,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 16.864294671959172,
+      "window_avg_cut_kw": 2.46352560924685,
+      "solar_added_kwh_day": 12.59428923194135,
+      "cost_rs_day": 11546.685017924738,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 124.3918,
+      "peak_loading_pct": 97.18109374999999,
+      "hours_above_80": 2.75,
+      "hours_above_90": 0.75,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.153270000000002,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 14.387,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 21.026568293468674,
+      "ev_n": 190,
+      "ev_ready": 190,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 14.399184002416433,
+      "window_avg_cut_kw": 2.003348750390077,
+      "solar_added_kwh_day": 17.25046568350597,
+      "cost_rs_day": 7317.53400451592,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.29,
+      "peak_loading_pct": 80.3625,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.8519999999999985,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.568082072947644,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.452958231637234,
+      "window_avg_cut_kw": 0.5972076409702819,
+      "solar_added_kwh_day": 3.801413701015673,
+      "cost_rs_day": 3843.3097700504004,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 161.5046,
+      "peak_export_kw": 28.8649,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 182.4118,
+      "peak_export_kw": 20.5151,
+      "reverse_flow_hours": 6.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.29,
+      "peak_export_kw": 13.1022,
+      "reverse_flow_hours": 12.75,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 3528.72085,
+     "export_kwh_day": 16.7036675,
+     "peak_kw": 316.0601,
+     "peak_kva": 395.07512499999996,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 22.25,
+     "exceedance_kw_max": 50.86009999999999,
+     "exceedance_kva_max": 63.575124999999986,
+     "peak_reduction_kw_mean": 5.91831000000001,
+     "flex_kwh_day": 52.58802437965386,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 22707.52879249106,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 22.25,
+      "max_kw": 50.86009999999999,
+      "max_kva": 63.575124999999986
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Limit violated under this strategy (it has no transformer or feeder information). head:FDR-01 exceeded for 22.25 h, up to 50.9 kW (63.6 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 63.6 kVA at head:FDR-01."
+   }
+  },
+  "static_guarded": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 161.5046,
+      "peak_loading_pct": 80.7523,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 4.178133333333325,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 27.118132563525013,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 18.31694217563697,
+      "window_avg_cut_kw": 2.874322633660846,
+      "solar_added_kwh_day": 12.099328688481227,
+      "cost_rs_day": 15054.790578239912,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 121.9918,
+      "peak_loading_pct": 95.30609374999999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.0930000000000013,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 12.187000000000003,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 25.893465531316092,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.124669566475866,
+      "window_avg_cut_kw": 2.4318787018972468,
+      "solar_added_kwh_day": 16.76447125353303,
+      "cost_rs_day": 9709.71622429155,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.29,
+      "peak_loading_pct": 80.3625,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.8433333333333325,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.500698514584364,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.685882654898954,
+      "window_avg_cut_kw": 0.7235109700681103,
+      "solar_added_kwh_day": 3.491582393850394,
+      "cost_rs_day": 4895.2636260664585,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 161.5046,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 179.4118,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.29,
+      "peak_export_kw": 4.7805,
+      "reverse_flow_hours": 1.5,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4466.0821000000005,
+     "export_kwh_day": -0.0,
+     "peak_kw": 310.3986,
+     "peak_kva": 387.99825,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.75,
+     "exceedance_kw_max": 45.1986,
+     "exceedance_kva_max": 56.49825,
+     "peak_reduction_kw_mean": 8.247533333333346,
+     "flex_kwh_day": 60.51229660942547,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29659.77042859792,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.75,
+      "max_kw": 45.1986,
+      "max_kva": 56.49825
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Limit violated under this strategy (it has no transformer or feeder information). head:FDR-01 exceeded for 21.75 h, up to 45.2 kW (56.5 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 56.5 kVA at head:FDR-01."
+   },
+   "ordinary": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 139.3693,
+      "peak_loading_pct": 69.68465,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 1.7643499999999932,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 2.3844499999999975,
+      "new_peak_hour_median": 3.25,
+      "flex_kwh_day": 28.548031331819896,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 22.26032341644249,
+      "window_avg_cut_kw": 2.966080072625858,
+      "solar_added_kwh_day": 13.336730047131535,
+      "cost_rs_day": 6208.6676840769705,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 70.292,
+      "peak_loading_pct": 54.915625,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.9936749999999996,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 24.855027595490967,
+      "ev_n": 76,
+      "ev_ready": 76,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 19.010955656327287,
+      "window_avg_cut_kw": 2.3105538231293234,
+      "solar_added_kwh_day": 17.97945732846537,
+      "cost_rs_day": 3684.3305444774746,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 55.5998,
+      "peak_loading_pct": 69.49974999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 1.014999999999998,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.689124130378968,
+      "ev_n": 48,
+      "ev_ready": 48,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 5.378571596744651,
+      "window_avg_cut_kw": 0.6390026473235395,
+      "solar_added_kwh_day": 4.2661606617635925,
+      "cost_rs_day": 2250.1684880263124,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 139.3693,
+      "peak_export_kw": 28.8649,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 121.2439,
+      "peak_export_kw": 20.5151,
+      "reverse_flow_hours": 6.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 55.5998,
+      "peak_export_kw": 13.1022,
+      "reverse_flow_hours": 11.25,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 2123.428975,
+     "export_kwh_day": 41.75916875,
+     "peak_kw": 255.82780000000002,
+     "peak_kva": 319.78475000000003,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 0.0,
+     "exceedance_kw_max": 0.0,
+     "exceedance_kva_max": 0.0,
+     "peak_reduction_kw_mean": 8.13515,
+     "flex_kwh_day": 61.09218305768983,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 12143.166716580758,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [],
+    "all_limits_met": true
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 161.5046,
+      "peak_loading_pct": 80.7523,
+      "hours_above_80": 0.5,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.2126199999999927,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 2.3844499999999975,
+      "new_peak_hour_median": 3.25,
+      "flex_kwh_day": 27.69009207084297,
+      "ev_n": 300,
+      "ev_ready": 300,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 19.894294671959177,
+      "window_avg_cut_kw": 2.9110256092468503,
+      "solar_added_kwh_day": 12.59428923194135,
+      "cost_rs_day": 11516.341420574736,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 121.9918,
+      "peak_loading_pct": 95.30609374999999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.0532700000000004,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 12.187000000000003,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 25.47809035698604,
+      "ev_n": 190,
+      "ev_ready": 190,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 16.679184002416434,
+      "window_avg_cut_kw": 2.3833487503900774,
+      "solar_added_kwh_day": 17.25046568350597,
+      "cost_rs_day": 7299.561952365921,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.29,
+      "peak_loading_pct": 80.3625,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.9119999999999987,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 7.5760687609022055,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.962958231637233,
+      "window_avg_cut_kw": 0.6897076409702819,
+      "solar_added_kwh_day": 3.801413701015673,
+      "cost_rs_day": 3837.2255708504003,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 161.5046,
+      "peak_export_kw": 28.8649,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 179.4118,
+      "peak_export_kw": 20.5151,
+      "reverse_flow_hours": 6.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.29,
+      "peak_export_kw": 13.1022,
+      "reverse_flow_hours": 12.75,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 3529.02085,
+     "export_kwh_day": 16.7036675,
+     "peak_kw": 310.3986,
+     "peak_kva": 387.99825,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.75,
+     "exceedance_kw_max": 45.1986,
+     "exceedance_kva_max": 56.49825,
+     "peak_reduction_kw_mean": 8.202580000000008,
+     "flex_kwh_day": 60.74425118873121,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 22653.128943791056,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.75,
+      "max_kw": 45.1986,
+      "max_kva": 56.49825
+     }
+    ],
+    "all_limits_met": false,
+    "warning": "Limit violated under this strategy (it has no transformer or feeder information). head:FDR-01 exceeded for 21.75 h, up to 45.2 kW (56.5 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 56.5 kVA at head:FDR-01."
+   }
+  },
+  "independent": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 160.431,
+      "peak_loading_pct": 80.21549999999999,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.6576999999999913,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 29.40392803855802,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.550899631309067,
+      "window_avg_cut_kw": 2.484584102766689,
+      "solar_added_kwh_day": 7.988084206599276,
+      "cost_rs_day": 15058.777739696534,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 120.7753,
+      "peak_loading_pct": 94.35570312499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.390200000000005,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 11.339966666666664,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 26.386524068844864,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 13.600541154831236,
+      "window_avg_cut_kw": 2.1151354763990065,
+      "solar_added_kwh_day": 13.447516234634657,
+      "cost_rs_day": 9723.088361621483,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.5857,
+      "peak_loading_pct": 80.732125,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.523533333333333,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 6.431948957928893,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 3.4471074606028704,
+      "window_avg_cut_kw": 0.5836687400009689,
+      "solar_added_kwh_day": 1.615136646221563,
+      "cost_rs_day": 4899.430524408482,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 160.431,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 178.28820000000002,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.5857,
+      "peak_export_kw": 4.7805,
+      "reverse_flow_hours": 2.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4465.631079166667,
+     "export_kwh_day": -0.0,
+     "peak_kw": 310.17530000000005,
+     "peak_kva": 387.719125,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.5,
+     "exceedance_kw_max": 44.97530000000006,
+     "exceedance_kva_max": 56.219125000000076,
+     "peak_reduction_kw_mean": 7.666149999999988,
+     "flex_kwh_day": 62.22240106533178,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29681.2966257265,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.5,
+      "max_kw": 44.97530000000006,
+      "max_kva": 56.219125000000076
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "solve_s_day_mean": 5.676057140032451,
+     "status": "optimal (each transformer LP)"
+    },
+    "warning": "Limit violated under independent optimisation (it does not see shared limits). head:FDR-01 exceeded for 21.50 h, up to 45.0 kW (56.2 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 56.2 kVA at head:FDR-01."
+   },
+   "ordinary": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 138.972,
+      "peak_loading_pct": 69.486,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.459424999999994,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 2.6359999999999957,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 24.767731590919013,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 18.787360602113143,
+      "window_avg_cut_kw": 2.660086136157122,
+      "solar_added_kwh_day": 9.289830410129726,
+      "cost_rs_day": 6208.473024454741,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 69.7871,
+      "peak_loading_pct": 54.521171874999986,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.961050000000002,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 21.90989677887326,
+      "ev_n": 76,
+      "ev_ready": 76,
+      "ev_short_kwh": 8.881784197001252e-16,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.128873990803234,
+      "window_avg_cut_kw": 2.14702646846397,
+      "solar_added_kwh_day": 13.529937919830825,
+      "cost_rs_day": 3680.573027397786,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 56.0649,
+      "peak_loading_pct": 70.081125,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.9803499999999978,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 4.935723500804556,
+      "ev_n": 48,
+      "ev_ready": 48,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.193676251969061,
+      "window_avg_cut_kw": 0.496515359418508,
+      "solar_added_kwh_day": 2.435626018722511,
+      "cost_rs_day": 2257.317979688026,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 138.972,
+      "peak_export_kw": 30.7014,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 120.30000000000001,
+      "peak_export_kw": 20.1176,
+      "reverse_flow_hours": 7.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 56.0649,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 12.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 2123.03703125,
+     "export_kwh_day": 46.23521875,
+     "peak_kw": 256.5763,
+     "peak_kva": 320.720375,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 0.0,
+     "exceedance_kw_max": 0.0,
+     "exceedance_kva_max": 0.0,
+     "peak_reduction_kw_mean": 7.140050000000009,
+     "flex_kwh_day": 51.61335187059683,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 8.881784197001252e-16,
+     "cost_rs_day": 12146.364031540554,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [],
+    "all_limits_met": true,
+    "solver": {
+     "solve_s_day_mean": 4.935851097106934,
+     "status": "optimal (each transformer LP)"
+    }
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 160.431,
+      "peak_loading_pct": 80.21549999999999,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.1783899999999923,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 2.6359999999999957,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 27.54944945950242,
+      "ev_n": 300,
+      "ev_ready": 300,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 16.845484019630696,
+      "window_avg_cut_kw": 2.554784916122862,
+      "solar_added_kwh_day": 8.508782688011456,
+      "cost_rs_day": 11518.65585359982,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 120.7753,
+      "peak_loading_pct": 94.35570312499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.2185400000000035,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 11.339966666666664,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 24.595873152856225,
+      "ev_n": 190,
+      "ev_ready": 190,
+      "ev_short_kwh": 8.881784197001252e-16,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 14.211874289220034,
+      "window_avg_cut_kw": 2.127891873224992,
+      "solar_added_kwh_day": 13.480484908713123,
+      "cost_rs_day": 7306.082227932003,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.5857,
+      "peak_loading_pct": 80.732125,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.7062599999999989,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 5.8334587750791576,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 3.7457349771493456,
+      "window_avg_cut_kw": 0.5488073877679847,
+      "solar_added_kwh_day": 1.9433323952219421,
+      "cost_rs_day": 3842.5855065203004,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 160.431,
+      "peak_export_kw": 30.7014,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 178.28820000000002,
+      "peak_export_kw": 20.1176,
+      "reverse_flow_hours": 7.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.5857,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 14.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 3528.59346,
+     "export_kwh_day": 18.4940875,
+     "peak_kw": 310.17530000000005,
+     "peak_kva": 387.719125,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.5,
+     "exceedance_kw_max": 44.97530000000006,
+     "exceedance_kva_max": 56.219125000000076,
+     "peak_reduction_kw_mean": 7.455709999999996,
+     "flex_kwh_day": 57.9787813874378,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 8.881784197001252e-16,
+     "cost_rs_day": 22667.323588052124,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.5,
+      "max_kw": 44.97530000000006,
+      "max_kva": 56.219125000000076
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "solve_s_day_mean": 5.379974722862244,
+     "status": "optimal (each transformer LP)"
+    },
+    "warning": "Limit violated under independent optimisation (it does not see shared limits). head:FDR-01 exceeded for 21.50 h, up to 45.0 kW (56.2 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 56.2 kVA at head:FDR-01."
+   }
+  },
+  "coordinated": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 160.353,
+      "peak_loading_pct": 80.17649999999999,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 4.149766666666655,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 29.9639179476592,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.63858616643057,
+      "window_avg_cut_kw": 2.465049197701912,
+      "solar_added_kwh_day": 8.015075391341135,
+      "cost_rs_day": 15060.371136217873,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 121.231,
+      "peak_loading_pct": 94.71171874999999,
+      "hours_above_80": 2.25,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.9589500000000037,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 10.639166666666663,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 26.325516278962947,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 13.730820622636054,
+      "window_avg_cut_kw": 2.1490349431862517,
+      "solar_added_kwh_day": 13.4203414837269,
+      "cost_rs_day": 9721.023228641123,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.5857,
+      "peak_loading_pct": 80.732125,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.6455333333333341,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 6.535216991863643,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 3.4024618485100167,
+      "window_avg_cut_kw": 0.6000571863428613,
+      "solar_added_kwh_day": 1.5563622117700506,
+      "cost_rs_day": 4899.736837693955,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 160.353,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 177.9929,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.5857,
+      "peak_export_kw": 4.7805,
+      "reverse_flow_hours": 2.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4465.619933333333,
+     "export_kwh_day": -0.0,
+     "peak_kw": 307.02939999999995,
+     "peak_kva": 383.7867499999999,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.75,
+     "exceedance_kw_max": 41.829399999999964,
+     "exceedance_kva_max": 52.286749999999955,
+     "peak_reduction_kw_mean": 8.700783333333334,
+     "flex_kwh_day": 62.82465121848579,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29681.13120255295,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.75,
+      "max_kw": 41.829399999999964,
+      "max_kva": 52.286749999999955
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 26,
+     "days_with_relaxed_plans": 2,
+     "max_min_violation_kwh": 7.055570294886159,
+     "solve_s_day_mean": 13.982364416122437,
+     "max_solve_s_per_replan": 1.163264513015747,
+     "wall_s_day_mean": 31.932315349578857,
+     "lp_size": {
+      "n_vars": 32935,
+      "n_rows": 13637
+     },
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001,
+     "limits": {
+      "head:FDR-01": {
+       "binding_replans": 51,
+       "relaxed_replans": 26,
+       "planned_violation_kw_max": 9.39960920367443
+      }
+     }
+    },
+    "warning": "Coordinated optimiser could not meet the shared limits even on its forecast (26 of 144 plans relaxed): available flexibility is insufficient. head:FDR-01 exceeded for 21.75 h, up to 41.8 kW (52.3 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 52.3 kVA at head:FDR-01."
+   },
+   "ordinary": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 139.1091,
+      "peak_loading_pct": 69.55455,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.436349999999992,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 2.7730999999999995,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 24.718425262872806,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 18.8097346165316,
+      "window_avg_cut_kw": 2.65842638625395,
+      "solar_added_kwh_day": 9.264708406123162,
+      "cost_rs_day": 6208.688903034577,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 69.7871,
+      "peak_loading_pct": 54.521171874999986,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.8644500000000033,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 22.06812287898957,
+      "ev_n": 76,
+      "ev_ready": 76,
+      "ev_short_kwh": 4.440892098500626e-16,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.317103442771433,
+      "window_avg_cut_kw": 2.1471859532655606,
+      "solar_added_kwh_day": 13.625465214710612,
+      "cost_rs_day": 3681.247686105509,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 56.0598,
+      "peak_loading_pct": 70.07475,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.9785499999999985,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 4.969801009157889,
+      "ev_n": 48,
+      "ev_ready": 48,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 4.306641604541309,
+      "window_avg_cut_kw": 0.4974773105114194,
+      "solar_added_kwh_day": 2.508709657174818,
+      "cost_rs_day": 2257.868776004357,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 139.1091,
+      "peak_export_kw": 30.9142,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 120.3199,
+      "peak_export_kw": 20.137500000000003,
+      "reverse_flow_hours": 7.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 56.0598,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 12.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 2123.35881875,
+     "export_kwh_day": 46.230168750000004,
+     "peak_kw": 256.8983,
+     "peak_kva": 321.12287499999996,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 0.0,
+     "exceedance_kw_max": 0.0,
+     "exceedance_kva_max": 0.0,
+     "peak_reduction_kw_mean": 7.059400000000004,
+     "flex_kwh_day": 51.75634915102027,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 4.440892098500626e-16,
+     "cost_rs_day": 12147.805365144442,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [],
+    "all_limits_met": true,
+    "solver": {
+     "replans": 96,
+     "relaxed_replans": 0,
+     "days_with_relaxed_plans": 0,
+     "max_min_violation_kwh": 0.0,
+     "solve_s_day_mean": 9.765199422836304,
+     "max_solve_s_per_replan": 0.5139315128326416,
+     "wall_s_day_mean": 26.5214746594429,
+     "lp_size": {
+      "n_vars": 32935,
+      "n_rows": 13637
+     },
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001,
+     "limits": {
+      "head:FDR-01": {
+       "binding_replans": 0,
+       "relaxed_replans": 0,
+       "planned_violation_kw_max": 0.0
+      }
+     }
+    }
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 160.353,
+      "peak_loading_pct": 80.17649999999999,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.4643999999999897,
+      "new_peak_days": 1,
+      "new_peak_kw_mean": 2.7730999999999995,
+      "new_peak_hour_median": 0.25,
+      "flex_kwh_day": 27.865720873744646,
+      "ev_n": 300,
+      "ev_ready": 300,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 16.907045546470982,
+      "window_avg_cut_kw": 2.542400073122727,
+      "solar_added_kwh_day": 8.514928597253945,
+      "cost_rs_day": 11519.698242944556,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 121.231,
+      "peak_loading_pct": 94.71171874999999,
+      "hours_above_80": 2.25,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.5211500000000036,
+      "new_peak_days": 3,
+      "new_peak_kw_mean": 10.639166666666663,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 24.6225589189736,
+      "ev_n": 190,
+      "ev_ready": 190,
+      "ev_short_kwh": 4.440892098500626e-16,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 14.365333750690207,
+      "window_avg_cut_kw": 2.1482953472179753,
+      "solar_added_kwh_day": 13.502390976120386,
+      "cost_rs_day": 7305.113011626876,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 64.5857,
+      "peak_loading_pct": 80.732125,
+      "hours_above_80": 0.25,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 0.7787399999999998,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 5.9090505987813415,
+      "ev_n": 120,
+      "ev_ready": 120,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 3.7641337509225337,
+      "window_avg_cut_kw": 0.5590252360102845,
+      "solar_added_kwh_day": 1.9373011899319574,
+      "cost_rs_day": 3842.989613018116,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 160.353,
+      "peak_export_kw": 30.9142,
+      "reverse_flow_hours": 8.0,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 177.9929,
+      "peak_export_kw": 20.137500000000003,
+      "reverse_flow_hours": 7.25,
+      "direction": "import and export (reverse flow)"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 64.5857,
+      "peak_export_kw": 13.7022,
+      "reverse_flow_hours": 14.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 3528.7154875,
+     "export_kwh_day": 18.4920675,
+     "peak_kw": 307.02939999999995,
+     "peak_kva": 383.7867499999999,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 21.75,
+     "exceedance_kw_max": 41.829399999999964,
+     "exceedance_kva_max": 52.286749999999955,
+     "peak_reduction_kw_mean": 8.044230000000002,
+     "flex_kwh_day": 58.39733039149959,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 4.440892098500626e-16,
+     "cost_rs_day": 22667.800867589547,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 21.75,
+      "max_kw": 41.829399999999964,
+      "max_kva": 52.286749999999955
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "replans": 240,
+     "relaxed_replans": 26,
+     "days_with_relaxed_plans": 2,
+     "max_min_violation_kwh": 7.055570294886159,
+     "solve_s_day_mean": 12.295498418807984,
+     "max_solve_s_per_replan": 1.163264513015747,
+     "wall_s_day_mean": 29.767979073524476,
+     "lp_size": {
+      "n_vars": 32935,
+      "n_rows": 13637
+     },
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001,
+     "limits": {
+      "head:FDR-01": {
+       "binding_replans": 51,
+       "relaxed_replans": 26,
+       "planned_violation_kw_max": 9.39960920367443
+      }
+     }
+    },
+    "warning": "Coordinated optimiser could not meet the shared limits even on its forecast (26 of 240 plans relaxed): available flexibility is insufficient. head:FDR-01 exceeded for 21.75 h, up to 41.8 kW (52.3 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 52.3 kVA at head:FDR-01."
+   }
+  },
+  "independent_oracle": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 156.2907,
+      "peak_loading_pct": 78.14534999999998,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 9.293716666666663,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 48.71076394508221,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 20.934605679242953,
+      "window_avg_cut_kw": 3.0352331242352943,
+      "solar_added_kwh_day": 13.409089852873217,
+      "cost_rs_day": 15049.047221923594,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 118.3053,
+      "peak_loading_pct": 92.42601562499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 8.053933333333333,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 12.201100000000004,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 37.55901261823714,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.27061634266523,
+      "window_avg_cut_kw": 2.334316709371221,
+      "solar_added_kwh_day": 16.157074992189905,
+      "cost_rs_day": 9707.450594315713,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 62.72,
+      "peak_loading_pct": 78.39999999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.1677,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 15.259724257588134,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 5.033635410941291,
+      "window_avg_cut_kw": 0.7467252677404753,
+      "solar_added_kwh_day": 3.151966899704,
+      "cost_rs_day": 4893.1790394638265,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 156.2907,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 175.7253,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 62.72,
+      "peak_export_kw": 1.3738,
+      "reverse_flow_hours": 1.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4468.674024999999,
+     "export_kwh_day": -0.0,
+     "peak_kw": 302.95750000000004,
+     "peak_kva": 378.69687500000003,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 20.5,
+     "exceedance_kw_max": 37.75750000000005,
+     "exceedance_kva_max": 47.19687500000006,
+     "peak_reduction_kw_mean": 15.824133333333341,
+     "flex_kwh_day": 101.52950082090749,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29649.676855703132,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 20.5,
+      "max_kw": 37.75750000000005,
+      "max_kva": 47.19687500000006
+     }
+    ],
+    "all_limits_met": false,
+    "label": "DIAGNOSTIC: perfect-foresight forecast; not deployable",
+    "warning": "Limit violated under independent optimisation (it does not see shared limits). head:FDR-01 exceeded for 20.50 h, up to 37.8 kW (47.2 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 47.2 kVA at head:FDR-01."
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 156.2907,
+      "peak_loading_pct": 78.14534999999998,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 9.293716666666663,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 48.71076394508221,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 20.934605679242953,
+      "window_avg_cut_kw": 3.0352331242352943,
+      "solar_added_kwh_day": 13.409089852873217,
+      "cost_rs_day": 15049.047221923594,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 118.3053,
+      "peak_loading_pct": 92.42601562499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 8.053933333333333,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 12.201100000000004,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 37.55901261823714,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 15.27061634266523,
+      "window_avg_cut_kw": 2.334316709371221,
+      "solar_added_kwh_day": 16.157074992189905,
+      "cost_rs_day": 9707.450594315713,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 62.72,
+      "peak_loading_pct": 78.39999999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 3.1677,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 15.259724257588134,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 5.033635410941291,
+      "window_avg_cut_kw": 0.7467252677404753,
+      "solar_added_kwh_day": 3.151966899704,
+      "cost_rs_day": 4893.1790394638265,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 156.2907,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 175.7253,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 62.72,
+      "peak_export_kw": 1.3738,
+      "reverse_flow_hours": 1.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4468.674024999999,
+     "export_kwh_day": -0.0,
+     "peak_kw": 302.95750000000004,
+     "peak_kva": 378.69687500000003,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 20.5,
+     "exceedance_kw_max": 37.75750000000005,
+     "exceedance_kva_max": 47.19687500000006,
+     "peak_reduction_kw_mean": 15.824133333333341,
+     "flex_kwh_day": 101.52950082090749,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 0.0,
+     "cost_rs_day": 29649.676855703132,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 20.5,
+      "max_kw": 37.75750000000005,
+      "max_kva": 47.19687500000006
+     }
+    ],
+    "all_limits_met": false,
+    "label": "DIAGNOSTIC: perfect-foresight forecast; not deployable",
+    "warning": "Limit violated under independent optimisation (it does not see shared limits). head:FDR-01 exceeded for 20.50 h, up to 37.8 kW (47.2 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 47.2 kVA at head:FDR-01."
+   }
+  },
+  "coordinated_oracle": {
+   "stress": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 155.5096,
+      "peak_loading_pct": 77.7548,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 9.101399999999998,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 51.30173475440083,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 4.884981308350689e-15,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 28.286457333771313,
+      "window_avg_cut_kw": 3.0852391397941887,
+      "solar_added_kwh_day": 15.82278657881744,
+      "cost_rs_day": 15080.446692907599,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 118.7053,
+      "peak_loading_pct": 92.73851562499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 6.579950000000004,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 13.757649999999998,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 37.8804690268804,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 21.162094047632575,
+      "window_avg_cut_kw": 2.62864979721528,
+      "solar_added_kwh_day": 18.63171010053281,
+      "cost_rs_day": 9720.728434716046,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 62.72,
+      "peak_loading_pct": 78.39999999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.7165999999999997,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 16.699634424726764,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 10.614293073282473,
+      "window_avg_cut_kw": 0.931830501973076,
+      "solar_added_kwh_day": 5.702335283780902,
+      "cost_rs_day": 4912.9288153837715,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 155.5096,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 176.12529999999998,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 62.72,
+      "peak_export_kw": 2.0569,
+      "reverse_flow_hours": 1.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4484.3214499999995,
+     "export_kwh_day": -0.0,
+     "peak_kw": 302.9175,
+     "peak_kva": 378.646875,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 16.5,
+     "exceedance_kw_max": 37.71750000000003,
+     "exceedance_kva_max": 47.14687500000004,
+     "peak_reduction_kw_mean": 15.332450000000014,
+     "flex_kwh_day": 105.881838206008,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 4.884981308350689e-15,
+     "cost_rs_day": 29714.103943007416,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 16.5,
+      "max_kw": 37.71750000000003,
+      "max_kva": 47.14687500000004
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 144,
+     "max_min_violation_kwh": 62.14552816097255,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    },
+    "label": "DIAGNOSTIC: perfect-foresight forecast; not deployable",
+    "warning": "Coordinated optimiser could not meet the shared limits even on its forecast (144 of 144 plans relaxed): available flexibility is insufficient. head:FDR-01 exceeded for 16.50 h, up to 37.7 kW (47.1 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 47.1 kVA at head:FDR-01."
+   },
+   "all": {
+    "transformers": {
+     "DT-01": {
+      "peak_kw": 155.5096,
+      "peak_loading_pct": 77.7548,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 9.101399999999998,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 51.30173475440083,
+      "ev_n": 180,
+      "ev_ready": 180,
+      "ev_short_kwh": 4.884981308350689e-15,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 28.286457333771313,
+      "window_avg_cut_kw": 3.0852391397941887,
+      "solar_added_kwh_day": 15.82278657881744,
+      "cost_rs_day": 15080.446692907599,
+      "enrolled_devices": 50,
+      "devices": 206
+     },
+     "DT-02": {
+      "peak_kw": 118.7053,
+      "peak_loading_pct": 92.73851562499999,
+      "hours_above_80": 2.5,
+      "hours_above_90": 0.5,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 6.579950000000004,
+      "new_peak_days": 2,
+      "new_peak_kw_mean": 13.757649999999998,
+      "new_peak_hour_median": 0.0,
+      "flex_kwh_day": 37.8804690268804,
+      "ev_n": 114,
+      "ev_ready": 114,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 21.162094047632575,
+      "window_avg_cut_kw": 2.62864979721528,
+      "solar_added_kwh_day": 18.63171010053281,
+      "cost_rs_day": 9720.728434716046,
+      "enrolled_devices": 32,
+      "devices": 142
+     },
+     "DT-03": {
+      "peak_kw": 62.72,
+      "peak_loading_pct": 78.39999999999999,
+      "hours_above_80": 0.0,
+      "hours_above_90": 0.0,
+      "hours_above_100": 0.0,
+      "peak_reduction_kw_mean": 2.7165999999999997,
+      "new_peak_days": 0,
+      "new_peak_kw_mean": 0.0,
+      "new_peak_hour_median": null,
+      "flex_kwh_day": 16.699634424726764,
+      "ev_n": 72,
+      "ev_ready": 72,
+      "ev_short_kwh": 0.0,
+      "remaining_overload_kva_max": 0.0,
+      "remaining_overload_hours": 0.0,
+      "rebound_kwh_day": 10.614293073282473,
+      "window_avg_cut_kw": 0.931830501973076,
+      "solar_added_kwh_day": 5.702335283780902,
+      "cost_rs_day": 4912.9288153837715,
+      "enrolled_devices": 19,
+      "devices": 71
+     }
+    },
+    "branches": {
+     "BR-01": {
+      "transformers": [
+       "DT-01"
+      ],
+      "peak_import_kw": 155.5096,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-02": {
+      "transformers": [
+       "DT-02",
+       "DT-03"
+      ],
+      "peak_import_kw": 176.12529999999998,
+      "peak_export_kw": 0.0,
+      "reverse_flow_hours": 0.0,
+      "direction": "import"
+     },
+     "BR-03": {
+      "transformers": [
+       "DT-03"
+      ],
+      "peak_import_kw": 62.72,
+      "peak_export_kw": 2.0569,
+      "reverse_flow_hours": 1.0,
+      "direction": "import and export (reverse flow)"
+     }
+    },
+    "feeder": {
+     "import_kwh_day": 4484.3214499999995,
+     "export_kwh_day": -0.0,
+     "peak_kw": 302.9175,
+     "peak_kva": 378.646875,
+     "limit_kw": 265.2,
+     "limit_kva": 331.5,
+     "hours_above_limit": 16.5,
+     "exceedance_kw_max": 37.71750000000003,
+     "exceedance_kva_max": 47.14687500000004,
+     "peak_reduction_kw_mean": 15.332450000000014,
+     "flex_kwh_day": 105.881838206008,
+     "ev_readiness_pct": 100.0,
+     "ev_short_kwh": 4.884981308350689e-15,
+     "cost_rs_day": 29714.103943007416,
+     "enrolled_devices": 101,
+     "devices": 419
+    },
+    "realised_violations": [
+     {
+      "constraint": "head:FDR-01",
+      "hours": 16.5,
+      "max_kw": 37.71750000000003,
+      "max_kva": 47.14687500000004
+     }
+    ],
+    "all_limits_met": false,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 144,
+     "max_min_violation_kwh": 62.14552816097255,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    },
+    "label": "DIAGNOSTIC: perfect-foresight forecast; not deployable",
+    "warning": "Coordinated optimiser could not meet the shared limits even on its forecast (144 of 144 plans relaxed): available flexibility is insufficient. head:FDR-01 exceeded for 16.50 h, up to 37.7 kW (47.1 kVA) above its limit on these days. Not a successful reliability intervention for this constraint. Reinforcement, a better forecast or another engineering intervention may be needed. Model estimate of additional capacity (these days only): 47.1 kVA at head:FDR-01."
+   }
+  }
+ },
+ "independent_vs_coordinated": {
+  "stress": {
+   "head_peak_kw_indep_minus_coord": 1.0346333333333462,
+   "head_hours_above_limit_indep": 21.5,
+   "head_hours_above_limit_coord": 21.75,
+   "head_exceedance_kwh_indep": 411.9464250000003,
+   "head_exceedance_kwh_coord": 402.9240000000002,
+   "stress_transfer": {
+    "DT-01": {
+     "peak_kw_change": -0.07800000000000296,
+     "daily_peak_kw_change_mean": -0.4920666666666638,
+     "hours_above_80_change": 0.0,
+     "hours_above_100_change": 0.0
+    },
+    "DT-02": {
+     "peak_kw_change": 0.4556999999999931,
+     "daily_peak_kw_change_mean": -0.5687499999999991,
+     "hours_above_80_change": -0.25,
+     "hours_above_100_change": 0.0
+    },
+    "DT-03": {
+     "peak_kw_change": 0.0,
+     "daily_peak_kw_change_mean": -0.12200000000000107,
+     "hours_above_80_change": 0.0,
+     "hours_above_100_change": 0.0
+    }
+   },
+   "cost_rs_day_coord_minus_indep": -0.16542317354772726,
+   "flex_kwh_day_coord_minus_indep": 0.602250153154011
+  },
+  "ordinary": {
+   "head_peak_kw_indep_minus_coord": -0.08065000000000566,
+   "head_hours_above_limit_indep": 0.0,
+   "head_hours_above_limit_coord": 0.0,
+   "head_exceedance_kwh_indep": 0.0,
+   "head_exceedance_kwh_coord": 0.0,
+   "stress_transfer": {
+    "DT-01": {
+     "peak_kw_change": 0.13710000000000377,
+     "daily_peak_kw_change_mean": 0.023075000000002177,
+     "hours_above_80_change": 0.0,
+     "hours_above_100_change": 0.0
+    },
+    "DT-02": {
+     "peak_kw_change": 0.0,
+     "daily_peak_kw_change_mean": 0.09659999999999869,
+     "hours_above_80_change": 0.0,
+     "hours_above_100_change": 0.0
+    },
+    "DT-03": {
+     "peak_kw_change": -0.005099999999998772,
+     "daily_peak_kw_change_mean": 0.0017999999999993577,
+     "hours_above_80_change": 0.0,
+     "hours_above_100_change": 0.0
+    }
+   },
+   "cost_rs_day_coord_minus_indep": 1.441333603889916,
+   "flex_kwh_day_coord_minus_indep": 0.14299728042342963
+  }
+ },
+ "recommendation_stress_days": {
+  "strategy": null,
+  "text": "no strategy meets every configured limit on the stress days: flexibility is insufficient; reinforcement, load transfer through an authorised switching plan, a better forecast or another engineering intervention may be needed",
+  "residual": [
+   {
+    "constraint": "head:FDR-01",
+    "hours": 21.75,
+    "max_kw": 41.829399999999964,
+    "max_kva": 52.286749999999955
+   }
+  ]
+ },
+ "independent_vs_coordinated_oracle_DIAGNOSTIC": {
+  "days": 6,
+  "head_peak_kw_indep_minus_coord": -0.49168333333332725,
+  "head_hours_above_limit_indep": 20.5,
+  "head_hours_above_limit_coord": 16.5,
+  "head_exceedance_kwh_indep": 363.0818500000002,
+  "head_exceedance_kwh_coord": 303.63232500000015,
+  "stress_transfer": {
+   "DT-01": {
+    "peak_kw_change": -0.7810999999999808,
+    "hours_above_80_change": 0.0,
+    "hours_above_100_change": 0.0
+   },
+   "DT-02": {
+    "peak_kw_change": 0.3999999999999915,
+    "hours_above_80_change": 0.0,
+    "hours_above_100_change": 0.0
+   },
+   "DT-03": {
+    "peak_kw_change": 0.0,
+    "hours_above_80_change": 0.0,
+    "hours_above_100_change": 0.0
+   }
+  }
+ },
+ "git_commit": "a0a7ded2083909a9ee999812a1b998452b70fe1a",
+ "working_tree_dirty": true,
+ "coord_version": 3,
+ "config": {
+  "name": "s4b_low_enrolment",
+  "feeder": {
+   "id": "FDR-01",
+   "head_capacity_kva": 331.5,
+   "head_power_factor": 0.8,
+   "voltage_kv": 11.0,
+   "description": "Common supply point (11 kV feeder head); capacity = sum of DT ratings (illustrative)"
+  },
+  "branches": [
+   {
+    "id": "BR-01",
+    "parent": "FDR-01",
+    "description": "Main section 1"
+   },
+   {
+    "id": "BR-02",
+    "parent": "FDR-01",
+    "description": "Main section 2"
+   },
+   {
+    "id": "BR-03",
+    "parent": "BR-02",
+    "description": "Lateral off section 2"
+   }
+  ],
+  "transformers": [
+   {
+    "id": "DT-01",
+    "branch": "BR-01",
+    "rating_kva": 250.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "round_robin"
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 0.25,
+     "seeds": {
+      "assignment": 4417,
+      "ev_fleet": 11,
+      "enrolment": 2026,
+      "diversity": 4418
+     }
+    },
+    "description": "DT-01, 250 kVA (illustrative)"
+   },
+   {
+    "id": "DT-02",
+    "branch": "BR-02",
+    "rating_kva": 160.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "fractions",
+     "fractions": {
+      "A": 0.4,
+      "B": 0.35,
+      "C": 0.25
+     }
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 0.25,
+     "seeds": {
+      "assignment": 5417,
+      "ev_fleet": 12,
+      "enrolment": 2027,
+      "diversity": 5418
+     }
+    },
+    "description": "DT-02, 160 kVA (illustrative)"
+   },
+   {
+    "id": "DT-03",
+    "branch": "BR-03",
+    "rating_kva": 100.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "round_robin"
+    },
+    "scenario": {
+     "homes_per_kva": 0.8,
+     "ev_share": 0.15,
+     "pv_share": 0.15,
+     "enrolment": 0.25,
+     "seeds": {
+      "assignment": 6417,
+      "ev_fleet": 13,
+      "enrolment": 2028,
+      "diversity": 6418
+     }
+    },
+    "description": "DT-03, 100 kVA (illustrative)"
+   }
+  ],
+  "description": "Low household enrolment (25 % on every transformer) under the 0.65 x head limit",
+  "data_label": "SYNTHETIC FEEDER: illustrative topology and ratings; households from real CEEW 2020 meters; EVs, PV, devices modelled",
+  "meter_policy": "disjoint",
+  "meter_seed": 4400,
+  "source_note": "Illustrative parameters chosen for this prototype; not a utility feeder."
+ }
+}

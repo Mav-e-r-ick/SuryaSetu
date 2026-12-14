@@ -1,0 +1,706 @@
+{
+ "asset_or_sector": "complete city",
+ "capacity_constraints": "every rated asset (kVA x pf proxy) in both directions, lexicographic L1 violation first",
+ "congested_S1_head": {
+  "coordination_value_rs": 443.3684,
+  "independent_combined_rs": 7254.6693,
+  "independent_overload_kwh": 798.7922,
+  "independent_overloads": [
+   "PF-1",
+   "SS-1"
+  ],
+  "integrated_overload_kwh": 0.0,
+  "integrated_rs": 7698.0377,
+  "unmanaged_overload_kwh": 279.9382,
+  "unmanaged_overloads": [
+   "FDR-01",
+   "PF-1",
+   "SS-1"
+  ]
+ },
+ "counterfactual": "S0: unmanaged complete city (today's controls, expected conditions, Engine 2 household baselines), identical in every case",
+ "evidence_class": "MODELLED (SYNTHETIC city; Engine 2 households from REAL meters; ASSUMED parameters)",
+ "experiment": "STAGE11E",
+ "financial_ledger": "results/stage11e/commercial_results/commercial_results.json",
+ "groups": {
+  "A_residential+commercial": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-A_residential+commercial",
+   "independent_combined_actual_rs": 991.9127,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1756.9341,
+   "independent_sum_rs": 991.9127,
+   "integrated_value_rs": 991.9127,
+   "joint_case": "I3-A_residential+commercial",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1756.9341,
+   "new_peaks_independent": [
+    "PF-1",
+    "DT-C1"
+   ],
+   "new_peaks_joint": [
+    "PF-1",
+    "DT-C1"
+   ],
+   "objective": "cost"
+  },
+  "B_residential+transport": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-B_residential+transport",
+   "independent_combined_actual_rs": 2978.7314,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1825.7713,
+   "independent_sum_rs": 2978.7314,
+   "integrated_value_rs": 2978.7314,
+   "joint_case": "I3-B_residential+transport",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1825.7713,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-2",
+    "DT-T1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-2",
+    "DT-T1"
+   ],
+   "objective": "cost"
+  },
+  "C_industrial+municipal": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-C_industrial+municipal",
+   "independent_combined_actual_rs": 3473.3493,
+   "independent_combined_overload_kwh": 93.315,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1804.9544,
+   "independent_sum_rs": 3473.3493,
+   "integrated_value_rs": 3473.3493,
+   "joint_case": "I3-C_industrial+municipal",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1804.9544,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "objective": "cost"
+  },
+  "D_industry+commercial+residential": {
+   "coordination_value_rs": -0.0002,
+   "independent_case": "IND-D_industry+commercial+residential",
+   "independent_combined_actual_rs": 3806.0903,
+   "independent_combined_overload_kwh": 0.0001,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1837.1334,
+   "independent_sum_rs": 3806.0903,
+   "integrated_value_rs": 3806.0901,
+   "joint_case": "I3-D_industry+commercial+residential",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1837.1334,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-1",
+    "PF-3",
+    "DT-C1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-1",
+    "PF-3",
+    "DT-C1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "objective": "cost"
+  },
+  "E_renewable+flexible_loads": {
+   "coordination_value_rs": 0.0053,
+   "independent_case": "IND-E_renewable+flexible_loads",
+   "independent_combined_actual_rs": 6763.2302,
+   "independent_combined_overload_kwh": 0.0001,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1798.0186,
+   "independent_sum_rs": 6763.2302,
+   "integrated_value_rs": 6763.2355,
+   "joint_case": "I3-E_renewable+flexible_loads",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1880.6896,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "objective": "cost_pv"
+  },
+  "F_renewable+bess+flexible_loads": {
+   "coordination_value_rs": 1.3247,
+   "independent_case": "IND-F_renewable+bess+flexible_loads",
+   "independent_combined_actual_rs": 7421.7776,
+   "independent_combined_overload_kwh": 0.0001,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1985.6239,
+   "independent_sum_rs": 7421.7776,
+   "integrated_value_rs": 7423.1022,
+   "joint_case": "I3-F_renewable+bess+flexible_loads",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1964.6648,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ],
+   "objective": "cost_pv"
+  },
+  "G_critical_service_aware_city": {
+   "coordination_value_rs": -0.0002,
+   "independent_case": "IND-G_critical_service_aware_city",
+   "independent_combined_actual_rs": 7814.9505,
+   "independent_combined_overload_kwh": 0.0001,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 2059.715,
+   "independent_sum_rs": 7814.9505,
+   "integrated_value_rs": 7814.9503,
+   "joint_case": "I3-G_critical_service_aware_city",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 2059.715,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-H1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-1",
+    "PF-2",
+    "PF-3",
+    "DT-C1",
+    "DT-H1",
+    "DT-T1",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ],
+   "objective": "cost"
+  }
+ },
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6",
+  "iex_csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "integrated_vs_independent": {
+  "independent_combined_rs": 7814.9505,
+  "independent_overloads": [],
+  "independent_sum_rs": 7814.9505,
+  "integrated_overloads": [],
+  "integrated_rs": 7814.9503
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+  "active power only",
+  "one day; no annual result",
+  "IEX prices internal; aggregates only",
+  "planning-level (no forecast error or realised execution)"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "Shapley",
+ "pairwise": {
+  "commercial+bess": {
+   "coordination_value_rs": -0.0,
+   "independent_case": "IND-commercial+bess",
+   "independent_combined_actual_rs": 1001.493,
+   "independent_combined_overload_kwh": 93.3149,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1777.8741,
+   "independent_sum_rs": 1001.493,
+   "integrated_value_rs": 1001.493,
+   "joint_case": "I2-commercial+bess",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1777.8741,
+   "new_peaks_independent": [
+    "SS-1",
+    "DT-C1",
+    "BESS-1-TX"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "DT-C1",
+    "BESS-1-TX"
+   ]
+  },
+  "industrial+bess": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-industrial+bess",
+   "independent_combined_actual_rs": 3473.3852,
+   "independent_combined_overload_kwh": 93.315,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1730.958,
+   "independent_sum_rs": 3473.3852,
+   "integrated_value_rs": 3473.3852,
+   "joint_case": "I2-industrial+bess",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1730.958,
+   "new_peaks_independent": [
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ],
+   "new_peaks_joint": [
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1",
+    "BESS-1-TX"
+   ]
+  },
+  "industrial+commercial": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-industrial+commercial",
+   "independent_combined_actual_rs": 3156.4631,
+   "independent_combined_overload_kwh": 93.315,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1823.1388,
+   "independent_sum_rs": 3156.4631,
+   "integrated_value_rs": 3156.4631,
+   "joint_case": "I2-industrial+commercial",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1823.1388,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-3",
+    "DT-C1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-3",
+    "DT-C1",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ]
+  },
+  "industrial+municipal": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-industrial+municipal",
+   "independent_combined_actual_rs": 3473.3493,
+   "independent_combined_overload_kwh": 93.315,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1804.9544,
+   "independent_sum_rs": 3473.3493,
+   "integrated_value_rs": 3473.3493,
+   "joint_case": "I2-industrial+municipal",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1804.9544,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ]
+  },
+  "pv+bess": {
+   "case": "I2-pv+bess",
+   "note": "renewable-aware: minimise PV export at <= 0.1 % above the price-optimal cost",
+   "pv_util": 0.7399,
+   "pv_util_cost_only": 0.7399,
+   "value": 658.5474,
+   "value_cost_only": 659.2076
+  },
+  "pv+ev_depot": {
+   "case": "I2-pv+ev_depot",
+   "note": "renewable-aware: minimise PV export at <= 0.1 % above the price-optimal cost",
+   "pv_util": 0.7399,
+   "pv_util_cost_only": 0.7399,
+   "value": 2325.3613,
+   "value_cost_only": 2329.1042
+  },
+  "pv+industrial": {
+   "case": "I2-pv+industrial",
+   "note": "renewable-aware: minimise PV export at <= 0.1 % above the price-optimal cost",
+   "pv_util": 0.7399,
+   "pv_util_cost_only": 0.7399,
+   "value": 2797.8577,
+   "value_cost_only": 2814.1776
+  },
+  "pv+residential": {
+   "case": "I2-pv+residential",
+   "note": "renewable-aware: minimise PV export at <= 0.1 % above the price-optimal cost",
+   "pv_util": 0.7399,
+   "pv_util_cost_only": 0.7399,
+   "value": 644.2941,
+   "value_cost_only": 649.6272
+  },
+  "residential+commercial": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-residential+commercial",
+   "independent_combined_actual_rs": 991.9127,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1756.9341,
+   "independent_sum_rs": 991.9127,
+   "integrated_value_rs": 991.9127,
+   "joint_case": "I2-residential+commercial",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1756.9341,
+   "new_peaks_independent": [
+    "PF-1",
+    "DT-C1"
+   ],
+   "new_peaks_joint": [
+    "PF-1",
+    "DT-C1"
+   ]
+  },
+  "residential+hospital": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-residential+hospital",
+   "independent_combined_actual_rs": 1011.004,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1754.4851,
+   "independent_sum_rs": 1011.004,
+   "integrated_value_rs": 1011.004,
+   "joint_case": "I2-residential+hospital",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1754.4851,
+   "new_peaks_independent": [
+    "PF-2",
+    "DT-H1"
+   ],
+   "new_peaks_joint": [
+    "PF-2",
+    "DT-H1"
+   ]
+  },
+  "residential+industrial": {
+   "coordination_value_rs": -0.0002,
+   "independent_case": "IND-residential+industrial",
+   "independent_combined_actual_rs": 3463.8048,
+   "independent_combined_overload_kwh": 0.0001,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1744.9526,
+   "independent_sum_rs": 3463.8048,
+   "integrated_value_rs": 3463.8046,
+   "joint_case": "I2-residential+industrial",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1744.9526,
+   "new_peaks_independent": [
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ],
+   "new_peaks_joint": [
+    "PF-3",
+    "IND-1-HT",
+    "IND-1-TX1"
+   ]
+  },
+  "residential+municipal": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-residential+municipal",
+   "independent_combined_actual_rs": 1308.7989,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1754.6779,
+   "independent_sum_rs": 1308.7989,
+   "integrated_value_rs": 1308.7989,
+   "joint_case": "I2-residential+municipal",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1754.6779,
+   "new_peaks_independent": [],
+   "new_peaks_joint": []
+  },
+  "residential+transport": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-residential+transport",
+   "independent_combined_actual_rs": 2978.7314,
+   "independent_combined_overload_kwh": 0.0,
+   "independent_combined_overloads": [],
+   "independent_ss1_peak_kw": 1825.7713,
+   "independent_sum_rs": 2978.7314,
+   "integrated_value_rs": 2978.7314,
+   "joint_case": "I2-residential+transport",
+   "joint_overloads": [],
+   "joint_ss1_peak_kw": 1825.7713,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-2",
+    "DT-T1"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-2",
+    "DT-T1"
+   ]
+  },
+  "transport+bess": {
+   "coordination_value_rs": 0.0,
+   "independent_case": "IND-transport+bess",
+   "independent_combined_actual_rs": 2988.3118,
+   "independent_combined_overload_kwh": 93.3149,
+   "independent_combined_overloads": [
+    "FDR-01"
+   ],
+   "independent_ss1_peak_kw": 1811.8275,
+   "independent_sum_rs": 2988.3118,
+   "integrated_value_rs": 2988.3118,
+   "joint_case": "I2-transport+bess",
+   "joint_overloads": [
+    "FDR-01"
+   ],
+   "joint_ss1_peak_kw": 1811.8275,
+   "new_peaks_independent": [
+    "SS-1",
+    "PF-2",
+    "DT-T1",
+    "BESS-1-TX"
+   ],
+   "new_peaks_joint": [
+    "SS-1",
+    "PF-2",
+    "DT-T1",
+    "BESS-1-TX"
+   ]
+  }
+ },
+ "physical_energy_balance": "per-block lossless active-power aggregation leaf -> transformer -> feeder -> SS-1; D/I/S/N decomposition; every store re-simulated; terminal inventories >= unmanaged",
+ "price_basis": "IEX DAM 2025-06-20 (REAL, INTERNAL ONLY; non-contemporaneous with the 2020 load) - primary basis",
+ "procurement_cost": "SS-1 import x price (see metrics.procurement_cost_rs)",
+ "scenario_id": "COORDINATION",
+ "schema_version": "11E-1.0",
+ "service_requirements": "hard: protected loads fixed; comfort bands; process quotas, tanks, buffers; reservoir minimum and terminal level; EV departure energy; BESS SoC 10-90 % and terminal SoC",
+ "shapley": {
+  "coalitions": {
+   "bess": 659.2076,
+   "commercial": 342.2855,
+   "commercial+bess": 1001.493,
+   "commercial+institutional": 703.6622,
+   "commercial+institutional+bess": 1362.8698,
+   "commercial+institutional+municipal": 1362.8339,
+   "commercial+institutional+municipal+bess": 2022.0414,
+   "commercial+institutional+municipal+transport": 3691.9381,
+   "commercial+institutional+municipal+transport+bess": 4351.1457,
+   "commercial+institutional+transport": 3032.7664,
+   "commercial+institutional+transport+bess": 3691.974,
+   "commercial+municipal": 1001.4571,
+   "commercial+municipal+bess": 1660.6647,
+   "commercial+municipal+transport": 3330.5613,
+   "commercial+municipal+transport+bess": 3989.7689,
+   "commercial+transport": 2671.3897,
+   "commercial+transport+bess": 3330.5973,
+   "industrial": 2814.1776,
+   "industrial+bess": 3473.3852,
+   "industrial+commercial": 3156.4631,
+   "industrial+commercial+bess": 3815.6706,
+   "industrial+commercial+institutional": 3517.8398,
+   "industrial+commercial+institutional+bess": 4177.0474,
+   "industrial+commercial+institutional+municipal": 4177.0115,
+   "industrial+commercial+institutional+municipal+bess": 4836.219,
+   "industrial+commercial+institutional+municipal+transport": 6506.1157,
+   "industrial+commercial+institutional+municipal+transport+bess": 7165.3233,
+   "industrial+commercial+institutional+transport": 5846.944,
+   "industrial+commercial+institutional+transport+bess": 6506.1516,
+   "industrial+commercial+municipal": 3815.6347,
+   "industrial+commercial+municipal+bess": 4474.8423,
+   "industrial+commercial+municipal+transport": 6144.739,
+   "industrial+commercial+municipal+transport+bess": 6803.9465,
+   "industrial+commercial+transport": 5485.5673,
+   "industrial+commercial+transport+bess": 6144.7749,
+   "industrial+institutional": 3175.5544,
+   "industrial+institutional+bess": 3834.7619,
+   "industrial+institutional+municipal": 3834.726,
+   "industrial+institutional+municipal+bess": 4493.9336,
+   "industrial+institutional+municipal+transport": 6163.8303,
+   "industrial+institutional+municipal+transport+bess": 6823.0378,
+   "industrial+institutional+transport": 5504.6586,
+   "industrial+institutional+transport+bess": 6163.8662,
+   "industrial+municipal": 3473.3493,
+   "industrial+municipal+bess": 4132.5569,
+   "industrial+municipal+transport": 5802.4535,
+   "industrial+municipal+transport+bess": 6461.6611,
+   "industrial+transport": 5143.2818,
+   "industrial+transport+bess": 5802.4894,
+   "institutional": 361.3767,
+   "institutional+bess": 1020.5843,
+   "institutional+municipal": 1020.5484,
+   "institutional+municipal+bess": 1679.756,
+   "institutional+municipal+transport": 3349.6526,
+   "institutional+municipal+transport+bess": 4008.8602,
+   "institutional+transport": 2690.481,
+   "institutional+transport+bess": 3349.6885,
+   "municipal": 659.1717,
+   "municipal+bess": 1318.3792,
+   "municipal+transport": 2988.2759,
+   "municipal+transport+bess": 3647.4835,
+   "none": 0.0,
+   "residential": 649.6272,
+   "residential+bess": 1308.8348,
+   "residential+commercial": 991.9127,
+   "residential+commercial+bess": 1651.1202,
+   "residential+commercial+institutional": 1353.2894,
+   "residential+commercial+institutional+bess": 2012.497,
+   "residential+commercial+institutional+municipal": 2012.4611,
+   "residential+commercial+institutional+municipal+bess": 2671.6686,
+   "residential+commercial+institutional+municipal+transport": 4341.5653,
+   "residential+commercial+institutional+municipal+transport+bess": 5000.7729,
+   "residential+commercial+institutional+transport": 3682.3936,
+   "residential+commercial+institutional+transport+bess": 4341.6012,
+   "residential+commercial+municipal": 1651.0843,
+   "residential+commercial+municipal+bess": 2310.2919,
+   "residential+commercial+municipal+transport": 3980.1886,
+   "residential+commercial+municipal+transport+bess": 4639.3961,
+   "residential+commercial+transport": 3321.0169,
+   "residential+commercial+transport+bess": 3980.2245,
+   "residential+industrial": 3463.8046,
+   "residential+industrial+bess": 4123.0122,
+   "residential+industrial+commercial": 3806.0901,
+   "residential+industrial+commercial+bess": 4465.2977,
+   "residential+industrial+commercial+institutional": 4167.4668,
+   "residential+industrial+commercial+institutional+bess": 4826.6744,
+   "residential+industrial+commercial+institutional+municipal": 4826.6385,
+   "residential+industrial+commercial+institutional+municipal+bess": 5485.8461,
+   "residential+industrial+commercial+institutional+municipal+transport": 7155.7427,
+   "residential+industrial+commercial+institutional+municipal+transport+bess": 7814.9503,
+   "residential+industrial+commercial+institutional+transport": 6496.5711,
+   "residential+industrial+commercial+institutional+transport+bess": 7155.7786,
+   "residential+industrial+commercial+municipal": 4465.2618,
+   "residential+industrial+commercial+municipal+bess": 5124.4693,
+   "residential+industrial+commercial+municipal+transport": 6794.366,
+   "residential+industrial+commercial+municipal+transport+bess": 7453.5736,
+   "residential+industrial+commercial+transport": 6135.1943,
+   "residential+industrial+commercial+transport+bess": 6794.4019,
+   "residential+industrial+institutional": 3825.1814,
+   "residential+industrial+institutional+bess": 4484.389,
+   "residential+industrial+institutional+municipal": 4484.3531,
+   "residential+industrial+institutional+municipal+bess": 5143.5606,
+   "residential+industrial+institutional+municipal+transport": 6813.4573,
+   "residential+industrial+institutional+municipal+transport+bess": 7472.6649,
+   "residential+industrial+institutional+transport": 6154.2856,
+   "residential+industrial+institutional+transport+bess": 6813.4932,
+   "residential+industrial+municipal": 4122.9763,
+   "residential+industrial+municipal+bess": 4782.1839,
+   "residential+industrial+municipal+transport": 6452.0805,
+   "residential+industrial+municipal+transport+bess": 7111.2881,
+   "residential+industrial+transport": 5792.9089,
+   "residential+industrial+transport+bess": 6452.1164,
+   "residential+institutional": 1011.004,
+   "residential+institutional+bess": 1670.2115,
+   "residential+institutional+municipal": 1670.1756,
+   "residential+institutional+municipal+bess": 2329.3832,
+   "residential+institutional+municipal+transport": 3999.2799,
+   "residential+institutional+municipal+transport+bess": 4658.4874,
+   "residential+institutional+transport": 3340.1082,
+   "residential+institutional+transport+bess": 3999.3158,
+   "residential+municipal": 1308.7989,
+   "residential+municipal+bess": 1968.0065,
+   "residential+municipal+transport": 3637.9031,
+   "residential+municipal+transport+bess": 4297.1107,
+   "residential+transport": 2978.7314,
+   "residential+transport+bess": 3637.939,
+   "transport": 2329.1042,
+   "transport+bess": 2988.3118
+  },
+  "efficiency_residual": -0.0,
+  "method": "exact Shapley value over the 7 groups (2^7 = 128 coalition LPs, cost objective, P-DAM; groups not in a coalition keep today's control)",
+  "shapley_rs": {
+   "bess": 659.2076,
+   "commercial": 342.2855,
+   "industrial": 2814.1775,
+   "institutional": 361.3767,
+   "municipal": 659.1717,
+   "residential": 649.6271,
+   "transport": 2329.1042
+  },
+  "standalone_rs": {
+   "bess": 659.2076,
+   "commercial": 342.2855,
+   "industrial": 2814.1776,
+   "institutional": 361.3767,
+   "municipal": 659.1717,
+   "residential": 649.6272,
+   "transport": 2329.1042
+  },
+  "value_of_full_city_rs": 7814.9503
+ },
+ "status": "IMPLEMENTED - FULL-CITY EXPERIMENTAL OPTIMISATION COMPLETED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2, NASA POWER weather); prices 2023-2025 replayed (NON-CONTEMPORANEOUS); 15-min, 96 blocks; planning-level perfect foresight (A11E-09)"
+}

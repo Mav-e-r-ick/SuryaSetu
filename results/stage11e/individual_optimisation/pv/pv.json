@@ -1,0 +1,73 @@
+{
+ "asset_or_sector": "PV",
+ "capacity_constraints": "every rated asset (kVA x pf proxy) in both directions, lexicographic L1 violation first",
+ "counterfactual": "S0: unmanaged complete city (today's controls, expected conditions, Engine 2 household baselines), identical in every case",
+ "evidence_class": "MODELLED (SYNTHETIC city; Engine 2 households from REAL meters; ASSUMED parameters)",
+ "experiment": "STAGE11E",
+ "financial_ledger": "results/stage11e/commercial_results/commercial_results.json",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6",
+  "iex_csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+  "active power only",
+  "one day; no annual result",
+  "IEX prices internal; aggregates only",
+  "planning-level (no forecast error or realised execution)"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "note": "PV is not controllable: generation identical in every case; utilisation = share of PV absorbed at its own bus",
+ "optimisation_strategy": "metrics only",
+ "physical_energy_balance": "per-block lossless active-power aggregation leaf -> transformer -> feeder -> SS-1; D/I/S/N decomposition; every store re-simulated; terminal inventories >= unmanaged",
+ "price_basis": "IEX DAM 2025-06-20 (REAL, INTERNAL ONLY; non-contemporaneous with the 2020 load) - primary basis",
+ "procurement_cost": "SS-1 import x price (see metrics.procurement_cost_rs)",
+ "scenario_id": "H7-pv",
+ "schema_version": "11E-1.0",
+ "service_requirements": "hard: protected loads fixed; comfort bands; process quotas, tanks, buffers; reservoir minimum and terminal level; EV departure energy; BESS SoC 10-90 % and terminal SoC",
+ "status": "IMPLEMENTED - FULL-CITY EXPERIMENTAL OPTIMISATION COMPLETED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2, NASA POWER weather); prices 2023-2025 replayed (NON-CONTEMPORANEOUS); 15-min, 96 blocks; planning-level perfect foresight (A11E-09)",
+ "unmanaged": {
+  "base_local_utilisation": 0.7399,
+  "by_bus": {
+   "COM-1-LV": {
+    "base_export_kwh": 0.0,
+    "export_kwh": 0.0,
+    "generation_kwh": 547.4262,
+    "local_utilisation": 1.0
+   },
+   "DT-01-LV": {
+    "base_export_kwh": 0.0,
+    "export_kwh": 0.0,
+    "generation_kwh": 320.2443,
+    "local_utilisation": 1.0
+   },
+   "DT-02-LV": {
+    "base_export_kwh": 0.0,
+    "export_kwh": 0.0,
+    "generation_kwh": 202.8214,
+    "local_utilisation": 1.0
+   },
+   "DT-03-LV": {
+    "base_export_kwh": 0.0,
+    "export_kwh": 0.0,
+    "generation_kwh": 128.0977,
+    "local_utilisation": 1.0
+   },
+   "WTR-1-LV": {
+    "base_export_kwh": 501.6665,
+    "export_kwh": 501.6665,
+    "generation_kwh": 729.9016,
+    "local_utilisation": 0.3127
+   }
+  },
+  "city_reverse_flow_at_ss1_kwh": 0.0,
+  "export_from_buses_kwh": 501.6665,
+  "generation_kwh": 1928.4913,
+  "local_utilisation": 0.7399,
+  "note": "PV output is the same in every case; shifting demand does not increase renewable generation"
+ }
+}

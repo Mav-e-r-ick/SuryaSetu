@@ -1,0 +1,108 @@
+{
+ "asset_or_sector": "residential component",
+ "capacity_constraints": "every rated asset (kVA x pf proxy) in both directions, lexicographic L1 violation first",
+ "conditional_100k_dt": {
+  "base": {
+   "case": "base",
+   "deliverable_coincident_gw": 0.1289,
+   "derate": 0.1482,
+   "factors": {
+    "acceptance": 0.8,
+    "availability": 0.7,
+    "coincidence": 0.7,
+    "heterogeneity": 0.7,
+    "participation": 0.6,
+    "seasonal_days": 200,
+    "technical_success": 0.9
+   },
+   "grid_co2_mt_average_factor": 0.0197,
+   "investment_crore": 1200.0,
+   "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+   "procurement_value_crore_conditional": 64.1728,
+   "shifted_twh_moved_not_saved": 0.2806,
+   "software_crore_yr": 120.0,
+   "spread_rs_per_kwh": 2.2866,
+   "theoretical_gw": 0.8699
+  },
+  "high": {
+   "case": "high",
+   "deliverable_coincident_gw": 0.4967,
+   "derate": 0.571,
+   "factors": {
+    "acceptance": 0.95,
+    "availability": 0.9,
+    "coincidence": 0.85,
+    "heterogeneity": 0.9,
+    "participation": 0.9,
+    "seasonal_days": 300,
+    "technical_success": 0.97
+   },
+   "grid_co2_mt_average_factor": 0.1138,
+   "investment_crore": 1200.0,
+   "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+   "procurement_value_crore_conditional": 370.942,
+   "shifted_twh_moved_not_saved": 1.6222,
+   "software_crore_yr": 120.0,
+   "spread_rs_per_kwh": 2.2866,
+   "theoretical_gw": 0.8699
+  },
+  "low": {
+   "case": "low",
+   "deliverable_coincident_gw": 0.0157,
+   "derate": 0.018,
+   "factors": {
+    "acceptance": 0.6,
+    "availability": 0.5,
+    "coincidence": 0.5,
+    "heterogeneity": 0.5,
+    "participation": 0.3,
+    "seasonal_days": 120,
+    "technical_success": 0.8
+   },
+   "grid_co2_mt_average_factor": 0.0014,
+   "investment_crore": 1200.0,
+   "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+   "procurement_value_crore_conditional": 4.6773,
+   "shifted_twh_moved_not_saved": 0.0205,
+   "software_crore_yr": 120.0,
+   "spread_rs_per_kwh": 2.2866,
+   "theoretical_gw": 0.8699
+  }
+ },
+ "counterfactual": "S0: unmanaged complete city (today's controls, expected conditions, Engine 2 household baselines), identical in every case",
+ "evidence_class": "MODELLED (SYNTHETIC city; Engine 2 households from REAL meters; ASSUMED parameters)",
+ "experiment": "STAGE11E",
+ "financial_ledger": "results/stage11e/commercial_results/commercial_results.json",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6",
+  "iex_csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+  "active power only",
+  "one day; no annual result",
+  "IEX prices internal; aggregates only",
+  "planning-level (no forecast error or realised execution)"
+ ],
+ "modelled_city_value_rs_day": 7814.9503,
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "not_representative": "the synthetic city is industry-weighted (~14 % domestic energy vs Delhi ~56 %); only the residential component is scaled, per DT, with ASSUMED derating; facility value is not scaled; PPT 4.5 GW / 3.3 TWh remain historical hypotheses",
+ "optimisation_strategy": "conditional",
+ "physical_energy_balance": "per-block lossless active-power aggregation leaf -> transformer -> feeder -> SS-1; D/I/S/N decomposition; every store re-simulated; terminal inventories >= unmanaged",
+ "price_basis": "IEX DAM 2025-06-20 (REAL, INTERNAL ONLY; non-contemporaneous with the 2020 load) - primary basis",
+ "procurement_cost": "SS-1 import x price (see metrics.procurement_cost_rs)",
+ "programme_cost": "see commercial_results",
+ "residential_component": {
+  "per_dt_evening_kw": 8.6992,
+  "per_dt_shifted_kwh_day": 94.6999,
+  "value_per_kwh_shifted": 2.2866
+ },
+ "scenario_id": "NATIONAL",
+ "schema_version": "11E-1.0",
+ "service_requirements": "hard: protected loads fixed; comfort bands; process quotas, tanks, buffers; reservoir minimum and terminal level; EV departure energy; BESS SoC 10-90 % and terminal SoC",
+ "status": "IMPLEMENTED - FULL-CITY EXPERIMENTAL OPTIMISATION COMPLETED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2, NASA POWER weather); prices 2023-2025 replayed (NON-CONTEMPORANEOUS); 15-min, 96 blocks; planning-level perfect foresight (A11E-09)"
+}

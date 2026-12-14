@@ -1,0 +1,66 @@
+# --- Python / tooling caches ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environments and secrets (never commit) ---
+.env
+.env.*
+*.env
+.venv/
+venv/
+secrets*
+*.pem
+*.key
+
+# --- Third-party datasets (licences unverified; fetched by data/fetch_data.sh) ---
+data/external/
+
+# --- Derived household data (consent-tagged / CEEW-derived; keep local only) ---
+results/lake/
+results/dt4417_profiles.csv
+
+# --- Local full-data console build (contains raw IEX 15-min curve; regenerate with dashboard/build.py) ---
+dashboard/index.html
+
+# --- OS / editor / temp ---
+.DS_Store
+*.swp
+*.tmp
+*~
+
+# --- Stage 1 M&V validation cache (CEEW-derived per-home arrays; regenerate with tools/mv_validation.py --run) ---
+results/mv_cache/
+
+# --- Stage 3 scenario cache (derived from CEEW meters; regenerate with tools/scenario_sweep.py) ---
+results/scenario_cache/
+results/mv_heavy_cache/
+results/feeder_cache/
+results/feeder_opt_cache/
+
+# --- Experimental objective study cache (derived from CEEW meters; regenerate with tools/fallback_experiment.py) ---
+results/fallback_exp_cache/
+
+# --- Stage 4C forecasting cache (derived from CEEW meters; regenerate with tools/forecast4c.py) ---
+results/forecast4c_cache/
+
+# --- Stage 4D experiment cache (derived from CEEW meters; regenerate with tools/stage4d.py) ---
+results/stage4d_cache/
+dashboard/city.html
+
+# Stage 11D: P-IEX results are INTERNAL ONLY (IEX licence)
+results/stage11d/internal/
+
+# PPT-BCE-01: internal IEX-derived profiles
+results/renewable_flexibility_experiment/internal/
+
+# Stage 11E: internal (meter-derived series, IEX-priced results)
+results/stage11e/internal/
+
+# full-site demonstrator: per-run website outputs
+results/full_site_demo/runs/
+
+# --- Stage 14 cache (per-household CEEW-derived interval table; never commit) ---
+results/stage14_cache/

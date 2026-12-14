@@ -1,0 +1,21 @@
+%% Stage 4A reference feeder (feeders/three_dt_reference.json). SYNTHETIC topology, illustrative ratings.
+%% Active-power accounting only: P_head = sum(P_branch) = sum(P_transformer) = sum(P_phase) = sum(P_household).
+flowchart TD
+    FDR["FDR-01 · feeder head (common supply point)<br/>11 kV · head capacity 510 kVA · pf 0.8"]
+    BR1["BR-01 · main section 1"]
+    BR2["BR-02 · main section 2"]
+    BR3["BR-03 · lateral off BR-02"]
+    DT1["DT-01 · 250 kVA · pf 0.8<br/>200 households (0.8 /kVA)"]
+    DT2["DT-02 · 160 kVA · pf 0.8<br/>128 households (0.8 /kVA)"]
+    DT3["DT-03 · 100 kVA · pf 0.8<br/>80 households (0.8 /kVA)"]
+    FDR --> BR1 --> DT1
+    FDR --> BR2 --> DT2
+    BR2 --> BR3 --> DT3
+    DT1 --> P1A["DT-01/A · 67 hh"] & P1B["DT-01/B · 67 hh"] & P1C["DT-01/C · 66 hh"]
+    DT2 --> P2A["DT-02/A · 51 hh"] & P2B["DT-02/B · 45 hh"] & P2C["DT-02/C · 32 hh"]
+    DT3 --> P3A["DT-03/A · 27 hh"] & P3B["DT-03/B · 27 hh"] & P3C["DT-03/C · 26 hh"]
+    P1A --> H["DT-01-H0001 · household<br/>real CEEW meter (+ shift days) · enrolled?"]
+    H --> D1["…/EV · modelled charger"]
+    H --> D2["…/AC · controller (real AC load)"]
+    H --> D3["…/PUMP · relay (real pump/geyser load)"]
+    H --> D4["…/PV · modelled rooftop solar (not controllable)"]

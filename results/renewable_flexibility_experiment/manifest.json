@@ -1,0 +1,42 @@
+{
+ "accounting_all_ok": true,
+ "base_commit": "11a7237 (stage11d)",
+ "branch": "experiment/renewable-price-flexibility",
+ "experiment": "PPT-BCE-01",
+ "files": {
+  "business_case_reconciliation.json": "e939538e0b72877c5879964ed43024f14099732a3cb869b15a568e467bb8cc62",
+  "data_audit/data_audit.json": "943dd3e8acf307bdf06d66fc404e049edaef654ece6dac09b7f4f5601e18b86c",
+  "market_profiles/period_statistics.json": "4680d8128d2e3e3a429b0af9367aa6c0df5cbebec176e96f1937bf0839374165",
+  "national_sensitivity/national_scaling.json": "c26ec2e246fbbc0968d78bd846b6212a3b4f645c958399e25527780b03fd2a5f",
+  "national_sensitivity/sensitivity.json": "8f9a42141ce4faed291f0006012a32715bab2d79ea3a7d933d0a9814efdf5c22",
+  "price_profiles.json": "72853c941697745b42e3dc2fa7ef1dbf1edcde6de156ec1d0c5f070d4ea94ab1",
+  "price_scenarios/price_matrix.json": "79a5dfe08827e9af744394fe56c1cf9d724880237f2a2938f1b61cd7de32f202",
+  "reconciliation/accounting_checks.json": "92f8132c3618e1261cd943a897c8a1b8e089ed8bb1fbfb8e30412138c5f744b8",
+  "renewable_profiles/generation_mix_relationship.json": "d7fe295fce3218272106e65b73dc2abeeb6c7f23e360a605037146bb8fcc180a",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P0_FLAT.json": "6307239ecdd44232fcbf2a8ca8dbef951e2da62868028466742dcc5031a5c214",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P1_ASSUMED_TOD.json": "bb62b55ae2c34300fca294000d153b2f70bbda6873039efad6a1da495553520b",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P2_DAM_2023.json": "692064c151477060ec171b312e829118aeb614fad0aeb95431687db3714b61c5",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P2_DAM_2024.json": "71f977b412d6bd0bbfab13473e55dc9d1438d7dbcd5408630024b87db2538c1a",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P2_DAM_2025.json": "d93216e7da18e77a981e708a526675f67a1602cb9e80adafdc0db4b6a6eddfc3",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P3_GDAM_2025.json": "f22d913d4db11516f36323b70bcd9770ebc4bd3d1a04bfbee082ccf5af32b165",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P4_RTM_2025.json": "f9b369cf6ab4f8749414cd2776ac13545711f05e513b54d9b4116815f819d077",
+  "transformer_cases/EXISTING_ENGINE_RESULT__P5_DAM_JUNE_WEEKEND_MEAN.json": "8fe8cc517dee969eb60d5c6c8fbc24ece3aa187b7a80ae9b523fd3e92e6bbd23",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P0_FLAT.json": "7d9a6ddcee6555568997997a37212e0014a63fd7008444f6b735a37a7a03fff0",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P1_ASSUMED_TOD.json": "a767d1b226634396f4a4587d06a0e2d065c43b5ad7eaf349f7a02f04c3a599c3",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P2_DAM_2023.json": "ba493b2939bf0bc4732d9505f1b69095549d729d025fc79b7f406651bab1435a",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P2_DAM_2024.json": "67f651d32fcf27997b66f117f97642d44045127f0b3241486fc315503b00a289",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P2_DAM_2025.json": "8a932872528c2c328516aac05cef2c577f9dacf196e91267987a587a8aa2001a",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P3_GDAM_2025.json": "cc2c8e43d2b54b86cacff645793c9b4d128feec00dde84e5e99439fbd9553f5b",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P4_RTM_2025.json": "8a160f71ec4b12c323ac3aaea8eefc58d4f2739cc6a65e834f1c883a928b68e5",
+  "transformer_cases/NORMALISED_150_HOME_BENCHMARK__P5_DAM_JUNE_WEEKEND_MEAN.json": "cfb799d6bf35656893b4ada026c08c22317a0bc93629f1035718f8915261bfe4",
+  "transformer_results.json": "5fda3d003a79571d5d3df619fbcb471d3afde3cf2cd66c52f50270dca23831cf"
+ },
+ "inputs": {
+  "grid_sha256": "6a16b0d3a7b835aa3a0edd0beae8cd2882d3d0761f5615329b92fa59b4063aab",
+  "iex_sha256": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "internal_dir": "internal/ (gitignored: IEX-derived curves, replay day series)",
+ "n_checks": 628,
+ "runtime_s": 586.6,
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT"
+}

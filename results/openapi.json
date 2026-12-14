@@ -1,0 +1,643 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Surya platform API: SuryaSetu (transformers) + SuryaShift (factories)",
+  "description": "Transformer-level flexibility for ADMS/DERMS (EcoStruxure integration target).",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/v1/der-groups": {
+   "get": {
+    "summary": "Der Groups",
+    "operationId": "der_groups_v1_der_groups_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/der-groups/{dt}/forecast": {
+   "get": {
+    "summary": "Forecast",
+    "operationId": "forecast_v1_der_groups__dt__forecast_get",
+    "parameters": [
+     {
+      "name": "dt",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Dt"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/der-groups/{dt}/flexibility": {
+   "get": {
+    "summary": "Flexibility",
+    "operationId": "flexibility_v1_der_groups__dt__flexibility_get",
+    "parameters": [
+     {
+      "name": "dt",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Dt"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/der-groups/{dt}/dispatch": {
+   "post": {
+    "summary": "Dispatch",
+    "operationId": "dispatch_v1_der_groups__dt__dispatch_post",
+    "parameters": [
+     {
+      "name": "dt",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Dt"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Dispatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/der-groups/{dt}/mv": {
+   "get": {
+    "summary": "Mv",
+    "operationId": "mv_v1_der_groups__dt__mv_get",
+    "parameters": [
+     {
+      "name": "dt",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Dt"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/households/{key}/plan": {
+   "get": {
+    "summary": "Household Plan",
+    "operationId": "household_plan_v1_households__key__plan_get",
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Key"
+      }
+     },
+     {
+      "name": "purpose",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "grid_operations",
+       "title": "Purpose"
+      }
+     },
+     {
+      "name": "x-api-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/tariffs": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Tariffs",
+    "operationId": "tariffs_v1_tariffs_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sites": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Sites",
+    "operationId": "sites_v1_sites_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sites/{site}/audit": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Audit",
+    "operationId": "audit_v1_sites__site__audit_get",
+    "parameters": [
+     {
+      "name": "site",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Site"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sites/{site}/schedule": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Get Schedule",
+    "operationId": "get_schedule_v1_sites__site__schedule_get",
+    "parameters": [
+     {
+      "name": "site",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Site"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Replan",
+    "operationId": "replan_v1_sites__site__schedule_post",
+    "parameters": [
+     {
+      "name": "site",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Site"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Replan"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sites/{site}/setpoints": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Setpoints",
+    "operationId": "setpoints_v1_sites__site__setpoints_get",
+    "parameters": [
+     {
+      "name": "site",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Site"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sites/{site}/mv": {
+   "get": {
+    "tags": [
+     "SuryaShift (factories)"
+    ],
+    "summary": "Mv",
+    "operationId": "mv_v1_sites__site__mv_get",
+    "parameters": [
+     {
+      "name": "site",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Site"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Dispatch": {
+    "properties": {
+     "start": {
+      "type": "string",
+      "title": "Start",
+      "examples": [
+       "22:00"
+      ]
+     },
+     "end": {
+      "type": "string",
+      "title": "End",
+      "examples": [
+       "23:59"
+      ]
+     },
+     "kw": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Kw",
+      "examples": [
+       20
+      ]
+     },
+     "program": {
+      "type": "string",
+      "title": "Program",
+      "default": "dt-peak-relief"
+     }
+    },
+    "type": "object",
+    "required": [
+     "start",
+     "end",
+     "kw"
+    ],
+    "title": "Dispatch"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Replan": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "title": "Date",
+      "default": "2018-05-24",
+      "examples": [
+       "2018-05-24"
+      ]
+     },
+     "state": {
+      "type": "string",
+      "title": "State",
+      "default": "MH",
+      "examples": [
+       "MH",
+       "UP",
+       "MP"
+      ]
+     },
+     "f": {
+      "type": "number",
+      "maximum": 0.6,
+      "minimum": 0.0,
+      "title": "F",
+      "default": 0.15
+     },
+     "staggered_lunch": {
+      "type": "boolean",
+      "title": "Staggered Lunch",
+      "default": false
+     },
+     "retime_h": {
+      "type": "number",
+      "maximum": 4.0,
+      "minimum": 0.0,
+      "title": "Retime H",
+      "default": 0.0
+     },
+     "night_allowed": {
+      "type": "boolean",
+      "title": "Night Allowed",
+      "default": false
+     },
+     "wip_hours": {
+      "type": "number",
+      "maximum": 24.0,
+      "minimum": 0.0,
+      "title": "Wip Hours",
+      "default": 4.0
+     }
+    },
+    "type": "object",
+    "title": "Replan"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

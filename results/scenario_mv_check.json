@@ -1,0 +1,777 @@
+{
+ "metric": "window_avg_kw",
+ "method": "suryasetu/mv_design.py event_day_verify (unchanged), seed 7",
+ "note": "heavy days are selected on the outcome (the year's most loaded days); the weather-regression baseline under-predicts them, so the effect is under-credited there",
+ "scenarios": {
+  "original_dt4417": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 13.202236015297817,
+     "campaign_lo90": 10.341329478798254,
+     "campaign_hi90": 13.929726006926611,
+     "campaign_true": 15.182483735931658,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.33617545981994734,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 15.492113014317555,
+     "campaign_lo90": 12.752091332536788,
+     "campaign_hi90": 15.926650604728177,
+     "campaign_true": 15.053351962288671,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4387610520288861,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 15.667079765297817,
+     "campaign_lo90": 12.806173228798254,
+     "campaign_hi90": 16.39456975692661,
+     "campaign_true": 17.647327485931662,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.336175459819947,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 17.953651475856017,
+     "campaign_lo90": 15.21362979407525,
+     "campaign_hi90": 18.388189066266637,
+     "campaign_true": 17.514890423827133,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888616,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 13.932237317381148,
+     "campaign_lo90": 11.071330780881585,
+     "campaign_hi90": 14.659727309009941,
+     "campaign_true": 15.912485038014992,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199476,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 16.067242822009867,
+     "campaign_lo90": 13.3272211402291,
+     "campaign_hi90": 16.501780412420487,
+     "campaign_true": 15.628481769980977,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4387610520288861,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "density_low": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 6.820160185484706,
+     "campaign_lo90": 5.15595402707583,
+     "campaign_hi90": 7.203952242579784,
+     "campaign_true": 7.36802803489634,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5853386870830138,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -5.458429507555107,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 7.895883448381584,
+     "campaign_lo90": 6.200381169616391,
+     "campaign_hi90": 8.206714915430352,
+     "campaign_true": 7.315702537919647,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5801809104619375,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 8.321722685484707,
+     "campaign_lo90": 6.65751652707583,
+     "campaign_hi90": 8.705514742579783,
+     "campaign_true": 8.869590534896341,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5853386870830142,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -5.458429507555107,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 9.394921909920047,
+     "campaign_lo90": 7.699419631154854,
+     "campaign_hi90": 9.705753376968815,
+     "campaign_true": 8.814740999458108,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5801809104619378,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 7.335506539651373,
+     "campaign_lo90": 5.671300381242497,
+     "campaign_hi90": 7.719298596746451,
+     "campaign_true": 7.8833743890630075,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5853386870830142,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -5.458429507555106,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 8.38831133299697,
+     "campaign_lo90": 6.692809054231778,
+     "campaign_hi90": 8.699142800045738,
+     "campaign_true": 7.808130422535031,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.5801809104619379,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "density_high": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 17.01723194991462,
+     "campaign_lo90": 13.207509967799961,
+     "campaign_hi90": 18.190252004824647,
+     "campaign_true": 19.271784909206062,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.6497242368414636,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -14.839754142534025,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 19.905628293130864,
+     "campaign_lo90": 16.130924712322106,
+     "campaign_hi90": 20.576103886134558,
+     "campaign_true": 19.13833360138032,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.7672946917505422,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 20.13441944991462,
+     "campaign_lo90": 16.32469746779996,
+     "campaign_hi90": 21.307439504824647,
+     "campaign_true": 22.388972409206062,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.6497242368414631,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -14.839754142534028,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 23.035435985438557,
+     "campaign_lo90": 19.2607324046298,
+     "campaign_hi90": 23.70591157844225,
+     "campaign_true": 22.268141293688014,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.7672946917505417,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 16.922024918664622,
+     "campaign_lo90": 13.112302936549963,
+     "campaign_hi90": 18.095044973574648,
+     "campaign_true": 19.176577877956063,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.649724236841464,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -14.839754142534028,
+     "heavy_coverage_pct": 50.0
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 19.885089831592403,
+     "campaign_lo90": 16.110386250783645,
+     "campaign_hi90": 20.555565424596097,
+     "campaign_true": 19.11779513984186,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.7672946917505421,
+     "year_coverage_pct": 92.3076923076923
+    }
+   }
+  },
+  "ev_low": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 4.4326350953115385,
+     "campaign_lo90": 1.6644850989630915,
+     "campaign_hi90": 5.108454430717367,
+     "campaign_true": 6.42361606353806,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.27920233462464095,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.828441947248223,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 6.693660467998821,
+     "campaign_lo90": 4.104139544410056,
+     "campaign_hi90": 7.048213016589143,
+     "campaign_true": 6.31804392334521,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.375616544653612,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 5.326385095311538,
+     "campaign_lo90": 2.5582350989630913,
+     "campaign_hi90": 6.0022044307173665,
+     "campaign_true": 7.31736606353806,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.2792023346246411,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.828441947248225,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 7.588852775691129,
+     "campaign_lo90": 4.9993318521023635,
+     "campaign_hi90": 7.943405324281451,
+     "campaign_true": 7.213236231037517,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.37561654465361244,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 4.136352543228205,
+     "campaign_lo90": 1.368202546879758,
+     "campaign_hi90": 4.812171878634033,
+     "campaign_true": 6.127333511454727,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.279202334624641,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.828441947248223,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 6.324107583383437,
+     "campaign_lo90": 3.7345866597946715,
+     "campaign_hi90": 6.678660131973759,
+     "campaign_true": 5.948491038729826,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3756165446536122,
+     "year_coverage_pct": 92.3076923076923
+    }
+   }
+  },
+  "ev_high": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 25.78518053502247,
+     "campaign_lo90": 22.90947025701333,
+     "campaign_hi90": 26.563400305066736,
+     "campaign_true": 27.62857646838744,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4969749775560623,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.985003214022775,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 28.067606709335795,
+     "campaign_lo90": 25.236752415298213,
+     "campaign_hi90": 28.531857676175548,
+     "campaign_true": 27.467427246189153,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.6001794631466455,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 30.30314928502247,
+     "campaign_lo90": 27.42743900701333,
+     "campaign_hi90": 31.081369055066737,
+     "campaign_true": 32.146545218387445,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.49697497755606257,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.985003214022777,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 32.601260555489645,
+     "campaign_lo90": 29.770406261452063,
+     "campaign_hi90": 33.0655115223294,
+     "campaign_true": 32.001081092343,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.6001794631466458,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 27.420588087105806,
+     "campaign_lo90": 24.544877809096665,
+     "campaign_hi90": 28.198807857150072,
+     "campaign_true": 29.263984020470772,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4969749775560631,
+     "year_coverage_pct": 88.46153846153845,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -11.985003214022774,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 29.52470286318195,
+     "campaign_lo90": 26.693848569144368,
+     "campaign_hi90": 29.988953830021703,
+     "campaign_true": 28.924523400035305,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.6001794631466458,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "pv_low": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 13.198603644074572,
+     "campaign_lo90": 10.338820949363917,
+     "campaign_hi90": 13.933525260130347,
+     "campaign_true": 15.182487866791035,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3307819859059245,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.014104460080132,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 15.486322753853274,
+     "campaign_lo90": 12.746046947948724,
+     "campaign_hi90": 15.930849617400126,
+     "campaign_true": 15.053352633362389,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4329701204908875,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 15.663447394074574,
+     "campaign_lo90": 12.803664699363917,
+     "campaign_hi90": 16.39836901013035,
+     "campaign_true": 17.647331616791035,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3307819859059243,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.014104460080132,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 17.947861215391736,
+     "campaign_lo90": 15.207585409487184,
+     "campaign_hi90": 18.392388078938588,
+     "campaign_true": 17.51489109490085,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43297012049088784,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 13.920701300324573,
+     "campaign_lo90": 11.060918605613917,
+     "campaign_hi90": 14.655622916380349,
+     "campaign_true": 15.904585523041034,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3307819859059248,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.014104460080132,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 16.05816410000712,
+     "campaign_lo90": 13.317888294102566,
+     "campaign_hi90": 16.50269096355397,
+     "campaign_true": 15.625193979516233,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4329701204908879,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "pv_high": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 13.211252264681448,
+     "campaign_lo90": 10.347558600545408,
+     "campaign_hi90": 13.92031182773135,
+     "campaign_true": 15.18248146015041,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3495512751266642,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.027944568049996,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 15.506475039756083,
+     "campaign_lo90": 12.776117210083065,
+     "campaign_hi90": 15.916128692052048,
+     "campaign_true": 15.053352477513029,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4531225622430535,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 15.676096014681448,
+     "campaign_lo90": 12.812402350545408,
+     "campaign_hi90": 16.38515557773135,
+     "campaign_true": 17.647325210150413,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3495512751266646,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.027944568049996,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 17.968013501294543,
+     "campaign_lo90": 15.237655671621525,
+     "campaign_hi90": 18.377667153590508,
+     "campaign_true": 17.514890939051494,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.45312256224305325,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 13.967520493848117,
+     "campaign_lo90": 11.103826829712077,
+     "campaign_hi90": 14.676580056898018,
+     "campaign_true": 15.938749689317078,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.34955127512666456,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.027944568049996,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 16.113032732063775,
+     "campaign_lo90": 13.382674902390757,
+     "campaign_hi90": 16.52268638435974,
+     "campaign_true": 15.659910169820721,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.45312256224305386,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "enrol_25": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 3.4368896611311497,
+     "campaign_lo90": 0.5759831246315863,
+     "campaign_hi90": 4.164379652759943,
+     "campaign_true": 5.417137381764993,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199473,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 5.808983206625247,
+     "campaign_lo90": 3.0689615248444797,
+     "campaign_hi90": 6.243520797035869,
+     "campaign_true": 5.370222154596363,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888627,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 4.24157716113115,
+     "campaign_lo90": 1.3806706246315863,
+     "campaign_hi90": 4.969067152759943,
+     "campaign_true": 6.221824881764992,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199477,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600266,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 6.597444745086788,
+     "campaign_lo90": 3.8574230633060207,
+     "campaign_hi90": 7.03198233549741,
+     "campaign_true": 6.1586836930579,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888627,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 3.7523597132144832,
+     "campaign_lo90": 0.8914531767149199,
+     "campaign_hi90": 4.479849704843277,
+     "campaign_true": 5.732607433848326,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199474,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600266,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 6.112875834830377,
+     "campaign_lo90": 3.3728541530496097,
+     "campaign_hi90": 6.547413425240999,
+     "campaign_true": 5.674114782801491,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888643,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "enrol_50": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 5.695605806964483,
+     "campaign_lo90": 2.83469927046492,
+     "campaign_hi90": 6.423095798593277,
+     "campaign_true": 7.675853527598326,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199474,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 8.041012052779093,
+     "campaign_lo90": 5.300990370998326,
+     "campaign_hi90": 8.475549643189716,
+     "campaign_true": 7.6022510007502095,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888627,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 7.050293306964484,
+     "campaign_lo90": 4.189386770464921,
+     "campaign_hi90": 7.7777832985932776,
+     "campaign_true": 9.030541027598327,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.33617545981994745,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600262,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 9.420819745086787,
+     "campaign_lo90": 6.680798063306019,
+     "campaign_hi90": 9.855357335497409,
+     "campaign_true": 8.982058693057901,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.4387610520288861,
+     "year_coverage_pct": 88.46153846153845
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 6.3046474736311495,
+     "campaign_lo90": 3.443740937131586,
+     "campaign_hi90": 7.032137465259943,
+     "campaign_true": 8.284895194264992,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": 0.3361754598199473,
+     "year_coverage_pct": 84.61538461538461,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -12.018081502600266,
+     "heavy_coverage_pct": 33.33333333333333
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 8.645994424573967,
+     "campaign_lo90": 5.9059727427932,
+     "campaign_hi90": 9.08053201498459,
+     "campaign_true": 8.20723337254508,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": 0.43876105202888627,
+     "year_coverage_pct": 88.46153846153845
+    }
+   }
+  },
+  "diversity_resample": {
+   "tariff_diverse": {
+    "all_32_days": {
+     "campaign_estimate": 13.64326161433443,
+     "campaign_lo90": 10.653114448589665,
+     "campaign_hi90": 14.92425390966919,
+     "campaign_true": 15.107498100514254,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": -0.2772172215359246,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -6.607986632970068,
+     "heavy_coverage_pct": 66.66666666666666
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 14.69618495792585,
+     "campaign_lo90": 11.64170708586233,
+     "campaign_hi90": 15.936393644724983,
+     "campaign_true": 14.96452880453447,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": -0.26834384660862176,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "static_guarded": {
+    "all_32_days": {
+     "campaign_estimate": 16.108105364334428,
+     "campaign_lo90": 13.117958198589664,
+     "campaign_hi90": 17.389097659669186,
+     "campaign_true": 17.572341850514256,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": -0.2772172215359245,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -6.607986632970069,
+     "heavy_coverage_pct": 66.66666666666666
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 17.15772341946431,
+     "campaign_lo90": 14.103245547400793,
+     "campaign_hi90": 18.397932106263447,
+     "campaign_true": 17.426067266072934,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": -0.2683438466086211,
+     "year_coverage_pct": 92.3076923076923
+    }
+   },
+   "suryasetu": {
+    "all_32_days": {
+     "campaign_estimate": 14.245790260167762,
+     "campaign_lo90": 11.255643094422998,
+     "campaign_hi90": 15.526782555502523,
+     "campaign_true": 15.710026746347587,
+     "campaign_covered": false,
+     "year_days": 26,
+     "year_mean_error_kw": -0.27721722153592443,
+     "year_coverage_pct": 92.3076923076923,
+     "heavy_days": 6,
+     "heavy_mean_error_kw": -6.607986632970068,
+     "heavy_coverage_pct": 66.66666666666666
+    },
+    "year_26_days_only": {
+     "campaign_estimate": 15.210319573310464,
+     "campaign_lo90": 12.155841701246946,
+     "campaign_hi90": 16.4505282601096,
+     "campaign_true": 15.478663419919087,
+     "campaign_covered": true,
+     "year_days": 26,
+     "year_mean_error_kw": -0.26834384660862115,
+     "year_coverage_pct": 92.3076923076923
+    }
+   }
+  }
+ }
+}

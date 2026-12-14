@@ -1,0 +1,83 @@
+{
+  "name": "reference_city_customers",
+  "stage": "11C",
+  "label": "SYNTHETIC customer layer over the reference city. Personas, participation, consent and process constraints are SYNTHETIC COHORT ASSUMPTIONS, not survey or field data. Households are a synthetic population built from 84 real CEEW meters (copies).",
+  "city": "reference_city",
+  "residential": {
+    "feeder_id": "FDR-01",
+    "primary_feeder_id": "PF-1",
+    "representation_level": "synthetic household (one of 408 Engine 2 homes built from 84 real CEEW meters; ~80 % of energy from copies)",
+    "population_weight": 1.0,
+    "population_weight_note": "one modelled connection entity per Engine 2 home; no population scaling is applied or invented",
+    "eligible_device_kinds": ["ac", "pump", "ev"],
+    "household_battery": "NOT_MODELLED",
+    "participation_seed": 11003,
+    "persona_seed": 11004,
+    "event_seed": 11005,
+    "personas": {
+      "comfort_first":  {"share": 0.35, "ac": "AC_BAND_0.5K", "pump": "PUMP_PRESHIFT", "ev": "EV_DELAY_1",
+                          "description": "accepts a narrower 0.5 K comfort band; short EV delays only"},
+      "savings_first":  {"share": 0.30, "ac": "AC_BAND_1.0K", "pump": "PUMP_PRESHIFT", "ev": "EV_COORDINATED",
+                          "description": "accepts the full 1 K band and coordinated EV charging with departure guarantee"},
+      "ev_dependent":   {"share": 0.20, "ac": "AC_BAND_0.5K", "pump": "PUMP_PRESHIFT", "ev": "CONTINUE_NORMAL",
+                          "description": "relies on the vehicle; refuses EV offers"},
+      "minimal_change": {"share": 0.15, "ac": "CONTINUE_NORMAL", "pump": "PUMP_PRESHIFT", "ev": "EV_DELAY_2",
+                          "description": "refuses AC offers; accepts pump pre-shift and a 30-min EV delay"}
+    },
+    "events": {
+      "withdraw_every": 20,
+      "pending_every": 25,
+      "override_every": 20,
+      "override_window_hours": [18, 20],
+      "note": "Deterministic SYNTHETIC events among accepting households: every n-th accepting household in the seeded order withdraws before the day (WITHDRAWN on the measured day only), decides after the 00:00 planning point (PENDING: not in the day-ahead plan), or overrides an AC 18:00-20:00 on the measured day (OVERRIDDEN)."
+    },
+    "comfort": {
+      "max_band_k": 1.0,
+      "ac_kwh_per_k": 0.22,
+      "note": "Instantaneous individual limit enforced in planner and physics through the svc AC 'borrow' (band x 0.22 kWh/K) or, for modelled ACs, tmax = tset + band. Daily K.h is reported, never claimed to be hard-enforced."
+    }
+  },
+  "facilities": {
+    "IND-1": {"facility_id": "FAC-IND-1", "archetype": "continuous-process chemical / fertilizer unit", "criticality": "process-critical",
+               "connection_type": "HT 11 kV dedicated express feeder", "operating_schedule": "continuous; granulation shift 06:00-22:00"},
+    "COM-1": {"facility_id": "FAC-COM-1", "archetype": "shopping mall with cold rooms", "criticality": "commercial (food safety in cold rooms)",
+               "connection_type": "HT 11 kV via DT-C1", "operating_schedule": "open hours from city configuration"},
+    "HOS-1": {"facility_id": "FAC-HOS-1", "archetype": "multi-specialty hospital", "criticality": "clinically critical (essential bus)",
+               "connection_type": "HT 11 kV via DT-H1", "operating_schedule": "24 h"},
+    "WTR-1": {"facility_id": "FAC-WTR-1", "archetype": "municipal water pumping to service reservoir", "criticality": "essential public service",
+               "connection_type": "HT 11 kV via DT-W1", "operating_schedule": "24 h, no pumping 13:00-14:00 (maintenance)"},
+    "DEP-1": {"facility_id": "FAC-DEP-1", "archetype": "electric bus / van depot", "criticality": "public transport timetable",
+               "connection_type": "HT 11 kV via DT-T1", "operating_schedule": "timetabled departures"},
+    "BESS-1": {"facility_id": "RES-BESS-1", "archetype": "utility-owned grid-following battery", "criticality": "utility resource",
+               "connection_type": "11 kV via BESS-1-TX", "operating_schedule": "utility dispatch",
+               "utility_owned": true, "note": "No customer consent is needed; its operating constraints bind. Grid-following: not an outage backup (Stage 11B)."}
+  },
+  "allowlist": [
+    {"asset": "IND-1", "name": "process pumps (intermediate tank)", "class": "PROTECTED", "reason": "process-critical: minimum process flow and intermediate tank (D4)"},
+    {"asset": "IND-1", "name": "compressors (air receiver)", "class": "PROTECTED", "reason": "process-critical: instrument and process air pressure band (D4)"},
+    {"asset": "IND-1", "name": "motors (granulation line)", "class": "PROTECTED", "reason": "production line: protected by default (D4)"},
+    {"asset": "IND-1", "name": "auxiliary (effluent treatment, fans)", "class": "ELIGIBLE", "reason": "auxiliary load with a daily treatment quota"},
+    {"asset": "COM-1", "name": "HVAC (building thermal mass)", "class": "ELIGIBLE", "reason": "comfort band from the city configuration"},
+    {"asset": "COM-1", "name": "refrigeration (cold rooms)", "class": "PROTECTED", "reason": "food-safety cold chain (D4)"},
+    {"asset": "HOS-1", "name": "discretionary HVAC (wards, admin)", "class": "ELIGIBLE", "reason": "discretionary; clinical zones are on protected fixed loads"},
+    {"asset": "HOS-1", "name": "laundry / CSSD batch", "class": "ELIGIBLE", "reason": "discretionary batch within its window"},
+    {"asset": "HOS-1", "name": "water heating (insulated tank)", "class": "ELIGIBLE", "reason": "discretionary; clinical minimum reserve kept hard"},
+    {"asset": "WTR-1", "name": "pumps -> service reservoir", "class": "ELIGIBLE", "reason": "reservoir minimum (fire and service reserve) kept hard"},
+    {"asset": "DEP-1", "kind": "ev", "class": "ELIGIBLE", "reason": "depot charging within the timetabled departure requirement"},
+    {"asset": "BESS-1", "name": "battery", "class": "UTILITY_RESOURCE", "reason": "utility-owned; constraints bind; no consent (D5)"}
+  ],
+  "screening_window_hours": [18, 22],
+  "screening_window_note": "ASSUMED feasibility screening window (evening peak) used only to measure a store's reduction potential before the offer. The coordinated LP decides actual dispatch over the whole day.",
+  "min_reduction_kwh": 1.0,
+  "not_modelled": [
+    {"archetype": "batch manufacturing", "reason": "no batch-process model or data in the reference city"},
+    {"archetype": "steel / induction furnace", "reason": "no model; protected-process load patterns not available"},
+    {"archetype": "separate office building", "reason": "only the mall (COM-1) is modelled"},
+    {"archetype": "school / college", "reason": "no model"},
+    {"archetype": "public EV charging", "reason": "only depot charging (DEP-1) and household EVs are modelled"},
+    {"archetype": "data centre / critical IT", "reason": "no model"},
+    {"archetype": "household battery", "reason": "no household battery exists in Engine 2; no offers are generated for it"}
+  ],
+  "unmapped_example": {"customer_id": "COM-X-UNMAPPED", "sector": "commercial", "archetype": "shop without a recorded connection point",
+                        "network_node_id": null, "note": "Test fixture: a connection with no network mapping must give INSUFFICIENT_DATA."}
+}

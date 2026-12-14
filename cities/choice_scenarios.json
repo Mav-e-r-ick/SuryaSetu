@@ -1,0 +1,149 @@
+{
+  "name": "choice_scenarios",
+  "stage": "11C",
+  "label": "SYNTHETIC choice scenarios. Customer decisions, personas, participation and process/service requirements are assumptions for testing the customer-choice layer; they are not survey, field or behavioural evidence.",
+  "base": {
+    "city": "reference_city",
+    "scenario": "S1_head",
+    "date": "2020-06-20",
+    "customers": "reference_city_customers"
+  },
+  "facility_decisions": {
+    "IND-1": "ACCEPT",
+    "COM-1": "ACCEPT",
+    "HOS-1": "ACCEPT",
+    "WTR-1": "ACCEPT",
+    "DEP-1": "PRE_AUTHORISED",
+    "BESS-1": "UTILITY"
+  },
+  "pre_authorisations": [
+    {
+      "customer_id": "DEP-1",
+      "assets": [
+        "kind:ev"
+      ],
+      "scope": [
+        "COORDINATED_SCHEDULE"
+      ],
+      "window_hours": [
+        0,
+        24
+      ],
+      "max_action": {
+        "shifted_energy_kwh": 180.0
+      },
+      "max_impact": {
+        "departure_shortfall_kwh": 0.0
+      },
+      "scenarios": [
+        "S1_head"
+      ],
+      "effective_from": "2020-06-01",
+      "expiry": "2020-12-31",
+      "note": "Reschedule charging of each depot vehicle within its plug-in window; at most 180 kWh shifted per vehicle per day (above the largest expected daily need, 166.8 kWh); no shortfall at departure. Effective from 2020-06-01, before the warm-up days."
+    }
+  ],
+  "decision_time": {
+    "programme_open": [
+      -5,
+      0
+    ],
+    "programme_offer": [
+      -5,
+      36
+    ],
+    "cohort_decision": [
+      -5,
+      48
+    ],
+    "cohort_effective": [
+      -4,
+      0
+    ],
+    "household_withdrawal": [
+      -1,
+      92
+    ],
+    "late_offer": [
+      -1,
+      68
+    ],
+    "late_decision": [
+      0,
+      28
+    ],
+    "site_offer": [
+      -1,
+      68
+    ],
+    "site_decision": [
+      -1,
+      72
+    ],
+    "site_withdrawal": [
+      -1,
+      92
+    ],
+    "planning_point": [
+      0,
+      0
+    ],
+    "day_end": [
+      1,
+      0
+    ],
+    "note": "Simulation timeline (corrected revision), times as [day offset from the measured day D, 15-min block], simulation-local (IST). The SYNTHETIC cohort's standing programme enrolment is offered at D-5 09:00, decided at D-5 12:00 and effective from D-4 00:00, before the first warm-up day, so warm-up days run under a permission valid at that time. Withdrawals are recorded at D-1 23:00 and take effect at the D 00:00 planning point. Late joiners are offered at D-1 17:00 an offer valid for day D only and answer at D 07:00, after the planning point: their acceptance can never enter a plan and is closed as EXPIRED. Site offers: D-1 17:00, decisions D-1 18:00, effective at D 00:00 (sites are simulated on day D only)."
+  },
+  "scenarios": {
+    "C1": {
+      "description": "Residential participation sweep 0 / 30 / 60 / 90 % of eligible households (households with at least one existing flexible device); facility decisions as above.",
+      "participation": [
+        0.0,
+        0.3,
+        0.6,
+        0.9
+      ]
+    },
+    "C2": {
+      "description": "As C1 at 60 %, but the hospital refuses every discretionary offer.",
+      "participation": 0.6,
+      "facility_decisions": {
+        "HOS-1": "REJECT"
+      }
+    },
+    "C3": {
+      "description": "As C1 at 60 %; the factory accepts, but a process constraint binds: effluent treatment must run at its normal rate 17:00-23:00 (continuous-flow requirement).",
+      "participation": 0.6,
+      "requirements": [
+        {
+          "asset": "IND-1",
+          "store": "auxiliary (effluent treatment, fans)",
+          "type": "min_power_equals_reference",
+          "hours": [
+            17,
+            23
+          ],
+          "note": "SYNTHETIC continuous effluent-treatment flow requirement 17:00-23:00"
+        }
+      ]
+    },
+    "C4": {
+      "description": "As C1 at 60 %; the water works accepts, but an evening service requirement binds: reservoir at least 85 % full 16:00-23:00 (supply-pressure / fire reserve).",
+      "participation": 0.6,
+      "requirements": [
+        {
+          "asset": "WTR-1",
+          "store": "pumps -> service reservoir",
+          "type": "min_level",
+          "level": 0.85,
+          "hours": [
+            16,
+            23
+          ],
+          "note": "SYNTHETIC evening reservoir requirement >= 85 % 16:00-23:00"
+        }
+      ]
+    }
+  },
+  "facility_decision_values": "ACCEPT | REJECT | PRE_AUTHORISED | WITHDRAW (accepted D-1 18:00, withdrawn D-1 23:00) | EXPIRE (no answer by the end of the offer's validity) | LATE (accepted D 07:00, after the planning point)"
+}

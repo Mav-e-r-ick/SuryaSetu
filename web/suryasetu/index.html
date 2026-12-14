@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>SuryaSetu Operations</title>
+<link rel="stylesheet" href="/app/app.css">
+<script src="/static/chart.umd.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="6" fill="#E98A2B"/>
+        <path d="M3 25h26" stroke="#176B45" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M7 25c2-6 5-9 9-9s7 3 9 9" fill="none" stroke="#23845B" stroke-width="1.8"/></svg>
+      <div><b>SURYASETU</b><span>Distribution-level flexibility orchestration</span></div>
+    </div>
+    <div class="areas" role="tablist" id="areas">
+      <button data-area="ops">Operations</button>
+      <button data-area="sim">Simulation Studio</button>
+      <button data-area="plan">Flexibility planner</button>
+      <button data-area="impact">Impact &amp; performance</button>
+      <button data-area="re">Renewable &amp; market</button>
+      <button data-area="customer">Customer &amp; plan</button>
+      <button data-area="ev">Verification &amp; evidence</button>
+    </div>
+    <div class="site">
+      <label class="small muted" for="dsSel">Site</label>
+      <select id="dsSel"></select>
+      <span class="status-chip" id="dsChip">loading…</span>
+    </div>
+  </div>
+  <nav class="sub" id="subnav"></nav>
+  <div class="ctxbar" id="ctxbar"></div>
+</header>
+
+<main>
+  <!-- OPERATIONS -->
+  <section class="page" id="ops-overview"></section>
+  <section class="page" id="ops-transformer"></section>
+  <section class="page" id="ops-customer"></section>
+  <section class="page" id="ops-discom"></section>
+  <section class="page" id="ops-field"></section>
+  <!-- SIMULATION STUDIO (full-site backend) -->
+  <section class="page" id="sim-city"></section>
+  <section class="page" id="sim-prices"></section>
+  <section class="page" id="sim-studio"></section>
+  <section class="page" id="sim-market"></section>
+  <section class="page" id="sim-reliability"></section>
+  <!-- PLANNER (full-site backend) -->
+  <section class="page" id="plan-overview"></section>
+  <section class="page" id="plan-config"></section>
+  <section class="page" id="plan-run"></section>
+  <section class="page" id="plan-results"></section>
+  <section class="page" id="plan-compare"></section>
+  <!-- IMPACT & PERFORMANCE (canonical backend view: /api/impact, /api/pitch) -->
+  <section class="page" id="impact-energy"></section>
+  <section class="page" id="impact-network"></section>
+  <section class="page" id="impact-economic"></section>
+  <section class="page" id="impact-customer"></section>
+  <section class="page" id="impact-carbon"></section>
+  <section class="page" id="impact-pitch"></section>
+  <!-- CUSTOMER & PLAN (Stage 13: /api/household, /api/discom, /api/stage13/*) -->
+  <section class="page" id="customer-app"></section>
+  <section class="page" id="customer-plan"></section>
+  <section class="page" id="customer-discom"></section>
+  <!-- RENEWABLE ENERGY & MARKET OPPORTUNITY (Stage 12: /api/re/*) -->
+  <section class="page" id="re-utilisation"></section>
+  <section class="page" id="re-procurement"></section>
+  <section class="page" id="re-flexbess"></section>
+  <section class="page" id="re-adoption"></section>
+  <section class="page" id="re-risk"></section>
+  <!-- EVIDENCE -->
+  <section class="page" id="ev-verification"></section>
+  <section class="page" id="ev-data"></section>
+  <section class="page" id="ev-limits"></section>
+  <section class="page" id="ev-protocols"></section>
+</main>
+<footer id="foot">Simulation and decision-support prototype. No live data, live control, field pilot or utility deployment is claimed. Every figure on this site comes from the recorded DT #4417 run or from a full-site backend run; the earlier five-step page remains at <a href="/legacy">/legacy</a>.</footer>
+
+<script src="/app/core.js"></script>
+<script src="/app/adapters.js"></script>
+<script src="/app/ops.js"></script>
+<script src="/app/planner.js"></script>
+<script src="/app/impact.js"></script>
+<script src="/app/sim.js"></script>
+<script src="/app/evidence.js"></script>
+<script src="/app/remarket.js"></script>
+<script src="/app/stage13.js"></script>
+<script>SS.boot();</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+ "branch": "experiment/suryasetu-full-site-demo",
+ "commit": "34ed5fc",
+ "executed": "2026-12-05",
+ "experiment": "FULL-SITE DEMONSTRATOR",
+ "files": {
+  "commercial_reconciliation.json": "d69cfa9fc9e487ef1a309d285a8dacacad187455f98c0512b85e1c624862b58f",
+  "customer_economics.json": "985d67b4caea1eba6c175000863055367bd01e8aaeffd81d81c5d6d2c158a7fb",
+  "intervals/base_mixed.csv": "7cd47e80dd86fcab9689cac2d8d0872691173496b7aba9de73f7b5052ef0f19a",
+  "intervals/facilities_only.csv": "c4dd1aabcbfc4a9a66a0498e1f8d78eb8951b58384b189276a3bc87bd437284a",
+  "intervals/high_mixed.csv": "a04ed7c1bc455df56f76ffbe3fd6acca212a17503b3e1af7e33fb6abddef90dd",
+  "intervals/industry_led.csv": "79c94a5031089f0300dd92c32f257d04dd572df99d96af4f083e893b90bc4645",
+  "intervals/low_mixed.csv": "dea8c889fc00390ed4535b7d77aae3a6a859ecfcd3591085c2ec9149b79089f2",
+  "intervals/maximum_feasible.csv": "d735f55b16ebd633a3defac350cf65a684c2c24db9b01383b78fda1205ad20e6",
+  "intervals/residential_led.csv": "122508dcbae1f7c4c8e219f142fb7296804977c93f3c63baef02cc61e32c3549",
+  "intervals/residential_only.csv": "861dd3c80d2e195c3232c5e23d92384a4b8fe7a522f7ddd2f477dc06a0698d65",
+  "intervals/unmanaged.csv": "02e91eeba464128af40f5807fa29a599d6561e90f0139219d0d9b4cddf884789",
+  "network_feasibility.json": "9f02067932a2bd6414431d1acb38b7168a23dce25bb44b425da87ee25a630d0a",
+  "preset_results.json": "821d4118950c06f1397dfa24a0f63f240b1175a74ae14153148de34a1af91bce",
+  "scenario_comparison.csv": "15784e119664011f352fd9992a5b88ffacb10c7dd0ab4d9a6abc252d0b7230d5",
+  "scenario_configs.json": "1f711662d09c68e249b820e4092a45f600ca73b9a149116041d7d41f7602bffa",
+  "segment_summary.csv": "4d5a25e15acd4362c83decfbf0a890701de5ba13117972e1ae6ee57f8476b89d",
+  "sensitivity.csv": "fe0a85289dc682be80d380b48ba597ee5c53917cbbffa44584ad44f689f4c992",
+  "site_registry.json": "58c750a35bf5069ee314259897f3007f71b6527b96b1740610db071b5fc2c9e3",
+  "slide_tables.md": "79ab90f02818aa97aa6785d12e4c50ce6a985af8de9dbf54144365a3a02bb1e4"
+ },
+ "inputs": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "data/external/iexinsider/IEX_Market_Data.csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "n_presets": 9,
+ "n_sensitivity": 13,
+ "note": "manifest commit = the commit the generator ran on; outputs are committed in the following commit",
+ "reference_day": "load 2020-06-20; prices 2025-06-20",
+ "seed": 4417,
+ "status": "FULL-SITE DEMONSTRATOR IMPLEMENTED - MODEL RESULTS GENERATED - READY FOR REVIEW",
+ "working_tree_clean": false
+}

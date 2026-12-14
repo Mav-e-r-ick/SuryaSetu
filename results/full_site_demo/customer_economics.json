@@ -1,0 +1,991 @@
+{
+ "base_mixed": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125000000000004
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000002,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.2000000000000015
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.85,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28780.30625784722,
+    "change_rs": -171.72226909722303
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12589.059645968198,
+    "change_rs": -192.39999999999793
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48528.283673469385,
+    "change_rs": -92.8436054421804
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 135837.6,
+    "change_rs": -1186.3999999999999
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1912.2201051381787,
+    "change_rs": -201.5432548618206
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 30,
+    "homes_with_devices": 234,
+    "max": 9.219581982081873,
+    "mean": 0.45989907035682515,
+    "median": 0.0,
+    "min": -8.9700092005107,
+    "p05": -1.1221642308124915,
+    "p95": 4.811623890836516,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": 107.61638246349708,
+    "worse_off": 50,
+    "worse_off_over_rs1": 41
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 7.8439767754907574,
+    "mean": 0.7275320832783266,
+    "median": 0.0,
+    "min": -1.1102230246251565e-15,
+    "p05": 0.0,
+    "p95": 4.366914882837537,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 170.24250748712842,
+    "worse_off": 65,
+    "worse_off_over_rs1": 48
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 71,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 439.619035382434
+  }
+ },
+ "facilities_only": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125000000000004
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000002,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.2000000000000015
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.849999999999998,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28780.30625784722,
+    "change_rs": -171.72226909722303
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12589.059645968198,
+    "change_rs": -192.39999999999793
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48520.137938775515,
+    "change_rs": -100.98934013605725
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 135623.0,
+    "change_rs": -1401.0000000000005
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1918.2201051381794,
+    "change_rs": -195.5432548618199
+   }
+  },
+  "household_bills": "households not participating: no bill change",
+  "inventories": {
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 0,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 0.0
+  }
+ },
+ "high_mixed": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000001,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.1999999999999986
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.85,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28786.67289638889,
+    "change_rs": -165.35563055555633
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12482.179645968197,
+    "change_rs": -299.2799999999992
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48522.19553605442,
+    "change_rs": -98.93174285714304
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 135218.73333333334,
+    "change_rs": -1805.2666666666667
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1877.008518648926,
+    "change_rs": -236.75484135107376
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 62,
+    "homes_with_devices": 234,
+    "max": 5.090224244685295,
+    "mean": -0.07764610842875963,
+    "median": 0.0,
+    "min": -8.9700092005107,
+    "p05": -3.761238948704854,
+    "p95": 2.88564571918683,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": -18.16918937232974,
+    "worse_off": 72,
+    "worse_off_over_rs1": 38
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 4.645894586456637,
+    "mean": 0.5446479834514923,
+    "median": 0.00036012390209338996,
+    "min": -1.1102230246251565e-15,
+    "p05": 0.0,
+    "p95": 2.4817622286220598,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 127.44762812764921,
+    "worse_off": 105,
+    "worse_off_over_rs1": 53
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 119,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 807.7163682191028
+  }
+ },
+ "industry_led": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125000000000004
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000001,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.1999999999999995
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.499521875,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28799.056320694443,
+    "change_rs": -152.97220625000028
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12710.419645968199,
+    "change_rs": -71.0399999999982
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48556.289277551026,
+    "change_rs": -64.83800136054312
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 134919.8,
+    "change_rs": -2104.1999999999985
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1946.381292446265,
+    "change_rs": -167.38206755373466
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 17,
+    "homes_with_devices": 234,
+    "max": 6.394598430097984,
+    "mean": 0.21419821741114173,
+    "median": 0.0,
+    "min": -8.384999999999994,
+    "p05": -0.4044830779618393,
+    "p95": 3.2019330678641653,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": 50.12238287420716,
+    "worse_off": 24,
+    "worse_off_over_rs1": 19
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 5.482208031683869,
+    "mean": 0.3474939994184702,
+    "median": 0.0,
+    "min": -1.1102230246251565e-15,
+    "p05": 0.0,
+    "p95": 3.4318869108410595,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 81.31359586392202,
+    "worse_off": 32,
+    "worse_off_over_rs1": 23
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 33,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 226.3453740863458
+  }
+ },
+ "low_mixed": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125000000000004
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000001,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.1999999999999995
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.85,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28799.056320694443,
+    "change_rs": -152.97220625000028
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12710.419645968199,
+    "change_rs": -71.0399999999982
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48550.70547619047,
+    "change_rs": -70.42180272108605
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 136384.40000000002,
+    "change_rs": -639.5999999999997
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1946.381292446265,
+    "change_rs": -167.38206755373466
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 17,
+    "homes_with_devices": 234,
+    "max": 6.394598430097984,
+    "mean": 0.21419821741114148,
+    "median": 0.0,
+    "min": -8.384999999999994,
+    "p05": -0.4044830779618393,
+    "p95": 3.181357330994308,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": 50.122382874207105,
+    "worse_off": 24,
+    "worse_off_over_rs1": 19
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 5.3864610750303825,
+    "mean": 0.3474939994184699,
+    "median": 0.0,
+    "min": -1.1102230246251565e-15,
+    "p05": 0.0,
+    "p95": 3.4318869108410595,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 81.31359586392198,
+    "worse_off": 32,
+    "worse_off_over_rs1": 23
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 33,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 225.8428802733688
+  }
+ },
+ "maximum_feasible": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 31.0,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000001,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.2000000000000004
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.85,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28798.04387763889,
+    "change_rs": -153.98464930555485
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12446.659645968195,
+    "change_rs": -334.8000000000011
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48516.769265306124,
+    "change_rs": -104.35801360544718
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 134846.33333333334,
+    "change_rs": -2177.6666666666647
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1854.6888871238502,
+    "change_rs": -259.0744728761494
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 101,
+    "homes_with_devices": 234,
+    "max": 3.6754283829227568,
+    "mean": -0.3204366188594045,
+    "median": 0.0,
+    "min": -9.28607340828869,
+    "p05": -4.541052396721368,
+    "p95": 2.298845710729726,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": -74.98216881310069,
+    "worse_off": 92,
+    "worse_off_over_rs1": 40
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 3.3952378409403074,
+    "mean": 0.6101660307919372,
+    "median": 0.12907074974468546,
+    "min": -1.3322676295501878e-15,
+    "p05": 0.0,
+    "p95": 2.4539242523199745,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 142.77885120531332,
+    "worse_off": 152,
+    "worse_off_over_rs1": 58
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 173,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 1144.5242807481432
+  }
+ },
+ "residential_led": {
+  "building_comfort": {
+   "COM-1:HVAC (building thermal mass)": {
+    "max_band_excess_k": 3.552713678800501e-15,
+    "max_c": 31.000000000000004,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125000000000004
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 4.800000000000001,
+    "min_band_excess_k": 0.0,
+    "min_c": 1.1999999999999995
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "max_band_excess_k": 0.0,
+    "max_c": 25.499521875,
+    "min_band_excess_k": 0.0,
+    "min_c": 23.125
+   }
+  },
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28799.056320694443,
+    "change_rs": -152.97220625000028
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12745.939645968198,
+    "change_rs": -35.51999999999828
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48556.289277551026,
+    "change_rs": -64.83800136054312
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 136662.1333333333,
+    "change_rs": -361.86666666666656
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 1993.7633600000017,
+    "change_rs": -119.99999999999802
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 76,
+    "homes_with_devices": 234,
+    "max": 4.971645611163016,
+    "mean": -0.21546731380095954,
+    "median": 0.0,
+    "min": -9.099674507157433,
+    "p05": -4.040488577089681,
+    "p95": 2.57866150849618,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": -50.41935142942455,
+    "worse_off": 78,
+    "worse_off_over_rs1": 34
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 4.532257828737491,
+    "mean": 0.5336551871418113,
+    "median": 0.01113527117450186,
+    "min": -1.3322676295501878e-15,
+    "p05": 0.0,
+    "p95": 2.4542263648121465,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 124.87531379118383,
+    "worse_off": 119,
+    "worse_off_over_rs1": 51
+   }
+  },
+  "inventories": {
+   "BESS-1:battery": {
+    "end": 300.0,
+    "unmanaged_end": 300.0
+   },
+   "COM-1:HVAC (building thermal mass)": {
+    "end": -202.6509375,
+    "unmanaged_end": -202.6509375
+   },
+   "COM-1:refrigeration (cold rooms)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:discretionary HVAC (wards, admin)": {
+    "end": 0.0,
+    "unmanaged_end": 0.0
+   },
+   "HOS-1:laundry / CSSD batch": {
+    "end": 160.0,
+    "unmanaged_end": 160.0
+   },
+   "HOS-1:water heating (insulated tank)": {
+    "end": 90.0,
+    "unmanaged_end": 90.0
+   },
+   "IND-1:auxiliary (effluent treatment, fans)": {
+    "end": 720.0,
+    "unmanaged_end": 720.0
+   },
+   "IND-1:compressors (air receiver)": {
+    "end": 600.0,
+    "unmanaged_end": 600.0
+   },
+   "IND-1:motors (granulation line)": {
+    "end": 2400.0,
+    "unmanaged_end": 2400.0
+   },
+   "IND-1:process pumps (intermediate tank)": {
+    "end": 400.0,
+    "unmanaged_end": 400.0
+   },
+   "WTR-1:pumps -> service reservoir": {
+    "end": 1138.6363636363662,
+    "unmanaged_end": 1138.6363636363662
+   }
+  },
+  "residential_comfort": {
+   "acs_dispatched": 135,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 900.9930186640504
+  }
+ },
+ "residential_only": {
+  "building_comfort": {},
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28952.028526944443,
+    "change_rs": 0.0
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12781.459645968198,
+    "change_rs": 0.0
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48621.12727891156,
+    "change_rs": 0.0
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 137024.0,
+    "change_rs": 0.0
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 2113.76336,
+    "change_rs": 0.0
+   }
+  },
+  "household_bills": {
+   "ASSUMED_base": {
+    "better_off": 53,
+    "homes_with_devices": 234,
+    "max": 4.514174098722719,
+    "mean": -0.05632708178066712,
+    "median": 0.0,
+    "min": -8.9700092005107,
+    "p05": -2.8845812535209894,
+    "p95": 2.9083718566782695,
+    "tariff": "ASSUMED household ToD (base)",
+    "total_change_rs": -13.180537136676113,
+    "worse_off": 63,
+    "worse_off_over_rs1": 32
+   },
+   "TPDDL_DOM_base": {
+    "better_off": 0,
+    "homes_with_devices": 234,
+    "max": 3.9132893775386655,
+    "mean": 0.48407909668130716,
+    "median": 6.106226635438361e-16,
+    "min": -8.881784197001252e-16,
+    "p05": 0.0,
+    "p95": 2.453924252319978,
+    "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+    "total_change_rs": 113.27450862342586,
+    "worse_off": 93,
+    "worse_off_over_rs1": 47
+   }
+  },
+  "inventories": {},
+  "residential_comfort": {
+   "acs_dispatched": 103,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 712.2675014161312
+  }
+ },
+ "unmanaged": {
+  "building_comfort": {},
+  "ev_departure_energy_met": true,
+  "facility_bills": {
+   "COM-1": {
+    "base_bill_rs": 28952.028526944443,
+    "bill_rs": 28952.028526944443,
+    "change_rs": 0.0
+   },
+   "DEP-1": {
+    "base_bill_rs": 12781.459645968198,
+    "bill_rs": 12781.459645968198,
+    "change_rs": 0.0
+   },
+   "HOS-1": {
+    "base_bill_rs": 48621.12727891156,
+    "bill_rs": 48621.12727891156,
+    "change_rs": 0.0
+   },
+   "IND-1": {
+    "base_bill_rs": 137024.0,
+    "bill_rs": 137024.0,
+    "change_rs": 0.0
+   },
+   "WTR-1": {
+    "base_bill_rs": 2113.76336,
+    "bill_rs": 2113.76336,
+    "change_rs": 0.0
+   }
+  },
+  "household_bills": "households not participating: no bill change",
+  "inventories": {},
+  "residential_comfort": {
+   "acs_dispatched": 0,
+   "note": "hours inside the AC's 1 K borrow band (Engine 2 comfort model)",
+   "warm_k_hours_total": 0.0
+  }
+ }
+}

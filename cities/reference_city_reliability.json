@@ -1,0 +1,196 @@
+{
+ "name": "reference_city_reliability",
+ "city": "reference_city",
+ "description": "Stage 11B reliability layer for the SYNTHETIC reference city: isolation devices, one normally-open tie, backup resources and the approved fault scenarios R1-R4, R6. Every switching, protection, repair and backup parameter is ASSUMED (see data/catalogue/ASSUMPTIONS_REGISTER.csv). Not a protection-coordination or switching study.",
+ "label": "SYNTHETIC / ASSUMED",
+ "load_conditions": {
+  "feeder": "s4b_head_tight",
+  "date": "2020-06-20",
+  "node_capacity_kva": {},
+  "note": "Default city capacities (no congestion stress at city nodes); FDR-01 head limit binds inside Engine 2 on this day. Same loads as City PoC S1 apart from the city node capacities."
+ },
+ "definitions": {
+  "momentary_threshold_min": 5,
+  "note": "Interruptions longer than 5 minutes are sustained, 5 minutes or shorter momentary (IEEE 1366 convention, ASSUMED until the applicable SERC definition is confirmed). Grid interruptions are resolved in 15-minute blocks, so every modelled grid interruption is sustained; sub-block events (generator start) are recorded as momentary from their declared duration.",
+  "source": "5-minute momentary/sustained boundary: MERC SoP 2014 (S11-R02), IEEE 1366 (S11-R12); Haryana uses 3 minutes (S11-R09)"
+ },
+ "isolation": {
+  "assumption": "Every component has an isolating device at its supply end: feeder breaker at the SS-1 11 kV bus, branch sectionaliser at the branch head, DT protection (fuse / RMU) at the DT, HT consumer breaker at IND-1-HT. A fault is cleared by the nearest upstream device, which de-energises the faulted component and everything below it. Isolation is instantaneous at 15-minute resolution (ASSUMED)."
+ },
+ "sectionalisers": [
+  {
+   "id": "SEC-PF2",
+   "feeder": "PF-2",
+   "normally_closed": true,
+   "downstream_nodes": [
+    "DT-H1",
+    "DT-T1"
+   ],
+   "faulted_section_rule": "a PF-2 feeder fault is located on the trunk between the SS-1 breaker and SEC-PF2 (ASSUMED)",
+   "label": "ASSUMED"
+  }
+ ],
+ "ties": [
+  {
+   "id": "TIE-12",
+   "from_node": "PF-1",
+   "to_section": "SEC-PF2",
+   "normally_open": true,
+   "available": true,
+   "capacity_kva": 400,
+   "power_factor": 0.9,
+   "switching_minutes": 45,
+   "conditions": [
+    "faulted section isolated (PF-2 breaker and SEC-PF2 open) before closing",
+    "receiving section de-energised (no parallel operation of PF-1 and PF-2)",
+    "transferred load within tie rating, PF-1 limit and SS-1 limit in every block of the transfer, using expected (planned) loads",
+    "whole transformer nodes are transferred (no partial DT pick-up); hospital first, then other nodes by priority"
+   ],
+   "label": "ASSUMED: location, rating and manual switching time are synthetic; not a switching-feasibility study"
+  }
+ ],
+ "backup": [
+  {
+   "id": "DG-H1",
+   "type": "diesel_generator",
+   "asset": "HOS-1",
+   "node": "DT-H1",
+   "rated_kva": 320,
+   "power_factor": 0.8,
+   "start_delay_s": 15,
+   "fuel_tank_l": 600,
+   "fuel_start_fraction": 1.0,
+   "fuel_curve": {
+    "intercept_l_per_h_per_kw_rated": 0.0333,
+    "slope_l_per_h_per_kw": 0.2728,
+    "source": "S11-R26 HOMER worked example (50 kW generator: 8.48 L/h at 25 kW, 15.3 L/h at 50 kW); one example generator, not this hospital's set"
+   },
+   "fuel_cost_rs_per_l": 95.2,
+   "co2_kg_per_l": 2.65,
+   "serves": "critical",
+   "label": "ASSUMED rating and tank; start delay and fuel curve shape from cited sources (see source_* fields)",
+   "fuel_cost_source": "S11-R28 Delhi retail diesel price on 3 Dec 2026 (news report); recorded only, economics is Stage 11D",
+   "co2_source": "derived: IPCC 2006 default 74.1 t CO2/TJ and NCV 43.0 TJ/Gg (S11-R27) x ASSUMED diesel density 0.832 kg/L",
+   "start_delay_source": "S11-R22 IS/ISO 8528-12 class 3: changeover within 15 s",
+   "fuel_tank_source": "ASSUMED 600 L, about 9 h at the critical load; within the 8-24 h range of S11-R22"
+  },
+  {
+   "id": "BESS-1",
+   "type": "battery",
+   "asset": "BESS-1",
+   "node": "BESS-1-TX",
+   "grid_forming": false,
+   "islanding_switch": false,
+   "serves": "none",
+   "label": "The shared battery is grid-following: it cannot supply an island and stops when its connection is unsupplied"
+  },
+  {
+   "id": "BESS-H1",
+   "type": "battery",
+   "asset": null,
+   "node": "DT-H1",
+   "grid_forming": true,
+   "islanding_switch": true,
+   "inverter_kw": 150,
+   "energy_kwh": 400,
+   "soc_start": 0.9,
+   "reserve_soc": 0.1,
+   "eff_discharge": 0.95,
+   "serves": "critical",
+   "enabled_in": [
+    "R6b"
+   ],
+   "label": "HYPOTHETICAL hospital battery with a declared grid-forming inverter and islanding switch, used only in scenario R6b; ASSUMED parameters"
+  }
+ ],
+ "criticality": {
+  "HOS-1": "critical loads protected (ICU, OT, imaging, lifts, life safety, critical-zone HVAC)",
+  "IND-1": "process-critical baseload",
+  "WTR-1": "essential municipal service",
+  "DEP-1": "fleet service",
+  "COM-1": "non-critical"
+ },
+ "scenarios": {
+  "R1": {
+   "title": "Distribution transformer failure (depot DT-T1)",
+   "event": "fail",
+   "component": "DT-T1",
+   "start": "14:00",
+   "repair_hours": 8,
+   "ties_allowed": true,
+   "expect": "DT-T1 customers interrupted until repair; no transfer (no declared LT tie); nobody else affected",
+   "repair_source": "8 h = UP SoP urban DT-failure restoration limit (S11-R04); a regulatory maximum used as the scenario duration, not a measured repair time"
+  },
+  "R2a": {
+   "title": "Primary feeder PF-2 failure, tie unavailable",
+   "event": "fail",
+   "component": "PF-2",
+   "start": "19:00",
+   "repair_hours": 4,
+   "ties_allowed": false,
+   "expect": "hospital and depot interrupted until repair; hospital critical load on DG",
+   "repair_source": "ASSUMED 4 h feeder repair"
+  },
+  "R2b": {
+   "title": "Primary feeder PF-2 failure, tie TIE-12 available",
+   "event": "fail",
+   "component": "PF-2",
+   "start": "19:00",
+   "repair_hours": 4,
+   "ties_allowed": true,
+   "expect": "after isolation and switching, the transferable part of PF-2 is picked up from PF-1 within capacity",
+   "repair_source": "ASSUMED 4 h feeder repair"
+  },
+  "R3": {
+   "title": "FDR-01 lateral BR-03 fault",
+   "event": "fail",
+   "component": "FDR-01/BR-03",
+   "start": "20:00",
+   "repair_hours": 3,
+   "ties_allowed": true,
+   "expect": "DT-03 homes interrupted (Engine 2 supply mask); DT-01/DT-02 supplied",
+   "repair_source": "3 h, in line with UP SoP urban overhead-line breakdown limits (S11-R04); scenario value"
+  },
+  "R4": {
+   "title": "Substation supply interruption (upstream)",
+   "event": "upstream_loss",
+   "component": "SS-1",
+   "start": "19:00",
+   "repair_hours": 2,
+   "ties_allowed": true,
+   "expect": "every customer interrupted; only the hospital DG serves declared critical load; grid-following PV and battery stop",
+   "repair_source": "ASSUMED 2 h upstream interruption"
+  },
+  "R6a": {
+   "title": "Extended hospital transformer outage, DG only",
+   "event": "fail",
+   "component": "DT-H1",
+   "start": "08:00",
+   "repair_hours": 16,
+   "ties_allowed": true,
+   "expect": "DG fuel runs out before repair; critical load unserved after exhaustion",
+   "repair_source": "ASSUMED 16 h extended outage (stress case)"
+  },
+  "R6b": {
+   "title": "Extended hospital transformer outage, DG + hypothetical grid-forming battery",
+   "event": "fail",
+   "component": "DT-H1",
+   "start": "08:00",
+   "repair_hours": 16,
+   "ties_allowed": true,
+   "backup_enabled": [
+    "BESS-H1"
+   ],
+   "expect": "battery extends critical supply after DG exhaustion until its reserve; residual reported",
+   "repair_source": "ASSUMED 16 h extended outage (stress case)"
+  }
+ },
+ "future_scenarios_not_implemented_in_11B": {
+  "R5": "multiple component failure (11E)",
+  "R7": "communication failure (11E; charger fail-safe NOT IMPLEMENTED, Stage 4E)",
+  "R8": "solar unavailable (11E)",
+  "R9": "battery unavailable during an event (11E)",
+  "R10": "stress + outage (11E)",
+  "C1-C4": "customer choice (11C)"
+ }
+}

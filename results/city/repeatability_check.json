@@ -1,0 +1,13 @@
+{
+ "scenario": "S1_head",
+ "methods": [
+  "unmanaged",
+  "tariff",
+  "static"
+ ],
+ "hashes": [
+  "1b5fc0c2feb105d7",
+  "1b5fc0c2feb105d7"
+ ],
+ "identical": true
+}

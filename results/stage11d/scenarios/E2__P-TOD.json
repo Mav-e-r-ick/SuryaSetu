@@ -1,0 +1,724 @@
+{
+ "appraisal": {
+  "breakeven": {
+   "note": "thresholds under stated assumptions, not forecasts of how often such days occur"
+  },
+  "capacity_deferral": {
+   "reason": "no reinforcement plan exists for the reference city (cities/reinforcement_plan.json absent)",
+   "status": "NOT_ASSESSED",
+   "value_inr": null
+  },
+  "gate": {
+   "metrics": [
+    "NPV",
+    "BCR",
+    "payback"
+   ],
+   "reasons": [
+    "only scenario-day (2020-06-20) flows exist; no representative-year cash flows (D9 deferred)",
+    "no reinforcement plan: capacity deferral NOT_ASSESSED, so no avoided-investment stream",
+    "programme costs are ASSUMED ranges (no Indian DR programme cost source)"
+   ],
+   "status": "NOT_COMPUTED"
+  }
+ },
+ "city_context": {
+  "disclaimer": "This is a Delhi-contextualised synthetic city simulation. It is not a validated digital twin of Delhi's or TPDDL's actual distribution network: substations, feeders, transformers, facilities and their connections are synthetic, and no TPDDL feeder name, rating, coordinate or asset connection is used or implied.",
+  "pack": "results/stage11d/context/delhi_context.json",
+  "phrase": "Delhi-contextualised synthetic city simulation"
+ },
+ "counterfactual": {
+  "id": "E1_unmanaged"
+ },
+ "customer_ledger": {
+  "households": {
+   "customer_funded_devices": null,
+   "day_total_bill_change_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "distribution_basis": "bill change per home with flexible devices vs the unmanaged residential run (= C1_p00, bit-identical); every mean is shown with the count of homes that lose",
+   "distributions": null,
+   "incentive_per_participating_household_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "incentive_total_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "participating_households": 0,
+   "residential_identical_to_counterfactual": false
+  },
+  "sites": {
+   "bess_excluded": "BESS-1 is a utility asset, not a customer: its Stage 11C retail 'bill_rs' is excluded from every customer account",
+   "day_bill_change_by_site_rs": {
+    "COM-1": -297.8496,
+    "DEP-1": 208.52,
+    "HOS-1": -62.6512,
+    "IND-1": -170.512,
+    "WTR-1": -588.2998
+   },
+   "day_total_rs": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   }
+  },
+  "statement": "Customer economic benefit is reported as a distribution; a positive mean never hides the homes that lose."
+ },
+ "data_provenance": {
+  "inputs": [
+   "results/stage11d/inputs/E2_sites_no_bess.json",
+   "results/stage11d/inputs/E1_unmanaged.json"
+  ],
+  "parameters": "data/catalogue/ECONOMIC_PARAMETERS.csv",
+  "upstream_status": {
+   "stage11b": "CLOSURE-AUDITED, NOT FORMALLY ACCEPTED (inputs: PROVISIONAL - SCENARIO LEVEL)",
+   "stage11c": "INDEPENDENT REVIEW B (ACCEPT WITH CONDITIONS); FORMAL OWNER ACCEPTANCE NOT RECORDED"
+  }
+ },
+ "discom_ledger": {
+  "annualised_availability": {
+   "by_category": {},
+   "daily_equivalent": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "note": "annual costs of availability, never summed with the scenario day without a break-even statement"
+  },
+  "capacity_deferral": {
+   "reason": "no reinforcement plan exists for the reference city (cities/reinforcement_plan.json absent)",
+   "status": "NOT_ASSESSED",
+   "value_inr": null
+  },
+  "network_physical": {
+   "dt_thermal_loss_of_life_h": {
+    "DT-01": {
+     "counterfactual_h": 1.0071,
+     "scenario_h": 1.0071
+    },
+    "DT-02": {
+     "counterfactual_h": 2.7612,
+     "scenario_h": 2.7612
+    },
+    "DT-03": {
+     "counterfactual_h": 0.8424,
+     "scenario_h": 0.8424
+    }
+   },
+   "nodes": {
+    "FDR-01:DT-01": {
+     "limit_kw": 200.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 145.047,
+     "peak_kw_counterfactual": 145.047
+    },
+    "FDR-01:DT-02": {
+     "limit_kw": 128.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 126.16,
+     "peak_kw_counterfactual": 126.16
+    },
+    "FDR-01:DT-03": {
+     "limit_kw": 80.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 60.808,
+     "peak_kw_counterfactual": 60.808
+    },
+    "FDR-01:head": {
+     "limit_kw": 265.2,
+     "overload_kwh": 93.315,
+     "overload_kwh_counterfactual": 93.315,
+     "peak_kw": 315.428,
+     "peak_kw_counterfactual": 315.428
+    },
+    "GRID-33": {
+     "limit_kw": null,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 1739.823,
+     "peak_kw_counterfactual": 1762.37
+    },
+    "PF-1": {
+     "limit_kw": 612.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 28.694,
+     "peak_kw": 578.924,
+     "peak_kw_counterfactual": 640.091
+    },
+    "PF-2": {
+     "limit_kw": 990.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 676.155,
+     "peak_kw_counterfactual": 674.593
+    },
+    "PF-3": {
+     "limit_kw": 1080.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 848.235,
+     "peak_kw_counterfactual": 806.981
+    },
+    "SS-1": {
+     "limit_kw": 1665.0,
+     "overload_kwh": 19.278,
+     "overload_kwh_counterfactual": 140.912,
+     "peak_kw": 1739.823,
+     "peak_kw_counterfactual": 1762.37
+    }
+   },
+   "note": "active power only; no network losses, voltage or reactive power modelled; loss-of-life hours from the IEC 60076-7 model already in the repository (FDR-01 DTs only)"
+  },
+  "scenario_day": {
+   "by_category": {
+    "energy_procurement": -596.4974,
+    "retail_bill": 910.7926
+   },
+   "household_revenue_delta": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "incentives": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "net_benefit": {
+    "base": -314.2952,
+    "high": -218.3124,
+    "low": -184.3726
+   },
+   "net_cost": {
+    "base": 314.2952,
+    "high": 218.3124,
+    "low": 184.3726
+   },
+   "procurement_delta": {
+    "base": -596.4974,
+    "high": -806.3292,
+    "low": -394.6339
+   },
+   "site_revenue_delta": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   }
+  }
+ },
+ "flows": [
+  {
+   "amount_rs": {
+    "base": -596.4974,
+    "high": -806.3292,
+    "low": -394.6339
+   },
+   "category": "energy_procurement",
+   "counterfactual": "E1_unmanaged",
+   "evidence": "MODELLED",
+   "id": "procurement",
+   "kind": "RESOURCE",
+   "labels": [],
+   "notes": "P-TOD; exchange price as resource-cost proxy (includes producer surplus); no network losses modelled",
+   "parameters": [
+    "P_PROC_FLAT",
+    "P_PROC_TOD_SPREAD"
+   ],
+   "payee": "EXTERNAL",
+   "payer": "DISCOM",
+   "physical_basis": {
+    "key": "city_import_kwh",
+    "quantity": -62.1797,
+    "shifted_kwh": 329.0124,
+    "source": "results/stage11d/inputs/E2_sites_no_bess.json#nodes.GRID-33 vs results/stage11d/inputs/E1_unmanaged.json",
+    "unit": "kWh net change"
+   },
+   "scenario": "E2",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "category": "retail_bill",
+   "counterfactual": "E1_unmanaged",
+   "evidence": "MODELLED",
+   "id": "household_bills",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "ASSUMED household tariff; fixed charges unchanged by shifting",
+   "parameters": [
+    "P_RES_NORMAL",
+    "P_RES_SOLAR_DISC",
+    "P_RES_PEAK_PREM"
+   ],
+   "payee": "DISCOM",
+   "payer": "CUSTOMER_HOUSEHOLDS",
+   "physical_basis": {
+    "key": "household_energy_charges",
+    "quantity": null,
+    "source": "results/stage11d/inputs/E2_sites_no_bess.json#household_bills",
+    "unit": "INR (408 homes, aggregate)"
+   },
+   "scenario": "E2",
+   "temporal_basis": "SCENARIO_DAY"
+  },
+  {
+   "amount_rs": {
+    "base": -910.7926,
+    "high": -1024.6417,
+    "low": -579.0065
+   },
+   "category": "retail_bill",
+   "counterfactual": "E1_unmanaged",
+   "evidence": "MODELLED",
+   "id": "site_bills",
+   "kind": "TRANSFER",
+   "labels": [],
+   "notes": "ASSUMED C&I energy charges; demand/fixed charges not computed from one day",
+   "parameters": [
+    "P_CI_BASE",
+    "P_CI_SOLAR_DISC",
+    "P_CI_PEAK_PREM"
+   ],
+   "payee": "DISCOM",
+   "payer": "CUSTOMER_SITES",
+   "physical_basis": {
+    "key": "site_energy_charges",
+    "quantity": null,
+    "source": "results/stage11d/inputs/E2_sites_no_bess.json#sites",
+    "unit": "INR (5 sites; BESS-1 excluded)"
+   },
+   "scenario": "E2",
+   "temporal_basis": "SCENARIO_DAY"
+  }
+ ],
+ "labels": {
+  "city": "Delhi-contextualised synthetic city simulation",
+  "evidence": "MODELLED (physics) / HYPOTHETICAL (programme, incentives)",
+  "upstream": "PROVISIONAL reviewed scenario-level inputs"
+ },
+ "limitations": [
+  "Delhi-contextualised synthetic city simulation; not a validated model of TPDDL's network",
+  "scenario-day economics for 2020-06-20 only; nothing is annualised from the day",
+  "active power only; no network losses, voltage or reactive power",
+  "household behaviour is SYNTHETIC (personas), built on 84 Uttar Pradesh meters (2020)",
+  "retail tariffs ASSUMED (base) or TPDDL FY2020-21 schedule (currency in 2025-26 not verified)",
+  "programme costs are ASSUMED ranges; no Indian DR programme cost source",
+  "procurement: P-FLAT values timing at zero; P-TOD is an ASSUMED shape; P-IEX internal only",
+  "Stage 11B/11C are not formally accepted: inputs are provisional, reviewed scenario-level results"
+ ],
+ "metadata": {
+  "confidence": "LOW-MEDIUM: modelled physics on synthetic city; assumed tariffs and costs",
+  "internal_only": false,
+  "parameter_case": "base (low/high columns)",
+  "price": {
+   "classification": "SYNTHETIC / ASSUMED",
+   "internal_only": false,
+   "max": 5.4839,
+   "mean": 4.25,
+   "min": 3.2903,
+   "name": "P-TOD (spread 0.25)",
+   "notes": "ASSUMED shape, mean-preserving; scenario assumption",
+   "source_ids": "S11-D03;A11-50"
+  },
+  "price_basis": "P-TOD",
+  "run": {
+   "branch": "stage11d",
+   "commit": "cdd3368c4fe438f0083102ccc59be066567ffa8f",
+   "dirty": false,
+   "parameters_sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1",
+   "schema": "11D-1.0"
+  },
+  "schema_version": "11D-1.0",
+  "temporal_basis": "SCENARIO_DAY (2020-06-20) + ANNUALISED_COST (availability)"
+ },
+ "physical": {
+  "components": {
+   "bess_counterfactual": {
+    "charge_kwh": 0.0,
+    "delta_soc_kwh": 0.0,
+    "discharge_kwh": 0.0,
+    "losses_kwh": 0.0
+   },
+   "bess_scenario": {
+    "charge_kwh": 0.0,
+    "delta_soc_kwh": 0.0,
+    "discharge_kwh": 0.0,
+    "losses_kwh": 0.0
+   },
+   "by_party_kwh": {
+    "residential:ac": 0.0,
+    "residential:ev": 0.0,
+    "residential:own_load_minus_solar": 0.0,
+    "residential:pump": 0.0,
+    "site:BESS-1": 0.0,
+    "site:COM-1": -28.125,
+    "site:DEP-1": 26.065,
+    "site:HOS-1": -0.0,
+    "site:IND-1": 0.0,
+    "site:WTR-1": -60.1197
+   },
+   "losses": {
+    "bess_losses_kwh": 0.0,
+    "residential_storage_kwh": {
+     "ac": 0.0,
+     "ev": 0.0,
+     "pump": 0.0
+    }
+   },
+   "net_change_kwh": -62.1797,
+   "unexplained_residual_kwh": 0.0
+  },
+  "decomposition": {
+   "decrease_kwh": 391.1921,
+   "end_of_day_inventory_change_kwh": -62.1797,
+   "increase_kwh": 329.0124,
+   "inventory_adjusted_net_change_kwh": -0.0,
+   "inventory_detail": {
+    "bess_soc_kwh": 0.0,
+    "residential_kwh": {
+     "ac": 0.0,
+     "ev": 0.0,
+     "pump": 0.0
+    },
+    "sites_kwh": {
+     "COM-1:HVAC (building thermal mass)": -28.125,
+     "DEP-1:e-bus 02": 0.4688,
+     "DEP-1:e-bus 06": 18.1817,
+     "DEP-1:e-van 07": 0.4188,
+     "DEP-1:e-van 08": 0.2803,
+     "DEP-1:e-van 09": 2.5573,
+     "DEP-1:e-van 10": 1.4863,
+     "DEP-1:e-van 11": 2.4164,
+     "DEP-1:e-van 15": 0.2555,
+     "WTR-1:pumps -> service reservoir": -60.1197
+    },
+    "total_kwh": -62.1797
+   },
+   "label": "TIMING SHIFT (ENERGY NEUTRAL)",
+   "net_change_kwh": -62.1797,
+   "shifted_kwh": 329.0124
+  },
+  "emissions": {
+   "grid_tco2": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   },
+   "method": {
+    "base": "CEA v21 weighted average (attributional)",
+    "high": "CEA v21 operating margin (OM, marginal upper bound)",
+    "low": "CEA v21 build margin (BM)"
+   },
+   "net_change_kwh": -62.1797,
+   "note": "a flat annual factor values timing shifts at zero; only the net change moves CO2"
+  },
+  "energy_balance_max_abs_kw": 0.0,
+  "network": {
+   "dt_thermal_loss_of_life_h": {
+    "DT-01": {
+     "counterfactual_h": 1.0071,
+     "scenario_h": 1.0071
+    },
+    "DT-02": {
+     "counterfactual_h": 2.7612,
+     "scenario_h": 2.7612
+    },
+    "DT-03": {
+     "counterfactual_h": 0.8424,
+     "scenario_h": 0.8424
+    }
+   },
+   "nodes": {
+    "FDR-01:DT-01": {
+     "limit_kw": 200.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 145.047,
+     "peak_kw_counterfactual": 145.047
+    },
+    "FDR-01:DT-02": {
+     "limit_kw": 128.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 126.16,
+     "peak_kw_counterfactual": 126.16
+    },
+    "FDR-01:DT-03": {
+     "limit_kw": 80.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 60.808,
+     "peak_kw_counterfactual": 60.808
+    },
+    "FDR-01:head": {
+     "limit_kw": 265.2,
+     "overload_kwh": 93.315,
+     "overload_kwh_counterfactual": 93.315,
+     "peak_kw": 315.428,
+     "peak_kw_counterfactual": 315.428
+    },
+    "GRID-33": {
+     "limit_kw": null,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 1739.823,
+     "peak_kw_counterfactual": 1762.37
+    },
+    "PF-1": {
+     "limit_kw": 612.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 28.694,
+     "peak_kw": 578.924,
+     "peak_kw_counterfactual": 640.091
+    },
+    "PF-2": {
+     "limit_kw": 990.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 676.155,
+     "peak_kw_counterfactual": 674.593
+    },
+    "PF-3": {
+     "limit_kw": 1080.0,
+     "overload_kwh": 0.0,
+     "overload_kwh_counterfactual": 0.0,
+     "peak_kw": 848.235,
+     "peak_kw_counterfactual": 806.981
+    },
+    "SS-1": {
+     "limit_kw": 1665.0,
+     "overload_kwh": 19.278,
+     "overload_kwh_counterfactual": 140.912,
+     "peak_kw": 1739.823,
+     "peak_kw_counterfactual": 1762.37
+    }
+   },
+   "note": "active power only; no network losses, voltage or reactive power modelled; loss-of-life hours from the IEC 60076-7 model already in the repository (FDR-01 DTs only)"
+  },
+  "service": {}
+ },
+ "reconciliation": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "detail": "one-sided: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "2 society ledger = RESOURCE flows only",
+   "detail": "transfer categories: []",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "3 DISCOM retail revenue = customer bills",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "4 procurement priced with a PROCUREMENT_PRICE (not a retail tariff)",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": "PROCUREMENT_PRICE"
+  },
+  {
+   "check": "5 a physical quantity is monetised once per ledger",
+   "detail": "duplicates: []",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "6 one grid emission factor per run (legacy 0.92 rejected)",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": [
+    0.71
+   ]
+  },
+  {
+   "check": "8a energy balance per 15-min block (import = residential + sites)",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0.001,
+   "value": 0.0
+  },
+  {
+   "check": "8b decomposition residual (net change minus attributed components)",
+   "detail": "reported, never forced to zero",
+   "ok": true,
+   "tolerance": 0.05,
+   "value": 0.0
+  },
+  {
+   "check": "10 utility battery BESS-1 excluded from customer bills",
+   "detail": "",
+   "ok": true,
+   "tolerance": false,
+   "value": false
+  },
+  {
+   "check": "11 no scenario-day annualisation (no representative-year flows created)",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "12 NPV/BCR/payback gated (NOT_COMPUTED without representative cash flows)",
+   "detail": "",
+   "ok": true,
+   "tolerance": "NOT_COMPUTED",
+   "value": "NOT_COMPUTED"
+  },
+  {
+   "check": "13 every parameter has unit, currency and reference year",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  },
+  {
+   "check": "14 no silent inflation conversion (reference years kept as given)",
+   "detail": "non-contemporaneous inputs are reported, not converted",
+   "ok": true,
+   "tolerance": null,
+   "value": [
+    2006,
+    2021,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "check": "energy-saved claim only when net energy falls",
+   "detail": "",
+   "ok": true,
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "check": "15 no per-home records / internal price arrays in the saved output",
+   "detail": "",
+   "ok": true,
+   "tolerance": 0,
+   "value": 0
+  }
+ ],
+ "scenario": {
+  "id": "E2",
+  "source": "E2_sites_no_bess",
+  "title": "Sites coordinated without the utility battery"
+ },
+ "sensitivity": null,
+ "society_ledger": {
+  "annualised_resource_cost": {
+   "by_category": {},
+   "net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  },
+  "carbon_price": "none (owner decision Q6): physical tCO2 only",
+  "emissions_tco2": {
+   "grid_tco2": {
+    "base": -0.0441,
+    "high": -0.0598,
+    "low": -0.0318
+   },
+   "method": {
+    "base": "CEA v21 weighted average (attributional)",
+    "high": "CEA v21 operating margin (OM, marginal upper bound)",
+    "low": "CEA v21 build margin (BM)"
+   },
+   "net_change_kwh": -62.1797,
+   "note": "a flat annual factor values timing shifts at zero; only the net change moves CO2"
+  },
+  "excluded_transfers": [
+   "retail bills",
+   "incentives",
+   "capacity payments",
+   "subsidies (VGF)",
+   "fuel tax",
+   "programme fees"
+  ],
+  "scenario_day_resource_cost": {
+   "by_category": {
+    "energy_procurement": -596.4974
+   },
+   "net_cost": {
+    "base": -596.4974,
+    "high": -806.3292,
+    "low": -394.6339
+   }
+  }
+ },
+ "variants": {
+  "bess_contracted": null,
+  "customer_funded_devices": null,
+  "tpddl_tariffs": {
+   "bess_owner_annualised_net_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "discom_annualised_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "discom_day_net_benefit": {
+    "base": 26.3791,
+    "high": 204.5376,
+    "low": -146.9785
+   },
+   "households_annualised_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   },
+   "households_day_net_cost": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.0
+   },
+   "sites_day_net_cost": {
+    "base": -570.1184,
+    "high": -601.7916,
+    "low": -541.6125
+   },
+   "society_annualised_cost": {
+    "base": 0,
+    "high": 0,
+    "low": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "correction": "F09 loading margin",
+ "correction_logic": "assets whose S6 loading proxy reaches >= 99.9 % in any block",
+ "experiment": "STAGE11E",
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "note": "zero modelled operating margin; 15-minute average active-power proxy with perfect foresight; not a safe operational reserve",
+ "original_outputs": {
+  "strategy_comparison/strategies_P-DAM.json": "89612e989052a19b59cf662583129d3324911b3388e48803a04d9f3d6ea4c0ae"
+ },
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents",
+ "zero_margin_assets": {
+  "FDR-01": {
+   "blocks_at_or_above_99_9_pct": 24,
+   "limit_kw": 265.2,
+   "loading_proxy_pct": 100.0,
+   "peak_kw": 265.2
+  },
+  "IND-1-HT": {
+   "blocks_at_or_above_99_9_pct": 38,
+   "limit_kw": 900.0,
+   "loading_proxy_pct": 100.0,
+   "peak_kw": 900.0
+  }
+ }
+}

@@ -1,0 +1,6308 @@
+{
+ "all_ok": true,
+ "assumptions": [],
+ "checks": [
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "EXISTING_ENGINE_RESULT",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P0_FLAT",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P1_ASSUMED_TOD",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2024",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P2_DAM_2023",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P3_GDAM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P4_RTM_2025",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "G",
+   "check": "DISCOM + customers = - procurement change (transfers cancel)",
+   "detail": "",
+   "ok": true,
+   "scenario": "P5_DAM_JUNE_WEEKEND_MEAN",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.3",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.6",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_0.9",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "B",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "C",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "D",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "F",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": null,
+   "value": "TIMING SHIFT WITH LOSSES"
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "procurement identity: delta = -S x spread + extra-energy term",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": -0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "energy balance per 15-min block",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "terminal inventories restored (no store left emptier)",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "EV departure energy delivered",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "benchmark": "NORMALISED_150_HOME_BENCHMARK",
+   "case": "H",
+   "check": "no energy saving claimed unless net import falls",
+   "detail": "",
+   "ok": true,
+   "scenario": "participation_1.0",
+   "tolerance": null,
+   "value": "TIMING SHIFT (ENERGY NEUTRAL)"
+  }
+ ],
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "ACCOUNTING CHECKS",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "n_checks": 628,
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "price_market_type": "P0 flat; P1 ASSUMED ToD; P2 IEX DAM; P3 IEX G-DAM (GREEN_MARKET_PRICE_REFERENCE - NOT TOTAL_DISCOM_PROCUREMENT_COST); P4 IEX RTM; P5 DAM seasonal mean",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

@@ -1,0 +1,221 @@
+{
+ "generated": "results of suryasetu.experiments.stage13.diagnose.run (synthetic network; not TPDDL topology)",
+ "config": {
+  "name": "Base mixed participation",
+  "price": "P-DAM",
+  "objective": "cost",
+  "note": "",
+  "segments": {
+   "residential": {
+    "participation_pct": 40.0,
+    "devices": {
+     "ac": true,
+     "pump": true,
+     "ev": true
+    }
+   },
+   "hospital": {
+    "capacity_share_pct": 40.0
+   },
+   "industrial": {
+    "capacity_share_pct": 40.0
+   },
+   "commercial": {
+    "capacity_share_pct": 50.0
+   },
+   "water": {
+    "capacity_share_pct": 60.0
+   },
+   "ev_depot": {
+    "vehicle_participation_pct": 50.0
+   },
+   "bess": {
+    "availability_pct": 100.0
+   },
+   "pv": {
+    "availability_pct": 100.0
+   }
+  }
+ },
+ "overloaded_unmanaged": {
+  "FDR-01": {
+   "limit_kw": 265.2,
+   "unmanaged_peak_kw": 315.42812211180467,
+   "unmanaged_overload_kwh": 93.31492104112107,
+   "unmanaged_intervals": [
+    "00:00",
+    "00:15",
+    "00:30",
+    "00:45",
+    "01:00",
+    "01:15",
+    "01:30",
+    "21:45",
+    "22:00",
+    "22:15",
+    "22:30",
+    "22:45",
+    "23:00",
+    "23:15",
+    "23:30",
+    "23:45"
+   ],
+   "unmanaged_ranges": [
+    "00:00\u201301:45",
+    "21:45\u201324:00"
+   ],
+   "unmanaged_hourly_kw": [
+    298.0,
+    275.1,
+    256.4,
+    251.9,
+    246.2,
+    209.8,
+    137.6,
+    118.5,
+    104.5,
+    109.2,
+    80.8,
+    94.9,
+    131.4,
+    152.5,
+    166.7,
+    173.5,
+    204.1,
+    199.8,
+    174.4,
+    193.0,
+    241.6,
+    259.1,
+    284.4,
+    293.7
+   ],
+   "path_to_root": [
+    "FDR-01",
+    "PF-1",
+    "SS-1-BUS",
+    "SS-1",
+    "GRID-33"
+   ],
+   "downstream": [
+    "BR-02",
+    "DT-02",
+    "DT-02-LV",
+    "DT-02-PV",
+    "DT-02-HOMES",
+    "BR-03",
+    "DT-03",
+    "DT-03-LV",
+    "DT-03-PV",
+    "DT-03-HOMES",
+    "BR-01",
+    "DT-01",
+    "DT-01-LV",
+    "DT-01-PV",
+    "DT-01-HOMES"
+   ],
+   "bess_downstream": false,
+   "bess_path": [
+    "BESS-1",
+    "BESS-1-LV",
+    "BESS-1-TX",
+    "PF-1",
+    "SS-1-BUS",
+    "SS-1",
+    "GRID-33"
+   ],
+   "upgrade_ratio_for_unmanaged": 1.1893971422013752
+  }
+ },
+ "current_plan": {
+  "status": "NO FEASIBLE PLAN",
+  "network": {
+   "assets_checked": 15,
+   "intervals_checked": 96,
+   "overloaded": {
+    "FDR-01": {
+     "limit_kw": 265.2,
+     "worst_excess_kw": 39.62434241442111,
+     "overload_kwh": 29.347822608261765,
+     "intervals": [
+      "00:00",
+      "00:30",
+      "00:45",
+      "01:00",
+      "01:15",
+      "23:30",
+      "23:45"
+     ],
+     "n_intervals": 7
+    }
+   },
+   "total_overload_kwh": 29.347822608261765,
+   "max_excess_kw": 39.62434241442111,
+   "passed": false
+  }
+ },
+ "min_overload_by_residential_participation_pct": {
+  "0": 93.31492104112107,
+  "20": 58.34896424410268,
+  "40": 29.347792260469458,
+  "60": 12.48856189411191,
+  "80": 4.8419460079037835,
+  "85": 3.5219460079037868,
+  "87": 0.2536490532897512,
+  "88": 0.0,
+  "90": 0.0,
+  "100": 0.0
+ },
+ "residential_participation_threshold_pct": 88,
+ "min_overload_at_100pct_without_kind": {
+  "without_ac": 20.703502426156803,
+  "without_pump": 0.0,
+  "without_ev": 33.72018601712008
+ },
+ "assumed_upgrade_threshold_pct": {
+  "FDR-01": {
+   "at_current_participation": 107,
+   "unmanaged": 119.0
+  }
+ },
+ "restoration": {
+  "current": {
+   "DT-H1 only (hospital first)": {
+    "unmanaged": true,
+    "optimised": true,
+    "healthy_feeder_excess_kw": 0.0
+   },
+   "DT-H1 + DT-T1": {
+    "unmanaged": false,
+    "optimised": false,
+    "healthy_feeder_excess_kw": 0.0
+   }
+  },
+  "threshold": {
+   "DT-H1 only (hospital first)": {
+    "unmanaged": true,
+    "optimised": true,
+    "healthy_feeder_excess_kw": 0.0
+   },
+   "DT-H1 + DT-T1": {
+    "unmanaged": false,
+    "optimised": false,
+    "healthy_feeder_excess_kw": 0.0
+   }
+  }
+ },
+ "classification": {
+  "code": "B",
+  "secondary": "D",
+  "name": "Solvable only with additional confirmed resources (primary); network upgrade is the alternative",
+  "evidence": [
+   "FDR-01 overloads in the UNMANAGED case (93.3 kWh, peak 315 kW vs 265.2 kW) in 16 intervals: 00:00\u201301:45, 21:45\u201324:00 (night: the late-evening tail and after midnight)",
+   "BESS-1 sits on BESS-1-LV -> BESS-1-TX -> PF-1, not below FDR-01: it cannot relieve FDR-01 (not C)",
+   "at the configured participation the least possible overload is 29.3 kWh (the LP's own network stage), so better scheduling alone is not enough (not A)",
+   "with 88 % of eligible households enrolled (AC, pump, EV) the least overload is zero (B)",
+   "without household AC or EV, even 100 % participation leaves 20.7 / 33.7 kWh; pumps are not needed (0.000 kWh without them)",
+   "alternatively an ASSUMED upgrade of FDR-01 to 107 % of its rating is feasible at the configured participation (119 % with no flexibility) (D)"
+  ]
+ },
+ "runtime_s": 33.85365653038025
+}

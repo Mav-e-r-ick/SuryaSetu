@@ -1,0 +1,151 @@
+{
+ "label": "SIMULATED, ACTIVE-POWER ACCOUNTING (lossless; no voltage, losses, reactive flow or unbalance). Unmanaged load. SYNTHETIC FEEDER: illustrative topology and ratings; households from real CEEW 2020 meters; EVs, PV, devices modelled",
+ "name": "single_dt_benchmark",
+ "description": "Regression benchmark: the accepted single-transformer DT #4417 (Stage 3 original_dt4417) wrapped as a one-branch feeder; must reproduce the single-transformer results exactly",
+ "git_commit": "1cd4be48863cd2e715c7cd3105bbf9d09386a316",
+ "working_tree_dirty": false,
+ "days": 366,
+ "config": {
+  "name": "single_dt_benchmark",
+  "feeder": {
+   "id": "FDR-4417",
+   "head_capacity_kva": 250.0,
+   "head_power_factor": 0.8,
+   "voltage_kv": 11.0,
+   "description": ""
+  },
+  "branches": [
+   {
+    "id": "BR-4417",
+    "parent": "FDR-4417",
+    "description": ""
+   }
+  ],
+  "transformers": [
+   {
+    "id": "DT-4417",
+    "branch": "BR-4417",
+    "rating_kva": 250.0,
+    "power_factor": 0.8,
+    "capacity_limit_pu": 1.0,
+    "phase_allocation": {
+     "method": "round_robin"
+    },
+    "scenario": {},
+    "description": "Accepted DT #4417"
+   }
+  ],
+  "description": "Regression benchmark: the accepted single-transformer DT #4417 (Stage 3 original_dt4417) wrapped as a one-branch feeder; must reproduce the single-transformer results exactly",
+  "data_label": "SYNTHETIC FEEDER: illustrative topology and ratings; households from real CEEW 2020 meters; EVs, PV, devices modelled",
+  "meter_policy": "shared",
+  "meter_seed": 4400,
+  "source_note": "Illustrative parameters chosen for this prototype; not a utility feeder."
+ },
+ "inventory": {
+  "DT-4417": {
+   "branch": "BR-4417",
+   "path": [
+    "DT-4417",
+    "BR-4417",
+    "FDR-4417"
+   ],
+   "rating_kva": 250.0,
+   "power_factor": 0.8,
+   "capacity_limit_pu": 1.0,
+   "households": 251,
+   "homes_per_kva": 1.004,
+   "real_meters_used": 84,
+   "repeated_households": 167,
+   "phase_households": {
+    "A": 84,
+    "B": 84,
+    "C": 83
+   },
+   "enrolled_households": 142,
+   "devices": {
+    "ev": 38,
+    "ac": 108,
+    "pump": 114,
+    "pv": 38
+   },
+   "available_controllable_devices": {
+    "ev": 38,
+    "ac": 108,
+    "pump": 114
+   },
+   "ev_share": 0.15,
+   "pv_share": 0.15,
+   "enrolment": 1.0
+  }
+ },
+ "transformers": {
+  "DT-4417": {
+   "max_loading_pct": 100.25258495101616,
+   "mean_loading_pct": 30.856963684995343,
+   "mean_daily_max_pct": 59.10269997681107,
+   "hours_above_80": 234.75,
+   "hours_above_90": 34.5,
+   "hours_above_100": 0.25,
+   "hours_above_limit": 0.25,
+   "days_peak_above_limit": 1,
+   "peak_kw": 200.50516990203235,
+   "median_peak_hour": 21.5,
+   "reverse_flow_hours": 609.5,
+   "min_kw": -44.45265847170998,
+   "phase_max_loading_pct": {
+    "A": 105.50400015581398,
+    "B": 101.02690359284014,
+    "C": 110.91882254142213
+   },
+   "phase_peak_share_ratio_mean": 1.1127468009816925,
+   "energy_mwh_yr": {
+    "base": 507.5778555534772,
+    "pv": -153.2062316698875,
+    "ev": 41.84023088377445,
+    "ac": 115.79067830529809,
+    "pump": 15.68555576173216,
+    "net": 527.6880888343943,
+    "import_": 534.8916134261963,
+    "export": 7.203524591801908
+   }
+  }
+ },
+ "branches": {
+  "BR-4417": {
+   "peak_kw": 200.50516990203235,
+   "transformers": [
+    "DT-4417"
+   ],
+   "median_peak_hour": 21.5
+  }
+ },
+ "head": {
+  "peak_kw": 200.50516990203235,
+  "peak_kva": 250.63146237754043,
+  "capacity_kva": 250.0,
+  "max_utilisation_pct": 100.25258495101616,
+  "mean_utilisation_pct": 30.856963684995343,
+  "hours_above_capacity": 0.25,
+  "hours_above_90pct": 34.5,
+  "hours_above_80pct": 234.75,
+  "days_above_capacity": 1,
+  "hours_head_over_while_all_tx_within": 0.0,
+  "hours_some_tx_over_while_head_within": 0.0,
+  "median_peak_hour": 21.5,
+  "reverse_flow_hours": 609.5,
+  "coincidence_factor_annual": 1.0,
+  "coincidence_factor_daily_mean": 1.0,
+  "energy_import_mwh_yr": 534.8916134261963,
+  "energy_export_mwh_yr": 7.203524591801908
+ },
+ "accounting_checks": {
+  "max_balance_residual_kw": 1.7053025658242404e-13,
+  "max_engine_difference_kw": 8.526512829121202e-14
+ },
+ "array_sha256": {
+  "transformer": "07c335d5203b87b90173cff338008f210a04da7b7724f9b853cbbae833199025",
+  "phase": "27318f470005c7dbbf11cdbc31333df48281e23edd873b56a8ea1e18f61f0bb5",
+  "branch": "07c335d5203b87b90173cff338008f210a04da7b7724f9b853cbbae833199025",
+  "head": "07c335d5203b87b90173cff338008f210a04da7b7724f9b853cbbae833199025"
+ }
+}

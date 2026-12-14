@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuryaSetu Full-Site Optimiser</title>
+<script src="/static/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#f2f4f6; --panel:#fff; --fg:#17202a; --muted:#5b6876; --line:#d9dee4; --accent:#c77700; --accent-ink:#8a5200;
+  --ok:#1f7a4d; --warn:#b26a00; --bad:#b3261e; --chip:#eef1f4; --sel:#fff4e0;
+  --s-res:#2f6db5; --s-hos:#b3261e; --s-ind:#6b4fa3; --s-com:#1f8a8a; --s-wtr:#3c8d2f; --s-ev:#c77700; --s-bess:#555f6b;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12161b; --panel:#1b2128; --fg:#e6eaee; --muted:#9aa6b2; --line:#2c343d; --accent:#f0a030; --accent-ink:#f6c27a;
+  --chip:#232a32; --sel:#33291a; color-scheme:dark; } }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-left)) 0}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:18px;margin:0}
+.brand .tag{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:2px;margin-top:8px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);padding:8px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left))}
+section{display:none} section.on{display:block}
+.banner{background:var(--sel);border:1px solid var(--accent);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.card h3{margin:0 0 6px;font-size:15px}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:12px}
+.chip{display:inline-block;background:var(--chip);border-radius:10px;padding:1px 8px;font-size:11px;margin:2px 4px 2px 0}
+.ev-mod{background:#e3eefb;color:#1d4f8a} .ev-syn{background:#fdecd8;color:#8a5200} .ev-nm{background:#f6dedd;color:#8c1d18}
+@media (prefers-color-scheme: dark){ .ev-mod{background:#1d2c40;color:#a9c8ee} .ev-syn{background:#3a2b17;color:#f6c27a} .ev-nm{background:#3c1f1e;color:#f2b0ab} }
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.seg{display:grid;grid-template-columns:1fr;gap:6px}
+.seg .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.seg input[type=number]{width:72px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+button.btn:hover{border-color:var(--accent)}
+button.btn.on{background:var(--sel);border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:9px 20px}
+button.primary:disabled{opacity:.5;cursor:wait}
+select,input[type=text]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg)}
+.warn{color:var(--warn)} .bad{color:var(--bad)} .ok{color:var(--ok)}
+ul.warnings{margin:6px 0;padding-left:20px} ul.warnings li{margin:3px 0}
+.status{margin-left:12px;font-size:13px}
+pre{background:var(--chip);padding:10px;border-radius:6px;overflow:auto;font-size:12px;max-height:260px}
+.chartbox{position:relative;height:300px}
+.tree{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre;overflow-x:auto}
+.dl a{margin-right:12px}
+a{color:var(--accent-ink)}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--ok)} .bar>i.w{background:var(--warn)} .bar>i.b{background:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>SuryaSetu · Full-Site Flexibility Optimiser</h1>
+    <span class="tag" id="statusTag">loading model…</span></div>
+  <nav id="nav">
+    <button data-p="overview" class="on">1 · Site overview</button>
+    <button data-p="config">2 · Flexibility configuration</button>
+    <button data-p="run">3 · Run optimisation</button>
+    <button data-p="results">4 · Results &amp; economics</button>
+    <button data-p="compare">5 · Scenario comparison</button>
+  </nav>
+</header>
+<main>
+<div class="banner">Simulation and decision-support prototype on a <b>representative synthetic distribution network</b> (not an actual TPDDL network).
+One reference day: load 20 June 2020, market prices 2025 (non-contemporaneous). No live control, field validation or realised savings are claimed.</div>
+
+<section id="overview" class="on">
+  <div class="kpis" id="ovKpis"></div>
+  <div class="grid">
+    <div class="card"><h3>Network hierarchy</h3><div class="tree" id="ovTree"></div>
+      <p class="small muted">Active-power capacity proxy (kVA × assumed pf). No voltage, reactive power, losses or protection modelled.</p></div>
+    <div class="card"><h3>Segments and evidence</h3><div id="ovSegs"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Unmanaged site import (SS-1), reference day</h3><div class="chartbox"><canvas id="ovChart"></canvas></div></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>Population: 408 vs 480</h3><p id="ovPop" class="small"></p></div>
+    <div class="card"><h3>Data classification</h3><div id="ovData" class="small"></div></div>
+    <div class="card"><h3>Not modelled</h3><ul id="ovNM" class="small"></ul></div>
+  </div>
+</section>
+
+<section id="config">
+  <p class="small muted" id="presetLabel"></p>
+  <div class="presets" id="presets"></div>
+  <div class="grid" id="segCards"></div>
+</section>
+
+<section id="run">
+  <div class="grid">
+    <div class="card"><h3>Scenario</h3>
+      <div class="seg">
+        <label>Name <input type="text" id="runName" style="width:100%"></label>
+        <label>Price basis <select id="runPrice"></select></label>
+        <div class="small muted" id="priceNote"></div>
+        <label>Objective <select id="runObj"></select></label>
+      </div>
+      <p style="margin-top:14px"><button class="primary" id="runBtn">Run optimisation</button><span class="status" id="runStatus"></span></p>
+      <p class="small muted">Runs the actual Stage 11E simultaneous city LP for this configuration (all participating segments optimised together, every network limit enforced). Typical run 1–5 s.</p>
+    </div>
+    <div class="card"><h3>Configuration sent to the backend</h3><pre id="cfgPreview"></pre>
+      <p class="small muted">Edit participation on page 2. Every value is an ASSUMED_SCENARIO input.</p></div>
+  </div>
+</section>
+
+<section id="results">
+  <div id="resEmpty" class="card">No run yet. Configure a scenario and press <b>Run optimisation</b>.</div>
+  <div id="resBody" hidden>
+    <div class="card" style="margin-bottom:12px"><div id="resHead"></div><div class="dl small" id="resDl"></div></div>
+    <div class="kpis" id="resKpis"></div>
+    <div class="card"><h3>Site import before and after (SS-1, kW)</h3><div class="chartbox"><canvas id="resChart"></canvas></div>
+      <p class="small muted" id="resChartNote"></p></div>
+    <div class="card" style="margin-top:12px"><h3>When and where energy moves: change in load by segment (kW)</h3><div class="chartbox"><canvas id="segChart"></canvas></div></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>Segment contribution and participation</h3><div class="scroll" id="segTable"></div></div>
+      <div class="card"><h3>Cost bridge (₹/day)</h3><div id="costBridge"></div></div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>Customers and service</h3><div id="custBox" class="small"></div></div>
+      <div class="card"><h3>Warnings</h3><ul class="warnings" id="warnList"></ul></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Network feasibility (recomputed for this run)</h3><div class="scroll" id="netTable"></div>
+      <p class="small muted" id="netNote"></p></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="card"><h3>Completed runs</h3><div id="runList" class="small"></div>
+    <p><button class="btn" id="quick3">Run unmanaged + base mixed + residential-led for comparison</button>
+    <span class="status" id="cmpStatus"></span></p></div>
+  <div class="card" style="margin-top:12px"><h3>Side-by-side</h3><div class="scroll" id="cmpTable"></div>
+    <p class="dl small" id="cmpDl"></p></div>
+  <div class="card" style="margin-top:12px"><h3>Energy and value by scenario</h3><div class="chartbox"><canvas id="cmpChart"></canvas></div></div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (x, d=0) => x === null || x === undefined || x === "" ? "—" : (typeof x === "number" ? x.toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d}) : x);
+const SEG = {residential:"Residential (408 homes)", hospital:"Hospital HOS-1", industrial:"Industrial IND-1", commercial:"Commercial COM-1",
+  water:"Water pumping WTR-1", ev_depot:"EV depot DEP-1", bess:"Utility BESS-1", pv:"Solar PV"};
+const COL = {residential:"--s-res", hospital:"--s-hos", industrial:"--s-ind", commercial:"--s-com", water:"--s-wtr", ev_depot:"--s-ev", bess:"--s-bess"};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const HH = Array.from({length:96}, (_, b) => `${String(Math.floor(b/4)).padStart(2,"0")}:${String(b%4*15).padStart(2,"0")}`);
+let REG = null, CFG = null, RUNS = {}, CUR = null, charts = {}, selected = new Set();
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.p));
+function show(p){ document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === p)); }
+
+function evChip(t){ const c = /NOT_MODELLED/.test(t) ? "ev-nm" : /SYNTHETIC|ASSUMED/.test(t) ? "ev-syn" : "ev-mod";
+  return `<span class="chip ${c}">${t}</span>`; }
+function chart(id, cfg){ if (charts[id]) charts[id].destroy(); charts[id] = new Chart($("#" + id), cfg); }
+
+async function api(path, opt){ const r = await fetch(path, opt); if (!r.ok){ let m = r.statusText;
+  try { m = (await r.json()).detail || m; } catch(e){} throw new Error(m); } return r.json(); }
+
+async function boot(){
+  try { REG = await api("/api/registry"); } catch(e){ $("#statusTag").textContent = "backend unavailable: " + e.message; return; }
+  $("#statusTag").textContent = REG.status;
+  CFG = structuredClone(REG.presets.base_mixed);
+  renderOverview(); renderPresets(); renderSegCards(); renderRunForm();
+  try { const u = await runCfg(structuredClone(REG.presets.unmanaged), true); drawOverviewChart(u); } catch(e){}
+}
+
+function renderOverview(){
+  const r = REG.registry, s = r.segments, res = s.residential;
+  const k = [["Modelled homes", res.homes_total, "DT-01 200 · DT-02 128 · DT-03 80"],
+    ["Homes with flexible devices", res.eligible_homes, "eligible for enrolment"],
+    ["Household devices", Object.values(res.devices).reduce((a,d)=>a+d.count,0) + res.pv_systems, "AC · pump · EV + rooftop PV"],
+    ["Facilities", ["hospital","industrial","commercial","water","ev_depot"].filter(x => s[x]).length, ["hospital","industrial","commercial","water","ev_depot"].filter(x => s[x]).map(x => s[x].asset).join(" · ")],
+    ["Utility BESS", (s.bess.components.find(c => c.type === "battery") || {}).charge_kw + " kW", "BESS-1 at " + s.bess.node],
+    ["Transformers", r.network.assets.filter(a => /transformer|residential_dt/.test(a.type)).length,
+      ["primary_substation_transformer","residential_dt","facility_transformer","resource_transformer"].map(t => r.network.assets.filter(a => a.type === t).length + " " + t.replace("_transformer","").replace("residential_dt","residential")).join(" · ")]];
+  $("#ovKpis").innerHTML = k.map(([l,v,n]) => `<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${l}<br>${n}</div></div>`).join("");
+  const kids = {}; r.network.assets.forEach(a => (kids[a.parent] = kids[a.parent] || []).push(a));
+  const lines = [];
+  (function walk(id, pre){ (kids[id] || []).forEach((a, i, arr) => { if (["bus","pv_connection","bess_connection","generator_connection"].includes(a.type) && !/LV$/.test(a.id) && a.type==="bus") return;
+      const last = i === arr.length - 1; lines.push(pre + (last ? "└─ " : "├─ ") + a.id + (a.limit_kw ? `  [${fmt(a.limit_kw)} kW]` : "") + (a.evidence === "SYNTHETIC_ASSUMED" ? "  *synthetic" : ""));
+      walk(a.id, pre + (last ? "   " : "│  ")); }); })(null, "");
+  $("#ovTree").textContent = lines.join("\n");
+  $("#ovSegs").innerHTML = Object.entries(s).map(([k, v]) => `<div style="margin-bottom:8px"><b>${SEG[k]}</b> ${evChip(v.status || "")}<br>
+    <span class="small muted">${v.control || ""}</span><br>${evChip(v.evidence || "")}</div>`).join("");
+  $("#ovPop").textContent = r.population_note;
+  $("#ovData").innerHTML = Object.entries(r.data_classes).map(([k,v]) => `<div><b>${k}</b>: ${v}</div>`).join("");
+  $("#ovNM").innerHTML = r.not_modelled.map(x => `<li>${x}</li>`).join("");
+}
+function drawOverviewChart(u){
+  chart("ovChart", {type:"line", data:{labels:HH, datasets:[{label:"Unmanaged SS-1 import (kW)", data:u.series.site_import_unmanaged_kw,
+    borderColor:css("--muted"), pointRadius:0, borderWidth:2}]}, options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+    scales:{x:{ticks:{maxTicksLimit:12}}}}});
+}
+
+function renderPresets(){
+  $("#presetLabel").textContent = REG.preset_label;
+  $("#presets").innerHTML = Object.entries(REG.presets).map(([k,p]) => `<button class="btn" data-k="${k}">${p.name}</button>`).join("") +
+    `<button class="btn" data-k="custom">Custom (keep current values)</button>`;
+  $("#presets").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if (b.dataset.k !== "custom"){ CFG = structuredClone(REG.presets[b.dataset.k]); }
+    else { CFG.name = "Custom"; }
+    $("#presets").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    renderSegCards(); renderRunForm(); });
+}
+
+const CONTROL = {residential:["participation_pct","% of eligible homes enrolled"], hospital:["capacity_share_pct","% of eligible NON-CRITICAL flexible capacity"],
+  industrial:["capacity_share_pct","% of eligible flexible process capacity"], commercial:["capacity_share_pct","% of eligible HVAC / refrigeration capacity"],
+  water:["capacity_share_pct","% of pump flexibility available"], ev_depot:["vehicle_participation_pct","% of the 16 vehicle sessions enrolled"],
+  bess:["availability_pct","% of the 250 kW power rating available"], pv:["availability_pct","% of modelled PV output (generation input)"]};
+
+function segInfo(k){
+  const s = REG.registry.segments[k];
+  if (k === "residential"){ const d = s.devices;
+    return `Eligible: <b>${s.eligible_homes}</b> of ${s.homes_total} homes · AC ${d.ac.count}, pumps ${d.pump.count}, EVs ${d.ev.count}<br>
+    Rated: AC ${fmt(d.ac.rated_kw)} kW · pump ${fmt(d.pump.rated_kw)} kW · EV ${fmt(d.ev.rated_kw)} kW · evening (18–23) device energy ${fmt(d.ac.evening_kwh+d.pump.evening_kwh+d.ev.evening_kwh)} kWh<br>
+    EVs at home 09–17: ${fmt(100*s.ev_share_available_09_17,0)} %<br><span class="muted">${s.constraints}</span>`; }
+  if (k === "pv"){ return `Output: ${Object.entries(s.kwh_day).map(([a,v]) => `${a} ${fmt(v)} kWh/day`).join(" · ")}<br>Curtailment ${s.curtailment}`; }
+  const flex = s.components.filter(c => c.flexible), fixed = s.components.filter(c => c.type === "fixed");
+  let h = flex.map(c => c.type === "battery" ? `${c.component}: charge ${fmt(c.charge_kw)} / discharge ${fmt(c.discharge_kw)} kW` :
+    `${c.component}: ${fmt(c.p_min_kw)}–${fmt(c.p_max_kw)} kW (up ${fmt(c.max_up_kw)}, down ${fmt(c.max_down_kw)})`).join("<br>");
+  if (fixed.length) h += `<br><span class="muted">Fixed: ${fixed.map(c => c.component + (c.protected ? " (PROTECTED)" : "")).join("; ")}</span>`;
+  if (s.protected_note) h += `<br><b>${s.protected_note}</b>`;
+  if (s.vehicles) h += `<br>${s.vehicles} vehicles; present 09–17: <b>${s.present_09_17}</b>`;
+  if (s.not_modelled) h += `<br>${s.not_modelled.map(evChip).join("")}`;
+  return h;
+}
+function renderSegCards(){
+  const box = $("#segCards"); box.innerHTML = "";
+  Object.keys(CONTROL).forEach(k => {
+    const [key, label] = CONTROL[k], v = CFG.segments[k][key], s = REG.registry.segments[k];
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<h3 style="border-left:4px solid var(${COL[k] || "--accent"});padding-left:8px">${SEG[k]}</h3>
+      <div class="seg"><div class="small">${label}</div>
+      <div class="row"><input type="range" min="0" max="100" step="5" value="${v}"><input type="number" min="0" max="100" step="1" value="${v}"> %</div>
+      ${k === "residential" ? `<div class="row small">${["ac","pump","ev"].map(d => `<label><input type="checkbox" data-d="${d}" ${CFG.segments.residential.devices[d] ? "checked" : ""}> ${d.toUpperCase()}</label>`).join("")}</div>` : ""}
+      <div class="small">${segInfo(k)}</div><div>${evChip(s.evidence || s.status)}${evChip("ASSUMED_SCENARIO participation")}</div>
+      <div class="small muted">Window: ${s.window || "all day"}</div></div>`;
+    const [rng, num] = c.querySelectorAll("input[type=range],input[type=number]");
+    const set = x => { x = Math.max(0, Math.min(100, Number(x) || 0)); rng.value = num.value = x; CFG.segments[k][key] = x; CFG.name = CFG.name.startsWith("Custom") ? CFG.name : "Custom: " + CFG.name; renderRunForm(); };
+    rng.oninput = e => set(e.target.value); num.onchange = e => set(e.target.value);
+    c.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => { CFG.segments.residential.devices[cb.dataset.d] = cb.checked; renderRunForm(); });
+    box.appendChild(c);
+  });
+}
+function renderRunForm(){
+  $("#runName").value = CFG.name;
+  $("#runPrice").innerHTML = Object.keys(REG.prices).map(p => `<option ${p === CFG.price ? "selected" : ""}>${p}</option>`).join("");
+  $("#runObj").innerHTML = Object.entries(REG.objectives).map(([k,v]) => `<option value="${k}" ${k === CFG.objective ? "selected" : ""}>${v}</option>`).join("");
+  $("#priceNote").textContent = REG.prices[CFG.price];
+  $("#cfgPreview").textContent = JSON.stringify(CFG, null, 1);
+}
+$("#runName").oninput = e => { CFG.name = e.target.value; $("#cfgPreview").textContent = JSON.stringify(CFG, null, 1); };
+$("#runPrice").onchange = e => { CFG.price = e.target.value; renderRunForm(); };
+$("#runObj").onchange = e => { CFG.objective = e.target.value; renderRunForm(); };
+$("#runBtn").onclick = async () => {
+  $("#runBtn").disabled = true; $("#runStatus").textContent = "running the integrated optimisation…"; $("#runStatus").className = "status";
+  try { const out = await runCfg(structuredClone(CFG)); $("#runStatus").textContent = `done in ${fmt(out.runtime_s,1)} s · run ${out.run_id}`;
+    $("#runStatus").className = "status ok"; showResult(out.run_id); show("results"); }
+  catch(e){ $("#runStatus").textContent = "error: " + e.message; $("#runStatus").className = "status bad"; }
+  finally { $("#runBtn").disabled = false; }
+};
+async function runCfg(cfg, quiet){
+  const out = await api("/api/run", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(cfg)});
+  RUNS[out.run_id] = out; selected.add(out.run_id); renderRunList(); return out;
+}
+
+function kpi(v, l, cls=""){ return `<div class="kpi"><div class="v ${cls}">${v}</div><div class="l">${l}</div></div>`; }
+function showResult(id){
+  const o = RUNS[id]; CUR = id; $("#resEmpty").hidden = true; $("#resBody").hidden = false;
+  const e = o.energy, ec = o.economics, p = ec.perspectives, n = o.network;
+  $("#resHead").innerHTML = `<b>${o.config.name}</b> · run <code>${o.run_id}</code> · ${o.config.price} · ${o.objective_text}<br>
+    <span class="small muted">${o.price_basis}. Participating: ${o.players.join(", ") || "none (unmanaged)"}. Verified: ${o.verification.n_checks} hard-constraint checks passed.</span>`;
+  $("#resDl").innerHTML = ["json","csv","summary","report"].map(k => `<a href="/api/runs/${id}/download/${k}">Download ${k}</a>`).join("");
+  $("#resKpis").innerHTML = [
+    kpi(fmt(e.shifted_kwh) + " kWh", "Energy shifted (moved, not saved)"),
+    kpi(fmt(e.afternoon_energy_added_kwh) + " kWh", "Added in " + e.windows.afternoon),
+    kpi(fmt(e.evening_energy_removed_kwh) + " kWh", "Removed from " + e.windows.evening),
+    kpi((e.net_daily_change_kwh >= 0 ? "+" : "") + fmt(e.net_daily_change_kwh,1) + " kWh", "Net daily energy change", e.net_daily_change_kwh > 0.5 ? "warn" : ""),
+    kpi(fmt(e.evening_peak_unmanaged_kw) + " → " + fmt(e.evening_peak_optimised_kw) + " kW", "Evening peak (SS-1)"),
+    kpi(fmt(e.day_peak_unmanaged_kw) + " → " + fmt(e.day_peak_optimised_kw) + " kW", "Whole-day SS-1 peak", e.day_peak_optimised_kw > e.day_peak_unmanaged_kw + .5 ? "warn" : ""),
+    kpi("₹" + fmt(ec.modelled_procurement_cost_reduction_rs), "Modelled procurement-cost reduction / day"),
+    kpi(fmt(n.total_overload_kwh,1) + " kWh", "Network overload" + (n.overloaded.length ? " at " + n.overloaded.join(", ") : ""), n.overloaded.length ? "bad" : "ok")].join("");
+  chart("resChart", {type:"line", data:{labels:HH, datasets:[
+    {label:"Unmanaged", data:o.series.site_import_unmanaged_kw, borderColor:css("--muted"), borderDash:[5,4], pointRadius:0, borderWidth:2},
+    {label:"Optimised", data:o.series.site_import_optimised_kw, borderColor:css("--accent"), pointRadius:0, borderWidth:2}]},
+    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, scales:{x:{ticks:{maxTicksLimit:12}}, y:{title:{display:true,text:"kW"}}}}});
+  $("#resChartNote").textContent = `Windows: afternoon ${e.windows.afternoon}; evening ${e.windows.evening}. Aggregate site series (408 modelled homes + facilities); no household-level data. ` +
+    (o.series.price_rs_kwh ? "" : "IEX price curves are internal and not plotted.");
+  chart("segChart", {type:"bar", data:{labels:HH, datasets:Object.keys(o.series.segment_change_kw).map(k => ({label:SEG[k], data:o.series.segment_change_kw[k], backgroundColor:css(COL[k]), stack:"s"}))},
+    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, scales:{x:{stacked:true, ticks:{maxTicksLimit:12}}, y:{stacked:true, title:{display:true,text:"kW change vs unmanaged"}}}}});
+  const sg = o.segments;
+  $("#segTable").innerHTML = `<table><tr><th>Segment</th><th>Participation</th><th>Shifted kWh</th><th>Added 09–17</th><th>Removed 18–23</th><th>Net kWh</th><th>Procurement ₹</th></tr>` +
+    Object.entries(sg).map(([k,v]) => `<tr><td>${SEG[k]}</td><td class="small">${partText(k, v.participation)}</td><td>${fmt(v.shifted_kwh,1)}</td><td>${fmt(v.afternoon_added_kwh,1)}</td>
+      <td>${fmt(v.evening_removed_kwh,1)}</td><td>${fmt(v.net_change_kwh,1)}</td><td>${fmt(v.procurement_reduction_rs)}</td></tr>`).join("") + `</table>
+      <p class="small muted">Participation does not guarantee dispatch: the optimiser moves only what is available, feasible and worth moving. Segment shares sum to the site total.</p>`;
+  const row = (l, v, cls="") => `<tr><td>${l}</td><td class="${cls}">${typeof v === "number" ? fmt(v) : v}</td></tr>`;
+  $("#costBridge").innerHTML = `<table>
+    ${row("Procurement cost, unmanaged", ec.procurement_cost_unmanaged_rs)}${row("Procurement cost, optimised", ec.procurement_cost_optimised_rs)}
+    ${row("<b>Modelled procurement-cost reduction</b>", ec.modelled_procurement_cost_reduction_rs)}
+    ${row("&nbsp;of which: cost of added energy", -ec.cost_of_added_energy_rs)}${row("&nbsp;value of removed energy", ec.value_of_removed_energy_rs)}
+    ${row("BESS throughput wear", -ec.bess_throughput_wear_rs)}${row("<b>Operating benefit net of wear</b>", p.operating_benefit_net_of_wear_rs)}
+    <tr><td colspan="2" class="small muted">Annualised costs as daily equivalents (wear not deducted again):</td></tr>
+    ${row("Residential programme", -ec.residential_programme_rs_day_eq)}${row("BESS annualised availability", -ec.bess_annualised_rs_day_eq)}
+    ${row("Facility programme costs", "NOT_COMPUTED", "warn")}
+    ${row("<b>Society resource view (upper bound)</b>", p.society_resource_upper_bound_rs_day_eq, p.society_resource_upper_bound_rs_day_eq < 0 ? "bad" : "")}
+    ${row("Retail bill changes (transfer)", ec.bill_changes_total_rs)}
+    ${row("<b>DISCOM view (upper bound)</b>", p.discom_position_upper_bound_rs_day_eq, p.discom_position_upper_bound_rs_day_eq < 0 ? "bad" : "")}
+    ${row("Customer incentives", "NOT_MODELLED")}</table><p class="small muted">${ec.wording}. Annual / NPV / payback: NOT_COMPUTED.</p>`;
+  const cu = o.customers, hb = cu.household_bills;
+  $("#custBox").innerHTML = (typeof hb === "string" ? `<p>${hb}</p>` :
+    `<p><b>Households (aggregate only)</b> — ASSUMED ToD tariff: ${hb.ASSUMED_base.worse_off} worse off, ${hb.ASSUMED_base.better_off} better off of ${hb.ASSUMED_base.homes_with_devices}; mean ${fmt(hb.ASSUMED_base.mean,2)} ₹/day (p05 ${fmt(hb.ASSUMED_base.p05,2)}, p95 ${fmt(hb.ASSUMED_base.p95,2)}).
+     Flat TPDDL slab: ${hb.TPDDL_DOM_base.worse_off} worse off, mean ${fmt(hb.TPDDL_DOM_base.mean,2)} ₹/day.</p>`) +
+    `<p>AC comfort: ${cu.residential_comfort.acs_dispatched} ACs scheduled; ${fmt(cu.residential_comfort.warm_k_hours_total,0)} K·h in the 1 K borrow band. EV departure energy met: <b>${cu.ev_departure_energy_met ? "yes" : "NO"}</b>.</p>
+     <p><b>Facility bills</b> (ASSUMED C&amp;I ToD): ${Object.entries(cu.facility_bills).map(([f,v]) => `${f} ${fmt(v.change_rs)}`).join(" · ")} ₹/day</p>
+     <p><b>Buildings</b>: ${Object.entries(cu.building_comfort).map(([k,v]) => `${k} ${fmt(v.min_c,1)}–${fmt(v.max_c,1)} °C`).join("; ") || "not scheduled"}</p>
+     <p><b>Inventories end ≥ unmanaged</b>: ${Object.values(cu.inventories).every(v => v.end >= v.unmanaged_end - 1e-3) ? "yes (all)" : "NO"}</p>
+     <p>CO₂ (CEA 0.710 average factor): ${fmt(o.emissions.tco2_change*1000,1)} kg/day — follows net energy only.</p>`;
+  $("#warnList").innerHTML = o.warnings.map(w => `<li>${w}</li>`).join("");
+  const A = Object.entries(n.assets).sort((a,b) => b[1].loading_pct - a[1].loading_pct);
+  $("#netTable").innerHTML = `<table><tr><th>Asset</th><th>Type</th><th>Limit kW</th><th>Peak before</th><th>Peak after</th><th>Loading</th><th></th><th>≥95 %</th><th>≥99 %</th><th>≥100 %</th><th>Overload kWh</th><th>New daytime peak</th></tr>` +
+    A.map(([k,v]) => { const c = v.loading_pct >= 99.9 ? "b" : v.loading_pct >= 95 ? "w" : "";
+      return `<tr><td>${k}</td><td class="small">${v.type}</td><td>${fmt(v.limit_kw)}</td><td>${fmt(v.base_peak_kw)}</td><td>${fmt(v.peak_kw)}</td><td>${fmt(v.loading_pct,1)} %</td>
+      <td><div class="bar"><i class="${c}" style="width:${Math.min(100,v.loading_pct)}%"></i></div></td><td>${v.blocks_ge_95}</td><td>${v.blocks_ge_99}</td><td>${v.blocks_ge_100}</td>
+      <td class="${v.overload_kwh > 1e-3 ? "bad" : ""}">${fmt(v.overload_kwh,1)}</td><td>${v.new_daytime_peak ? "yes" : ""}</td></tr>`; }).join("") + `</table>`;
+  $("#netNote").textContent = n.note + ". Not assessable (no rating): " + n.not_assessable.join(", ") + ".";
+}
+function partText(k, f){ if (!f || !Object.keys(f).length) return "—";
+  if (k === "residential") return `${f.enrolled_homes}/${f.eligible_homes} homes; ${f.enrolled_devices} devices (${(f.device_categories||[]).join(", ")})`;
+  if (k === "ev_depot") return `${f.enrolled_vehicles}/${f.eligible_vehicles} vehicles; ${f.present_09_17} present 09–17`;
+  if (f.share_pct !== undefined) return `${fmt(f.share_pct)} % · up ${fmt(f.participating_max_up_kw)} / down ${fmt(f.participating_max_down_kw)} kW`;
+  return "—"; }
+
+function renderRunList(){
+  $("#runList").innerHTML = Object.values(RUNS).map(o => `<label style="display:block"><input type="checkbox" data-id="${o.run_id}" ${selected.has(o.run_id) ? "checked" : ""}>
+    <b>${o.config.name}</b> · ${o.config.price} · ${o.config.objective} · <code>${o.run_id}</code> · <a href="#" data-show="${o.run_id}">open</a></label>`).join("") || "No runs yet.";
+  $("#runList").querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked ? selected.add(cb.dataset.id) : selected.delete(cb.dataset.id); renderCompare(); });
+  $("#runList").querySelectorAll("a[data-show]").forEach(a => a.onclick = ev => { ev.preventDefault(); showResult(a.dataset.show); show("results"); });
+  renderCompare();
+}
+async function renderCompare(){
+  const ids = [...selected].filter(i => RUNS[i]);
+  if (!ids.length){ $("#cmpTable").innerHTML = "Select runs above."; return; }
+  const {rows} = await api("/api/compare?ids=" + ids.join(","));
+  const metrics = [["scenario","Scenario"],["price","Price"],["objective","Objective"],["residential_participation_pct","Residential %"],["hospital_capacity_share_pct","Hospital %"],
+    ["industrial_capacity_share_pct","Industrial %"],["commercial_capacity_share_pct","Commercial %"],["water_capacity_share_pct","Water %"],["ev_depot_vehicle_participation_pct","EV depot %"],
+    ["bess_availability_pct","BESS %"],["shifted_kwh","Shifted kWh"],["afternoon_added_kwh","Added 09–17 kWh"],["evening_removed_kwh","Removed 18–23 kWh"],["net_energy_change_kwh","Net kWh"],
+    ["evening_peak_after_kw","Evening peak kW"],["day_peak_after_kw","Day peak kW"],["modelled_procurement_cost_reduction_rs","Procurement reduction ₹"],["operating_benefit_net_of_wear_rs","Operating benefit ₹"],
+    ["society_upper_bound_rs_day_eq","Society (upper bound) ₹"],["discom_upper_bound_rs_day_eq","DISCOM (upper bound) ₹"],["homes_worse_off_tod","Homes worse off (ToD)"],
+    ["overload_kwh","Overload kWh"],["overloaded_assets","Overloaded"],["zero_margin_assets","Zero margin"],["co2_change_kg","ΔCO₂ kg"]];
+  $("#cmpTable").innerHTML = `<table>${metrics.map(([k,l]) => `<tr><th style="text-align:left">${l}</th>${rows.map(r => `<td>${fmt(r[k], /net|co2/.test(k) ? 1 : 0)}</td>`).join("")}</tr>`).join("")}</table>`;
+  $("#cmpDl").innerHTML = `<a href="/api/compare.csv?ids=${ids.join(",")}">Download comparison CSV</a>`;
+  chart("cmpChart", {type:"bar", data:{labels:rows.map(r => r.scenario), datasets:[
+    {label:"Shifted kWh", data:rows.map(r => r.shifted_kwh), backgroundColor:css("--s-res"), yAxisID:"y"},
+    {label:"Procurement reduction ₹", data:rows.map(r => r.modelled_procurement_cost_reduction_rs), backgroundColor:css("--accent"), yAxisID:"y1"},
+    {label:"Society upper bound ₹", data:rows.map(r => r.society_upper_bound_rs_day_eq), backgroundColor:css("--s-wtr"), yAxisID:"y1"}]},
+    options:{maintainAspectRatio:false, scales:{y:{position:"left", title:{display:true,text:"kWh"}}, y1:{position:"right", title:{display:true,text:"₹/day"}, grid:{drawOnChartArea:false}}}}});
+}
+$("#quick3").onclick = async () => { $("#cmpStatus").textContent = "running…";
+  try { for (const k of ["unmanaged","base_mixed","residential_led"]) await runCfg(structuredClone(REG.presets[k]));
+    $("#cmpStatus").textContent = "done"; } catch(e){ $("#cmpStatus").textContent = "error: " + e.message; } };
+boot();
+</script>
+</body>
+</html>

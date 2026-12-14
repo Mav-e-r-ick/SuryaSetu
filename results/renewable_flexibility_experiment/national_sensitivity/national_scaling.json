@@ -1,0 +1,194 @@
+{
+ "assumptions": [
+  "all derating factors ASSUMED (no national evidence)",
+  "100,000 DTs from the deck"
+ ],
+ "data_provenance": "Engine 2 residential model (84 CEEW UP meters, 2020-06-20; read-only) + IEX DAM/G-DAM/RTM 15-min (third-party copy, INTERNAL) + Grid-India PSP mix 2025-26 + Stage 11D parameter registry (read-only)",
+ "emissions": {
+  "diagnostic_thermal_share_june": {
+   "evening_18_23": 0.7481,
+   "solar_hours_10_16": 0.5509,
+   "source": "Grid-India 2025-26 average mix (descriptive only)"
+  },
+  "factor_used": "CEA v21 weighted average 0.710 tCO2/MWh (low 0.512 / high 0.961)",
+  "interpretation": "average factor moves CO2 with NET energy only; shifting with losses adds CO2",
+  "legacy_0_92": "REJECTED",
+  "marginal": {
+   "reason": "no defensible time-varying marginal emission factor; Grid-India gives an average generation mix, not the marginal unit",
+   "status": "NOT_COMPUTED"
+  },
+  "per_dt_day_battery_case_tco2": 0.0115,
+  "per_dt_day_tco2": {
+   "base": 0.0145,
+   "high": 0.0196,
+   "low": 0.0104
+  }
+ },
+ "energy_balance": "per-block balance <= 1e-5 kW; D, I, S, N decomposition; terminal inventories restored",
+ "evidence_class": "ASSUMPTION-DRIVEN SENSITIVITY - not a forecast",
+ "experiment": "PPT-BCE-01",
+ "geographic_scope": "one modelled 150-home 250 kVA residential DT (not a deployed TPDDL transformer); all-India exchange prices",
+ "limitations": [
+  "one 2020 load day (Uttar Pradesh meters) used for a Delhi/TPDDL framing",
+  "prices non-contemporaneous with the load",
+  "normalised benchmark is SYNTHETIC (own load scaled)",
+  "no network (voltage/phase) model; no OpenDSS",
+  "no live device control; no customer behaviour data",
+  "annual results NOT_COMPUTED"
+ ],
+ "national": {
+  "deck_inputs_derated": {
+   "base": {
+    "case": "base",
+    "deliverable_coincident_gw": 0.6668,
+    "derate": 0.1482,
+    "factors": {
+     "acceptance": 0.8,
+     "availability": 0.7,
+     "coincidence": 0.7,
+     "heterogeneity": 0.7,
+     "participation": 0.6,
+     "seasonal_days": 200,
+     "technical_success": 0.9
+    },
+    "grid_co2_mt_average_factor": 0.0,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 163.364,
+    "shifted_twh_moved_not_saved": 0.3267,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 5.0,
+    "theoretical_gw": 4.5
+   },
+   "high": {
+    "case": "high",
+    "deliverable_coincident_gw": 2.5695,
+    "derate": 0.571,
+    "factors": {
+     "acceptance": 0.95,
+     "availability": 0.9,
+     "coincidence": 0.85,
+     "heterogeneity": 0.9,
+     "participation": 0.9,
+     "seasonal_days": 300,
+     "technical_success": 0.97
+    },
+    "grid_co2_mt_average_factor": 0.0,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 944.3036,
+    "shifted_twh_moved_not_saved": 1.8886,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 5.0,
+    "theoretical_gw": 4.5
+   },
+   "low": {
+    "case": "low",
+    "deliverable_coincident_gw": 0.081,
+    "derate": 0.018,
+    "factors": {
+     "acceptance": 0.6,
+     "availability": 0.5,
+     "coincidence": 0.5,
+     "heterogeneity": 0.5,
+     "participation": 0.3,
+     "seasonal_days": 120,
+     "technical_success": 0.8
+    },
+    "grid_co2_mt_average_factor": 0.0,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 11.907,
+    "shifted_twh_moved_not_saved": 0.0238,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 5.0,
+    "theoretical_gw": 4.5
+   }
+  },
+  "deck_theoretical": {
+   "co2_mt_legacy": 3.0429,
+   "flex_gw": 4.5,
+   "shifted_twh": 3.3075,
+   "value_crore": 1653.75
+  },
+  "deck_value_check": {
+   "note": "deck: 3.31 TWh x 5 INR = 1,654 crore; CO2 at 0.92 (legacy, rejected)"
+  },
+  "physical": {
+   "base": {
+    "case": "base",
+    "deliverable_coincident_gw": 0.3845,
+    "derate": 0.1482,
+    "factors": {
+     "acceptance": 0.8,
+     "availability": 0.7,
+     "coincidence": 0.7,
+     "heterogeneity": 0.7,
+     "participation": 0.6,
+     "seasonal_days": 200,
+     "technical_success": 0.9
+    },
+    "grid_co2_mt_average_factor": 0.0429,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 72.6453,
+    "shifted_twh_moved_not_saved": 0.3122,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 2.3266,
+    "theoretical_gw": 2.5946
+   },
+   "high": {
+    "case": "high",
+    "deliverable_coincident_gw": 1.4815,
+    "derate": 0.571,
+    "factors": {
+     "acceptance": 0.95,
+     "availability": 0.9,
+     "coincidence": 0.85,
+     "heterogeneity": 0.9,
+     "participation": 0.9,
+     "seasonal_days": 300,
+     "technical_success": 0.97
+    },
+    "grid_co2_mt_average_factor": 0.2481,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 419.9164,
+    "shifted_twh_moved_not_saved": 1.8048,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 2.3266,
+    "theoretical_gw": 2.5946
+   },
+   "low": {
+    "case": "low",
+    "deliverable_coincident_gw": 0.0467,
+    "derate": 0.018,
+    "factors": {
+     "acceptance": 0.6,
+     "availability": 0.5,
+     "coincidence": 0.5,
+     "heterogeneity": 0.5,
+     "participation": 0.3,
+     "seasonal_days": 120,
+     "technical_success": 0.8
+    },
+    "grid_co2_mt_average_factor": 0.0031,
+    "investment_crore": 1200.0,
+    "marginal_emissions": "NOT_COMPUTED (no defensible time-varying marginal factor)",
+    "procurement_value_crore_conditional": 5.2948,
+    "shifted_twh_moved_not_saved": 0.0228,
+    "software_crore_yr": 120.0,
+    "spread_rs_per_kwh": 2.3266,
+    "theoretical_gw": 2.5946
+   }
+  }
+ },
+ "physical_constraints": "import <= 200 kW (250 kVA x 0.8 pf ASSUMED); AC comfort debt / decay; pump run-ahead only; EV energy by 07:30 departure; battery SoC 10-90 %, eta 0.95/0.95, terminal SoC >= start",
+ "price_market_type": "effective spread of case D (DAM 2025-06-20) / deck 5 INR",
+ "reference_period": "load 2020-06-20; prices 2023-2025 replayed by calendar date / season (NON-CONTEMPORANEOUS)",
+ "schema_version": "RF-1.0",
+ "source_year": "load 2020; prices 2023-2025; generation 2025-26; tariffs DERC FY2020-21 / ASSUMED",
+ "status": "IMPLEMENTED - EXPERIMENTAL RESULTS GENERATED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_resolution": "15 min, one day",
+ "uncertainty": "single load day; replay distribution over May-Jul 2023-25 price days; deterministic low/base/high"
+}

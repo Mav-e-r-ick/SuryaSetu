@@ -1,0 +1,821 @@
+{
+ "label": "ASSUMED_SCENARIO: preset percentages are editable scenario assumptions, not observed participation",
+ "presets": {
+  "base_mixed": {
+   "name": "Base mixed participation",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "facilities_only": {
+   "name": "Facilities only",
+   "note": "eligible facility flexibility; households unmanaged",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 0
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 50
+    },
+    "industrial": {
+     "capacity_share_pct": 50
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 0
+    },
+    "water": {
+     "capacity_share_pct": 50
+    }
+   }
+  },
+  "high_mixed": {
+   "name": "High mixed participation",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 80
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 80
+    },
+    "hospital": {
+     "capacity_share_pct": 70
+    },
+    "industrial": {
+     "capacity_share_pct": 70
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 70
+    },
+    "water": {
+     "capacity_share_pct": 90
+    }
+   }
+  },
+  "industry_led": {
+   "name": "Industry-led",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 50
+    },
+    "commercial": {
+     "capacity_share_pct": 20
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 25
+    },
+    "hospital": {
+     "capacity_share_pct": 10
+    },
+    "industrial": {
+     "capacity_share_pct": 90
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 20
+    },
+    "water": {
+     "capacity_share_pct": 30
+    }
+   }
+  },
+  "low_mixed": {
+   "name": "Low mixed participation",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 50
+    },
+    "commercial": {
+     "capacity_share_pct": 20
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 25
+    },
+    "hospital": {
+     "capacity_share_pct": 20
+    },
+    "industrial": {
+     "capacity_share_pct": 20
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 20
+    },
+    "water": {
+     "capacity_share_pct": 30
+    }
+   }
+  },
+  "maximum_feasible": {
+   "name": "Maximum feasible",
+   "note": "all modelled flexibility available, subject to every constraint",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 100
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 100
+    },
+    "hospital": {
+     "capacity_share_pct": 100
+    },
+    "industrial": {
+     "capacity_share_pct": 100
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 100
+    },
+    "water": {
+     "capacity_share_pct": 100
+    }
+   }
+  },
+  "residential_led": {
+   "name": "Residential-led",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 50
+    },
+    "commercial": {
+     "capacity_share_pct": 20
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 20
+    },
+    "hospital": {
+     "capacity_share_pct": 10
+    },
+    "industrial": {
+     "capacity_share_pct": 10
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 80
+    },
+    "water": {
+     "capacity_share_pct": 20
+    }
+   }
+  },
+  "residential_only": {
+   "name": "Residential only",
+   "note": "households participate; facilities unmanaged",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 0
+    },
+    "commercial": {
+     "capacity_share_pct": 0
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 0
+    },
+    "hospital": {
+     "capacity_share_pct": 0
+    },
+    "industrial": {
+     "capacity_share_pct": 0
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 60
+    },
+    "water": {
+     "capacity_share_pct": 0
+    }
+   }
+  },
+  "unmanaged": {
+   "name": "Unmanaged baseline",
+   "note": "no demand-side flexibility; BESS idle",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 0
+    },
+    "commercial": {
+     "capacity_share_pct": 0
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 0
+    },
+    "hospital": {
+     "capacity_share_pct": 0
+    },
+    "industrial": {
+     "capacity_share_pct": 0
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 0
+    },
+    "water": {
+     "capacity_share_pct": 0
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "base_mixed_P-FLAT": {
+   "name": "Base mixed, P-FLAT",
+   "note": "",
+   "objective": "cost",
+   "price": "P-FLAT",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_P-GDAM": {
+   "name": "Base mixed, P-GDAM",
+   "note": "",
+   "objective": "cost",
+   "price": "P-GDAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_P-RTM": {
+   "name": "Base mixed, P-RTM",
+   "note": "",
+   "objective": "cost",
+   "price": "P-RTM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_P-TOD": {
+   "name": "Base mixed, P-TOD",
+   "note": "",
+   "objective": "cost",
+   "price": "P-TOD",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_obj_balanced": {
+   "name": "Base mixed, objective balanced",
+   "note": "",
+   "objective": "balanced",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_obj_peak": {
+   "name": "Base mixed, objective peak",
+   "note": "",
+   "objective": "peak",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_pv50": {
+   "name": "Base mixed, PV 50 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 50
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 40
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_res0": {
+   "name": "Base mixed, residential 0 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 0
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_res100": {
+   "name": "Base mixed, residential 100 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 100
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_res25": {
+   "name": "Base mixed, residential 25 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 25
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_res50": {
+   "name": "Base mixed, residential 50 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 50
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "base_mixed_res75": {
+   "name": "Base mixed, residential 75 %",
+   "note": "",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 50
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 50
+    },
+    "hospital": {
+     "capacity_share_pct": 40
+    },
+    "industrial": {
+     "capacity_share_pct": 40
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": true,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 75
+    },
+    "water": {
+     "capacity_share_pct": 60
+    }
+   }
+  },
+  "maximum_no_ac": {
+   "name": "Maximum feasible without household AC",
+   "note": "all modelled flexibility available, subject to every constraint",
+   "objective": "cost",
+   "price": "P-DAM",
+   "segments": {
+    "bess": {
+     "availability_pct": 100
+    },
+    "commercial": {
+     "capacity_share_pct": 100
+    },
+    "ev_depot": {
+     "vehicle_participation_pct": 100
+    },
+    "hospital": {
+     "capacity_share_pct": 100
+    },
+    "industrial": {
+     "capacity_share_pct": 100
+    },
+    "pv": {
+     "availability_pct": 100
+    },
+    "residential": {
+     "devices": {
+      "ac": false,
+      "ev": true,
+      "pump": true
+     },
+     "participation_pct": 100
+    },
+    "water": {
+     "capacity_share_pct": 100
+    }
+   }
+  }
+ }
+}

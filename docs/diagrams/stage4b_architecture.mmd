@@ -1,0 +1,23 @@
+%% Stage 4B: independent vs coordinated (centralised) feeder optimisation. Same inputs, same objective terms.
+flowchart TB
+    subgraph IN["Identical inputs per transformer (stored feeder config + fixed seeds)"]
+        FC1["DT-01: households, devices, enrolment,<br/>persistence forecast, IEX price, weather"]
+        FC2["DT-02: …"]
+        FC3["DT-03: …"]
+    end
+    subgraph A["A · Independent (existing SuryaSetu)"]
+        LP1["LP DT-01<br/>own objective + local caps"]
+        LP2["LP DT-02<br/>own objective + local caps"]
+        LP3["LP DT-03<br/>own objective + local caps"]
+    end
+    subgraph B["B · Coordinated (one feeder LP)"]
+        BIG["Σ_t objective_t (unchanged terms)<br/>+ every local constraint of every DT<br/>+ HARD feeder-head limit |Σ net_t| ≤ L_head<br/>+ HARD branch limits |Σ_{t∈b} net_t| ≤ L_b<br/>→ if infeasible: minimise violation, then objective"]
+    end
+    FC1 --> LP1
+    FC2 --> LP2
+    FC3 --> LP3
+    FC1 & FC2 & FC3 --> BIG
+    LP1 & LP2 & LP3 --> SIM["Lockstep plant simulation (simulate.physics)<br/>actual loads, re-plan hourly, execute first block"]
+    BIG --> SIM
+    SIM --> ACC["Feeder accounting on REALISED loads<br/>transformer · branch · head (kW and kVA)"]
+    ACC --> CHK["Independent limit checks + infeasibility / reinforcement warnings"]

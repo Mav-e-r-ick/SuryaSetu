@@ -1,0 +1,32 @@
+{
+ "by_class_kwh": {
+  "bess_losses": 24.6316,
+  "facility_buffer": 0.0,
+  "facility_ev": 0.0,
+  "facility_production": 0.0,
+  "facility_tank": -0.0,
+  "facility_thermal": 0.0,
+  "household_ac": 27.2005,
+  "household_ev": 0.0,
+  "household_pump": 0.878
+ },
+ "correction": "F13/F14 energy decomposition",
+ "correction_logic": "S6 minus S0 energy by component class; battery losses = charge - discharge - SoC change",
+ "experiment": "STAGE11E",
+ "facility_store_note": "facility thermal and tank stores are lossless by model construction (draw independent of stored state); not evidence that real facility storage is lossless",
+ "household_ev": {
+  "n": 61,
+  "note": "cyclic same-day energy within availability windows; no physical SoC or explicit departure-time state is tracked",
+  "with_two_or_more_availability_windows": 19
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "original_outputs": {
+  "strategy_comparison/strategies_P-DAM.json": "89612e989052a19b59cf662583129d3324911b3388e48803a04d9f3d6ea4c0ae"
+ },
+ "residual_kwh": 0.0,
+ "review": "S11E-D10 independent review of b0ef67c: verdict B - ACCEPT WITH CONDITIONS",
+ "reviewed_commit": "b0ef67c",
+ "s6_net_change_kwh": 52.71,
+ "status": "IMPLEMENTED - REVIEW CONDITIONS ADDRESSED - READY FOR PROJECT-OWNER ACCEPTANCE",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2); IEX DAM 2025-06-20 (NON-CONTEMPORANEOUS, internal; aggregates only); annualised costs as daily equivalents"
+}

@@ -1,0 +1,616 @@
+{
+ "all_passed": true,
+ "asset_or_sector": "network",
+ "capacity_constraints": "active-power proxy kVA x pf (A11E-07)",
+ "checks": [
+  {
+   "check": "exactly one external grid root",
+   "detail": "['GRID-33']",
+   "ok": true
+  },
+  {
+   "check": "every parent exists",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "every asset type known",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "every evidence class known",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "no cycles",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "one primary substation transformer",
+   "detail": "['SS-1']",
+   "ok": true
+  },
+  {
+   "check": "SS-1: valid parent node or substation",
+   "detail": "GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-01: valid parent node or substation",
+   "detail": "BR-01",
+   "ok": true
+  },
+  {
+   "check": "DT-02: valid parent node or substation",
+   "detail": "BR-02",
+   "ok": true
+  },
+  {
+   "check": "DT-03: valid parent node or substation",
+   "detail": "BR-03",
+   "ok": true
+  },
+  {
+   "check": "DT-C1: valid parent node or substation",
+   "detail": "PF-1",
+   "ok": true
+  },
+  {
+   "check": "DT-H1: valid parent node or substation",
+   "detail": "PF-2",
+   "ok": true
+  },
+  {
+   "check": "DT-W1: valid parent node or substation",
+   "detail": "PF-1",
+   "ok": true
+  },
+  {
+   "check": "DT-T1: valid parent node or substation",
+   "detail": "PF-2",
+   "ok": true
+  },
+  {
+   "check": "IND-1-TX1: valid parent node or substation",
+   "detail": "IND-1-SS",
+   "ok": true
+  },
+  {
+   "check": "BESS-1-TX: valid parent node or substation",
+   "detail": "PF-1",
+   "ok": true
+  },
+  {
+   "check": "DT-01: path to SS-1 through a primary feeder",
+   "detail": "DT-01 -> BR-01 -> FDR-01 -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-02: path to SS-1 through a primary feeder",
+   "detail": "DT-02 -> BR-02 -> FDR-01 -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-03: path to SS-1 through a primary feeder",
+   "detail": "DT-03 -> BR-03 -> BR-02 -> FDR-01 -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-C1: path to SS-1 through a primary feeder",
+   "detail": "DT-C1 -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-H1: path to SS-1 through a primary feeder",
+   "detail": "DT-H1 -> PF-2 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-W1: path to SS-1 through a primary feeder",
+   "detail": "DT-W1 -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "DT-T1: path to SS-1 through a primary feeder",
+   "detail": "DT-T1 -> PF-2 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "IND-1-TX1: path to SS-1 through a primary feeder",
+   "detail": "IND-1-TX1 -> IND-1-SS -> IND-1-HT -> PF-3 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "BESS-1-TX: path to SS-1 through a primary feeder",
+   "detail": "BESS-1-TX -> PF-1 -> SS-1-BUS -> SS-1 -> GRID-33",
+   "ok": true
+  },
+  {
+   "check": "PF-1: parent is the primary busbar",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "PF-2: parent is the primary busbar",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "PF-3: parent is the primary busbar",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "IND-1: has load entities",
+   "detail": "5",
+   "ok": true
+  },
+  {
+   "check": "IND-1/IND-1-L-CRIT: downstream transformer and feeder path",
+   "detail": "tx=IND-1-TX1",
+   "ok": true
+  },
+  {
+   "check": "IND-1/IND-1-L-PUMP: downstream transformer and feeder path",
+   "detail": "tx=IND-1-TX1",
+   "ok": true
+  },
+  {
+   "check": "IND-1/IND-1-L-COMP: downstream transformer and feeder path",
+   "detail": "tx=IND-1-TX1",
+   "ok": true
+  },
+  {
+   "check": "IND-1/IND-1-L-MOTOR: downstream transformer and feeder path",
+   "detail": "tx=IND-1-TX1",
+   "ok": true
+  },
+  {
+   "check": "IND-1/IND-1-L-AUX: downstream transformer and feeder path",
+   "detail": "tx=IND-1-TX1",
+   "ok": true
+  },
+  {
+   "check": "IND-1: no load connected directly to SS-1/busbar/feeder (bypassing a transformer)",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "COM-1: has load entities",
+   "detail": "3",
+   "ok": true
+  },
+  {
+   "check": "COM-1/COM-1-L-BASE: downstream transformer and feeder path",
+   "detail": "tx=DT-C1",
+   "ok": true
+  },
+  {
+   "check": "COM-1/COM-1-L-HVAC: downstream transformer and feeder path",
+   "detail": "tx=DT-C1",
+   "ok": true
+  },
+  {
+   "check": "COM-1/COM-1-L-REFR: downstream transformer and feeder path",
+   "detail": "tx=DT-C1",
+   "ok": true
+  },
+  {
+   "check": "COM-1: no load connected directly to SS-1/busbar/feeder (bypassing a transformer)",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "HOS-1: has load entities",
+   "detail": "5",
+   "ok": true
+  },
+  {
+   "check": "HOS-1/HOS-1-L-CRIT: downstream transformer and feeder path",
+   "detail": "tx=DT-H1",
+   "ok": true
+  },
+  {
+   "check": "HOS-1/HOS-1-L-CHVAC: downstream transformer and feeder path",
+   "detail": "tx=DT-H1",
+   "ok": true
+  },
+  {
+   "check": "HOS-1/HOS-1-L-HVAC: downstream transformer and feeder path",
+   "detail": "tx=DT-H1",
+   "ok": true
+  },
+  {
+   "check": "HOS-1/HOS-1-L-LAUN: downstream transformer and feeder path",
+   "detail": "tx=DT-H1",
+   "ok": true
+  },
+  {
+   "check": "HOS-1/HOS-1-L-HW: downstream transformer and feeder path",
+   "detail": "tx=DT-H1",
+   "ok": true
+  },
+  {
+   "check": "HOS-1: no load connected directly to SS-1/busbar/feeder (bypassing a transformer)",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "WTR-1: has load entities",
+   "detail": "2",
+   "ok": true
+  },
+  {
+   "check": "WTR-1/WTR-1-L-PUMP: downstream transformer and feeder path",
+   "detail": "tx=DT-W1",
+   "ok": true
+  },
+  {
+   "check": "WTR-1/WTR-1-L-AUX: downstream transformer and feeder path",
+   "detail": "tx=DT-W1",
+   "ok": true
+  },
+  {
+   "check": "WTR-1: no load connected directly to SS-1/busbar/feeder (bypassing a transformer)",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "DEP-1: has load entities",
+   "detail": "2",
+   "ok": true
+  },
+  {
+   "check": "DEP-1/DEP-1-L-CHG: downstream transformer and feeder path",
+   "detail": "tx=DT-T1",
+   "ok": true
+  },
+  {
+   "check": "DEP-1/DEP-1-L-AUX: downstream transformer and feeder path",
+   "detail": "tx=DT-T1",
+   "ok": true
+  },
+  {
+   "check": "DEP-1: no load connected directly to SS-1/busbar/feeder (bypassing a transformer)",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "three residential DTs",
+   "detail": "['DT-01', 'DT-02', 'DT-03']",
+   "ok": true
+  },
+  {
+   "check": "residential households reconcile to 408",
+   "detail": "{'DT-01': 200, 'DT-02': 128, 'DT-03': 80}",
+   "ok": true
+  },
+  {
+   "check": "no duplicate switching relationships",
+   "detail": "[('PF-2', 'DT-H1'), ('PF-1', 'DT-H1')]",
+   "ok": true
+  },
+  {
+   "check": "SEC-PF2: switching endpoints exist",
+   "detail": "PF-2 -> DT-H1",
+   "ok": true
+  },
+  {
+   "check": "TIE-12: switching endpoints exist",
+   "detail": "PF-1 -> DT-H1",
+   "ok": true
+  },
+  {
+   "check": "no disconnected asset",
+   "detail": "[]",
+   "ok": true
+  }
+ ],
+ "counterfactual": "n/a (inventory)",
+ "engine2_reconciliation": {
+  "dt_baseline_vs_engine2_max_abs_kw": {
+   "DT-01": 0.0,
+   "DT-02": 0.0,
+   "DT-03": 0.0
+  },
+  "engine2_balance_residual_kw": 0.0,
+  "head_vs_dt_sum_max_abs_kw": 0.0
+ },
+ "evidence_class": "see per-asset evidence_class",
+ "experiment": "STAGE11E",
+ "financial_ledger": "n/a",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "active power only: no voltage, reactive power, losses, impedance, phase balance or protection",
+  "every rating SYNTHETIC / ASSUMED (configuration label)",
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL"
+ ],
+ "n_checks": 61,
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "none",
+ "pf_sensitivity": {
+  "base": {
+   "max_loading_proxy_pct": {
+    "BESS-1-TX": 0.0,
+    "DT-01": 72.5234,
+    "DT-02": 98.5623,
+    "DT-03": 76.0104,
+    "DT-C1": 57.0803,
+    "DT-H1": 70.6894,
+    "DT-T1": 75.7858,
+    "DT-W1": 43.8889,
+    "FDR-01": 118.9397,
+    "IND-1-HT": 87.7778,
+    "IND-1-TX1": 70.2222,
+    "PF-1": 65.2177,
+    "PF-2": 68.1596,
+    "PF-3": 73.1481,
+    "SS-1": 78.9506
+   },
+   "overloaded": [
+    "FDR-01"
+   ],
+   "pf": 0.9
+  },
+  "high": {
+   "max_loading_proxy_pct": {
+    "BESS-1-TX": 0.0,
+    "DT-01": 72.5234,
+    "DT-02": 98.5623,
+    "DT-03": 76.0104,
+    "DT-C1": 54.0761,
+    "DT-H1": 66.9689,
+    "DT-T1": 71.7971,
+    "DT-W1": 41.5789,
+    "FDR-01": 118.9397,
+    "IND-1-HT": 83.1579,
+    "IND-1-TX1": 66.5263,
+    "PF-1": 61.7852,
+    "PF-2": 64.5723,
+    "PF-3": 69.2982,
+    "SS-1": 74.7953
+   },
+   "overloaded": [
+    "FDR-01"
+   ],
+   "pf": 0.95
+  },
+  "low": {
+   "max_loading_proxy_pct": {
+    "BESS-1-TX": 0.0,
+    "DT-01": 72.5234,
+    "DT-02": 98.5623,
+    "DT-03": 76.0104,
+    "DT-C1": 64.2153,
+    "DT-H1": 79.5256,
+    "DT-T1": 85.259,
+    "DT-W1": 49.375,
+    "FDR-01": 118.9397,
+    "IND-1-HT": 98.75,
+    "IND-1-TX1": 79.0,
+    "PF-1": 73.3699,
+    "PF-2": 76.6796,
+    "PF-3": 82.2917,
+    "SS-1": 88.8194
+   },
+   "overloaded": [
+    "FDR-01"
+   ],
+   "pf": 0.8
+  }
+ },
+ "physical_energy_balance": "n/a",
+ "price_basis": "none",
+ "procurement_cost": "n/a",
+ "scenario_id": "TOPOLOGY",
+ "schema_version": "11E-1.0",
+ "service_requirements": "n/a",
+ "status": "NEW EXPERIMENT - NOT A FORMALLY ACCEPTED PROJECT STAGE",
+ "stop_gate": "PASSED",
+ "temporal_basis": "2020-06-20 reference day (loads); configuration static",
+ "unmanaged_limit_checks": {
+  "BESS-1-TX": {
+   "limit_kw": 283.5,
+   "loading_proxy_pct": 0.0,
+   "max_excess_kw": 0.0,
+   "min_kw": 0.0,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 0,
+   "peak_kw": 0.0,
+   "status": "WITHIN_LIMIT"
+  },
+  "BR-01": {
+   "min_kw": 39.3176,
+   "peak_kw": 145.0468,
+   "reason": "no rating configured or assumed",
+   "status": "NOT_ASSESSABLE"
+  },
+  "BR-02": {
+   "min_kw": 30.5514,
+   "peak_kw": 183.5798,
+   "reason": "no rating configured or assumed",
+   "status": "NOT_ASSESSABLE"
+  },
+  "BR-03": {
+   "min_kw": 7.0815,
+   "peak_kw": 60.8083,
+   "reason": "no rating configured or assumed",
+   "status": "NOT_ASSESSABLE"
+  },
+  "DT-01": {
+   "limit_kw": 200.0,
+   "loading_proxy_pct": 72.5234,
+   "max_excess_kw": 0.0,
+   "min_kw": 39.3176,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 92,
+   "peak_kw": 145.0468,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-02": {
+   "limit_kw": 128.0,
+   "loading_proxy_pct": 98.5623,
+   "max_excess_kw": 0.0,
+   "min_kw": 21.1916,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 0,
+   "peak_kw": 126.1598,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-03": {
+   "limit_kw": 80.0,
+   "loading_proxy_pct": 76.0104,
+   "max_excess_kw": 0.0,
+   "min_kw": 7.0815,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 92,
+   "peak_kw": 60.8083,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-C1": {
+   "limit_kw": 450.0,
+   "loading_proxy_pct": 57.0803,
+   "max_excess_kw": 0.0,
+   "min_kw": 55.5406,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 36,
+   "peak_kw": 256.8613,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-H1": {
+   "limit_kw": 450.0,
+   "loading_proxy_pct": 70.6894,
+   "max_excess_kw": 0.0,
+   "min_kw": 239.8523,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 49,
+   "peak_kw": 318.1023,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-T1": {
+   "limit_kw": 567.0,
+   "loading_proxy_pct": 75.7858,
+   "max_excess_kw": 0.0,
+   "min_kw": 10.0,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 91,
+   "peak_kw": 429.7055,
+   "status": "WITHIN_LIMIT"
+  },
+  "DT-W1": {
+   "limit_kw": 360.0,
+   "loading_proxy_pct": 43.8889,
+   "max_excess_kw": 0.0,
+   "min_kw": -88.3064,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 17,
+   "peak_kw": 158.0,
+   "status": "WITHIN_LIMIT"
+  },
+  "FDR-01": {
+   "limit_kw": 265.2,
+   "loading_proxy_pct": 118.9397,
+   "max_excess_kw": 50.2281,
+   "min_kw": 72.2087,
+   "overload_blocks": 16,
+   "overload_kwh": 93.3149,
+   "peak_block": 0,
+   "peak_kw": 315.4281,
+   "status": "OVERLOAD"
+  },
+  "IND-1-HT": {
+   "limit_kw": 900.0,
+   "loading_proxy_pct": 87.7778,
+   "max_excess_kw": 0.0,
+   "min_kw": 640.0,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 24,
+   "peak_kw": 790.0,
+   "status": "WITHIN_LIMIT"
+  },
+  "IND-1-SS": {
+   "min_kw": 640.0,
+   "peak_kw": 790.0,
+   "reason": "no rating configured or assumed",
+   "status": "NOT_ASSESSABLE"
+  },
+  "IND-1-TX1": {
+   "limit_kw": 1125.0,
+   "loading_proxy_pct": 70.2222,
+   "max_excess_kw": 0.0,
+   "min_kw": 640.0,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 24,
+   "peak_kw": 790.0,
+   "status": "WITHIN_LIMIT"
+  },
+  "PF-1": {
+   "limit_kw": 990.0,
+   "loading_proxy_pct": 65.2177,
+   "max_excess_kw": 0.0,
+   "min_kw": 146.416,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 84,
+   "peak_kw": 645.6552,
+   "status": "WITHIN_LIMIT"
+  },
+  "PF-2": {
+   "limit_kw": 990.0,
+   "loading_proxy_pct": 68.1596,
+   "max_excess_kw": 0.0,
+   "min_kw": 249.8523,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 91,
+   "peak_kw": 674.7803,
+   "status": "WITHIN_LIMIT"
+  },
+  "PF-3": {
+   "limit_kw": 1080.0,
+   "loading_proxy_pct": 73.1481,
+   "max_excess_kw": 0.0,
+   "min_kw": 640.0,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 24,
+   "peak_kw": 790.0,
+   "status": "WITHIN_LIMIT"
+  },
+  "SS-1": {
+   "limit_kw": 2250.0,
+   "loading_proxy_pct": 78.9506,
+   "max_excess_kw": 0.0,
+   "min_kw": 1157.1783,
+   "overload_blocks": 0,
+   "overload_kwh": 0.0,
+   "peak_block": 83,
+   "peak_kw": 1776.3885,
+   "status": "WITHIN_LIMIT"
+  },
+  "SS-1-BUS": {
+   "min_kw": 1157.1783,
+   "peak_kw": 1776.3885,
+   "reason": "no rating configured or assumed",
+   "status": "NOT_ASSESSABLE"
+  }
+ }
+}

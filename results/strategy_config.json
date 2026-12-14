@@ -1,0 +1,136 @@
+{
+ "generated": "2026-11-28 15:16",
+ "git_commit": "27d9bb0904215fe6b98f6d89fc67820056efeb9a",
+ "working_tree_dirty": false,
+ "strategies": {
+  "baseline": "Unmanaged",
+  "tariff": "Tariff-only (synchronised timers)",
+  "tariff_diverse": "Tariff-only (diverse timers)",
+  "static_guarded": "Static rules (guarded)",
+  "suryasetu": "SuryaSetu",
+  "offline": "Static rules (original, prior results)"
+ },
+ "evaluation_window": "18:00-24:00",
+ "peak_interval": "4 blocks of the window with the highest baseline",
+ "cases": {
+  "year": [
+   "2020-01-03",
+   "2020-01-10",
+   "2020-01-17",
+   "2020-01-24",
+   "2020-01-31",
+   "2020-02-07",
+   "2020-02-14",
+   "2020-02-21",
+   "2020-02-28",
+   "2020-03-06",
+   "2020-03-13",
+   "2020-03-20",
+   "2020-03-27",
+   "2020-04-03",
+   "2020-04-10",
+   "2020-04-17",
+   "2020-04-24",
+   "2020-05-01",
+   "2020-05-08",
+   "2020-05-15",
+   "2020-05-22",
+   "2020-05-29",
+   "2020-06-05",
+   "2020-06-12",
+   "2020-06-19",
+   "2020-06-26",
+   "2020-07-03",
+   "2020-07-10",
+   "2020-07-17",
+   "2020-07-24",
+   "2020-07-31",
+   "2020-08-07",
+   "2020-08-14",
+   "2020-08-21",
+   "2020-08-28",
+   "2020-09-04",
+   "2020-09-11",
+   "2020-09-18",
+   "2020-09-25",
+   "2020-10-02",
+   "2020-10-09",
+   "2020-10-16",
+   "2020-10-23",
+   "2020-10-30",
+   "2020-11-06",
+   "2020-11-13",
+   "2020-11-20",
+   "2020-11-27",
+   "2020-12-04",
+   "2020-12-11",
+   "2020-12-18",
+   "2020-12-25"
+  ],
+  "heavy": [
+   "2020-09-18",
+   "2020-09-22",
+   "2020-07-20",
+   "2020-07-21",
+   "2020-08-08",
+   "2020-07-19"
+  ],
+  "heavy30": [
+   "2020-09-18",
+   "2020-09-22",
+   "2020-07-20",
+   "2020-07-21",
+   "2020-08-08",
+   "2020-07-19"
+  ]
+ },
+ "ev_share": {
+  "year": 0.15,
+  "heavy": 0.15,
+  "heavy30": 0.3
+ },
+ "pv_share": 0.15,
+ "ev_stochastic": true,
+ "seeds": {
+  "dt": 4417,
+  "ev_fleet": 11,
+  "ev_day": "home*10007 + day + 1e6",
+  "heavy_days": "as results/p_ev.json"
+ },
+ "engine": {
+  "replan_blocks": 4,
+  "warm_days": 4,
+  "warm_replan_blocks": 12,
+  "rating_kva": 250.0,
+  "power_factor": 0.8
+ },
+ "tariff": {
+  "normal_rs_kwh": 6.5,
+  "solar_hours": [
+   9,
+   17
+  ],
+  "peak_hours": [
+   18,
+   23
+  ],
+  "solar_discount": 0.2,
+  "peak_premium": 0.1
+ },
+ "prices": "IEX DAM 2024, same calendar date",
+ "homes": 251,
+ "provenance": {
+  "homes": 251,
+  "real_meters": 84,
+  "repeats": 167,
+  "ac_controllers": 108,
+  "pump_relays": 114,
+  "ac_homes": 84,
+  "ev_homes": 38,
+  "pv_homes": 38,
+  "e3w": 10,
+  "dead_meter_days_pct": 32.30549050221182,
+  "meena_meter": "BR24",
+  "meena_city": "Bareilly"
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "canonical_outputs_hash": "2118b7698e7aaa4bb1d5b4e285b3b2be6e0d2936c2069f8d68891163b1670b41",
+ "environment": {
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "executed": "2026-12-05 10:47",
+ "export_hash_gate": {
+  "C1_p00": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f",
+   "ok": true,
+   "rerun": "fc619c0a65684851be78dabf8b5915e0ec87e2c9aefd713175aa528a2a0bb23f"
+  },
+  "C1_p30": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3",
+   "ok": true,
+   "rerun": "7bab760c8abe82b26ca2d35d4355e343e4d4cbed4ecc07667aaed9086f1612d3"
+  },
+  "C1_p60": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06",
+   "ok": true,
+   "rerun": "7a91f16ce20e26569cc2ae01e02597d80cb8349607df9ec3c4d643dfc816db06"
+  },
+  "C1_p90": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d",
+   "ok": true,
+   "rerun": "55087a6bf137790d6d6c6970a81c30a63378195afcfd29dbe40fe9d2c45fe37d"
+  },
+  "C2": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a",
+   "ok": true,
+   "rerun": "f414a05b339d780bff557fb89b6e06e1f076b9d519229bf01e82254a8e9a9b3a"
+  },
+  "C3": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9",
+   "ok": true,
+   "rerun": "dcf858007cead5c04789f805714bd10c749f62ae7944cc1958aff9af5c352af9"
+  },
+  "C4": {
+   "check": "canonical hash equals results/stage11c_final/reproducibility.json first_run",
+   "committed": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf",
+   "ok": true,
+   "rerun": "31e9ba69414b7e76f1707a7955dee5872bb59f701656283489ee2b31e21bd8bf"
+  },
+  "E2_sites_no_bess": {
+   "check": "attribution node rows equal results/stage11c_final/comparison.json",
+   "ok": true
+  },
+  "E3_sites_with_bess": {
+   "check": "attribution node rows equal results/stage11c_final/comparison.json",
+   "ok": true
+  }
+ },
+ "export_manifest": {
+  "C1_p00": "f0c3bdb8677f246ac4c41d6c0771fb37e5ceec1088e422a8d04cd848cf10f432",
+  "C1_p30": "5d72c0f4758f42841d165e525316b5868ce91e19f53bb95b302a31f5472e3e3e",
+  "C1_p60": "60f91ebc63dd1b8fccc0773d7713f34dd3c8cae13089494a0e8befe41e80ae44",
+  "C1_p90": "925b0f12d9c88285b135c6a632a70f9ada77692e09d20e9d921c0164c0889520",
+  "C2": "edca897afe80fbbca924fb0d810165dfc9e81763a1a76c9882b3d97406a18ba6",
+  "C3": "57539c23fc7bb687fe2e0be10320d95a45b8e90e2ee8f6bba885e96e98e3fc2b",
+  "C4": "3138842d67c675e9bb01e8c0a1d3135c6a0346e0bddb669420a187693c634a76",
+  "E1_unmanaged": "1b950218f42a2c708e09760f92a2f403e15178ef049f0870c2c9c474f8f6ff15",
+  "E2_sites_no_bess": "24d7cbac1ddb5f00a4f91e59e2f964c7147fd97073041395d97e0a9475863653",
+  "E3_sites_with_bess": "2e648c2c03be9873b9bf99b50ba90f45c7678080440a3d7bd58a28764219d3ed"
+ },
+ "export_run_hash": "d73ba142fdce03f36cfa7a6a43fd16a5aede527239adadd2a45607811d85b3e3",
+ "input_files": {
+  "results/stage11/reliability/R1__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "9859c9129e38e7aa3a8132fc1e511186fa8f58ad0a3913676835e86639df9ff7"
+  },
+  "results/stage11/reliability/R1__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "1d135753d2f393f296f47b60b6f7f76797f4a789cef3883587c09b2feffa1df0"
+  },
+  "results/stage11/reliability/R2a__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "a973987d8cbaea95edf443cf8b49e8383da8ff03778d9c27a6da1c96ac08cb25"
+  },
+  "results/stage11/reliability/R2a__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "be849144ed3af63494f63ec8c367a499e9500847ca13041b416692b7c8aab959"
+  },
+  "results/stage11/reliability/R2b__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "bc972704d31aed588ed0c3b44457e804e708630ccb8bda557dfbd09b01e86a6a"
+  },
+  "results/stage11/reliability/R2b__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "377358dc2802a8e5d9125f7e3715c53f931339eb89332c6795bac60f35b3acce"
+  },
+  "results/stage11/reliability/R3__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "199612db50c8784f526591208b28039ffe74814ae3982e7a0db6123cc075dde9"
+  },
+  "results/stage11/reliability/R3__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "b5f6f21f1f8e0abb848e9c4d24f0043720902ae93396f0c4e35715a8217fe294"
+  },
+  "results/stage11/reliability/R4__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "7b5f52339389a9768503887b2ad5bcffaa66a69608ed3884eec554f2c9768f4c"
+  },
+  "results/stage11/reliability/R4__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "8b31312f7ba288d1ae7ce2a7cff28f65228f5542d35ad55996dd4dfcc43ffd9c"
+  },
+  "results/stage11/reliability/R6a__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "02a3b1d4842e2d0f1daaca710d396e865b30c7b31fa606a0141fa19b227bac5a"
+  },
+  "results/stage11/reliability/R6a__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "170a531936fa646565beda0bcd7c5c4ecf820b169d6c3b891d22f7208e0d64ca"
+  },
+  "results/stage11/reliability/R6b__multi_sector.json": {
+   "matches_parent_commit": true,
+   "sha256": "d1b10ac79b585fe96f1b5f0701c3cf801f299fcc0cc8f5ab1fd18e2ab7e80140"
+  },
+  "results/stage11/reliability/R6b__unmanaged.json": {
+   "matches_parent_commit": true,
+   "sha256": "d5195bdae61b34948f9d4b47b1414827fb1cd76cd7abf829bf76f6e2cc90a0b2"
+  },
+  "results/stage11c_final/C1_p00.json": {
+   "matches_parent_commit": true,
+   "sha256": "e5db15453e2b11e0c79a853bcb6211a8e9f280011362c3d8880f51aa16a46261"
+  },
+  "results/stage11c_final/C1_p30.json": {
+   "matches_parent_commit": true,
+   "sha256": "9fefe4cb8589655e17182bfb06f0f5d69a66ee36c1cf720fa72b347c2df28623"
+  },
+  "results/stage11c_final/C1_p60.json": {
+   "matches_parent_commit": true,
+   "sha256": "cd34d8b09a7d87295dbb6b46289dbe03af4a51f1d5b7c7e7c3df6fd62c97d261"
+  },
+  "results/stage11c_final/C1_p90.json": {
+   "matches_parent_commit": true,
+   "sha256": "79f6079ca00e6f936c6f65f82ffa341771043d03a8e9d48297e82a6bd47dcd64"
+  },
+  "results/stage11c_final/C2.json": {
+   "matches_parent_commit": true,
+   "sha256": "61eef19fab5e82b3186c7a37aecbd0e8ed594c82e218740f1c071fcc40daa7a6"
+  },
+  "results/stage11c_final/C3.json": {
+   "matches_parent_commit": true,
+   "sha256": "be24ed877d1dc67a8ffd78d766ff7a66e60449d0e45978a083bcdcb4492600ce"
+  },
+  "results/stage11c_final/C4.json": {
+   "matches_parent_commit": true,
+   "sha256": "dfdb127cc3098df53bcb464e4fefeafc30e575952dde3c56089481e03fc13061"
+  },
+  "results/stage11c_final/comparison.json": {
+   "matches_parent_commit": true,
+   "sha256": "5aa5c0b9d0ecb974464176d7b7e2d32f6b667cb31640f72d0880b290102c9078"
+  },
+  "results/stage11c_final/reproducibility.json": {
+   "matches_parent_commit": true,
+   "sha256": "40f90bace5cdc5f1971f501333a2918144585623dcffa27a62d288c19807f4a1"
+  }
+ },
+ "licence_flags": {
+  "ceew": "aggregates only; no per-home records",
+  "iex": "INTERNAL ONLY - results/stage11d/internal (gitignored)",
+  "traffic": "metadata only"
+ },
+ "outputs": {
+  "context/delhi_context.json": "bdb09eea78a37d431f94032e7ef50a75da97e958a488fefcbca4d5ad92d81dca",
+  "context/delhi_data_alignment.json": "43dde55957056d3b3ae27f22237a0fb1e441cb97e630cac083009bda775a1fef",
+  "context/delhi_source_coverage.json": "615d69e1ab753dde812385d1083fa321a519ac0d3153a72398f2ec3c58f44353",
+  "econ_11g.json": "9334c5c8c798709ef7fb871fa2bde9594501e7c45a6afb46c3b94d2675efa8d1",
+  "internal/E2__P-IEX.json": "6d9ce0d825a257454911c8885163a334f542123800ebedbf8283f3299e46f0d3",
+  "internal/E3__P-IEX.json": "43f6f6c96b73b272dd5a7e1b9a9d4072fa76b42ef8498de7c0cb5cf98f556cb6",
+  "internal/E3b__P-IEX.json": "ab6aafceedaedb039f822647533cbb9591ac55579a781daeabe84d152f537f77",
+  "internal/E4_full_p60__P-IEX.json": "20255f4766877dc53ff323416b11264bfafa70da72fff1c8b90d0701dcf6e89c",
+  "internal/E4_p30__P-IEX.json": "7fdb5adbdaabee8b51758be11ac78a8693cbbd2bc4712433590de69855f0eaaf",
+  "internal/E4_p60__P-IEX.json": "df199f482a328a7df356c408ab3741542a301d66996cb9d28923cfe83b12171d",
+  "internal/E4_p90__P-IEX.json": "4af767eab9065db3c8f0393f43754fba14e299cba2d71960e7f25fe7f526b873",
+  "internal/E5__P-IEX.json": "7e59e3c9a247ce61b587ec51bc489a3a15e31802115b869c02bf9738b550c389",
+  "internal/E6__P-IEX.json": "42df5dcdeeb6ac663a3347d43b4574bc2c9abc636668b23b96ad78ea87b9e0c1",
+  "internal/E7__P-IEX.json": "8da3027dd37d924c2cd92b494f8bae3fef6b3e8e7dfc2f9b08cb0015ce930d15",
+  "internal/E8__P-IEX.json": "17bab08cea3e76d9a2f004e6e3a3ba64abaea7f0d1179cd3755e478cd6f6a268",
+  "internal/summary_internal.json": "fa556701a3dc0c6d66ed4803509f3479efcf81d979ce6c7bf587f72afd09d2b2",
+  "reports/summary.json": "1a2637795ea9114a87d3941ce5425567e2b8586e6e6d177c27527b466e80a8a1",
+  "scenarios/E10__reliability.json": "d67d789e42caa13a16b366fc78ad639e8000079a729796d67f409630312789ad",
+  "scenarios/E11_R4__reliability.json": "fa024d6c81d46d612a99edc1494f18e22bbbec8ede62619953469a63159ffe56",
+  "scenarios/E11_R6a__reliability.json": "7cb6a871ea86a4febecdd9cdd431b387a6aeaf32d902aff0927a981c0f61d718",
+  "scenarios/E2__P-FLAT.json": "21ad01ba84531be690e3668db591dbc681bdb6388ab5f84ccd99e230fbedaa2d",
+  "scenarios/E2__P-TOD.json": "1bb6ab1a5c2bef834b41772709f5e689f3825f392f17bb2b447f1b3e6c0a7cd0",
+  "scenarios/E3__P-FLAT.json": "6327c3fc46900b17798f6673d911d917a3aeb6243d377295f91355c810f52491",
+  "scenarios/E3__P-TOD.json": "130b72c9e816ec9e6261455a04ea8c3a1f34482491e74f187971641c8e9fc128",
+  "scenarios/E3b__P-FLAT.json": "47102eb148bdcc4e5697efbac90391679d541d0271bde47260e6d92ac175c66b",
+  "scenarios/E3b__P-TOD.json": "c7a5fd6b2c3e168878e86a53d3f708c5579fd8fcd6b631328f39449ab3229d2f",
+  "scenarios/E4_full_p60__P-FLAT.json": "bb7f91b4e43e37e3e19576290fdaf8aa3de4f0dfb751a8b0b1ac789467b09737",
+  "scenarios/E4_full_p60__P-TOD.json": "8347c2652fb6c4b67d2922d1e147f1996d4d9af9e75f818dfa8ae63fd6bc0345",
+  "scenarios/E4_p30__P-FLAT.json": "17b58dfa336e3fcdda31f7fcf5d29483e9c5a44b6833d5d12f6c780db21ca283",
+  "scenarios/E4_p30__P-TOD.json": "354a22c5ab3e1d89c133b76ea9cee823b5ab7dc2daf9ec95569d801bdd0b77e7",
+  "scenarios/E4_p60__P-FLAT.json": "d752a394db7b4d2014f56d795c02970c90fb06c1a03b5b97cc6315717cdf961a",
+  "scenarios/E4_p60__P-TOD.json": "915d156ef8d461c787e2442538d18f85106cc9687fd5f4df2223444391b4e4d3",
+  "scenarios/E4_p90__P-FLAT.json": "33ac63af4f92cb27b84405a2bb3da8670f9a99d9ed36b4b874d39c2f2ccb1fc8",
+  "scenarios/E4_p90__P-TOD.json": "00e620a968da90e69c48b55e7b951bfea760b022d122ac2e0319a064ff2a129c",
+  "scenarios/E5__P-FLAT.json": "03165a23339623ad4bad3ec07316747926b58531fd7dcdca53b827acc7b189a6",
+  "scenarios/E5__P-TOD.json": "e20dfdc2da5bc20568037d714e652c29f869f39ce96cfeea7060a7577c080ea8",
+  "scenarios/E6__P-FLAT.json": "d11fc4fb3fa6d46e5aa96d519b4cb2312898a7f5cdffd1fe356808c1b859e825",
+  "scenarios/E6__P-TOD.json": "58c6820e428936e85484b260bb64f700d7c8423de8ae1bf1cd01910df7117384",
+  "scenarios/E7__P-FLAT.json": "6f2e2e916f269b29f6d3768b5014e62bd4d0d9e77564410c1f62378d0ca1a6fe",
+  "scenarios/E7__P-TOD.json": "076a08e89fbd9ade0cb5cd2f87fd62e5b9f12c7a17fd8d482bd9de0f10d66e53",
+  "scenarios/E8__P-FLAT.json": "85ed9bc9c63999185a7d15b3c9a3f8211b2489eb9dc881661ec462312d4c57dc",
+  "scenarios/E8__P-TOD.json": "fadb931e8778bd4e92e33e14a9ba6bd4ec6fcc61d88e21afc3d40d76c90fa9bc",
+  "scenarios/E9__reliability.json": "2e54ccb8f42055f4c268ddcafe504c98e271d57ad5ca71334b40b54c7e19f24b",
+  "scenarios/R2a__reliability.json": "89ac1a3dffdd9422d2d4a2e5d93d6cb74562c598ebafd6b88aa69ff87017d08b",
+  "scenarios/R2b__reliability.json": "0eb373f44932dbe72dc7886726f40edf6a934580dfefa9166ca8a20447be2ee5",
+  "scenarios/R3__reliability.json": "8cf632d59d4034e3c3a752a0f33e58e70df62147bbbbe698930fdf0ae8ec7634"
+ },
+ "parameter_file": {
+  "path": "data/catalogue/ECONOMIC_PARAMETERS.csv",
+  "sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1"
+ },
+ "price_bases": {
+  "internal": [
+   "P-IEX"
+  ],
+  "public": [
+   "P-FLAT",
+   "P-TOD"
+  ]
+ },
+ "run": {
+  "branch": "stage11d",
+  "commit": "cdd3368c4fe438f0083102ccc59be066567ffa8f",
+  "dirty": false,
+  "parameters_sha256": "e2cf723ef865ee28f710d8badd78f2207ff6300a45a1270a0e13483f9b82b8e1",
+  "schema": "11D-1.0"
+ },
+ "runtime_s": 4.8,
+ "schema_version": "11D-1.0",
+ "source_data": {
+  "DCX-EL-01": [
+   {
+    "checksum_ok": true,
+    "exists": true,
+    "path": "data/external/krish-exe_Indian-Energy-Generation-Observatory/dashboard/data/downloads/state_supply_daily.parquet"
+   }
+  ],
+  "DCX-GEO-02": [
+   {
+    "checksum_ok": false,
+    "exists": true,
+    "path": "cities/reference_city.json"
+   }
+  ],
+  "DCX-SM-02": [
+   {
+    "checksum_ok": true,
+    "exists": true,
+    "path": "data/external/MYTH-09_IEMS_CC/data/processed/meters_15min.parquet"
+   }
+  ],
+  "DCX-WX-06": [
+   {
+    "checksum_ok": true,
+    "exists": true,
+    "path": "data/external/MYTH-09_IEMS_CC/data/solar/Mathura_2020.parquet"
+   },
+   {
+    "checksum_ok": true,
+    "exists": true,
+    "path": "data/external/MYTH-09_IEMS_CC/data/solar/Bareilly_2020.parquet"
+   }
+  ]
+ },
+ "upstream_acceptance": {
+  "stage11b": "CLOSURE-AUDITED, NOT FORMALLY ACCEPTED (inputs: PROVISIONAL - SCENARIO LEVEL)",
+  "stage11c": "INDEPENDENT REVIEW B (ACCEPT WITH CONDITIONS); FORMAL OWNER ACCEPTANCE NOT RECORDED"
+ }
+}

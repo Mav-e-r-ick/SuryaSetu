@@ -1,0 +1,628 @@
+{
+ "data_alignment": [
+  {
+   "alignment_method": "used directly by the existing model (unchanged)",
+   "alignment_quality": "same date, different geography",
+   "geography": "Mathura and Bareilly, Uttar Pradesh (NOT Delhi)",
+   "observation_period": "2019-05-01..2021-10-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-SM-02",
+   "temporal_resolution": "3-min source resampled to 15-min (local copy)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi (state)",
+   "observation_period": "2025-10-13..2026-10-12",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-EL-01",
+   "temporal_resolution": "daily"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at annual and monthly resolution - not an observation of the day",
+   "geography": "Delhi NCT",
+   "observation_period": "2019-04-01..2026-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-EL-02",
+   "temporal_resolution": "annual and monthly"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly billing resolution - not an observation of the day",
+   "geography": "Delhi DISCOM areas incl. TPDDL (North/North-West Delhi)",
+   "observation_period": "2020-04-01..2021-03-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TF-01",
+   "temporal_resolution": "monthly billing"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly normals resolution - not an observation of the day",
+   "geography": "New Delhi (Safdarjung station)",
+   "observation_period": "1991-01-01..2020-12-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-01",
+   "temporal_resolution": "monthly normals"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "period covers the date at monthly resolution - not an observation of the day",
+   "geography": "India (Delhi mentioned)",
+   "observation_period": "2020-06-01..2020-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-02",
+   "temporal_resolution": "monthly"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "same date, Delhi",
+   "geography": "New Delhi (IGI airport)",
+   "observation_period": "2020-06-01..2020-06-30",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-03",
+   "temporal_resolution": "observation codes"
+  },
+  {
+   "alignment_method": "used directly by the existing model (unchanged)",
+   "alignment_quality": "same date, different geography",
+   "geography": "Mathura and Bareilly (NOT Delhi)",
+   "observation_period": "2020-01-01..2020-12-31",
+   "overlap": true,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-WX-06",
+   "temporal_resolution": "hourly (interpolated to 15 min in the model)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi NCT (72 survey locations)",
+   "observation_period": "2018-01-01..2018-12-31",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-01",
+   "temporal_resolution": "08:00-14:00 IST observations"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "Delhi NCT (~1483 km2; 100 m grid)",
+   "observation_period": "2018-01-01..2018-12-31",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-02",
+   "temporal_resolution": "hourly (model)"
+  },
+  {
+   "alignment_method": "contextual comparison only; no date join",
+   "alignment_quality": "different period - context only",
+   "geography": "One busy Delhi intersection (3 approaches x 2 cameras)",
+   "observation_period": "2020-09-12..2020-12-19",
+   "overlap": false,
+   "simulation_period": "2020-06-20",
+   "source": "DCX-TR-03",
+   "temporal_resolution": "per-frame (12 fps) 07:00-22:00"
+  }
+ ],
+ "disclaimer": "This is a Delhi-contextualised synthetic city simulation. It is not a validated digital twin of Delhi's or TPDDL's actual distribution network: substations, feeders, transformers, facilities and their connections are synthetic, and no TPDDL feeder name, rating, coordinate or asset connection is used or implied.",
+ "electricity": {
+  "days": 364,
+  "energy_met_mu_total": 40017.65,
+  "june": {
+   "days": 30,
+   "max_demand_mw": 8603.0,
+   "mean_daily_energy_mu": 144.708
+  },
+  "max_demand_date": "2026-06-29",
+  "max_demand_met_mw": 8603.0,
+  "mean_daily_energy_mu": 109.939,
+  "monthly": {
+   "2025-10": {
+    "days": 19,
+    "energy_mu": 1626.15,
+    "max_demand_mw": 4666.0
+   },
+   "2025-11": {
+    "days": 29,
+    "energy_mu": 2189.79,
+    "max_demand_mw": 4346.0
+   },
+   "2025-12": {
+    "days": 31,
+    "energy_mu": 2505.46,
+    "max_demand_mw": 5465.0
+   },
+   "2026-01": {
+    "days": 31,
+    "energy_mu": 2808.74,
+    "max_demand_mw": 5987.0
+   },
+   "2026-02": {
+    "days": 28,
+    "energy_mu": 2220.17,
+    "max_demand_mw": 5280.0
+   },
+   "2026-03": {
+    "days": 31,
+    "energy_mu": 2561.99,
+    "max_demand_mw": 4580.0
+   },
+   "2026-04": {
+    "days": 30,
+    "energy_mu": 3185.36,
+    "max_demand_mw": 6985.0
+   },
+   "2026-05": {
+    "days": 31,
+    "energy_mu": 4199.6,
+    "max_demand_mw": 8370.0
+   },
+   "2026-06": {
+    "days": 30,
+    "energy_mu": 4341.23,
+    "max_demand_mw": 8603.0
+   },
+   "2026-07": {
+    "days": 31,
+    "energy_mu": 4617.08,
+    "max_demand_mw": 8426.0
+   },
+   "2026-08": {
+    "days": 31,
+    "energy_mu": 4367.19,
+    "max_demand_mw": 7630.0
+   },
+   "2026-09": {
+    "days": 30,
+    "energy_mu": 3962.07,
+    "max_demand_mw": 7246.0
+   },
+   "2026-10": {
+    "days": 12,
+    "energy_mu": 1432.82,
+    "max_demand_mw": 6365.0
+   }
+  },
+  "official_annual": {
+   "atc_loss_fy2025": {
+    "BRPL": 0.067,
+    "BYPL": 0.0715,
+    "TPDDL": 0.057
+   },
+   "category_share_fy2024": {
+    "agriculture": 0.001,
+    "commercial": 0.26,
+    "domestic": 0.56,
+    "industrial": 0.09
+   },
+   "fy2024_consumption_mu": 32319,
+   "fy2026_requirement_mu": 38482,
+   "peak_mw_29_june_2026": 8748,
+   "peak_mw_june_2025": 8442,
+   "source": "S11-D13 IEEFA-Ember (secondary compilation)"
+  },
+  "period": "2025-10-13..2026-10-12",
+  "shortage_mu_total": 0.01,
+  "source": "DCX-EL-01 Grid-India PSP Delhi rows (official, third-party copy)"
+ },
+ "geography": {
+  "citywide_statistics": "Grid-India PSP, IEEFA-Ember (CEA/ICED data)",
+  "context": "Delhi NCT",
+  "electrical_topology": "existing SuryaSetu synthetic city (cities/reference_city.json)",
+  "utility_context": "Tata Power Delhi Distribution Ltd (TPDDL), North/North-West Delhi"
+ },
+ "household_shape": {
+  "meters": 83,
+  "outage_share": 0.2619,
+  "source": "DCX-SM-02 CEEW Mathura/Bareilly (UP, NOT Delhi), June 2020, aggregate of all meters",
+  "voltage_mean_v": 215.57,
+  "weekday_mean_kw_per_home": 0.3639,
+  "weekday_peak_hour": "00:00",
+  "weekend_peak_hour": "23:30"
+ },
+ "household_shape_vs_simulation": {
+  "meters_weekday_peak_hour": "00:00",
+  "note": "circular check: the synthetic population is built from these same meters (plus modelled EVs, pumps and ACs); it shows internal consistency, not Delhi validity",
+  "shape_correlation": 0.8846,
+  "synthetic_head_peak_hour": "00:00"
+ },
+ "licence_restrictions": {
+  "ceew": "licence unverified: aggregates only",
+  "grid_india_copy": "no licence file in the third-party copy",
+  "iex": "internal only",
+  "osm": "ODbL (not used)",
+  "traffic": "ESSD dataset CC BY-NC-ND 4.0 (no derivatives); density dataset licence not stated"
+ },
+ "limitations": [
+  "no Delhi interval smart-meter data (access controlled)",
+  "no Delhi numeric weather observation for the reference day; humidity not obtained",
+  "traffic datasets not downloaded (network/licence); metadata only",
+  "sources are not contemporaneous (2018 traffic; 2019-21 meters; 2020 simulation day; 2020-21 tariff schedule; 2024-26 electricity statistics)",
+  "the synthetic network is not TPDDL's network"
+ ],
+ "mobility": {
+  "data_status": "metadata only: datasets not downloaded (proxy/licence)",
+  "depot_windows": [
+   {
+    "arrive_h": [
+     21.5,
+     23.0
+    ],
+    "count": 6,
+    "depart_h": [
+     5.5,
+     6.5
+    ],
+    "group": "e-bus"
+   },
+   {
+    "arrive_h": [
+     18.5,
+     20.5
+    ],
+    "count": 10,
+    "depart_h": [
+     8.0,
+     9.0
+    ],
+    "group": "e-van"
+   }
+  ],
+  "finding": "Observed traffic hours do not cover the evening/overnight charging windows; traffic data can only frame vehicle-class composition and daytime congestion. No vehicle count is converted to kWh; no charging demand is inferred.",
+  "overlap_with_charging_windows": {
+   "observed_hours_cover_charging": false,
+   "observed_hours_cover_departures_of": [
+    "e-van"
+   ]
+  },
+  "residential_ev": "usual arrival 18:00-21:30, departure 07:30 (Stage 11C model)",
+  "traffic_observed_hours": "08:00-14:00 IST (TRIPP 2018, DCX-TR-01); estimated hours are model output (DCX-TR-02); intersection densities 07:00-22:00 Sep-Dec 2020 (DCX-TR-03)",
+  "vehicle_classes_observed": [
+   "2W",
+   "3W",
+   "car",
+   "bus",
+   "minibus",
+   "HCV",
+   "LCV",
+   "NMV"
+  ]
+ },
+ "model_applicability": {
+  "not_transferable": [
+   "absolute rupee values (synthetic city, assumed costs, 2020 day)",
+   "sector mix (synthetic city is industry-heavy; Delhi is domestic-led)",
+   "network overload magnitudes (synthetic topology, not TPDDL feeders)",
+   "household behaviour (synthetic personas; UP meters, 2020 COVID year)",
+   "reliability values (scenario-level 11B outages; no failure frequencies)",
+   "TPDDL tariff applicability to synthetic sites (category mapping assumed)"
+  ],
+  "transferable": [
+   "accounting method (flows, transfers vs resources, reconciliation)",
+   "direction: storage and pre-cooling losses raise net energy; a flat price values timing at zero",
+   "the need for a time-varying procurement spread for shifting to pay",
+   "the structure of customer gains/losses under ToD vs flat slab tariffs"
+  ]
+ },
+ "phrase": "Delhi-contextualised synthetic city simulation",
+ "sector_comparison": {
+  "delhi_fy2024_share": {
+   "agriculture": 0.001,
+   "commercial": 0.26,
+   "domestic": 0.56,
+   "industrial": 0.09
+  },
+  "delhi_mean_daily_energy_kwh": 109939000.0,
+  "finding": "The synthetic city is industry-heavy (one large factory) while Delhi's consumption is domestic-led (~56 %). The synthetic city is ~0.03 % of a mean Delhi day. No scaling is applied: this is a contextual benchmark, not a validation.",
+  "scale_ratio": 0.0003,
+  "synthetic_day_energy_kwh": 34313.2,
+  "synthetic_grouped": {
+   "commercial": 0.2944,
+   "domestic": 0.1357,
+   "industrial": 0.5181,
+   "other": 0.0518
+  },
+  "synthetic_reference_day_share": {
+   "COM-1 (commercial)": 0.1103,
+   "DEP-1 (transport (EV depot))": 0.0458,
+   "HOS-1 (commercial (institutional))": 0.1841,
+   "IND-1 (industrial)": 0.5181,
+   "WTR-1 (public utility (municipal water))": 0.0059,
+   "domestic": 0.1357
+  }
+ },
+ "smart_meter": {
+  "delhi_route": "ACCESS CONTROLLED - APPROVAL REQUIRED",
+  "future_access_pathway": "IGC Energy Insights and Innovation Lab (Tata Power): approved researchers via the IGC Research Dataset Store; apply through the Lab's researcher contact; confirm Delhi (TPDDL) coverage, variables and licence before use",
+  "note": "Mathura/Bareilly (UP) meters are the existing project foundation, not Delhi data, and not an independent benchmark (the Stage 11C population is built from them)",
+  "status": "EXISTING PROJECT DATA ONLY"
+ },
+ "source_coverage": [
+  {
+   "access_status": "ACCESS_CONTROLLED_APPROVAL_REQUIRED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-SM-01"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "REAL - MEASURED",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/processed/meters_15min.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-SM-02"
+  },
+  {
+   "access_status": "LOCAL_COPY_VERIFIED",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/krish-exe_Indian-Energy-Generation-Observatory/dashboard/data/downloads/state_supply_daily.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-EL-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-EL-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-TF-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-TF-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-WX-01"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - OFFICIAL STATISTICS",
+   "local_verification": null,
+   "redistribution": "YES (values with citation)",
+   "source_id": "DCX-WX-02"
+  },
+  {
+   "access_status": "READ_ONLINE_ONLY",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-03"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-04"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-WX-05"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": [
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/solar/Mathura_2020.parquet"
+    },
+    {
+     "checksum_ok": true,
+     "exists": true,
+     "path": "data/external/MYTH-09_IEMS_CC/data/solar/Bareilly_2020.parquet"
+    }
+   ],
+   "redistribution": "NO",
+   "source_id": "DCX-WX-06"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-01"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "MODELLED FROM REAL INPUTS",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-02"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "NO",
+   "source_id": "DCX-TR-03"
+  },
+  {
+   "access_status": "NOT_DOWNLOADED_NETWORK_BLOCKED",
+   "classification": "REAL - MEASURED",
+   "local_verification": null,
+   "redistribution": "YES (ODbL attribution/share-alike)",
+   "source_id": "DCX-GEO-01"
+  },
+  {
+   "access_status": "EXISTING_PROJECT_DATA_ONLY",
+   "classification": "SYNTHETIC / ASSUMED",
+   "local_verification": [
+    {
+     "checksum_ok": false,
+     "exists": true,
+     "path": "cities/reference_city.json"
+    }
+   ],
+   "redistribution": "YES",
+   "source_id": "DCX-GEO-02"
+  }
+ ],
+ "tariff_source": {
+  "case": "TPDDL (DERC schedule FY2020-21, DCX-TF-01/S11-D11) + PPAC order (DCX-TF-02)",
+  "verification": "schedule read from the primary PDF; its currency in 2025-26 is NOT verified (last comprehensive DERC order Sept 2021); TPDDL rates are not generalised to BRPL, BYPL or NDMC"
+ },
+ "weather": {
+  "comparison": {
+   "sim_tmax_vs_delhi_june_normal_c": 4.19,
+   "statement": "The simulation day's temperature is from Mathura/Bareilly reanalysis. It is compared with Delhi's June normal only as context; Delhi's own 2020-06-20 observations were not obtained. A pre-monsoon June day is the hottest, highest-cooling season in Delhi; no causal demand relationship is inferred."
+  },
+  "coverage": {
+   "delhi_hourly_observations": false,
+   "delhi_monthly_normals": true,
+   "reanalysis_for_delhi": false,
+   "simulation_weather_hours": 48
+  },
+  "delhi_normals": {
+   "classification": "REAL - OFFICIAL STATISTICS (monthly normals)",
+   "hottest_months": [
+    "May",
+    "Jun"
+   ],
+   "monthly": {
+    "Apr": {
+     "mean_max_c": 36.5,
+     "mean_min_c": 21.3,
+     "rain_mm": 12.5,
+     "rainy_days": 1.0
+    },
+    "Aug": {
+     "mean_max_c": 34.2,
+     "mean_min_c": 26.7,
+     "rain_mm": 226.8,
+     "rainy_days": 10.2
+    },
+    "Dec": {
+     "mean_max_c": 22.8,
+     "mean_min_c": 8.4,
+     "rain_mm": 8.0,
+     "rainy_days": 0.6
+    },
+    "Feb": {
+     "mean_max_c": 24.2,
+     "mean_min_c": 10.6,
+     "rain_mm": 21.5,
+     "rainy_days": 1.5
+    },
+    "Jan": {
+     "mean_max_c": 20.1,
+     "mean_min_c": 7.5,
+     "rain_mm": 19.2,
+     "rainy_days": 1.7
+    },
+    "Jul": {
+     "mean_max_c": 35.6,
+     "mean_min_c": 27.5,
+     "rain_mm": 195.8,
+     "rainy_days": 9.7
+    },
+    "Jun": {
+     "mean_max_c": 39.0,
+     "mean_min_c": 27.7,
+     "rain_mm": 80.6,
+     "rainy_days": 4.8
+    },
+    "Mar": {
+     "mean_max_c": 29.9,
+     "mean_min_c": 15.6,
+     "rain_mm": 19.1,
+     "rainy_days": 1.7
+    },
+    "May": {
+     "mean_max_c": 39.9,
+     "mean_min_c": 25.8,
+     "rain_mm": 29.4,
+     "rainy_days": 2.7
+    },
+    "Nov": {
+     "mean_max_c": 28.4,
+     "mean_min_c": 13.0,
+     "rain_mm": 4.1,
+     "rainy_days": 0.4
+    },
+    "Oct": {
+     "mean_max_c": 33.0,
+     "mean_min_c": 19.5,
+     "rain_mm": 14.1,
+     "rainy_days": 0.8
+    },
+    "Sep": {
+     "mean_max_c": 34.1,
+     "mean_min_c": 25.0,
+     "rain_mm": 128.0,
+     "rainy_days": 5.5
+    }
+   },
+   "source": "DCX-WX-01 IMD Safdarjung 1991-2020 climatological table",
+   "wettest_months": [
+    "Jul",
+    "Aug"
+   ]
+  },
+  "humidity": "NOT OBTAINED (no Delhi humidity series accessible); cooling-demand context is qualitative only",
+  "reference_day_delhi": {
+   "monsoon_onset_delhi": "2020-06-25 (MoES, DCX-WX-02)",
+   "numeric_observations": "NOT OBTAINED (IMD/ERA5/NASA hosts not reachable; DCX-WX-04/05)",
+   "observation_codes_20_june_2020": "TS, -RA, BLDU, HZ (thunderstorm, light rain, blowing dust, haze) at IGI airport - DCX-WX-03 (secondary, proprietary site)"
+  },
+  "simulation_weather": {
+   "alignment": "hourly values interpolated to 15 min by the existing model; interpolation creates no new observations",
+   "by_city": {
+    "Bareilly": {
+     "hot_days_2020_tmax_ge_40": 25,
+     "hours": 24,
+     "june_2020_mean_tmax_c": 38.59,
+     "tmax_c": 41.44,
+     "tmin_c": 28.37
+    },
+    "Mathura": {
+     "hot_days_2020_tmax_ge_40": 54,
+     "hours": 24,
+     "june_2020_mean_tmax_c": 41.39,
+     "tmax_c": 44.93,
+     "tmin_c": 33.62
+    }
+   },
+   "classification": "MODELLED FROM REAL INPUTS (reanalysis/satellite, hourly)",
+   "mean_tmax_c": 43.19,
+   "reference_day": "2020-06-20",
+   "source": "DCX-WX-06 NASA POWER hourly 2020 (Mathura, Bareilly; NOT Delhi)"
+  }
+ }
+}

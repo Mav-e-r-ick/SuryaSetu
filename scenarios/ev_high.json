@@ -1,0 +1,44 @@
+{
+ "name": "ev_high",
+ "description": "High EV penetration: 30% of homes",
+ "rating_kva": 250.0,
+ "power_factor": 0.8,
+ "n_homes": 251,
+ "homes_per_kva": null,
+ "assignment": "cycle",
+ "shift_max_days": 7,
+ "scale_bound": 0.0,
+ "jitter_blocks": 0,
+ "ev_share": 0.3,
+ "ev_e3w_share": 0.25,
+ "ev_p_e2w_kw": 0.6,
+ "ev_p_e3w_kw": 1.2,
+ "ev_need_e2w_kwh": [
+  1.5,
+  2.5
+ ],
+ "ev_need_e3w_kwh": [
+  5.0,
+  7.0
+ ],
+ "ev_arrive_h": [
+  18.0,
+  21.5
+ ],
+ "ev_depart_h": 7.5,
+ "pv_share": 0.15,
+ "pv_kwp": 3.0,
+ "pv_derate": 0.78,
+ "flex_ac": true,
+ "flex_pump": true,
+ "burst_share": 0.5,
+ "enrolment": 1.0,
+ "temp_offset_c": 0.0,
+ "price_year": 2024,
+ "seeds": {
+  "assignment": 4417,
+  "ev_fleet": 11,
+  "enrolment": 2026,
+  "diversity": 4418
+ }
+}

@@ -1,0 +1,602 @@
+{
+ "asset_or_sector": "complete city",
+ "capacity_constraints": "every rated asset (kVA x pf proxy) in both directions, lexicographic L1 violation first",
+ "cases": {
+  "S0-P-DAM": {
+   "battery_wear_rs": 0.0,
+   "emissions_tco2_change": 0.0,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28952.0285,
+     "change_rs": 0.0
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12781.4596,
+     "change_rs": 0.0
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48621.1273,
+     "change_rs": 0.0
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 137024.0,
+     "change_rs": 0.0
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 2113.7634,
+     "change_rs": 0.0
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": 0.0,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 0.0,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 0.0,
+    "discom_day_rs": 0.0,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 0.0,
+    "transfers": {
+     "bills": 0.0,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 0.0,
+   "net_energy_kwh": 0.0,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 0.0,
+   "procurement_cost_rs": 93455.4414,
+   "programme_and_bess_daily_equivalent_rs": 0.0
+  },
+  "S2-P-DAM": {
+   "battery_wear_rs": 0.0,
+   "emissions_tco2_change": 0.0199,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28952.0285,
+     "change_rs": 0.0
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12781.4596,
+     "change_rs": 0.0
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48621.1273,
+     "change_rs": 0.0
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 137024.0,
+     "change_rs": 0.0
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 2113.7634,
+     "change_rs": 0.0
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 102,
+     "homes_with_devices": 234,
+     "max": 3.6754,
+     "mean": -0.3204,
+     "median": 0.0,
+     "min": -9.3919,
+     "p05": -4.5525,
+     "p95": 2.2987,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": -74.9822,
+     "worse_off": 92,
+     "worse_off_over_rs1": 40
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 3.3952,
+     "mean": 0.6102,
+     "median": 0.1273,
+     "min": -0.0,
+     "p05": 0.0,
+     "p95": 2.4539,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 142.7789,
+     "worse_off": 152,
+     "worse_off_over_rs1": 57
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 74.9822,
+    "discom_day_rs": 574.645,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 649.6272,
+    "transfers": {
+     "bills": -74.9822,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": -1011.0043,
+   "net_energy_kwh": 28.0784,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 649.6272,
+   "procurement_cost_rs": 92805.8141,
+   "programme_and_bess_daily_equivalent_rs": 1660.6315
+  },
+  "S3-P-DAM": {
+   "battery_wear_rs": 0.0,
+   "emissions_tco2_change": 0.0,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28798.0439,
+     "change_rs": -153.9846
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12446.6596,
+     "change_rs": -334.8
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48516.7693,
+     "change_rs": -104.358
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 134846.3332,
+     "change_rs": -2177.6668
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 1854.7541,
+     "change_rs": -259.0093
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": 0.0,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 0.0,
+     "worse_off": 0,
+     "worse_off_over_rs1": 0
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 3029.8187,
+    "discom_day_rs": 3476.297,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 6506.1157,
+    "transfers": {
+     "bills": -3029.8187,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 6506.1157,
+   "net_energy_kwh": 0.0,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 6506.1157,
+   "procurement_cost_rs": 86949.3257,
+   "programme_and_bess_daily_equivalent_rs": 0.0
+  },
+  "S4-P-DAM": {
+   "battery_wear_rs": 0.0,
+   "emissions_tco2_change": 0.0199,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28798.0439,
+     "change_rs": -153.9846
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12446.6596,
+     "change_rs": -334.8
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48516.7693,
+     "change_rs": -104.358
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 134846.3333,
+     "change_rs": -2177.6667
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 1854.7541,
+     "change_rs": -259.0093
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 100,
+     "homes_with_devices": 234,
+     "max": 3.6754,
+     "mean": -0.3204,
+     "median": 0.0,
+     "min": -9.2861,
+     "p05": -4.5516,
+     "p95": 2.2987,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": -74.9822,
+     "worse_off": 93,
+     "worse_off_over_rs1": 40
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 3.3952,
+     "mean": 0.6102,
+     "median": 0.127,
+     "min": -0.0,
+     "p05": 0.0,
+     "p95": 2.4542,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 142.7789,
+     "worse_off": 153,
+     "worse_off_over_rs1": 57
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 3104.8008,
+    "discom_day_rs": 4050.942,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7155.7427,
+    "transfers": {
+     "bills": -3104.8008,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 5495.1112,
+   "net_energy_kwh": 28.0784,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 7155.7427,
+   "procurement_cost_rs": 86299.6986,
+   "programme_and_bess_daily_equivalent_rs": 1660.6315
+  },
+  "S5-P-DAM": {
+   "battery_wear_rs": 707.5238,
+   "emissions_tco2_change": 0.0374,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28798.0439,
+     "change_rs": -153.9846
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12446.6596,
+     "change_rs": -334.8
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48621.1273,
+     "change_rs": 0.0
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 134846.3333,
+     "change_rs": -2177.6667
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 1854.7541,
+     "change_rs": -259.0093
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 99,
+     "homes_with_devices": 234,
+     "max": 3.6754,
+     "mean": -0.3204,
+     "median": 0.0,
+     "min": -9.2861,
+     "p05": -4.5516,
+     "p95": 2.2987,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": -74.9822,
+     "worse_off": 93,
+     "worse_off_over_rs1": 41
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 3.3952,
+     "mean": 0.6102,
+     "median": 0.1222,
+     "min": -0.0,
+     "p05": 0.0,
+     "p95": 2.456,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 142.7789,
+     "worse_off": 153,
+     "worse_off_over_rs1": 58
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 3000.4427,
+    "discom_day_rs": 5160.6546,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7453.5736,
+    "transfers": {
+     "bills": -3000.4427,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 1292.1995,
+   "net_energy_kwh": 52.71,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 8161.0974,
+   "procurement_cost_rs": 85294.344,
+   "programme_and_bess_daily_equivalent_rs": 6161.374
+  },
+  "S6-P-DAM": {
+   "battery_wear_rs": 707.5238,
+   "emissions_tco2_change": 0.0374,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28798.0439,
+     "change_rs": -153.9846
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12446.6596,
+     "change_rs": -334.8
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48516.7693,
+     "change_rs": -104.358
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 134846.3333,
+     "change_rs": -2177.6667
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 1854.7541,
+     "change_rs": -259.0093
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 101,
+     "homes_with_devices": 234,
+     "max": 3.6754,
+     "mean": -0.3204,
+     "median": 0.0,
+     "min": -9.2861,
+     "p05": -4.5411,
+     "p95": 2.2988,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": -74.9822,
+     "worse_off": 92,
+     "worse_off_over_rs1": 40
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 3.3952,
+     "mean": 0.6102,
+     "median": 0.1291,
+     "min": -0.0,
+     "p05": 0.0,
+     "p95": 2.4539,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 142.7789,
+     "worse_off": 152,
+     "worse_off_over_rs1": 58
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 3104.8008,
+    "discom_day_rs": 5417.6734,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7814.9503,
+    "transfers": {
+     "bills": -3104.8008,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 1653.5763,
+   "net_energy_kwh": 52.71,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 8522.4741,
+   "procurement_cost_rs": 84932.9672,
+   "programme_and_bess_daily_equivalent_rs": 6161.374
+  },
+  "S8-P-DAM": {
+   "battery_wear_rs": 707.5238,
+   "emissions_tco2_change": 0.0368,
+   "facility_bills": {
+    "COM-1": {
+     "base_bill_rs": 28952.0285,
+     "bill_rs": 28798.0439,
+     "change_rs": -153.9846
+    },
+    "DEP-1": {
+     "base_bill_rs": 12781.4596,
+     "bill_rs": 12446.6596,
+     "change_rs": -334.8
+    },
+    "HOS-1": {
+     "base_bill_rs": 48621.1273,
+     "bill_rs": 48516.7693,
+     "change_rs": -104.358
+    },
+    "IND-1": {
+     "base_bill_rs": 137024.0,
+     "bill_rs": 134846.3333,
+     "change_rs": -2177.6667
+    },
+    "WTR-1": {
+     "base_bill_rs": 2113.7634,
+     "bill_rs": 1854.7541,
+     "change_rs": -259.0093
+    }
+   },
+   "facility_programme_cost": "NOT_COMPUTED",
+   "household_bill_distribution": {
+    "ASSUMED_base": {
+     "better_off": 99,
+     "homes_with_devices": 234,
+     "max": 3.6775,
+     "mean": -0.3336,
+     "median": 0.0,
+     "min": -9.2861,
+     "p05": -4.5532,
+     "p95": 2.3137,
+     "tariff": "ASSUMED household ToD (base)",
+     "total_change_rs": -78.0566,
+     "worse_off": 93,
+     "worse_off_over_rs1": 40
+    },
+    "TPDDL_DOM_base": {
+     "better_off": 0,
+     "homes_with_devices": 234,
+     "max": 3.373,
+     "mean": 0.5926,
+     "median": 0.1087,
+     "min": -0.0,
+     "p05": 0.0,
+     "p95": 2.4485,
+     "tariff": "TPDDL domestic slab base (DERC FY2020-21) + 13 % surcharges",
+     "total_change_rs": 138.6595,
+     "worse_off": 151,
+     "worse_off_over_rs1": 58
+    }
+   },
+   "ledgers": {
+    "customers_day_rs": 3107.8752,
+    "discom_day_rs": 5364.5242,
+    "reconciliation_residual": 0.0,
+    "society_operating_day_rs": 7764.8756,
+    "transfers": {
+     "bills": -3107.8752,
+     "incentives": 0.0
+    }
+   },
+   "net_commercial_benefit_day_equivalent_rs": 1603.5016,
+   "net_energy_kwh": 51.8999,
+   "npv_bcr_payback_annual": "NOT_COMPUTED: one reference day, no representative-year operation, facility programme costs unknown",
+   "procurement_benefit_rs": 8472.3994,
+   "procurement_cost_rs": 84983.042,
+   "programme_and_bess_daily_equivalent_rs": 6161.374
+  }
+ },
+ "counterfactual": "S0: unmanaged complete city (today's controls, expected conditions, Engine 2 household baselines), identical in every case",
+ "evidence_class": "MODELLED (SYNTHETIC city; Engine 2 households from REAL meters; ASSUMED parameters)",
+ "experiment": "STAGE11E",
+ "financial_ledger": "results/stage11e/commercial_results/commercial_results.json",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6",
+  "iex_csv": "e27d6f291bf8d774ece58fa680c9f285de1b18993ca5eba15d5800f3cea6fad1"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+  "active power only",
+  "one day; no annual result",
+  "IEX prices internal; aggregates only",
+  "planning-level (no forecast error or realised execution)"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "S0-S8",
+ "physical_energy_balance": "per-block lossless active-power aggregation leaf -> transformer -> feeder -> SS-1; D/I/S/N decomposition; every store re-simulated; terminal inventories >= unmanaged",
+ "price_basis": "IEX DAM 2025-06-20 (REAL, INTERNAL ONLY; non-contemporaneous with the 2020 load) - primary basis",
+ "procurement_cost": "SS-1 import x price (see metrics.procurement_cost_rs)",
+ "programme_daily_equivalent_rs": {
+  "bess_1": {
+   "base": 4500.7425,
+   "high": 8105.7195,
+   "low": 2729.2158
+  },
+  "bess_1_capex_inr": 9384000.0,
+  "facilities": "NOT_COMPUTED: no facility control-programme cost data in the Stage 11D registry",
+  "residential": {
+   "base": 1660.6315,
+   "high": 4799.4468,
+   "low": 591.8797
+  },
+  "residential_detail": {
+   "devices": {
+    "ac": 173,
+    "ev": 61,
+    "pump": 185
+   },
+   "households": 234
+  }
+ },
+ "scenario_id": "COMMERCIAL",
+ "schema_version": "11E-1.0",
+ "service_requirements": "hard: protected loads fixed; comfort bands; process quotas, tanks, buffers; reservoir minimum and terminal level; EV departure energy; BESS SoC 10-90 % and terminal SoC",
+ "status": "IMPLEMENTED - FULL-CITY EXPERIMENTAL OPTIMISATION COMPLETED - NOT A VALIDATED COMMERCIAL DEPLOYMENT",
+ "temporal_basis": "one reference day: load 2020-06-20 (Engine 2, NASA POWER weather); prices 2023-2025 replayed (NON-CONTEMPORANEOUS); 15-min, 96 blocks; planning-level perfect foresight (A11E-09)"
+}

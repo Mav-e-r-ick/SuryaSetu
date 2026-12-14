@@ -1,0 +1,1269 @@
+{
+ "C1_p00": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 0.0,
+   "bill": {
+    "higher_bill_homes": 0,
+    "higher_by_more_than_rs1": 0,
+    "lower_bill_homes": 0,
+    "max_increase_rs_day": 0.0,
+    "mean_rs_day": 0.0,
+    "median_rs_day": 0.0,
+    "p05": 0.0,
+    "p95": 0.0,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": true,
+    "DT-02": true,
+    "DT-03": true
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 0,
+    "homes_over_1Kh_warmer": 0,
+    "homes_warmer_than_unmanaged": 0,
+    "households_assessed": 234,
+    "max_deviation_k": 0.0,
+    "max_home_dK_hours": 0.0,
+    "max_home_k_hours": 0.0,
+    "mean_dK_hours": 0.0,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 23,
+   "device_states": {
+    "REJECTED": 419
+   },
+   "enrolled_devices": 0,
+   "ev_groups": {
+    "all": {
+     "peak_block": 86,
+     "peak_kw": 41.381,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 188.09,
+     "energy_unmanaged_kwh": 188.09,
+     "n": 61,
+     "peak_block": 86,
+     "peak_kw": 41.381,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.0,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 0.0,
+    "max_start_debt_k": 0.0,
+    "recovering_devices": 0,
+    "recovery_kwh": 0,
+    "withdrawn_ac": 0,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 0,
+    "withdrawn_households": 0
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 6,
+    "CONTINUE_NORMAL": 423,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 419,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 23
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 145.0
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 126.2
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.8
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 93.31,
+    "peak_kw": 315.4
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.7
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.76,
+    "peak_kw": 1667.3
+   }
+  }
+ },
+ "C1_p30": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 158.5,
+   "bill": {
+    "higher_bill_homes": 45,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 12,
+    "max_increase_rs_day": 4.8065,
+    "mean_rs_day": 0.0672,
+    "median_rs_day": 0.0,
+    "p05": -0.0064,
+    "p95": 0.4111,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 6,
+    "homes_over_1Kh_warmer": 19,
+    "homes_warmer_than_unmanaged": 25,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 23.0244,
+    "max_home_k_hours": 23.0244,
+    "mean_dK_hours": 0.6773,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 23,
+   "device_states": {
+    "ACCEPTED": 98,
+    "INFEASIBLE": 2,
+    "OVERRIDDEN": 2,
+    "PENDING_EXPIRED": 3,
+    "REJECTED": 308,
+    "WITHDRAWN": 6
+   },
+   "enrolled_devices": 98,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 10.824,
+     "energy_unmanaged_kwh": 10.513,
+     "n": 3,
+     "peak_block": 26,
+     "peak_kw": 2.4,
+     "peak_unmanaged_block": 82,
+     "peak_unmanaged_kw": 2.4
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 3.79,
+     "energy_unmanaged_kwh": 3.687,
+     "n": 2,
+     "peak_block": 80,
+     "peak_kw": 1.2,
+     "peak_unmanaged_block": 79,
+     "peak_unmanaged_kw": 1.2
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 39.036,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 174.189,
+     "energy_unmanaged_kwh": 173.889,
+     "n": 56,
+     "peak_block": 86,
+     "peak_kw": 37.781,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 37.781
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.3,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 0.0852,
+    "max_start_debt_k": 0.4091,
+    "recovering_devices": 3,
+    "recovery_kwh": 0.09,
+    "withdrawn_ac": 3,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 1,
+    "withdrawn_households": 3
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 106,
+    "CONTINUE_NORMAL": 312,
+    "INFEASIBLE_FLEXIBLE": 2,
+    "NOT_AUTHORISED_FLEXIBLE": 6,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 3,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 308,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 100,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 26,
+    "flexible:INFEASIBLE": 8
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 147.3
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 123.7
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.6
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 89.83,
+    "peak_kw": 309.7
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.7
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.84,
+    "peak_kw": 1667.6
+   }
+  }
+ },
+ "C1_p60": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 226.88,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 23,
+   "device_states": {
+    "ACCEPTED": 190,
+    "INFEASIBLE": 4,
+    "OVERRIDDEN": 4,
+    "PENDING_EXPIRED": 7,
+    "REJECTED": 201,
+    "WITHDRAWN": 13
+   },
+   "enrolled_devices": 183,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 29.519,
+     "energy_unmanaged_kwh": 29.973,
+     "n": 7,
+     "peak_block": 29,
+     "peak_kw": 6.6,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 6.6
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 23.757,
+     "energy_unmanaged_kwh": 23.308,
+     "n": 11,
+     "peak_block": 84,
+     "peak_kw": 5.4,
+     "peak_unmanaged_block": 83,
+     "peak_unmanaged_kw": 5.4
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 36.218,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 135.109,
+     "energy_unmanaged_kwh": 134.809,
+     "n": 43,
+     "peak_block": 85,
+     "peak_kw": 29.616,
+     "peak_unmanaged_block": 85,
+     "peak_unmanaged_kw": 29.616
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.6,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 200,
+    "CONTINUE_NORMAL": 205,
+    "INFEASIBLE_FLEXIBLE": 4,
+    "NOT_AUTHORISED_FLEXIBLE": 13,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 7,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 201,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 194,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 30,
+    "flexible:INFEASIBLE": 17
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 147.2
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 118.9
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.4
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 80.24,
+    "peak_kw": 304.5
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.2
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.56,
+    "peak_kw": 1667.0
+   }
+  }
+ },
+ "C1_p90": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 273.08,
+   "bill": {
+    "higher_bill_homes": 125,
+    "higher_by_more_than_rs1": 9,
+    "lower_bill_homes": 42,
+    "max_increase_rs_day": 4.8449,
+    "mean_rs_day": 0.0813,
+    "median_rs_day": 0.0304,
+    "p05": -0.312,
+    "p95": 0.7004,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 43,
+    "homes_warmer_than_unmanaged": 70,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 21.5856,
+    "max_home_k_hours": 21.5856,
+    "mean_dK_hours": 1.167,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 23,
+   "device_states": {
+    "ACCEPTED": 298,
+    "INFEASIBLE": 8,
+    "OVERRIDDEN": 7,
+    "PENDING_EXPIRED": 12,
+    "REJECTED": 76,
+    "WITHDRAWN": 18
+   },
+   "enrolled_devices": 284,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 47.846,
+     "energy_unmanaged_kwh": 43.69,
+     "n": 10,
+     "peak_block": 28,
+     "peak_kw": 9.6,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 9.6
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 40.743,
+     "energy_unmanaged_kwh": 40.443,
+     "n": 18,
+     "peak_block": 87,
+     "peak_kw": 10.181,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 10.181
+    },
+    "EV_DELAY_2": {
+     "energy_kwh": 16.385,
+     "energy_unmanaged_kwh": 16.317,
+     "n": 3,
+     "peak_block": 85,
+     "peak_kw": 3.0,
+     "peak_unmanaged_block": 83,
+     "peak_unmanaged_kw": 3.0
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 33.818,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 87.94,
+     "energy_unmanaged_kwh": 87.64,
+     "n": 30,
+     "peak_block": 84,
+     "peak_kw": 18.818,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 18.818
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.9,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 2.2564,
+    "max_start_debt_k": 0.7015,
+    "recovering_devices": 7,
+    "recovery_kwh": 0.2338,
+    "withdrawn_ac": 7,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 10
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 311,
+    "CONTINUE_NORMAL": 80,
+    "INFEASIBLE_FLEXIBLE": 8,
+    "NOT_AUTHORISED_FLEXIBLE": 18,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 12,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 76,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 305,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 35,
+    "flexible:INFEASIBLE": 26
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 146.4
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 119.3
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 59.2
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 72.87,
+    "peak_kw": 303.6
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 597.2
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.12,
+    "peak_kw": 1665.5
+   }
+  }
+ },
+ "C2": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 226.88,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 20,
+   "device_states": {
+    "ACCEPTED": 190,
+    "INFEASIBLE": 4,
+    "OVERRIDDEN": 4,
+    "PENDING_EXPIRED": 7,
+    "REJECTED": 201,
+    "WITHDRAWN": 13
+   },
+   "enrolled_devices": 183,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 29.519,
+     "energy_unmanaged_kwh": 29.973,
+     "n": 7,
+     "peak_block": 29,
+     "peak_kw": 6.6,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 6.6
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 23.757,
+     "energy_unmanaged_kwh": 23.308,
+     "n": 11,
+     "peak_block": 84,
+     "peak_kw": 5.4,
+     "peak_unmanaged_block": 83,
+     "peak_unmanaged_kw": 5.4
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 36.218,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 135.109,
+     "energy_unmanaged_kwh": 134.809,
+     "n": 43,
+     "peak_block": 85,
+     "peak_kw": 29.616,
+     "peak_unmanaged_block": 85,
+     "peak_unmanaged_kw": 29.616
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.6,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 197,
+    "CONTINUE_NORMAL": 205,
+    "INFEASIBLE_FLEXIBLE": 4,
+    "NOT_AUTHORISED_FLEXIBLE": 16,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 7,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 201,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 194,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 27,
+    "flexible:INFEASIBLE": 20
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 147.2
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 118.9
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.4
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 80.24,
+    "peak_kw": 304.5
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.2
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 677.8
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 1.28,
+    "peak_kw": 1668.6
+   }
+  }
+ },
+ "C3": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 226.88,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 22,
+   "device_states": {
+    "ACCEPTED": 190,
+    "INFEASIBLE": 4,
+    "OVERRIDDEN": 4,
+    "PENDING_EXPIRED": 7,
+    "REJECTED": 201,
+    "WITHDRAWN": 13
+   },
+   "enrolled_devices": 183,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 29.519,
+     "energy_unmanaged_kwh": 29.973,
+     "n": 7,
+     "peak_block": 29,
+     "peak_kw": 6.6,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 6.6
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 23.757,
+     "energy_unmanaged_kwh": 23.308,
+     "n": 11,
+     "peak_block": 84,
+     "peak_kw": 5.4,
+     "peak_unmanaged_block": 83,
+     "peak_unmanaged_kw": 5.4
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 36.218,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 135.109,
+     "energy_unmanaged_kwh": 134.809,
+     "n": 43,
+     "peak_block": 85,
+     "peak_kw": 29.616,
+     "peak_unmanaged_block": 85,
+     "peak_unmanaged_kw": 29.616
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.6,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 199,
+    "CONTINUE_NORMAL": 205,
+    "INFEASIBLE_FLEXIBLE": 5,
+    "NOT_AUTHORISED_FLEXIBLE": 13,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 7,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 201,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 194,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 29,
+    "flexible:INFEASIBLE": 18
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 147.2
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 118.9
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.4
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 80.24,
+    "peak_kw": 304.5
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.2
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.56,
+    "peak_kw": 1667.0
+   }
+  }
+ },
+ "C4": {
+  "customers": {
+   "ac_individual_band_respected": true,
+   "ac_warm_k_hours": 226.88,
+   "bill": {
+    "higher_bill_homes": 90,
+    "higher_by_more_than_rs1": 6,
+    "lower_bill_homes": 24,
+    "max_increase_rs_day": 4.8267,
+    "mean_rs_day": 0.0476,
+    "median_rs_day": 0.0,
+    "p05": -0.122,
+    "p95": 0.5018,
+    "statement": "Customer economic benefit has not been demonstrated."
+   },
+   "bit_identical_to_unmanaged": {
+    "DT-01": false,
+    "DT-02": false,
+    "DT-03": false
+   },
+   "comfort": {
+    "homes_over_10Kh_warmer": 9,
+    "homes_over_1Kh_warmer": 34,
+    "homes_warmer_than_unmanaged": 43,
+    "households_assessed": 234,
+    "max_deviation_k": 1.0,
+    "max_home_dK_hours": 22.0468,
+    "max_home_k_hours": 22.0468,
+    "mean_dK_hours": 0.9696,
+    "note": "1 K.h and 10 K.h are reporting thresholds, not comfort standards"
+   },
+   "controllable_site_stores": 23,
+   "device_states": {
+    "ACCEPTED": 190,
+    "INFEASIBLE": 4,
+    "OVERRIDDEN": 4,
+    "PENDING_EXPIRED": 7,
+    "REJECTED": 201,
+    "WITHDRAWN": 13
+   },
+   "enrolled_devices": 183,
+   "ev_groups": {
+    "EV_COORDINATED": {
+     "energy_kwh": 29.519,
+     "energy_unmanaged_kwh": 29.973,
+     "n": 7,
+     "peak_block": 29,
+     "peak_kw": 6.6,
+     "peak_unmanaged_block": 84,
+     "peak_unmanaged_kw": 6.6
+    },
+    "EV_DELAY_1": {
+     "energy_kwh": 23.757,
+     "energy_unmanaged_kwh": 23.308,
+     "n": 11,
+     "peak_block": 84,
+     "peak_kw": 5.4,
+     "peak_unmanaged_block": 83,
+     "peak_unmanaged_kw": 5.4
+    },
+    "all": {
+     "peak_block": 84,
+     "peak_kw": 36.218,
+     "peak_unmanaged_block": 86,
+     "peak_unmanaged_kw": 41.381
+    },
+    "normal_or_other": {
+     "energy_kwh": 135.109,
+     "energy_unmanaged_kwh": 134.809,
+     "n": 43,
+     "peak_block": 85,
+     "peak_kw": 29.616,
+     "peak_unmanaged_block": 85,
+     "peak_unmanaged_kw": 29.616
+    }
+   },
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0,
+   "non_participants_identical": true,
+   "participation_share": 0.6,
+   "pump_service": {
+    "never_empty": 185,
+    "pumps": 185,
+    "water_unmet_kwh": 0.0
+   },
+   "sector_services_met": {
+    "BESS-1": true,
+    "COM-1": true,
+    "DEP-1": true,
+    "HOS-1": true,
+    "IND-1": true,
+    "WTR-1": true
+   },
+   "withdrawn": {
+    "max_k_hours": 2.823,
+    "max_start_debt_k": 0.8758,
+    "recovering_devices": 5,
+    "recovery_kwh": 0.2632,
+    "withdrawn_ac": 5,
+    "withdrawn_ac_debt_increase_blocks": 0,
+    "withdrawn_ac_with_end_debt": 0,
+    "withdrawn_ac_with_start_debt": 2,
+    "withdrawn_households": 7
+   }
+  },
+  "feasibility": {
+   "action_class": {
+    "ACCEPTED_FLEXIBLE": 200,
+    "CONTINUE_NORMAL": 205,
+    "INFEASIBLE_FLEXIBLE": 4,
+    "NOT_AUTHORISED_FLEXIBLE": 13,
+    "NOT_YET_AUTHORISED_FLEXIBLE": 7,
+    "PREAUTHORISED_FLEXIBLE": 16,
+    "UTILITY_FLEXIBLE": 1
+   },
+   "status_by_kind": {
+    "continue_normal:FEASIBLE": 201,
+    "continue_normal:INFEASIBLE": 4,
+    "flexible:FEASIBLE": 194,
+    "flexible:FEASIBLE_WITH_CONDITIONS": 30,
+    "flexible:INFEASIBLE": 17
+   }
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 147.2
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 118.9
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.4
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 80.24,
+    "peak_kw": 304.5
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.2
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.56,
+    "peak_kw": 1667.0
+   }
+  }
+ },
+ "Unmanaged": {
+  "customers": {
+   "ac_warm_k_hours": 0.0,
+   "enrolled_devices": 0,
+   "ev_ready": "61/61",
+   "ev_short_kwh": 0.0
+  },
+  "network": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 145.0
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 126.2
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.8
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 93.31,
+    "peak_kw": 315.4
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 28.69,
+    "peak_kw": 640.1
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 674.6
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 140.91,
+    "peak_kw": 1762.4
+   }
+  }
+ },
+ "attribution": {
+  "note": "Residential load is the unmanaged run in all three rows, so these rows isolate the site and utility-battery effects. The incremental residential participation effect is C1_p30/60/90 minus C1_p00.",
+  "sites_coordinated_with_battery": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 145.0
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 126.2
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.8
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 93.31,
+    "peak_kw": 315.4
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 598.7
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 0.76,
+    "peak_kw": 1667.3
+   }
+  },
+  "sites_coordinated_without_battery": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 145.0
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 126.2
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.8
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 93.31,
+    "peak_kw": 315.4
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 578.9
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 676.2
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 19.28,
+    "peak_kw": 1739.8
+   }
+  },
+  "sites_unmanaged": {
+   "FDR-01:DT-01": {
+    "limit_kw": 200.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 145.0
+   },
+   "FDR-01:DT-02": {
+    "limit_kw": 128.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 126.2
+   },
+   "FDR-01:DT-03": {
+    "limit_kw": 80.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 60.8
+   },
+   "FDR-01:head": {
+    "limit_kw": 265.2,
+    "overload_kwh": 93.31,
+    "peak_kw": 315.4
+   },
+   "PF-1": {
+    "limit_kw": 612.0,
+    "overload_kwh": 28.69,
+    "peak_kw": 640.1
+   },
+   "PF-2": {
+    "limit_kw": 990.0,
+    "overload_kwh": 0.0,
+    "peak_kw": 674.6
+   },
+   "SS-1": {
+    "limit_kw": 1665.0,
+    "overload_kwh": 140.91,
+    "peak_kw": 1762.4
+   }
+  }
+ }
+}

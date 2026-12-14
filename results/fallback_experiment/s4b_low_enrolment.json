@@ -1,0 +1,1530 @@
+{
+ "name": "s4b_low_enrolment",
+ "description": "Low household enrolment (25 % on every transformer) under the 0.65 x head limit",
+ "label": "EXPERIMENTAL objective comparison; SYNTHETIC / SIMULATED. Production objective unchanged (l1). Active-power accounting only; kVA = kW / pf (A18). Percentages are of each constraint's own configured limit.",
+ "periods": {
+  "stress": {
+   "days": [
+    "2020-06-20",
+    "2020-06-22",
+    "2020-07-18",
+    "2020-07-19",
+    "2020-07-20",
+    "2020-09-22"
+   ],
+   "independent": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 44.97530000000006,
+      "max_violation_kva": 56.219125000000076,
+      "max_violation_pct_of_limit": 16.95901206636503,
+      "exceedance_kwh": 411.9464250000003,
+      "hours_above": 21.5,
+      "days_violated": 6,
+      "peak_utilisation_pct": 116.95901206636503
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.21549999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.35570312499999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 16.95901206636503,
+    "total_exceedance_kwh": 411.9464250000003,
+    "total_hours_above": 21.5,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 366,
+    "ev_short_kwh": 0.0,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 0.0,
+     "ac_kelvin_blocks": 5100.740030688046
+    },
+    "cost_rs_day": 29681.296625726496,
+    "flex_kwh_day": 62.22240106533178
+   },
+   "l1": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 41.829399999999964,
+      "max_violation_kva": 52.286749999999955,
+      "max_violation_pct_of_limit": 15.772775263951722,
+      "exceedance_kwh": 402.9240000000002,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.77277526395173
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.772775263951722,
+    "total_exceedance_kwh": 402.9240000000002,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 366,
+    "ev_short_kwh": 0.0,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 0.0,
+     "ac_kelvin_blocks": 5199.962463546585
+    },
+    "cost_rs_day": 29681.13120255295,
+    "flex_kwh_day": 62.8246512184858,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 26,
+     "statuses": {
+      "relaxed": 26,
+      "optimal": 118
+     },
+     "solve_s_day_mean": 13.982364416122437,
+     "max_solve_s_per_replan": 1.163264513015747,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "minimax": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 40.0446,
+      "max_violation_kva": 50.05575,
+      "max_violation_pct_of_limit": 15.09977375565611,
+      "exceedance_kwh": 404.78065000000026,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.09977375565612
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.09977375565611,
+    "total_exceedance_kwh": 404.78065000000026,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 366,
+    "ev_short_kwh": 0.0,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 0.0,
+     "ac_kelvin_blocks": 5151.161790136678
+    },
+    "cost_rs_day": 29682.480167158716,
+    "flex_kwh_day": 63.045240218740155,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 26,
+     "statuses": {
+      "optimal": 118,
+      "relaxed": 26
+     },
+     "solve_s_day_mean": 16.52504841486613,
+     "max_solve_s_per_replan": 1.4210665225982666,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "lex": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 40.21930000000003,
+      "max_violation_kva": 50.27412500000004,
+      "max_violation_pct_of_limit": 15.165648567119169,
+      "exceedance_kwh": 404.5665750000002,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.16564856711918
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.165648567119169,
+    "total_exceedance_kwh": 404.5665750000002,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 366,
+    "ev_short_kwh": 0.0,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 0.0,
+     "ac_kelvin_blocks": 5247.063632059795
+    },
+    "cost_rs_day": 29684.160355255004,
+    "flex_kwh_day": 62.78732663967411,
+    "solver": {
+     "replans": 144,
+     "relaxed_replans": 26,
+     "statuses": {
+      "optimal": 118,
+      "relaxed": 26
+     },
+     "solve_s_day_mean": 18.32742142677307,
+     "max_solve_s_per_replan": 1.8612890243530273,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "transfer_vs_l1": {
+    "minimax": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": -1.7847999999999615,
+       "d_exceedance_kwh": 1.8566500000000588,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": -0.6730015082956129
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    },
+    "lex": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": -1.6100999999999317,
+       "d_exceedance_kwh": 1.642575000000022,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": -0.6071266968325517
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    }
+   },
+   "oracle_DIAGNOSTIC_not_deployable": {
+    "l1": {
+     "constraints": {
+      "head:FDR-01": {
+       "limit": 265.2,
+       "unit": "kW",
+       "limit_kva": 331.5,
+       "power_factor": 0.8,
+       "max_violation_kw": 37.71750000000003,
+       "max_violation_kva": 47.14687500000004,
+       "max_violation_pct_of_limit": 14.222285067873313,
+       "exceedance_kwh": 303.63232500000015,
+       "hours_above": 16.5,
+       "days_violated": 6,
+       "peak_utilisation_pct": 114.22228506787332
+      },
+      "transformer:DT-01": {
+       "limit": 250.0,
+       "unit": "kVA",
+       "limit_kva": 250.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 77.7548
+      },
+      "transformer:DT-02": {
+       "limit": 160.0,
+       "unit": "kVA",
+       "limit_kva": 160.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 92.73851562499999
+      },
+      "transformer:DT-03": {
+       "limit": 100.0,
+       "unit": "kVA",
+       "limit_kva": 100.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 78.39999999999999
+      }
+     },
+     "violated_constraints": [
+      "head:FDR-01"
+     ],
+     "n_violated_constraints": 1,
+     "worst_constraint": "head:FDR-01",
+     "max_violation_pct_of_limit": 14.222285067873313,
+     "total_exceedance_kwh": 303.63232500000015,
+     "total_hours_above": 16.5,
+     "ev_readiness_pct": 100.0,
+     "ev_sessions": 366,
+     "ev_short_kwh": 4.884981308350689e-15,
+     "unmet_service_total": {
+      "water_kwh": 0.0,
+      "hot_water_kwh": 0.0,
+      "inverter_kwh": 0.0,
+      "ev_kwh": 4.884981308350689e-15,
+      "ac_kelvin_blocks": 2556.6909937505575
+     },
+     "cost_rs_day": 29714.103943007416,
+     "flex_kwh_day": 105.881838206008,
+     "relaxed_replans": 144
+    },
+    "minimax": {
+     "constraints": {
+      "head:FDR-01": {
+       "limit": 265.2,
+       "unit": "kW",
+       "limit_kva": 331.5,
+       "power_factor": 0.8,
+       "max_violation_kw": 27.167399999999986,
+       "max_violation_kva": 33.95924999999998,
+       "max_violation_pct_of_limit": 10.244117647058818,
+       "exceedance_kwh": 344.1834750000002,
+       "hours_above": 22.25,
+       "days_violated": 6,
+       "peak_utilisation_pct": 110.24411764705881
+      },
+      "transformer:DT-01": {
+       "limit": 250.0,
+       "unit": "kVA",
+       "limit_kva": 250.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 78.9413
+      },
+      "transformer:DT-02": {
+       "limit": 160.0,
+       "unit": "kVA",
+       "limit_kva": 160.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 91.50289062499999
+      },
+      "transformer:DT-03": {
+       "limit": 100.0,
+       "unit": "kVA",
+       "limit_kva": 100.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 74.74912499999999
+      }
+     },
+     "violated_constraints": [
+      "head:FDR-01"
+     ],
+     "n_violated_constraints": 1,
+     "worst_constraint": "head:FDR-01",
+     "max_violation_pct_of_limit": 10.244117647058818,
+     "total_exceedance_kwh": 344.1834750000002,
+     "total_hours_above": 22.25,
+     "ev_readiness_pct": 100.0,
+     "ev_sessions": 366,
+     "ev_short_kwh": 2.220446049250313e-16,
+     "unmet_service_total": {
+      "water_kwh": 0.0,
+      "hot_water_kwh": 0.0,
+      "inverter_kwh": 0.0,
+      "ev_kwh": 2.220446049250313e-16,
+      "ac_kelvin_blocks": 2037.0998693633094
+     },
+     "cost_rs_day": 29710.606400978675,
+     "flex_kwh_day": 106.64674743573075,
+     "relaxed_replans": 144
+    },
+    "lex": {
+     "constraints": {
+      "head:FDR-01": {
+       "limit": 265.2,
+       "unit": "kW",
+       "limit_kva": 331.5,
+       "power_factor": 0.8,
+       "max_violation_kw": 27.18520000000001,
+       "max_violation_kva": 33.98150000000001,
+       "max_violation_pct_of_limit": 10.250829562594273,
+       "exceedance_kwh": 313.73802500000016,
+       "hours_above": 20.25,
+       "days_violated": 6,
+       "peak_utilisation_pct": 110.25082956259426
+      },
+      "transformer:DT-01": {
+       "limit": 250.0,
+       "unit": "kVA",
+       "limit_kva": 250.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 78.93259999999998
+      },
+      "transformer:DT-02": {
+       "limit": 160.0,
+       "unit": "kVA",
+       "limit_kva": 160.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 91.50289062499999
+      },
+      "transformer:DT-03": {
+       "limit": 100.0,
+       "unit": "kVA",
+       "limit_kva": 100.0,
+       "power_factor": 0.8,
+       "max_violation_kw": 0.0,
+       "max_violation_kva": 0.0,
+       "max_violation_pct_of_limit": 0.0,
+       "exceedance_kwh": 0.0,
+       "hours_above": 0.0,
+       "days_violated": 0,
+       "peak_utilisation_pct": 74.811875
+      }
+     },
+     "violated_constraints": [
+      "head:FDR-01"
+     ],
+     "n_violated_constraints": 1,
+     "worst_constraint": "head:FDR-01",
+     "max_violation_pct_of_limit": 10.250829562594273,
+     "total_exceedance_kwh": 313.73802500000016,
+     "total_hours_above": 20.25,
+     "ev_readiness_pct": 100.0,
+     "ev_sessions": 366,
+     "ev_short_kwh": 0.0,
+     "unmet_service_total": {
+      "water_kwh": 0.0,
+      "hot_water_kwh": 0.0,
+      "inverter_kwh": 0.0,
+      "ev_kwh": 0.0,
+      "ac_kelvin_blocks": 2810.592554247103
+     },
+     "cost_rs_day": 29733.248485378772,
+     "flex_kwh_day": 108.21216193384221,
+     "relaxed_replans": 144
+    },
+    "transfer_vs_l1": {
+     "minimax": {
+      "per_constraint": {
+       "head:FDR-01": {
+        "d_max_violation_kw": -10.550100000000043,
+        "d_exceedance_kwh": 40.551150000000064,
+        "d_hours_above": 5.75,
+        "d_peak_utilisation_pct": -3.9781674208145006
+       },
+       "transformer:DT-01": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": 1.1864999999999952
+       },
+       "transformer:DT-02": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": -1.2356249999999989
+       },
+       "transformer:DT-03": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": -3.650874999999999
+       }
+      },
+      "local_or_branch_constraints_worse": [],
+      "newly_violated_constraints": []
+     },
+     "lex": {
+      "per_constraint": {
+       "head:FDR-01": {
+        "d_max_violation_kw": -10.53230000000002,
+        "d_exceedance_kwh": 10.105700000000013,
+        "d_hours_above": 3.75,
+        "d_peak_utilisation_pct": -3.971455505279053
+       },
+       "transformer:DT-01": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": 1.1777999999999764
+       },
+       "transformer:DT-02": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": -1.2356249999999989
+       },
+       "transformer:DT-03": {
+        "d_max_violation_kw": 0.0,
+        "d_exceedance_kwh": 0.0,
+        "d_hours_above": 0.0,
+        "d_peak_utilisation_pct": -3.588124999999991
+       }
+      },
+      "local_or_branch_constraints_worse": [],
+      "newly_violated_constraints": []
+     }
+    }
+   }
+  },
+  "ordinary": {
+   "days": [
+    "2020-02-15",
+    "2020-05-15",
+    "2020-08-15",
+    "2020-11-15"
+   ],
+   "independent": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 96.74822775263952
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 69.486
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 54.521171874999986
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 70.081125
+     }
+    },
+    "violated_constraints": [],
+    "n_violated_constraints": 0,
+    "worst_constraint": null,
+    "max_violation_pct_of_limit": 0.0,
+    "total_exceedance_kwh": 0.0,
+    "total_hours_above": 0.0,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 244,
+    "ev_short_kwh": 8.881784197001252e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 8.881784197001252e-16,
+     "ac_kelvin_blocks": 1230.9394739639279
+    },
+    "cost_rs_day": 12146.364031540554,
+    "flex_kwh_day": 51.61335187059684
+   },
+   "l1": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 96.8696455505279
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 69.55455
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 54.521171874999986
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 70.07475
+     }
+    },
+    "violated_constraints": [],
+    "n_violated_constraints": 0,
+    "worst_constraint": null,
+    "max_violation_pct_of_limit": 0.0,
+    "total_exceedance_kwh": 0.0,
+    "total_hours_above": 0.0,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 244,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 1249.786100836703
+    },
+    "cost_rs_day": 12147.805365144442,
+    "flex_kwh_day": 51.75634915102026,
+    "solver": {
+     "replans": 96,
+     "relaxed_replans": 0,
+     "statuses": {
+      "relaxed": 0,
+      "optimal": 96
+     },
+     "solve_s_day_mean": 9.765199422836304,
+     "max_solve_s_per_replan": 0.5139315128326416,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "minimax": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 96.8696455505279
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 69.55455
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 54.521171874999986
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 70.07475
+     }
+    },
+    "violated_constraints": [],
+    "n_violated_constraints": 0,
+    "worst_constraint": null,
+    "max_violation_pct_of_limit": 0.0,
+    "total_exceedance_kwh": 0.0,
+    "total_hours_above": 0.0,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 244,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 1249.786100836703
+    },
+    "cost_rs_day": 12147.805365144442,
+    "flex_kwh_day": 51.75634915102026,
+    "solver": {
+     "replans": 96,
+     "relaxed_replans": 0,
+     "statuses": {
+      "optimal": 96
+     },
+     "solve_s_day_mean": 11.879016041755676,
+     "max_solve_s_per_replan": 0.6994221210479736,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "lex": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 96.8696455505279
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 69.55455
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 54.521171874999986
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 70.07475
+     }
+    },
+    "violated_constraints": [],
+    "n_violated_constraints": 0,
+    "worst_constraint": null,
+    "max_violation_pct_of_limit": 0.0,
+    "total_exceedance_kwh": 0.0,
+    "total_hours_above": 0.0,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 244,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 1249.786100836703
+    },
+    "cost_rs_day": 12147.805365144442,
+    "flex_kwh_day": 51.75634915102026,
+    "solver": {
+     "replans": 96,
+     "relaxed_replans": 0,
+     "statuses": {
+      "optimal": 96
+     },
+     "solve_s_day_mean": 11.879016041755676,
+     "max_solve_s_per_replan": 0.6994221210479736,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "transfer_vs_l1": {
+    "minimax": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    },
+    "lex": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    }
+   }
+  },
+  "all": {
+   "days": [
+    "2020-06-20",
+    "2020-06-22",
+    "2020-07-18",
+    "2020-07-19",
+    "2020-07-20",
+    "2020-09-22",
+    "2020-02-15",
+    "2020-05-15",
+    "2020-08-15",
+    "2020-11-15"
+   ],
+   "independent": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 44.97530000000006,
+      "max_violation_kva": 56.219125000000076,
+      "max_violation_pct_of_limit": 16.95901206636503,
+      "exceedance_kwh": 411.9464250000003,
+      "hours_above": 21.5,
+      "days_violated": 6,
+      "peak_utilisation_pct": 116.95901206636503
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.21549999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.35570312499999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 16.95901206636503,
+    "total_exceedance_kwh": 411.9464250000003,
+    "total_hours_above": 21.5,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 610,
+    "ev_short_kwh": 8.881784197001252e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 8.881784197001252e-16,
+     "ac_kelvin_blocks": 6331.679504651974
+    },
+    "cost_rs_day": 22667.323588052117,
+    "flex_kwh_day": 57.97878138743781
+   },
+   "l1": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 41.829399999999964,
+      "max_violation_kva": 52.286749999999955,
+      "max_violation_pct_of_limit": 15.772775263951722,
+      "exceedance_kwh": 402.9240000000002,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.77277526395173
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.772775263951722,
+    "total_exceedance_kwh": 402.9240000000002,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 610,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 6449.748564383288
+    },
+    "cost_rs_day": 22667.800867589547,
+    "flex_kwh_day": 58.39733039149958,
+    "solver": {
+     "replans": 240,
+     "relaxed_replans": 26,
+     "statuses": {
+      "relaxed": 26,
+      "optimal": 214
+     },
+     "solve_s_day_mean": 12.295498418807984,
+     "max_solve_s_per_replan": 1.163264513015747,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "minimax": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 40.0446,
+      "max_violation_kva": 50.05575,
+      "max_violation_pct_of_limit": 15.09977375565611,
+      "exceedance_kwh": 404.7806500000002,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.09977375565612
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.09977375565611,
+    "total_exceedance_kwh": 404.7806500000002,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 610,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 6400.947890973381
+    },
+    "cost_rs_day": 22668.610246353004,
+    "flex_kwh_day": 58.52968379165219,
+    "solver": {
+     "replans": 240,
+     "relaxed_replans": 26,
+     "statuses": {
+      "optimal": 214,
+      "relaxed": 26
+     },
+     "solve_s_day_mean": 14.666635465621948,
+     "max_solve_s_per_replan": 1.4210665225982666,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "lex": {
+    "constraints": {
+     "head:FDR-01": {
+      "limit": 265.2,
+      "unit": "kW",
+      "limit_kva": 331.5,
+      "power_factor": 0.8,
+      "max_violation_kw": 40.21930000000003,
+      "max_violation_kva": 50.27412500000004,
+      "max_violation_pct_of_limit": 15.165648567119169,
+      "exceedance_kwh": 404.5665750000003,
+      "hours_above": 21.75,
+      "days_violated": 6,
+      "peak_utilisation_pct": 115.16564856711918
+     },
+     "transformer:DT-01": {
+      "limit": 250.0,
+      "unit": "kVA",
+      "limit_kva": 250.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.17649999999999
+     },
+     "transformer:DT-02": {
+      "limit": 160.0,
+      "unit": "kVA",
+      "limit_kva": 160.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 94.71171874999999
+     },
+     "transformer:DT-03": {
+      "limit": 100.0,
+      "unit": "kVA",
+      "limit_kva": 100.0,
+      "power_factor": 0.8,
+      "max_violation_kw": 0.0,
+      "max_violation_kva": 0.0,
+      "max_violation_pct_of_limit": 0.0,
+      "exceedance_kwh": 0.0,
+      "hours_above": 0.0,
+      "days_violated": 0,
+      "peak_utilisation_pct": 80.732125
+     }
+    },
+    "violated_constraints": [
+     "head:FDR-01"
+    ],
+    "n_violated_constraints": 1,
+    "worst_constraint": "head:FDR-01",
+    "max_violation_pct_of_limit": 15.165648567119169,
+    "total_exceedance_kwh": 404.5665750000003,
+    "total_hours_above": 21.75,
+    "ev_readiness_pct": 100.0,
+    "ev_sessions": 610,
+    "ev_short_kwh": 4.440892098500626e-16,
+    "unmet_service_total": {
+     "water_kwh": 0.0,
+     "hot_water_kwh": 0.0,
+     "inverter_kwh": 0.0,
+     "ev_kwh": 4.440892098500626e-16,
+     "ac_kelvin_blocks": 6496.849732896498
+    },
+    "cost_rs_day": 22669.618359210777,
+    "flex_kwh_day": 58.37493564421256,
+    "solver": {
+     "replans": 240,
+     "relaxed_replans": 26,
+     "statuses": {
+      "optimal": 214,
+      "relaxed": 26
+     },
+     "solve_s_day_mean": 15.748059272766113,
+     "max_solve_s_per_replan": 1.8612890243530273,
+     "service_slack_excess_max": 0.0,
+     "service_tol_max": 0.0001
+    }
+   },
+   "transfer_vs_l1": {
+    "minimax": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": -1.7847999999999615,
+       "d_exceedance_kwh": 1.856650000000002,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": -0.6730015082956129
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    },
+    "lex": {
+     "per_constraint": {
+      "head:FDR-01": {
+       "d_max_violation_kw": -1.6100999999999317,
+       "d_exceedance_kwh": 1.642575000000079,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": -0.6071266968325517
+      },
+      "transformer:DT-01": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-02": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      },
+      "transformer:DT-03": {
+       "d_max_violation_kw": 0.0,
+       "d_exceedance_kwh": 0.0,
+       "d_hours_above": 0.0,
+       "d_peak_utilisation_pct": 0.0
+      }
+     },
+     "local_or_branch_constraints_worse": [],
+     "newly_violated_constraints": []
+    }
+   }
+  }
+ }
+}

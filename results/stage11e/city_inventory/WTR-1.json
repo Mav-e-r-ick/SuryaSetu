@@ -1,0 +1,68 @@
+{
+ "asset_or_sector": "WTR-1",
+ "capacity_constraints": "active-power proxy kVA x pf (A11E-07)",
+ "counterfactual": "n/a (inventory)",
+ "evidence_class": "see per-asset evidence_class",
+ "experiment": "STAGE11E",
+ "financial_ledger": "n/a",
+ "input_hashes": {
+  "cities/reference_city.json": "0d0a7c563fd0d89c798694d4415e641df7aa9947e8ef62afbe38b511554e9456",
+  "cities/reference_city_reliability.json": "85b15b0a1933c95428a4d0c551e6c6bbdd7cc528cc576a7e6523a059cf3238c1",
+  "feeders/s4b_head_tight.json": "b9ecc363fcc745e725adf239d189820668c2d050a2afde940de67b0661773ae6"
+ },
+ "inventory": {
+  "components": [
+   {
+    "category": "base",
+    "component": "station auxiliaries",
+    "kwh_day": 192.0,
+    "load_entity": "WTR-1-L-AUX",
+    "peak_kw": 8.0,
+    "protected": false,
+    "type": "fixed"
+   },
+   {
+    "component": "pumps -> service reservoir",
+    "flexible": true,
+    "load_entity": "WTR-1-L-PUMP",
+    "p_max_kw": 150.0,
+    "p_min_kw": 0.0,
+    "ramp_kw": null,
+    "s0": 900.0,
+    "s_max": 1425.0,
+    "s_min": 450.0,
+    "service": "reservoir never below 30 % (fire and service reserve); level restored by end of day; no pumping in maintenance hours",
+    "terminal_min": 900.0,
+    "type": "tank",
+    "unit": "m3",
+    "unmanaged_end_inventory": 1138.6364,
+    "unmanaged_kwh_day": 712.5
+   }
+  ],
+  "contract_kw": null,
+  "description": "Municipal water works pumping to a service reservoir",
+  "infeasible": [],
+  "node": "DT-W1",
+  "pv": {
+   "kwh_day": 729.9016,
+   "peak_kw": 96.3064
+  },
+  "sector": "municipal"
+ },
+ "label": "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL",
+ "limitations": [
+  "active power only: no voltage, reactive power, losses, impedance, phase balance or protection",
+  "every rating SYNTHETIC / ASSUMED (configuration label)",
+  "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK - NOT AN ACTUAL TPDDL NETWORK OR FIELD-VALIDATED UTILITY MODEL"
+ ],
+ "network_topology_reference": "results/stage11e/network_inventory.json",
+ "optimisation_strategy": "none",
+ "physical_energy_balance": "n/a",
+ "price_basis": "none",
+ "procurement_cost": "n/a",
+ "scenario_id": "INVENTORY",
+ "schema_version": "11E-1.0",
+ "service_requirements": "n/a",
+ "status": "NEW EXPERIMENT - NOT A FORMALLY ACCEPTED PROJECT STAGE",
+ "temporal_basis": "2020-06-20 reference day (loads); configuration static"
+}
