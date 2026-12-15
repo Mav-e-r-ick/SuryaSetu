@@ -48,4 +48,4 @@ If the live demonstration cannot run, use a recording made in advance.
    household series of the recorded DT #4417 Meena appears.
 6. **Fallback without video:** the screenshots in `docs/judge/screenshots/`, in the order of `SCREENSHOT_INDEX.md`.
 
-No recording has been made yet. Making it is a mandatory step before submission.
+A captioned recording (3 min 48 s, no audio) is in `docs/judge/SuryaSetu_demo.mp4`, made with `tools/record_demo_video.py` from a fresh clone. A spoken voice-over can be added over it.
