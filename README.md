@@ -80,6 +80,12 @@ The third-party data are not redistributed in this repository, for licence reaso
 `data/fetch_data.sh`. The CEEW, IEX and Grid-India copies come from public GitHub repositories named in that script.
 Check each primary source's terms before publishing any figure derived from them.
 
+### Online demonstration
+
+The same website can run as a Hugging Face Space (free CPU tier). `deploy/huggingface/` holds the two files the Space
+needs; the Space clones this repository and fetches the public data when it builds. Allow a few minutes for the first
+build. It runs with `--public-safe`.
+
 ## 7. Example demonstration
 
 1. **Customer & plan → Customer app → Start Stage 13 plan.** Runs the feasibility-first plan with 88 % of eligible homes
