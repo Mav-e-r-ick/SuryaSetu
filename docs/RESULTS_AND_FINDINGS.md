@@ -34,7 +34,8 @@ participation, contracts and costs are modelled or assumed. No result is a field
 | Residential programme cost (annualised, daily equivalent) | ₹1,512 |
 | Customer rewards paid (R100) | ₹1,542 for 771 verified kWh; budget cap ₹1,720 |
 | Net system value after rewards (market position only) | ₹2,867 |
-| DISCOM position after retail bill changes (upper bound) | ₹2,023/day |
+| DISCOM view after programme and BESS costs and retail bill changes (upper bound; shown on the website) | −₹3,990/day |
+| Procurement-cost reduction minus retail bill changes only (before programme and BESS costs) | ₹2,023/day |
 | Society upper bound after programme and BESS annualised costs | −₹1,940/day-equivalent |
 | Trading profit | NOT COMPUTED |
 | Carbon, average factor (CEA 0.710 tCO₂/MWh) | **+1.2 kg CO₂/day** (increase, because net energy rises) |

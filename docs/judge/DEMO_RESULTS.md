@@ -56,8 +56,9 @@ FDR-01: unmanaged overload 93.3 kWh → 0.0 kWh; peak loading 118.9 % → 100.0 
 | Residential programme cost (daily equivalent) | ₹1,512 |
 | Customer rewards paid (R100) | ₹1,542 for 771 verified kWh (cap ₹1,720) |
 | Net system value after rewards (market position) | ₹2,867 |
-| DISCOM after retail bill changes (upper bound) | ₹2,023 |
-| Society upper bound after programme and BESS costs | ₹-1,940 per day-equivalent |
+| DISCOM view after programme, BESS and bill changes (upper bound; website figure) | −₹3,990 |
+| Procurement reduction minus bill changes only (before programme and BESS costs) | ₹2,023 |
+| Society upper bound after programme and BESS costs | −₹1,940 per day-equivalent |
 | Trading profit | NOT COMPUTED — no bids, clearing, settlement, exchange fees, transmission charges, deviation treatment or contract costs |
 
 ## Modelled customer (DT-02, home 48): water pump
@@ -68,7 +69,7 @@ FDR-01: unmanaged overload 93.3 kWh → 0.0 kWh; peak loading 118.9 % → 100.0 
 | Schedule in the judge run | 00:00–00:15, 01:30–02:15, 03:30–03:45, 04:00–04:15, 07:00–07:15, 08:15–08:30, 12:00–12:15, 13:00–14:00, 14:30–14:45 |
 | Evening energy after | 0.00 kWh |
 | Tank standing loss added | +0.016 kWh |
-| Bill effect (ASSUMED ToD tariff) | ₹-0.81/day |
+| Bill effect (ASSUMED ToD tariff) | −₹0.81/day |
 | Reward (R100) | ₹0.92 = 0.46 kWh × ₹2.00 × 1.00 |
 
 ## Carbon (two methods; neither marginal)
@@ -86,6 +87,6 @@ FDR-01: unmanaged overload 93.3 kWh → 0.0 kWh; peak loading 118.9 % → 100.0 
 |---|---|---|---|---|---|---|
 | R100 | none | 0.0 | ₹4,632 | 0 kWh (₹0) | 771 | ₹1,542 |
 | R25 | FDR-01 | 65.6 | ₹1,182 | 0 kWh (₹0) | 193 | ₹0 |
-| ACCEPT_FAIL | FDR-01 | 93.3 | ₹-395 | 1,607 kWh (₹5,027) | 0 | ₹0 |
+| ACCEPT_FAIL | FDR-01 | 93.3 | −₹395 | 1,607 kWh (₹5,027) | 0 | ₹0 |
 
 R25 pays no rewards because its net system value is negative, so the budget cap is zero.

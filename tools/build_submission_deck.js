@@ -205,7 +205,7 @@ const rows = [
   ["Residential programme cost (annualised, daily equivalent)", `−${fmt(EC.residential_programme_rs_day_eq)}`, "Assumed"],
   ["Customer rewards paid at full delivery (R100)", fmt(CU.programme.paid_rs), "₹2 per verified kWh, assumed"],
   ["Net system value after rewards (market position)", fmt(CU.programme.net_system_value_rs), "Upper bound; network costs not computed"],
-  ["DISCOM position after retail bill changes", fmt(EC.perspectives.discom_after_bill_changes_rs), "Upper bound"],
+  ["DISCOM view after programme, BESS and bill changes", fmt(EC.perspectives.discom_position_upper_bound_rs_day_eq), "Upper bound"],
   ["Society view after programme and BESS annualised costs", fmt(EC.perspectives.society_resource_upper_bound_rs_day_eq), "Upper bound"],
   ["Trading profit", "NOT COMPUTED", "No bids, clearing or settlement evidence"]];
 s.addTable(rows.map((r, i) => r.map((c, j) => ({ text: c, options: { bold: i === 0 || (j === 1 && i <= 2), color: i === 0 ? HEX.lt1 : HEX.dk1,

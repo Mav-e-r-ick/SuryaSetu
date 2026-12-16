@@ -135,7 +135,8 @@ def report(d=None):
           f"| Residential programme cost (daily equivalent) | ₹{f(ec['residential_programme_rs_day_eq'])} |",
           f"| Customer rewards paid (R100) | ₹{f(cu['programme']['paid_rs'])} for {f(cu['programme']['verified_kwh'])} verified kWh (cap ₹{f(cu['programme']['budget_cap_rs'])}) |",
           f"| Net system value after rewards (market position) | ₹{f(cu['programme']['net_system_value_rs'])} |",
-          f"| DISCOM after retail bill changes (upper bound) | ₹{f(ec['perspectives']['discom_after_bill_changes_rs'])} |",
+          f"| DISCOM view after programme, BESS and bill changes (upper bound; website figure) | ₹{f(ec['perspectives']['discom_position_upper_bound_rs_day_eq'])} |",
+          f"| Procurement reduction minus bill changes only (before programme and BESS costs) | ₹{f(ec['perspectives']['discom_after_bill_changes_rs'])} |",
           f"| Society upper bound after programme and BESS costs | ₹{f(ec['perspectives']['society_resource_upper_bound_rs_day_eq'])} per day-equivalent |",
           f"| Trading profit | {pr['trading_profit']} |", "",
           "## Modelled customer (DT-02, home 48): water pump", "", "| Measure | Value |", "|---|---|",
@@ -157,7 +158,7 @@ def report(d=None):
                  f"{f(r['rtm_buy_kwh'])} kWh (₹{f(r['rtm_cost_rs'])}) | {f(r['verified_kwh'])} | ₹{f(r['reward_paid_rs'])} |")
     L += ["", "R25 pays no rewards because its net system value is negative, so the budget cap is zero."]
     p = ROOT / "docs/judge/DEMO_RESULTS.md"
-    p.write_text("\n".join(L) + "\n")
+    p.write_text(("\n".join(L) + "\n").replace("₹-", "−₹"))
     return p
 
 
