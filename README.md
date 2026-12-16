@@ -80,6 +80,14 @@ The third-party data are not redistributed in this repository, for licence reaso
 `data/fetch_data.sh`. The CEEW, IEX and Grid-India copies come from public GitHub repositories named in that script.
 Check each primary source's terms before publishing any figure derived from them.
 
+### Run it in the browser with GitHub Codespaces (no installation)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Mav-e-r-ick/SuryaSetu)
+
+Click the button, then **Create codespace**. The first start installs the packages and fetches the public data (about
+5–10 minutes); the website then opens by itself on port 8095. If it does not, open the **Ports** tab and click the globe
+icon next to port 8095. Stop the codespace when you finish (GitHub → Codespaces → Stop) to save free hours.
+
 ### Online demonstration
 
 The same website can run as a Hugging Face Space (free CPU tier). `deploy/huggingface/` holds the two files the Space

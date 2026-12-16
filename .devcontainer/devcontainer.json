@@ -1,0 +1,16 @@
+{
+  "name": "SuryaSetu website",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "postCreateCommand": "pip install --no-cache-dir -r requirements-website.txt && bash data/fetch_data.sh",
+  "postAttachCommand": {
+    "website": "python tools/fullsite_serve.py --host 0.0.0.0 --port 8095 --public-safe"
+  },
+  "forwardPorts": [8095],
+  "portsAttributes": {
+    "8095": { "label": "SuryaSetu website", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/USER_GUIDE.md"] }
+  }
+}
