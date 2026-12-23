@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph PerDT["Per DT (feeder engine)"]
+    a1[F2-DT-01 net kW x 96] 
+    a2[F2-DT-02 net kW x 96]
+    a3[F2-DT-03 net kW x 96]
+  end
+  a1 & a2 & a3 --> S["Coincident head series<br/>sum per 15-min block"]
+  S --> P[Head peak 288.8 kW coordinated]
+  a1 & a2 & a3 --> SP[Sum of DT peaks 302.7 kW<br/>shown only for diversity]
+  P --> LIM{Head limit 265.2 kW}
+  LIM -- exceeded 12 intervals --> V[Verdict: reinforcement question]

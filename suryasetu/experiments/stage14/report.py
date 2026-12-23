@@ -129,7 +129,7 @@ def build():
         runtime_s=time.time() - t0)
     out = _jsonable(out)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1))
+    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out
 
 

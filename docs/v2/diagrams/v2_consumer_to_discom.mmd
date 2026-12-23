@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant C as Customer
+  participant P as SuryaSetu
+  participant D as Device (SIMULATED)
+  participant U as DISCOM view
+  P->>C: Tomorrow: forecast, plan, recommendations (18:30)
+  C->>P: approve once / standing permission / reject / modify time
+  P->>D: 8 gates then command (11:00)
+  D-->>P: acknowledgement or no-ack (2 retries then release)
+  C->>P: one-tap override (any time)
+  P->>P: measure actual vs counterfactual (20:00)
+  P->>U: consented, pseudonymous DT/feeder aggregate only
+  U->>P: flexibility event request (informational to SLDC)

@@ -1,0 +1,4638 @@
+{
+ "generated": "2026-12-16 14:58:42",
+ "judge_run_id": "2bdbb2a7df23e367",
+ "D_orders": {
+  "default": {
+   "definition": "engine's seeded random permutation (seed 4417) - the baseline",
+   "first_10": [
+    [
+     "DT-01",
+     199
+    ],
+    [
+     "DT-01",
+     8
+    ],
+    [
+     "DT-01",
+     164
+    ],
+    [
+     "DT-01",
+     126
+    ],
+    [
+     "DT-01",
+     124
+    ],
+    [
+     "DT-01",
+     190
+    ],
+    [
+     "DT-03",
+     41
+    ],
+    [
+     "DT-01",
+     179
+    ],
+    [
+     "DT-01",
+     26
+    ],
+    [
+     "DT-01",
+     79
+    ]
+   ]
+  },
+  "random_seed1001": {
+   "definition": "random permutation, numpy default_rng(1001)",
+   "first_10": [
+    [
+     "DT-01",
+     125
+    ],
+    [
+     "DT-03",
+     1
+    ],
+    [
+     "DT-02",
+     55
+    ],
+    [
+     "DT-01",
+     1
+    ],
+    [
+     "DT-01",
+     64
+    ],
+    [
+     "DT-02",
+     60
+    ],
+    [
+     "DT-02",
+     99
+    ],
+    [
+     "DT-01",
+     26
+    ],
+    [
+     "DT-01",
+     111
+    ],
+    [
+     "DT-01",
+     106
+    ]
+   ]
+  },
+  "random_seed1002": {
+   "definition": "random permutation, numpy default_rng(1002)",
+   "first_10": [
+    [
+     "DT-03",
+     58
+    ],
+    [
+     "DT-03",
+     70
+    ],
+    [
+     "DT-02",
+     26
+    ],
+    [
+     "DT-01",
+     120
+    ],
+    [
+     "DT-01",
+     31
+    ],
+    [
+     "DT-02",
+     42
+    ],
+    [
+     "DT-01",
+     53
+    ],
+    [
+     "DT-02",
+     2
+    ],
+    [
+     "DT-02",
+     6
+    ],
+    [
+     "DT-01",
+     189
+    ]
+   ]
+  },
+  "random_seed1003": {
+   "definition": "random permutation, numpy default_rng(1003)",
+   "first_10": [
+    [
+     "DT-01",
+     146
+    ],
+    [
+     "DT-01",
+     31
+    ],
+    [
+     "DT-01",
+     24
+    ],
+    [
+     "DT-01",
+     112
+    ],
+    [
+     "DT-01",
+     76
+    ],
+    [
+     "DT-02",
+     39
+    ],
+    [
+     "DT-01",
+     165
+    ],
+    [
+     "DT-01",
+     104
+    ],
+    [
+     "DT-01",
+     132
+    ],
+    [
+     "DT-02",
+     92
+    ]
+   ]
+  },
+  "random_seed1004": {
+   "definition": "random permutation, numpy default_rng(1004)",
+   "first_10": [
+    [
+     "DT-03",
+     63
+    ],
+    [
+     "DT-02",
+     40
+    ],
+    [
+     "DT-01",
+     126
+    ],
+    [
+     "DT-02",
+     24
+    ],
+    [
+     "DT-02",
+     55
+    ],
+    [
+     "DT-02",
+     68
+    ],
+    [
+     "DT-01",
+     104
+    ],
+    [
+     "DT-01",
+     40
+    ],
+    [
+     "DT-01",
+     170
+    ],
+    [
+     "DT-02",
+     2
+    ]
+   ]
+  },
+  "random_seed1005": {
+   "definition": "random permutation, numpy default_rng(1005)",
+   "first_10": [
+    [
+     "DT-01",
+     165
+    ],
+    [
+     "DT-01",
+     134
+    ],
+    [
+     "DT-02",
+     118
+    ],
+    [
+     "DT-01",
+     136
+    ],
+    [
+     "DT-01",
+     74
+    ],
+    [
+     "DT-02",
+     43
+    ],
+    [
+     "DT-03",
+     58
+    ],
+    [
+     "DT-02",
+     92
+    ],
+    [
+     "DT-02",
+     36
+    ],
+    [
+     "DT-02",
+     93
+    ]
+   ]
+  },
+  "max_flexible_kw": {
+   "definition": "sum of rated kW of the home's available devices, high first",
+   "first_10": [
+    [
+     "DT-01",
+     43
+    ],
+    [
+     "DT-02",
+     11
+    ],
+    [
+     "DT-02",
+     50
+    ],
+    [
+     "DT-02",
+     20
+    ],
+    [
+     "DT-01",
+     30
+    ],
+    [
+     "DT-03",
+     28
+    ],
+    [
+     "DT-02",
+     119
+    ],
+    [
+     "DT-01",
+     164
+    ],
+    [
+     "DT-02",
+     116
+    ],
+    [
+     "DT-02",
+     87
+    ]
+   ]
+  },
+  "network_contribution": {
+   "definition": "device energy (kWh) inside the 16 intervals where the UNMANAGED FDR-01 flow exceeds 265.2 kW, high first",
+   "first_10": [
+    [
+     "DT-01",
+     43
+    ],
+    [
+     "DT-02",
+     50
+    ],
+    [
+     "DT-02",
+     20
+    ],
+    [
+     "DT-01",
+     63
+    ],
+    [
+     "DT-02",
+     11
+    ],
+    [
+     "DT-03",
+     28
+    ],
+    [
+     "DT-03",
+     34
+    ],
+    [
+     "DT-01",
+     30
+    ],
+    [
+     "DT-01",
+     25
+    ],
+    [
+     "DT-03",
+     16
+    ]
+   ]
+  },
+  "economic_value": {
+   "definition": "evening device energy x (interval P-DAM price - mean 09:00-17:00 P-DAM price), high first (value of moving it to the solar window)",
+   "first_10": [
+    [
+     "DT-01",
+     25
+    ],
+    [
+     "DT-03",
+     34
+    ],
+    [
+     "DT-01",
+     63
+    ],
+    [
+     "DT-03",
+     28
+    ],
+    [
+     "DT-02",
+     50
+    ],
+    [
+     "DT-01",
+     43
+    ],
+    [
+     "DT-01",
+     174
+    ],
+    [
+     "DT-03",
+     18
+    ],
+    [
+     "DT-02",
+     57
+    ],
+    [
+     "DT-01",
+     152
+    ]
+   ]
+  },
+  "combined": {
+   "definition": "mean of the network and economic ranks",
+   "first_10": [
+    [
+     "DT-01",
+     43
+    ],
+    [
+     "DT-02",
+     50
+    ],
+    [
+     "DT-01",
+     63
+    ],
+    [
+     "DT-03",
+     34
+    ],
+    [
+     "DT-03",
+     28
+    ],
+    [
+     "DT-01",
+     25
+    ],
+    [
+     "DT-01",
+     174
+    ],
+    [
+     "DT-01",
+     98
+    ],
+    [
+     "DT-03",
+     75
+    ],
+    [
+     "DT-03",
+     18
+    ]
+   ]
+  }
+ },
+ "A_margins": {
+  "100.0": {
+   "target_fdr01_kw": 265.2,
+   "threshold_participation_flex_pct": 88,
+   "threshold_participation_hybrid_pct": 88,
+   "feasible_with_existing_resources": true,
+   "min_exceedance_at_100pct_households_kwh": 0.0,
+   "flexibility_required": {
+    "residual_after_all_households_kwh": 0.0,
+    "residual_worst_kw": 3.999999989900971e-06,
+    "note": "energy that a resource BELOW FDR-01 would have to remove; no customer above FDR-01 can help"
+   },
+   "who_provides_fdr01_relief": {
+    "residential": {
+     "electrically_upstream": true,
+     "energy_change_in_stressed_intervals_kwh": -146.19813674495242,
+     "peak_change_kw": 118.28711901902638
+    },
+    "industrial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "commercial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "hospital": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "water": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "ev_depot": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "bess": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    }
+   },
+   "new_bottlenecks": {
+    "FLEX": [],
+    "HYBRID": []
+   },
+   "true_rating_overload_of_best_effort_kwh": 0.0,
+   "hypothetical_downstream_bess": {
+    "needed": false
+   },
+   "reinforcement": {
+    "alone": {
+     "required_rating_kw": 315.42812211180467,
+     "added_capacity_kw": 50.22812211180468,
+     "added_pct": 18.93971422013751,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": null
+    },
+    "with_flexibility_100pct": {
+     "required_rating_kw": 265.200004,
+     "added_capacity_kw": 3.999999989900971e-06,
+     "added_pct": 1.5082956221346044e-06,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": null
+    }
+   }
+  },
+  "95.0": {
+   "target_fdr01_kw": 251.94,
+   "threshold_participation_flex_pct": null,
+   "threshold_participation_hybrid_pct": null,
+   "feasible_with_existing_resources": false,
+   "min_exceedance_at_100pct_households_kwh": 22.380503584970803,
+   "flexibility_required": {
+    "residual_after_all_households_kwh": 22.380503584970803,
+    "residual_worst_kw": 45.20400791402909,
+    "note": "energy that a resource BELOW FDR-01 would have to remove; no customer above FDR-01 can help"
+   },
+   "who_provides_fdr01_relief": {
+    "residential": {
+     "electrically_upstream": true,
+     "energy_change_in_stressed_intervals_kwh": -163.88148862136194,
+     "peak_change_kw": 105.02711901902637
+    },
+    "industrial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "commercial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "hospital": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "water": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "ev_depot": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "bess": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    }
+   },
+   "new_bottlenecks": {
+    "FLEX": [
+     "IND-1-HT"
+    ],
+    "HYBRID": [
+     "IND-1-HT"
+    ]
+   },
+   "true_rating_overload_of_best_effort_kwh": 10.13050240293147,
+   "hypothetical_downstream_bess": {
+    "needed": true,
+    "label": "HYPOTHETICAL - NOT VALIDATED (no site, LV/11 kV connection, protection or space study in the repository)",
+    "location": "below FDR-01 (any point on BR-01/BR-02 above the DTs: FDR-01 is on its path to SS-1)",
+    "power_kw": 45.20400791402909,
+    "discharge_kwh": 22.38052696547441,
+    "nominal_kwh": 108.48961899366981,
+    "charge_kwh": 24.79836782878051,
+    "recharge_fits_in_headroom": true,
+    "max_fdr01_after_kw": 251.94,
+    "target_kw": 251.94,
+    "procurement_value_A_rs": 57.326518453571246,
+    "ownership_route_a_rs_day_eq": {
+     "low": 493.4859648866302,
+     "base": 813.8063993729105,
+     "high": 1465.6440357709769
+    },
+    "capacity_contract_route_b_rs_day_eq": {
+     "low": 219.95155631593335,
+     "base": 341.8166077882747,
+     "high": 643.5069181405347
+    },
+    "method": "sequential sizing: flexibility first minimises the exceedance (production LP); the battery covers the residual. Discharge energy is the minimum any resource below FDR-01 must supply given that schedule; power may be reducible by co-optimisation (NOT COMPUTED - needs an engine change)."
+   },
+   "reinforcement": {
+    "alone": {
+     "required_rating_kw": 332.0296022229523,
+     "added_capacity_kw": 66.8296022229523,
+     "added_pct": 25.19969917909212,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": 813.8063993729105,
+     "break_even_annual_cost_rs": 297039.33577111235,
+     "break_even_annual_cost_rs_per_added_kw": 4444.726975631999,
+     "break_even_capex_rs_per_added_kw": {
+      "15y": 31961.4519822817,
+      "25y": 37432.35569292986,
+      "35y": 39359.123064689775
+     },
+     "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED"
+    },
+    "with_flexibility_100pct": {
+     "required_rating_kw": 312.78316622529377,
+     "added_capacity_kw": 47.58316622529378,
+     "added_pct": 17.942370371528575,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": 813.8063993729105,
+     "break_even_annual_cost_rs": 297039.33577111235,
+     "break_even_annual_cost_rs_per_added_kw": 6242.52985530028,
+     "break_even_capex_rs_per_added_kw": {
+      "15y": 44889.218013164886,
+      "25y": 52572.992502899004,
+      "35y": 55279.098616586554
+     },
+     "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED"
+    }
+   }
+  },
+  "90.0": {
+   "target_fdr01_kw": 238.68,
+   "threshold_participation_flex_pct": null,
+   "threshold_participation_hybrid_pct": null,
+   "feasible_with_existing_resources": false,
+   "min_exceedance_at_100pct_households_kwh": 91.95523625140197,
+   "flexibility_required": {
+    "residual_after_all_households_kwh": 91.95523625140197,
+    "residual_worst_kw": 60.22200137887131,
+    "note": "energy that a resource BELOW FDR-01 would have to remove; no customer above FDR-01 can help"
+   },
+   "who_provides_fdr01_relief": {
+    "residential": {
+     "electrically_upstream": true,
+     "energy_change_in_stressed_intervals_kwh": -171.2724130614549,
+     "peak_change_kw": 91.76711901902638
+    },
+    "industrial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "commercial": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "hospital": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "water": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "ev_depot": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    },
+    "bess": {
+     "electrically_upstream": false,
+     "energy_change_in_stressed_intervals_kwh": 0.0,
+     "peak_change_kw": 0.0
+    }
+   },
+   "new_bottlenecks": {
+    "FLEX": [
+     "IND-1-HT"
+    ],
+    "HYBRID": [
+     "IND-1-HT"
+    ]
+   },
+   "true_rating_overload_of_best_effort_kwh": 29.467326840610383,
+   "hypothetical_downstream_bess": {
+    "needed": true,
+    "label": "HYPOTHETICAL - NOT VALIDATED (no site, LV/11 kV connection, protection or space study in the repository)",
+    "location": "below FDR-01 (any point on BR-01/BR-02 above the DTs: FDR-01 is on its path to SS-1)",
+    "power_kw": 60.22200137887131,
+    "discharge_kwh": 91.9553292066383,
+    "nominal_kwh": 144.53280330929115,
+    "charge_kwh": 101.88956144779867,
+    "recharge_fits_in_headroom": true,
+    "max_fdr01_after_kw": 238.68,
+    "target_kw": 238.68,
+    "procurement_value_A_rs": 234.07695661704508,
+    "ownership_route_a_rs_day_eq": {
+     "low": 657.4353432194907,
+     "base": 1084.1748855184971,
+     "high": 1952.5706063718637
+    },
+    "capacity_contract_route_b_rs_day_eq": {
+     "low": 293.02540944897385,
+     "base": 455.37732549502687,
+     "high": 857.2973127797682
+    },
+    "method": "sequential sizing: flexibility first minimises the exceedance (production LP); the battery covers the residual. Discharge energy is the minimum any resource below FDR-01 must supply given that schedule; power may be reducible by co-optimisation (NOT COMPUTED - needs an engine change)."
+   },
+   "reinforcement": {
+    "alone": {
+     "required_rating_kw": 350.4756912353385,
+     "added_capacity_kw": 85.27569123533851,
+     "added_pct": 32.155238022375,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": 1084.1748855184971,
+     "break_even_annual_cost_rs": 395723.83321425144,
+     "break_even_annual_cost_rs_per_added_kw": 4640.523313052457,
+     "break_even_capex_rs_per_added_kw": {
+      "15y": 33369.397908112325,
+      "25y": 39081.302452961914,
+      "35y": 41092.946577899274
+     },
+     "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED"
+    },
+    "with_flexibility_100pct": {
+     "required_rating_kw": 332.1133348654126,
+     "added_capacity_kw": 66.9133348654126,
+     "added_pct": 25.231272573684993,
+     "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+     "break_even_vs_rs_day_eq": 1084.1748855184971,
+     "break_even_annual_cost_rs": 395723.83321425144,
+     "break_even_annual_cost_rs_per_added_kw": 5913.975652389738,
+     "break_even_capex_rs_per_added_kw": {
+      "15y": 42526.627591419354,
+      "25y": 49805.99289748325,
+      "35y": 52369.6723736083
+     },
+     "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED"
+    }
+   }
+  }
+ },
+ "C_strategy_runs": {
+  "100.0": {
+   "FLEX": "a68f014b1e02b3d1",
+   "HYBRID": "aac11e5b28294105",
+   "BESS1_ONLY": "94ee4451ec673ec6",
+   "HOUSEHOLDS_ONLY": "a5b26d0e5a3554fa",
+   "C&I_ONLY": "9a3e90645570dfda"
+  },
+  "95.0": {
+   "FLEX": "f381b3690d48b0e7",
+   "HYBRID": "ee74332fd2c0efd0",
+   "BESS1_ONLY": "ee4737b9e2132636",
+   "HOUSEHOLDS_ONLY": "acf991d6a6d32374",
+   "C&I_ONLY": "297fb2b40b548df5"
+  },
+  "90.0": {
+   "FLEX": "84c13a996317c947",
+   "HYBRID": "24f073cd6588fd8a",
+   "BESS1_ONLY": "cef0c769230ed6e9",
+   "HOUSEHOLDS_ONLY": "a7a6e926ff468857",
+   "C&I_ONLY": "e82f0ebe86e345d8"
+  }
+ },
+ "D_enrolment": {
+  "default": {
+   "threshold_pct": 88,
+   "run": {
+    "strategy": "FLEX order=default",
+    "margin_pct": 100.0,
+    "run_id": "af5abc4edbc2caea",
+    "order": null,
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 88.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1606.5065575043454,
+    "net_energy_kwh": 1.709428517193544,
+    "evening_peak_reduction_kw": 147.2452037256587,
+    "evening_peak_reduction_pct": 8.289020530485809,
+    "A_procurement_reduction_rs": 4057.768355531361,
+    "B_market_position_benefit_rs": 4614.315900863061,
+    "rewards_paid_A_rs": 1388.539379281556,
+    "rewards_paid_B_rs": 1541.8800122664538,
+    "programme_cost_rs_day_eq": 1512.2540548887994,
+    "transaction_rs": 231.28200183996807,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 925.6929195210375,
+    "net_value_B_rs_day_eq": 1328.89983186784,
+    "verified_evening_kwh": 770.9400061332269,
+    "bill_changes_rs": -2047.9249671091718
+   },
+   "enrolled_homes": 206,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 537.8465925562542,
+     "base": 1512.2540548887994,
+     "high": 4360.528494107648
+    },
+    "devices": {
+     "ac": 149,
+     "pump": 163,
+     "ev": 55
+    },
+    "households": 207
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4614.315900863061,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 770.9400061332269
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.03337725212492,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3466.9873987092724,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 578.2050045999202
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 43.183753451601916,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2317.5363142495044,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 385.47000306661346
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -414.3108673962415,
+     "rtm_buy_kwh": 1606.5065575043454,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "random_seed1001": {
+   "threshold_pct": 93,
+   "run": {
+    "strategy": "FLEX order=random_seed1001",
+    "margin_pct": 100.0,
+    "run_id": "030de9847f003e13",
+    "order": "5412948c46cf",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 93.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1617.971701371896,
+    "net_energy_kwh": 1.495588329506802,
+    "evening_peak_reduction_kw": 147.3292036217083,
+    "evening_peak_reduction_pct": 8.293749220081777,
+    "A_procurement_reduction_rs": 4087.8359710217837,
+    "B_market_position_benefit_rs": 4643.191336724281,
+    "rewards_paid_A_rs": 1364.327691766067,
+    "rewards_paid_B_rs": 1567.639789439922,
+    "programme_cost_rs_day_eq": 1578.8105163290172,
+    "transaction_rs": 235.14596841598828,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 909.5517945107113,
+    "net_value_B_rs_day_eq": 1261.5950625393539,
+    "verified_evening_kwh": 783.819894719961,
+    "bill_changes_rs": -2060.6832545102184
+   },
+   "enrolled_homes": 218,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 562.1877240800635,
+     "base": 1578.8105163290172,
+     "high": 4557.296500052071
+    },
+    "devices": {
+     "ac": 159,
+     "pump": 173,
+     "ev": 59
+    },
+    "households": 218
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4643.191336724281,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 783.819894719961
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 20.910322564441216,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3488.7380418674657,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 587.8649210399708
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 42.05211338296374,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2332.0367430216284,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 391.9099473599805
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -424.96018257753167,
+     "rtm_buy_kwh": 1617.971701371896,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "random_seed1002": {
+   "threshold_pct": 90,
+   "run": {
+    "strategy": "FLEX order=random_seed1002",
+    "margin_pct": 100.0,
+    "run_id": "c2a9f3c21bc1d34e",
+    "order": "8d10f660ba9d",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 90.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1606.326216665634,
+    "net_energy_kwh": 1.8115777428115507,
+    "evening_peak_reduction_kw": 144.9432036989558,
+    "evening_peak_reduction_pct": 8.159431756116826,
+    "A_procurement_reduction_rs": 4046.6871059336663,
+    "B_market_position_benefit_rs": 4599.583064430684,
+    "rewards_paid_A_rs": 1362.7494731823774,
+    "rewards_paid_B_rs": 1535.7348141418584,
+    "programme_cost_rs_day_eq": 1545.077761841759,
+    "transaction_rs": 230.36022212127875,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 908.4996487882515,
+    "net_value_B_rs_day_eq": 1288.4102663257886,
+    "verified_evening_kwh": 767.8674070709292,
+    "bill_changes_rs": -2042.8264775376094
+   },
+   "enrolled_homes": 211,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 549.851160325214,
+     "base": 1545.077761841759,
+     "high": 4457.713427343462
+    },
+    "devices": {
+     "ac": 157,
+     "pump": 168,
+     "ev": 54
+    },
+    "households": 211
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4599.583064430684,
+     "rtm_buy_kwh": 0.0,
+     "verified_kwh": 767.8674070709292
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.067498891496655,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3455.545115638248,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 575.9005553031969
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 43.20650121118301,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2309.908125535483,
+     "rtm_buy_kwh": 2.2737367544323206e-13,
+     "verified_kwh": 383.9337035354646
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -421.15130731377576,
+     "rtm_buy_kwh": 1606.3262166656343,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "random_seed1003": {
+   "threshold_pct": 90,
+   "run": {
+    "strategy": "FLEX order=random_seed1003",
+    "margin_pct": 100.0,
+    "run_id": "75a75a6cda64a3ca",
+    "order": "ff11bc0bb273",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 90.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829565,
+    "fdr01_min_headroom_kw": -4.00000004674439e-06,
+    "system_max_utilisation_pct": 100.00000150829565,
+    "system_min_headroom_pct": -1.5082956537071368e-06,
+    "shifted_kwh": 1606.8299591533846,
+    "net_energy_kwh": 1.6400308714617609,
+    "evening_peak_reduction_kw": 148.78520369228022,
+    "evening_peak_reduction_pct": 8.37571327848225,
+    "A_procurement_reduction_rs": 4067.9370885080357,
+    "B_market_position_benefit_rs": 4624.349351977216,
+    "rewards_paid_A_rs": 1382.0591650095603,
+    "rewards_paid_B_rs": 1541.5991612504338,
+    "programme_cost_rs_day_eq": 1533.26527263787,
+    "transaction_rs": 231.23987418756505,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 921.3727766730403,
+    "net_value_B_rs_day_eq": 1318.2450439013476,
+    "verified_evening_kwh": 770.7995806252169,
+    "bill_changes_rs": -2052.7112692332353
+   },
+   "enrolled_homes": 211,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 545.4328948614657,
+     "base": 1533.26527263787,
+     "high": 4422.806563472921
+    },
+    "devices": {
+     "ac": 154,
+     "pump": 167,
+     "ev": 53
+    },
+    "households": 211
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4624.349351977216,
+     "rtm_buy_kwh": 1.1368683772161603e-13,
+     "verified_kwh": 770.7995806252169
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.042198158557397,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3474.6200931777857,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 578.0996854689126
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 42.68110352116477,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2322.624777228506,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 385.39979031260845
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -404.0894318525752,
+     "rtm_buy_kwh": 1606.8299591533848,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "random_seed1004": {
+   "threshold_pct": 89,
+   "run": {
+    "strategy": "FLEX order=random_seed1004",
+    "margin_pct": 100.0,
+    "run_id": "66a11190e6a38406",
+    "order": "b9d998c61582",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 89.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1611.3997388479359,
+    "net_energy_kwh": 1.4666293522027445,
+    "evening_peak_reduction_kw": 147.49920388396845,
+    "evening_peak_reduction_pct": 8.303319213727802,
+    "A_procurement_reduction_rs": 4061.245912701238,
+    "B_market_position_benefit_rs": 4608.224978416321,
+    "rewards_paid_A_rs": 1380.3433521793263,
+    "rewards_paid_B_rs": 1553.680367118222,
+    "programme_cost_rs_day_eq": 1527.6216040012944,
+    "transaction_rs": 233.05205506773328,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 920.2289014528842,
+    "net_value_B_rs_day_eq": 1293.870952229072,
+    "verified_evening_kwh": 776.840183559111,
+    "bill_changes_rs": -2044.4212954006848
+   },
+   "enrolled_homes": 208,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 543.5204680799578,
+     "base": 1527.6216040012944,
+     "high": 4406.000912571869
+    },
+    "devices": {
+     "ac": 153,
+     "pump": 164,
+     "ev": 56
+    },
+    "households": 208
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4608.224978416321,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 776.840183559111
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 20.305216626546482,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3461.5433922202283,
+     "rtm_buy_kwh": 0.0,
+     "verified_kwh": 582.6301376693334
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 42.120129575501096,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2313.906976590122,
+     "rtm_buy_kwh": 2.2737367544323206e-13,
+     "verified_kwh": 388.4200917795555
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -436.3089705095699,
+     "rtm_buy_kwh": 1611.399738847936,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "random_seed1005": {
+   "threshold_pct": 87,
+   "run": {
+    "strategy": "FLEX order=random_seed1005",
+    "margin_pct": 100.0,
+    "run_id": "e3831b26fce7cca3",
+    "order": "901e773adc9c",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 87.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1599.8814916543229,
+    "net_energy_kwh": 2.7296183205371563,
+    "evening_peak_reduction_kw": 147.02520369228,
+    "evening_peak_reduction_pct": 8.276635850053152,
+    "A_procurement_reduction_rs": 4011.961387740933,
+    "B_market_position_benefit_rs": 4562.047996197609,
+    "rewards_paid_A_rs": 1366.5401015126934,
+    "rewards_paid_B_rs": 1527.8865893334257,
+    "programme_cost_rs_day_eq": 1505.21156348643,
+    "transaction_rs": 229.18298840001384,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 911.0267343417956,
+    "net_value_B_rs_day_eq": 1299.7668549777393,
+    "verified_evening_kwh": 763.9432946667129,
+    "bill_changes_rs": -2025.7730246722863
+   },
+   "enrolled_homes": 204,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 535.333578623787,
+     "base": 1505.21156348643,
+     "high": 4339.758339260736
+    },
+    "devices": {
+     "ac": 150,
+     "pump": 161,
+     "ev": 54
+    },
+    "households": 204
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4562.047996197609,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 763.9432946667129
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.871127212638626,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3426.9170691723266,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 572.9574710000347
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 43.74225342527774,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2290.8227612248593,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 381.97164733335643
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -434.580780467928,
+     "rtm_buy_kwh": 1599.8814916543229,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "max_flexible_kw": {
+   "threshold_pct": 89,
+   "run": {
+    "strategy": "FLEX order=max_flexible_kw",
+    "margin_pct": 100.0,
+    "run_id": "41eb5673230f2cd7",
+    "order": "afe67f4d2c06",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 89.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1577.9376139195288,
+    "net_energy_kwh": 3.305612284052245,
+    "evening_peak_reduction_kw": 145.19320359882,
+    "evening_peak_reduction_pct": 8.173505248836186,
+    "A_procurement_reduction_rs": 3961.998867849086,
+    "B_market_position_benefit_rs": 4506.5903761462905,
+    "rewards_paid_A_rs": 1298.6427574766453,
+    "rewards_paid_B_rs": 1465.0503810730213,
+    "programme_cost_rs_day_eq": 1577.8367148937236,
+    "transaction_rs": 219.75755716095318,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 865.7618383177637,
+    "net_value_B_rs_day_eq": 1243.9457230185924,
+    "verified_evening_kwh": 732.5251905365106,
+    "bill_changes_rs": -2002.9847521282388
+   },
+   "enrolled_homes": 208,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 562.0645020635366,
+     "base": 1577.8367148937236,
+     "high": 4554.911041371722
+    },
+    "devices": {
+     "ac": 173,
+     "pump": 185,
+     "ev": 35
+    },
+    "households": 208
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4506.5903761462905,
+     "rtm_buy_kwh": 1.1368683772161603e-13,
+     "verified_kwh": 732.5251905365106
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.629618413222687,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3385.21838580897,
+     "rtm_buy_kwh": 1.1368683772161603e-13,
+     "verified_kwh": 549.393892902383
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 44.94499980002584,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2263.023638982624,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 366.2625952682553
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -399.33804587294435,
+     "rtm_buy_kwh": 1577.9376139195288,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "network_contribution": {
+   "threshold_pct": 48,
+   "run": {
+    "strategy": "FLEX order=network_contribution",
+    "margin_pct": 100.0,
+    "run_id": "bccb200a66f56e53",
+    "order": "974d07ce5266",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 48.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829565,
+    "fdr01_min_headroom_kw": -4.00000004674439e-06,
+    "system_max_utilisation_pct": 100.00000150829565,
+    "system_min_headroom_pct": -1.5082956537071368e-06,
+    "shifted_kwh": 1552.5102985633546,
+    "net_energy_kwh": 3.226682864010968,
+    "evening_peak_reduction_kw": 150.8352035313476,
+    "evening_peak_reduction_pct": 8.491115955945222,
+    "A_procurement_reduction_rs": 3914.64128099508,
+    "B_market_position_benefit_rs": 4461.252711937836,
+    "rewards_paid_A_rs": 1445.8106347465405,
+    "rewards_paid_B_rs": 1445.8106347465405,
+    "programme_cost_rs_day_eq": 1096.009280206904,
+    "transaction_rs": 216.87159521198106,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 1155.9497708296544,
+    "net_value_B_rs_day_eq": 1702.5612017724102,
+    "verified_evening_kwh": 722.9053173732702,
+    "bill_changes_rs": -1981.1785497164028
+   },
+   "enrolled_homes": 112,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 386.96461139226,
+     "base": 1096.009280206904,
+     "high": 3129.6640952265693
+    },
+    "devices": {
+     "ac": 102,
+     "pump": 95,
+     "ev": 30
+    },
+    "households": 112
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4461.252711937836,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 722.9053173732702
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 22.289471648492636,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3350.746231290039,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 542.1789880299527
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 45.776105120156444,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2240.0422026366796,
+     "rtm_buy_kwh": 1.1368683772161603e-13,
+     "verified_kwh": 361.4526586866351
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -375.22877628435526,
+     "rtm_buy_kwh": 1552.5102985633548,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "economic_value": {
+   "threshold_pct": 64,
+   "run": {
+    "strategy": "FLEX order=economic_value",
+    "margin_pct": 100.0,
+    "run_id": "0a0c5640e0cc20ac",
+    "order": "8c3595796307",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 64.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1608.3020898153204,
+    "net_energy_kwh": 1.3162486646514822,
+    "evening_peak_reduction_kw": 148.80320339020386,
+    "evening_peak_reduction_pct": 8.376726553358825,
+    "A_procurement_reduction_rs": 4078.7938291059627,
+    "B_market_position_benefit_rs": 4637.576823788477,
+    "rewards_paid_A_rs": 1545.993105531091,
+    "rewards_paid_B_rs": 1566.6014782149066,
+    "programme_cost_rs_day_eq": 1267.1484314885747,
+    "transaction_rs": 234.99022173223597,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 1030.662070354061,
+    "net_value_B_rs_day_eq": 1568.8366923527594,
+    "verified_evening_kwh": 783.3007391074533,
+    "bill_changes_rs": -2051.8222289461723
+   },
+   "enrolled_homes": 150,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 449.2498111300236,
+     "base": 1267.1484314885747,
+     "high": 3635.2957676142346
+    },
+    "devices": {
+     "ac": 116,
+     "pump": 109,
+     "ev": 61
+    },
+    "households": 150
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4637.576823788477,
+     "rtm_buy_kwh": 0.0,
+     "verified_kwh": 783.3007391074533
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.567378929654012,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3484.2748884542816,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 587.4755543305901
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 43.539754569954624,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2329.061307412834,
+     "rtm_buy_kwh": 2.2737367544323206e-13,
+     "verified_kwh": 391.65036955372665
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -412.8833380171345,
+     "rtm_buy_kwh": 1608.3020898153204,
+     "verified_kwh": 0.0
+    }
+   }
+  },
+  "combined": {
+   "threshold_pct": 55,
+   "run": {
+    "strategy": "FLEX order=combined",
+    "margin_pct": 100.0,
+    "run_id": "7534df355d6f0751",
+    "order": "0193b002dd74",
+    "plan_status": "FEASIBLE",
+    "feasible_at_margin": true,
+    "feasible_at_true_rating": true,
+    "residential_participation_pct": 55.0,
+    "bess1_availability_pct": 0.0,
+    "overload_true_kwh": 0.0,
+    "margin_exceedance_kwh": 0.0,
+    "fdr01_max_utilisation_pct": 100.00000150829563,
+    "fdr01_min_headroom_kw": -3.999999989900971e-06,
+    "system_max_utilisation_pct": 100.00000150829563,
+    "system_min_headroom_pct": -1.5082956252854274e-06,
+    "shifted_kwh": 1581.4488170424936,
+    "net_energy_kwh": 1.6449240432843908,
+    "evening_peak_reduction_kw": 149.95520353134748,
+    "evening_peak_reduction_pct": 8.441577241730673,
+    "A_procurement_reduction_rs": 4015.2012600733487,
+    "B_market_position_benefit_rs": 4572.174035735887,
+    "rewards_paid_A_rs": 1512.3290871412887,
+    "rewards_paid_B_rs": 1512.3290871412887,
+    "programme_cost_rs_day_eq": 1171.6292133626177,
+    "transaction_rs": 226.8493630711933,
+    "bess1_annualised_rs_day_eq": 0.0,
+    "net_value_A_rs_day_eq": 1104.3935964982493,
+    "net_value_B_rs_day_eq": 1661.3663721607873,
+    "verified_evening_kwh": 756.1645435706444,
+    "bill_changes_rs": -2028.4566296218304
+   },
+   "enrolled_homes": 129,
+   "programme_detail": {
+    "residential_rs_day_eq": {
+     "low": 414.47736738264587,
+     "base": 1171.6292133626177,
+     "high": 3353.081397984832
+    },
+    "devices": {
+     "ac": 108,
+     "pump": 102,
+     "ev": 43
+    },
+    "households": 129
+   },
+   "non_delivery": {
+    "R100": {
+     "fdr01_or_total_overload_kwh": 0.0,
+     "overloaded_assets": [],
+     "market_benefit_rs": 4572.174035735887,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 756.1645435706444
+    },
+    "R75": {
+     "fdr01_or_total_overload_kwh": 21.237378929654,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 3435.0061597635795,
+     "rtm_buy_kwh": 1.1368683772161603e-13,
+     "verified_kwh": 567.1234076779832
+    },
+    "R50": {
+     "fdr01_or_total_overload_kwh": 43.319754569954696,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 2296.215488285692,
+     "rtm_buy_kwh": 1.7053025658242404e-13,
+     "verified_kwh": 378.0822717853222
+    },
+    "DECLINE": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": 4002.2440693793833,
+     "rtm_buy_kwh": 5.684341886080802e-14,
+     "verified_kwh": 644.8807119277695
+    },
+    "ACCEPT_FAIL": {
+     "fdr01_or_total_overload_kwh": 93.31492104112107,
+     "overloaded_assets": [
+      "FDR-01"
+     ],
+     "market_benefit_rs": -379.0335987034923,
+     "rtm_buy_kwh": 1581.4488170424934,
+     "verified_kwh": 0.0
+    }
+   }
+  }
+ },
+ "D_best_targeted_order": "network_contribution",
+ "D_residential_viability": {
+  "default": {
+   "threshold_pct": 88,
+   "run_id": "334c70be0223d690",
+   "overload_true_kwh": 0.0,
+   "A": {
+    "value_rs": 549.0923020420504,
+    "rewards_requested_rs": 252.1186131523297,
+    "transaction_rs": 37.81779197284945,
+    "programme_rs_day_eq": 1512.2540548887994,
+    "programme_cost_reduction_needed_pct": 82.86293919470246,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 66.19122901893647
+   },
+   "B": {
+    "value_rs": 624.1867488775315,
+    "rewards_requested_rs": 252.1186131523297,
+    "transaction_rs": 37.81779197284945,
+    "programme_rs_day_eq": 1512.2540548887994,
+    "programme_cost_reduction_needed_pct": 77.89720962084438,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 61.22549944507839
+   }
+  },
+  "network_contribution": {
+   "threshold_pct": 48,
+   "run_id": "5e0e3593935f6ed4",
+   "overload_true_kwh": 0.0,
+   "A": {
+    "value_rs": 405.96527282641017,
+    "rewards_requested_rs": 156.04921089100148,
+    "transaction_rs": 23.40738163365022,
+    "programme_rs_day_eq": 1096.009280206904,
+    "programme_cost_reduction_needed_pct": 79.33332459931377,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 65.09537846973879
+   },
+   "B": {
+    "value_rs": 466.78331694401277,
+    "rewards_requested_rs": 156.04921089100148,
+    "transaction_rs": 23.40738163365022,
+    "programme_rs_day_eq": 1096.009280206904,
+    "programme_cost_reduction_needed_pct": 73.78427996840321,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 59.54633383882823
+   }
+  },
+  "economic_value": {
+   "threshold_pct": 64,
+   "run_id": "a9b9cbaf97ddacd6",
+   "overload_true_kwh": 0.0,
+   "A": {
+    "value_rs": 570.1178034793595,
+    "rewards_requested_rs": 276.8400791007938,
+    "transaction_rs": 41.52601186511907,
+    "programme_rs_day_eq": 1267.1484314885747,
+    "programme_cost_reduction_needed_pct": 80.13242124936359,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 58.284935017969396
+   },
+   "B": {
+    "value_rs": 643.761723862146,
+    "rewards_requested_rs": 276.8400791007938,
+    "transaction_rs": 41.52601186511907,
+    "programme_rs_day_eq": 1267.1484314885747,
+    "programme_cost_reduction_needed_pct": 74.32063799234815,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 52.473151760953975
+   }
+  },
+  "combined": {
+   "threshold_pct": 55,
+   "run_id": "82ca25309cb8b05a",
+   "overload_true_kwh": 0.0,
+   "A": {
+    "value_rs": 506.5252344467485,
+    "rewards_requested_rs": 222.56768802717522,
+    "transaction_rs": 33.38515320407628,
+    "programme_rs_day_eq": 1171.6292133626177,
+    "programme_cost_reduction_needed_pct": 78.61333685114036,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 59.61690986820452
+   },
+   "B": {
+    "value_rs": 578.7997077965265,
+    "rewards_requested_rs": 222.56768802717522,
+    "transaction_rs": 33.38515320407628,
+    "programme_rs_day_eq": 1171.6292133626177,
+    "programme_cost_reduction_needed_pct": 72.44462131166114,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 53.44819432872529
+   }
+  },
+  "max_flexible_kw": {
+   "threshold_pct": 89,
+   "run_id": "fc8a3626c93ad1e1",
+   "overload_true_kwh": 0.0,
+   "A": {
+    "value_rs": 453.3228422224936,
+    "rewards_requested_rs": 175.28898195890582,
+    "transaction_rs": 26.293347293835872,
+    "programme_rs_day_eq": 1577.8367148937236,
+    "programme_cost_reduction_needed_pct": 84.04521135847013,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 72.93576129280142
+   },
+   "B": {
+    "value_rs": 516.5373671319321,
+    "rewards_requested_rs": 175.28898195890582,
+    "transaction_rs": 26.293347293835872,
+    "programme_rs_day_eq": 1577.8367148937236,
+    "programme_cost_reduction_needed_pct": 80.03880662008778,
+    "programme_cost_reduction_needed_with_zero_rewards_pct": 68.92935655441907
+   }
+  }
+ },
+ "F_points": [
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 100.0,
+   "run_id": "199d59da3198b59f",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1606.5065575043454,
+   "net_energy_kwh": 1.709428517193544,
+   "evening_peak_reduction_kw": 147.2452037256587,
+   "evening_peak_reduction_pct": 8.289020530485809,
+   "A_procurement_reduction_rs": 4057.768355531361,
+   "B_market_position_benefit_rs": 4614.315900863061,
+   "rewards_paid_A_rs": 1388.539379281556,
+   "rewards_paid_B_rs": 1541.8800122664538,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.28200183996807,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 925.6929195210375,
+   "net_value_B_rs_day_eq": 1328.89983186784,
+   "verified_evening_kwh": 770.9400061332269,
+   "bill_changes_rs": -2047.9249671091718,
+   "threshold_pct": 88
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 100.0,
+   "run_id": "cc4890422876a4e1",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1609.8997213959524,
+   "net_energy_kwh": 1.7094285171966135,
+   "evening_peak_reduction_kw": 147.2452037256587,
+   "evening_peak_reduction_pct": 8.289020530485809,
+   "A_procurement_reduction_rs": 4073.1972638188263,
+   "B_market_position_benefit_rs": 4631.8577514294375,
+   "rewards_paid_A_rs": 1386.0674037504727,
+   "rewards_paid_B_rs": 1542.4876503286036,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.37314754929054,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3557.239847993587,
+   "net_value_B_rs_day_eq": -3154.9996069611066,
+   "verified_evening_kwh": 771.2438251643018,
+   "bill_changes_rs": -2050.2158170565276,
+   "threshold_pct": 88
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 100.0,
+   "run_id": "2a1702ddb2f68e75",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 48.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829565,
+   "fdr01_min_headroom_kw": -4.00000004674439e-06,
+   "system_max_utilisation_pct": 100.00000150829565,
+   "system_min_headroom_pct": -1.5082956537071368e-06,
+   "shifted_kwh": 1552.5102985633546,
+   "net_energy_kwh": 3.226682864010968,
+   "evening_peak_reduction_kw": 150.8352035313476,
+   "evening_peak_reduction_pct": 8.491115955945222,
+   "A_procurement_reduction_rs": 3914.64128099508,
+   "B_market_position_benefit_rs": 4461.252711937836,
+   "rewards_paid_A_rs": 1445.8106347465405,
+   "rewards_paid_B_rs": 1445.8106347465405,
+   "programme_cost_rs_day_eq": 1096.009280206904,
+   "transaction_rs": 216.87159521198106,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1155.9497708296544,
+   "net_value_B_rs_day_eq": 1702.5612017724102,
+   "verified_evening_kwh": 722.9053173732702,
+   "bill_changes_rs": -1981.1785497164028,
+   "threshold_pct": 48
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 100.0,
+   "run_id": "45422c9e8191cc4c",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 48.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829565,
+   "fdr01_min_headroom_kw": -4.00000004674439e-06,
+   "system_max_utilisation_pct": 100.00000150829565,
+   "system_min_headroom_pct": -1.5082956537071368e-06,
+   "shifted_kwh": 1557.6211494818199,
+   "net_energy_kwh": 3.2266828640201766,
+   "evening_peak_reduction_kw": 150.8352035313476,
+   "evening_peak_reduction_pct": 8.491115955945222,
+   "A_procurement_reduction_rs": 3940.6499487117812,
+   "B_market_position_benefit_rs": 4491.393423755668,
+   "rewards_paid_A_rs": 1446.515859251032,
+   "rewards_paid_B_rs": 1446.515859251032,
+   "programme_cost_rs_day_eq": 1096.009280206904,
+   "transaction_rs": 216.9773788876548,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3319.59507525766,
+   "net_value_B_rs_day_eq": -2768.8516002137735,
+   "verified_evening_kwh": 723.257929625516,
+   "bill_changes_rs": -1984.5370029117137,
+   "threshold_pct": 48
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 99.75,
+   "run_id": "ff253c1ed6b6bf3a",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 90.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.75000150829563,
+   "fdr01_min_headroom_kw": 0.662996000000021,
+   "system_max_utilisation_pct": 99.75000150829563,
+   "system_min_headroom_pct": 0.24999849170437471,
+   "shifted_kwh": 1609.302327870893,
+   "net_energy_kwh": 1.8216866258471214,
+   "evening_peak_reduction_kw": 145.93720365699414,
+   "evening_peak_reduction_pct": 8.2153879832197,
+   "A_procurement_reduction_rs": 4062.707222620589,
+   "B_market_position_benefit_rs": 4619.063298845038,
+   "rewards_paid_A_rs": 1378.961828597521,
+   "rewards_paid_B_rs": 1543.6191994208468,
+   "programme_cost_rs_day_eq": 1532.894628378261,
+   "transaction_rs": 231.54287991312702,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 919.3078857316807,
+   "net_value_B_rs_day_eq": 1311.0065911328036,
+   "verified_evening_kwh": 771.8095997104234,
+   "bill_changes_rs": -2048.452162271276,
+   "threshold_pct": 90
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 99.75,
+   "run_id": "7c38a9f565328392",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 90.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.75000150829563,
+   "fdr01_min_headroom_kw": 0.662996000000021,
+   "system_max_utilisation_pct": 99.75000150829563,
+   "system_min_headroom_pct": 0.24999849170437471,
+   "shifted_kwh": 1612.6943154553592,
+   "net_energy_kwh": 1.8216866258429718,
+   "evening_peak_reduction_kw": 145.93720365699414,
+   "evening_peak_reduction_pct": 8.2153879832197,
+   "A_procurement_reduction_rs": 4078.13163443792,
+   "B_market_position_benefit_rs": 4636.606666907595,
+   "rewards_paid_A_rs": 1376.4897567817034,
+   "rewards_paid_B_rs": 1544.2257806611858,
+   "programme_cost_rs_day_eq": 1532.894628378261,
+   "transaction_rs": 231.63386709917785,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3563.6291234450723,
+   "net_value_B_rs_day_eq": -3172.8901148548794,
+   "verified_evening_kwh": 772.1128903305929,
+   "bill_changes_rs": -2050.7416178468893,
+   "threshold_pct": 90
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 99.75,
+   "run_id": "0d33014b01ab410e",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 49.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.75000150829564,
+   "fdr01_min_headroom_kw": 0.6629959999999642,
+   "system_max_utilisation_pct": 99.75000150829564,
+   "system_min_headroom_pct": 0.2499984917043605,
+   "shifted_kwh": 1556.7657429481353,
+   "net_energy_kwh": 2.919614434775724,
+   "evening_peak_reduction_kw": 150.8352035313476,
+   "evening_peak_reduction_pct": 8.491115955945222,
+   "A_procurement_reduction_rs": 3932.1486455694935,
+   "B_market_position_benefit_rs": 4481.405719428774,
+   "rewards_paid_A_rs": 1453.8341680021622,
+   "rewards_paid_B_rs": 1453.8341680021622,
+   "programme_cost_rs_day_eq": 1112.72414952815,
+   "transaction_rs": 218.07512520032432,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1147.515202838857,
+   "net_value_B_rs_day_eq": 1696.7722766981378,
+   "verified_evening_kwh": 726.9170840010811,
+   "bill_changes_rs": -1989.016340466103,
+   "threshold_pct": 49
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 99.75,
+   "run_id": "c9013d3e68f9a834",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 49.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.75000150829564,
+   "fdr01_min_headroom_kw": 0.6629959999999642,
+   "system_max_utilisation_pct": 99.75000150829564,
+   "system_min_headroom_pct": 0.2499984917043605,
+   "shifted_kwh": 1561.9916684619534,
+   "net_energy_kwh": 2.919614434777486,
+   "evening_peak_reduction_kw": 150.8352035313476,
+   "evening_peak_reduction_pct": 8.491115955945222,
+   "A_procurement_reduction_rs": 3957.8400613028507,
+   "B_market_position_benefit_rs": 4510.179031813052,
+   "rewards_paid_A_rs": 1454.8031935591048,
+   "rewards_paid_B_rs": 1454.8031935591048,
+   "programme_cost_rs_day_eq": 1112.72414952815,
+   "transaction_rs": 218.2204790338657,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3328.6502664421205,
+   "net_value_B_rs_day_eq": -2776.3112959319196,
+   "verified_evening_kwh": 727.4015967795524,
+   "bill_changes_rs": -1992.6223573429506,
+   "threshold_pct": 49
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 99.5,
+   "run_id": "35a2d4445f6012c3",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 91.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.50000150829564,
+   "fdr01_min_headroom_kw": 1.325995999999975,
+   "system_max_utilisation_pct": 99.50000150829564,
+   "system_min_headroom_pct": 0.4999984917043605,
+   "shifted_kwh": 1612.4172732209558,
+   "net_energy_kwh": 1.700865392939761,
+   "evening_peak_reduction_kw": 146.92920364078168,
+   "evening_peak_reduction_pct": 8.271231623785246,
+   "A_procurement_reduction_rs": 4077.9028438710484,
+   "B_market_position_benefit_rs": 4634.364242641765,
+   "rewards_paid_A_rs": 1378.8909769887682,
+   "rewards_paid_B_rs": 1555.507556706163,
+   "programme_cost_rs_day_eq": 1546.42508205051,
+   "transaction_rs": 233.32613350592445,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 919.2606513258456,
+   "net_value_B_rs_day_eq": 1299.105470379167,
+   "verified_evening_kwh": 777.7537783530815,
+   "bill_changes_rs": -2054.071944352516,
+   "threshold_pct": 91
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 99.5,
+   "run_id": "2a913968f89d264d",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 91.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.50000150829564,
+   "fdr01_min_headroom_kw": 1.325995999999975,
+   "system_max_utilisation_pct": 99.50000150829564,
+   "system_min_headroom_pct": 0.4999984917043605,
+   "shifted_kwh": 1615.6105310621788,
+   "net_energy_kwh": 1.700865392933963,
+   "evening_peak_reduction_kw": 146.92920364078168,
+   "evening_peak_reduction_pct": 8.271231623785246,
+   "A_procurement_reduction_rs": 4092.3777316595706,
+   "B_market_position_benefit_rs": 4650.896998206335,
+   "rewards_paid_A_rs": 1376.5410624191547,
+   "rewards_paid_B_rs": 1556.0724185904871,
+   "programme_cost_rs_day_eq": 1546.42508205051,
+   "transaction_rs": 233.41086278857307,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3564.7417812225176,
+   "net_value_B_rs_day_eq": -3185.7538708470856,
+   "verified_evening_kwh": 778.0362092952436,
+   "bill_changes_rs": -2056.2209906466255,
+   "threshold_pct": 91
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 99.5,
+   "run_id": "eb7d45c18a799644",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 55.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.50000150829561,
+   "fdr01_min_headroom_kw": 1.325996000000032,
+   "system_max_utilisation_pct": 99.50000150829561,
+   "system_min_headroom_pct": 0.4999984917043889,
+   "shifted_kwh": 1564.2790690461038,
+   "net_energy_kwh": 2.884799039228824,
+   "evening_peak_reduction_kw": 149.95520353134748,
+   "evening_peak_reduction_pct": 8.441577241730673,
+   "A_procurement_reduction_rs": 3947.543760998693,
+   "B_market_position_benefit_rs": 4496.16705408151,
+   "rewards_paid_A_rs": 1459.480228708771,
+   "rewards_paid_B_rs": 1459.480228708771,
+   "programme_cost_rs_day_eq": 1192.0859019791988,
+   "transaction_rs": 218.92203430631562,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1077.0555960044076,
+   "net_value_B_rs_day_eq": 1625.678889087225,
+   "verified_evening_kwh": 729.7401143543855,
+   "bill_changes_rs": -1995.0765473137105,
+   "threshold_pct": 55
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 99.5,
+   "run_id": "820258c3f6d0f2cd",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 55.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.50000150829561,
+   "fdr01_min_headroom_kw": 1.325996000000032,
+   "system_max_utilisation_pct": 99.50000150829561,
+   "system_min_headroom_pct": 0.4999984917043889,
+   "shifted_kwh": 1569.028476618178,
+   "net_energy_kwh": 2.8847990392272322,
+   "evening_peak_reduction_kw": 149.95520353134748,
+   "evening_peak_reduction_pct": 8.441577241730673,
+   "A_procurement_reduction_rs": 3970.4363379376696,
+   "B_market_position_benefit_rs": 4521.918668833969,
+   "rewards_paid_A_rs": 1460.3365646979516,
+   "rewards_paid_B_rs": 1460.3365646979516,
+   "programme_cost_rs_day_eq": 1192.0859019791988,
+   "transaction_rs": 219.05048470469274,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3401.7791190680246,
+   "net_value_B_rs_day_eq": -2850.296788171725,
+   "verified_evening_kwh": 730.1682823489758,
+   "bill_changes_rs": -1998.3022243264459,
+   "threshold_pct": 55
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 99.25,
+   "run_id": "3a026eb5988ad5eb",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 96.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.25000150829565,
+   "fdr01_min_headroom_kw": 1.9889959999999292,
+   "system_max_utilisation_pct": 99.25000150829565,
+   "system_min_headroom_pct": 0.7499984917043463,
+   "shifted_kwh": 1619.6838631204862,
+   "net_energy_kwh": 1.7061807530878355,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4097.017058709501,
+   "B_market_position_benefit_rs": 4653.7394406264575,
+   "rewards_paid_A_rs": 1348.793688695509,
+   "rewards_paid_B_rs": 1564.207236239984,
+   "programme_cost_rs_day_eq": 1614.3964921143217,
+   "transaction_rs": 234.6310854359976,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 899.1957924636727,
+   "net_value_B_rs_day_eq": 1240.5046268361543,
+   "verified_evening_kwh": 782.103618119992,
+   "bill_changes_rs": -2061.431349043104,
+   "threshold_pct": 96
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 99.25,
+   "run_id": "e06a527c5bd69649",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 96.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.25000150829563,
+   "fdr01_min_headroom_kw": 1.988995999999986,
+   "system_max_utilisation_pct": 99.25000150829563,
+   "system_min_headroom_pct": 0.7499984917043747,
+   "shifted_kwh": 1622.2241194451353,
+   "net_energy_kwh": 1.7061807530860733,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4108.362223188114,
+   "B_market_position_benefit_rs": 4666.982492645962,
+   "rewards_paid_A_rs": 1346.834426471949,
+   "rewards_paid_B_rs": 1564.6323463798012,
+   "programme_cost_rs_day_eq": 1614.3964921143217,
+   "transaction_rs": 234.69485195697018,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3588.3060529789777,
+   "net_value_B_rs_day_eq": -3247.4837034289812,
+   "verified_evening_kwh": 782.3161731899006,
+   "bill_changes_rs": -2063.1168935196147,
+   "threshold_pct": 96
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 99.25,
+   "run_id": "4741980d5b38c20d",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 56.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.25000150829563,
+   "fdr01_min_headroom_kw": 1.988995999999986,
+   "system_max_utilisation_pct": 99.25000150829563,
+   "system_min_headroom_pct": 0.7499984917043747,
+   "shifted_kwh": 1565.1223256601259,
+   "net_energy_kwh": 3.2412553599298803,
+   "evening_peak_reduction_kw": 149.95520353134748,
+   "evening_peak_reduction_pct": 8.441577241730673,
+   "A_procurement_reduction_rs": 3949.1564043273747,
+   "B_market_position_benefit_rs": 4497.647202411659,
+   "rewards_paid_A_rs": 1460.256960684295,
+   "rewards_paid_B_rs": 1460.256960684295,
+   "programme_cost_rs_day_eq": 1200.965488821814,
+   "transaction_rs": 219.03854410264427,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1068.8954107186216,
+   "net_value_B_rs_day_eq": 1617.3862088029061,
+   "verified_evening_kwh": 730.1284803421476,
+   "bill_changes_rs": -1993.3054459205334,
+   "threshold_pct": 56
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 99.25,
+   "run_id": "8b35c8d3d11b5da0",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 56.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.25000150829563,
+   "fdr01_min_headroom_kw": 1.988995999999986,
+   "system_max_utilisation_pct": 99.25000150829563,
+   "system_min_headroom_pct": 0.7499984917043747,
+   "shifted_kwh": 1569.8706161088571,
+   "net_energy_kwh": 3.241255359936872,
+   "evening_peak_reduction_kw": 149.95520353134748,
+   "evening_peak_reduction_pct": 8.441577241730673,
+   "A_procurement_reduction_rs": 3972.2715786084555,
+   "B_market_position_benefit_rs": 4523.668226187314,
+   "rewards_paid_A_rs": 1461.1027670091808,
+   "rewards_paid_B_rs": 1461.1027670091808,
+   "programme_cost_rs_day_eq": 1200.965488821814,
+   "transaction_rs": 219.1654150513771,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3409.704597897767,
+   "net_value_B_rs_day_eq": -2858.3079503189088,
+   "verified_evening_kwh": 730.5513835045904,
+   "bill_changes_rs": -1996.5231865807436,
+   "threshold_pct": 56
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 99.1,
+   "run_id": "a0ef0c80f1ff2aa7",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 99.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.10000150829562,
+   "fdr01_min_headroom_kw": 2.386796000000004,
+   "system_max_utilisation_pct": 99.10000150829562,
+   "system_min_headroom_pct": 0.8999984917043804,
+   "shifted_kwh": 1623.7463051874297,
+   "net_energy_kwh": 1.761475555267225,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4105.10547448346,
+   "B_market_position_benefit_rs": 4661.739316469364,
+   "rewards_paid_A_rs": 1330.8745732369516,
+   "rewards_paid_B_rs": 1568.1950055345212,
+   "programme_cost_rs_day_eq": 1651.7519349250292,
+   "transaction_rs": 235.22925083017816,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 887.2497154913012,
+   "net_value_B_rs_day_eq": 1206.5631251796356,
+   "verified_evening_kwh": 784.0975027672606,
+   "bill_changes_rs": -2064.012614038463,
+   "threshold_pct": 99
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 99.1,
+   "run_id": "2fda6f3739d82940",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 99.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.10000150829562,
+   "fdr01_min_headroom_kw": 2.386796000000004,
+   "system_max_utilisation_pct": 99.10000150829562,
+   "system_min_headroom_pct": 0.8999984917043804,
+   "shifted_kwh": 1625.970054008427,
+   "net_energy_kwh": 1.7614755552674524,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4114.924467016588,
+   "B_market_position_benefit_rs": 4673.401500060194,
+   "rewards_paid_A_rs": 1329.0961239707328,
+   "rewards_paid_B_rs": 1568.5507458719742,
+   "programme_cost_rs_day_eq": 1651.7519349250292,
+   "transaction_rs": 235.2826118807961,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3601.9487093838206,
+   "net_value_B_rs_day_eq": -3282.9262982414566,
+   "verified_evening_kwh": 784.2753729359871,
+   "bill_changes_rs": -2065.4724303979006,
+   "threshold_pct": 99
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 99.1,
+   "run_id": "ee7ab9d280fe35b3",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 65.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.10000150829562,
+   "fdr01_min_headroom_kw": 2.386796000000004,
+   "system_max_utilisation_pct": 99.10000150829562,
+   "system_min_headroom_pct": 0.8999984917043804,
+   "shifted_kwh": 1595.0007766301935,
+   "net_energy_kwh": 1.904434029869435,
+   "evening_peak_reduction_kw": 148.19520353134772,
+   "evening_peak_reduction_pct": 8.342499813301602,
+   "A_procurement_reduction_rs": 4049.0698922112815,
+   "B_market_position_benefit_rs": 4605.7428436634145,
+   "rewards_paid_A_rs": 1512.8994402619833,
+   "rewards_paid_B_rs": 1518.893827309098,
+   "programme_cost_rs_day_eq": 1299.736751011611,
+   "transaction_rs": 227.8340740963647,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1008.5996268413223,
+   "net_value_B_rs_day_eq": 1559.2781912463406,
+   "verified_evening_kwh": 759.446913654549,
+   "bill_changes_rs": -2037.5991143612257,
+   "threshold_pct": 65
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 99.1,
+   "run_id": "03d7e9d3218a339d",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 65.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 99.10000150829562,
+   "fdr01_min_headroom_kw": 2.386796000000004,
+   "system_max_utilisation_pct": 99.10000150829562,
+   "system_min_headroom_pct": 0.8999984917043804,
+   "shifted_kwh": 1599.0972401486133,
+   "net_energy_kwh": 1.9044340298630118,
+   "evening_peak_reduction_kw": 148.19520353134772,
+   "evening_peak_reduction_pct": 8.342499813301602,
+   "A_procurement_reduction_rs": 4067.9281131256007,
+   "B_market_position_benefit_rs": 4627.135039921173,
+   "rewards_paid_A_rs": 1510.0006584886341,
+   "rewards_paid_B_rs": 1519.6296563898752,
+   "programme_cost_rs_day_eq": 1299.736751011611,
+   "transaction_rs": 227.94444845848128,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3470.4962504569767,
+   "net_value_B_rs_day_eq": -2920.9183215626454,
+   "verified_evening_kwh": 759.8148281949376,
+   "bill_changes_rs": -2040.3740299394844,
+   "threshold_pct": 65
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 99.0,
+   "run_id": "15da93d0f2a3f45b",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.27600356535621984,
+   "fdr01_max_utilisation_pct": 99.41629304578262,
+   "fdr01_min_headroom_kw": 1.5479908425844542,
+   "system_max_utilisation_pct": 99.41629304578262,
+   "system_min_headroom_pct": 0.5837069542173765,
+   "shifted_kwh": 1625.3454102359585,
+   "net_energy_kwh": 1.8975061656359458,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4106.084319899453,
+   "B_market_position_benefit_rs": 4662.421652004392,
+   "rewards_paid_A_rs": 1326.0329167094403,
+   "rewards_paid_B_rs": 1569.319579662714,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 235.3979369494071,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 884.0219444729603,
+   "net_value_B_rs_day_eq": 1197.072613624626,
+   "verified_evening_kwh": 784.659789831357,
+   "bill_changes_rs": -2064.1054414837827,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 99.0,
+   "run_id": "af83ab1a27d8b6db",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.2760035653562056,
+   "fdr01_max_utilisation_pct": 99.41629304578262,
+   "fdr01_min_headroom_kw": 1.5479908425844542,
+   "system_max_utilisation_pct": 99.41629304578262,
+   "system_min_headroom_pct": 0.5837069542173765,
+   "shifted_kwh": 1627.4823028140709,
+   "net_energy_kwh": 1.8975061656491903,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4115.480469026942,
+   "B_market_position_benefit_rs": 4673.659518960376,
+   "rewards_paid_A_rs": 1324.3000522658217,
+   "rewards_paid_B_rs": 1569.6554072992922,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 235.44831109489382,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3605.641921725269,
+   "net_value_B_rs_day_eq": -3292.818226825306,
+   "verified_evening_kwh": 784.8277036496461,
+   "bill_changes_rs": -2065.5026426878103,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 99.0,
+   "run_id": "2a4a9c409857532f",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.27600356535621984,
+   "fdr01_max_utilisation_pct": 99.41629304578262,
+   "fdr01_min_headroom_kw": 1.5479908425844542,
+   "system_max_utilisation_pct": 99.41629304578262,
+   "system_min_headroom_pct": 0.5837069542173765,
+   "shifted_kwh": 1625.3454102359585,
+   "net_energy_kwh": 1.8975061656359458,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4106.084319899453,
+   "B_market_position_benefit_rs": 4662.421652004392,
+   "rewards_paid_A_rs": 1326.0329167094403,
+   "rewards_paid_B_rs": 1569.319579662714,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 235.3979369494071,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 884.0219444729603,
+   "net_value_B_rs_day_eq": 1197.072613624626,
+   "verified_evening_kwh": 784.659789831357,
+   "bill_changes_rs": -2064.1054414837827,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 99.0,
+   "run_id": "33fec0b992220839",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.2760035653562056,
+   "fdr01_max_utilisation_pct": 99.41629304578262,
+   "fdr01_min_headroom_kw": 1.5479908425844542,
+   "system_max_utilisation_pct": 99.41629304578262,
+   "system_min_headroom_pct": 0.5837069542173765,
+   "shifted_kwh": 1627.4823028140709,
+   "net_energy_kwh": 1.8975061656491903,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4115.480469026942,
+   "B_market_position_benefit_rs": 4673.659518960376,
+   "rewards_paid_A_rs": 1324.3000522658217,
+   "rewards_paid_B_rs": 1569.6554072992922,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 235.44831109489382,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3605.641921725269,
+   "net_value_B_rs_day_eq": -3292.818226825306,
+   "verified_evening_kwh": 784.8277036496461,
+   "bill_changes_rs": -2065.5026426878103,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 98.0,
+   "run_id": "dd0b5755afef5d3b",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 3.1780008042175467,
+   "margin_exceedance_kwh": 4.917008206356343,
+   "fdr01_max_utilisation_pct": 104.79336471224366,
+   "fdr01_min_headroom_kw": -12.712003216870187,
+   "system_max_utilisation_pct": 104.79336471224366,
+   "system_min_headroom_pct": -4.793364712243658,
+   "shifted_kwh": 1623.964901672281,
+   "net_energy_kwh": 2.865676907840907,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4092.1677689175062,
+   "B_market_position_benefit_rs": 4648.506083849672,
+   "rewards_paid_A_rs": 1318.7880803171824,
+   "rewards_paid_B_rs": 1557.040755252606,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 233.5561132878909,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 879.1920535447885,
+   "net_value_B_rs_day_eq": 1197.2776935415302,
+   "verified_evening_kwh": 778.520377626303,
+   "bill_changes_rs": -2053.822576488929,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 98.0,
+   "run_id": "bccd034f026309a6",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 3.1780008042175467,
+   "margin_exceedance_kwh": 4.9170082063563,
+   "fdr01_max_utilisation_pct": 104.79336471224366,
+   "fdr01_min_headroom_kw": -12.712003216870187,
+   "system_max_utilisation_pct": 104.79336471224366,
+   "system_min_headroom_pct": -4.793364712243658,
+   "shifted_kwh": 1626.147323087412,
+   "net_energy_kwh": 2.8656769078480124,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4101.767084835032,
+   "B_market_position_benefit_rs": 4660.002865227354,
+   "rewards_paid_A_rs": 1317.0129385100558,
+   "rewards_paid_B_rs": 1557.3830663845004,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 233.60745995767505,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3610.2273410241946,
+   "net_value_B_rs_day_eq": -3292.3616885063166,
+   "verified_evening_kwh": 778.6915331922502,
+   "bill_changes_rs": -2055.2498548397634,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 98.0,
+   "run_id": "ba0ce437df6ae65d",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 3.1780008042175467,
+   "margin_exceedance_kwh": 4.917008206356343,
+   "fdr01_max_utilisation_pct": 104.79336471224366,
+   "fdr01_min_headroom_kw": -12.712003216870187,
+   "system_max_utilisation_pct": 104.79336471224366,
+   "system_min_headroom_pct": -4.793364712243658,
+   "shifted_kwh": 1623.964901672281,
+   "net_energy_kwh": 2.865676907840907,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4092.1677689175062,
+   "B_market_position_benefit_rs": 4648.506083849672,
+   "rewards_paid_A_rs": 1318.7880803171824,
+   "rewards_paid_B_rs": 1557.040755252606,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 233.5561132878909,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 879.1920535447885,
+   "net_value_B_rs_day_eq": 1197.2776935415302,
+   "verified_evening_kwh": 778.520377626303,
+   "bill_changes_rs": -2053.822576488929,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 98.0,
+   "run_id": "0440686b5e3c05f0",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 3.1780008042175467,
+   "margin_exceedance_kwh": 4.9170082063563,
+   "fdr01_max_utilisation_pct": 104.79336471224366,
+   "fdr01_min_headroom_kw": -12.712003216870187,
+   "system_max_utilisation_pct": 104.79336471224366,
+   "system_min_headroom_pct": -4.793364712243658,
+   "shifted_kwh": 1626.147323087412,
+   "net_energy_kwh": 2.8656769078480124,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4101.767084835032,
+   "B_market_position_benefit_rs": 4660.002865227354,
+   "rewards_paid_A_rs": 1317.0129385100558,
+   "rewards_paid_B_rs": 1557.3830663845004,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 233.60745995767505,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3610.2273410241946,
+   "net_value_B_rs_day_eq": -3292.3616885063166,
+   "verified_evening_kwh": 778.6915331922502,
+   "bill_changes_rs": -2055.2498548397634,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 95.0,
+   "run_id": "7a8aea501b25700d",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1591.0431894805765,
+   "net_energy_kwh": 8.85948532128316,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4019.426526207174,
+   "B_market_position_benefit_rs": 4595.996600020662,
+   "rewards_paid_A_rs": 1281.513579241005,
+   "rewards_paid_B_rs": 1486.2602602523623,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.93903903785434,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 854.34238616067,
+   "net_value_B_rs_day_eq": 1226.165778962801,
+   "verified_evening_kwh": 743.1301301261811,
+   "bill_changes_rs": -1988.2797534258875,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 95.0,
+   "run_id": "98a11dfc7642228d",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1593.4294492385438,
+   "net_energy_kwh": 8.85948532130925,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4030.709590794204,
+   "B_market_position_benefit_rs": 4609.490064893878,
+   "rewards_paid_A_rs": 1279.974062521767,
+   "rewards_paid_B_rs": 1486.6101378226563,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.99152067339844,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3633.6300197924575,
+   "net_value_B_rs_day_eq": -3261.485620993672,
+   "verified_evening_kwh": 743.3050689113281,
+   "bill_changes_rs": -1989.8267945916634,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 95.0,
+   "run_id": "8ec992f77f82fd26",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1591.0431894805765,
+   "net_energy_kwh": 8.85948532128316,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4019.426526207174,
+   "B_market_position_benefit_rs": 4595.996600020662,
+   "rewards_paid_A_rs": 1281.513579241005,
+   "rewards_paid_B_rs": 1486.2602602523623,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.93903903785434,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 854.34238616067,
+   "net_value_B_rs_day_eq": 1226.165778962801,
+   "verified_evening_kwh": 743.1301301261811,
+   "bill_changes_rs": -1988.2797534258875,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 95.0,
+   "run_id": "0a6253e5c3bfa903",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1593.4294492385438,
+   "net_energy_kwh": 8.85948532130925,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4030.709590794204,
+   "B_market_position_benefit_rs": 4609.490064893878,
+   "rewards_paid_A_rs": 1279.974062521767,
+   "rewards_paid_B_rs": 1486.6101378226563,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.99152067339844,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3633.6300197924575,
+   "net_value_B_rs_day_eq": -3261.485620993672,
+   "verified_evening_kwh": 743.3050689113281,
+   "bill_changes_rs": -1989.8267945916634,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 90.0,
+   "run_id": "e1ce1e09d6ca4c07",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 29.467326840610383,
+   "margin_exceedance_kwh": 91.9553292066383,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1549.3052874641864,
+   "net_energy_kwh": 58.00840923625731,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3327.752651393577,
+   "B_market_position_benefit_rs": 3684.554281684621,
+   "rewards_paid_A_rs": 878.0675977824611,
+   "rewards_paid_B_rs": 1092.1485759570876,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183037,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 585.3783985216409,
+   "net_value_B_rs_day_eq": 728.0990506380585,
+   "verified_evening_kwh": 678.917111072768,
+   "bill_changes_rs": -1111.291479433265,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=default",
+   "margin_pct": 90.0,
+   "run_id": "7f20ab4ae31a5e8d",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 29.46732684061041,
+   "margin_exceedance_kwh": 91.95532920663831,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1551.8370721738784,
+   "net_energy_kwh": 58.00840923626379,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3341.0146171889824,
+   "B_market_position_benefit_rs": 3701.6559478065756,
+   "rewards_paid_A_rs": 876.507148925676,
+   "rewards_paid_B_rs": 1092.075299162364,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183043,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3900.541692450019,
+   "net_value_B_rs_day_eq": -3755.468512069114,
+   "verified_evening_kwh": 678.9171110727681,
+   "bill_changes_rs": -1112.6774177959107,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 90.0,
+   "run_id": "1b9623f3fbbfb641",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 29.467326840610383,
+   "margin_exceedance_kwh": 91.9553292066383,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1549.3052874641864,
+   "net_energy_kwh": 58.00840923625731,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3327.752651393577,
+   "B_market_position_benefit_rs": 3684.554281684621,
+   "rewards_paid_A_rs": 878.0675977824611,
+   "rewards_paid_B_rs": 1092.1485759570876,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183037,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 585.3783985216409,
+   "net_value_B_rs_day_eq": 728.0990506380585,
+   "verified_evening_kwh": 678.917111072768,
+   "bill_changes_rs": -1111.291479433265,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  },
+  {
+   "strategy": "HYBRID order=network_contribution",
+   "margin_pct": 90.0,
+   "run_id": "8c23661cb7a96721",
+   "order": "974d07ce5266",
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 29.46732684061041,
+   "margin_exceedance_kwh": 91.95532920663831,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1551.8370721738784,
+   "net_energy_kwh": 58.00840923626379,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3341.0146171889824,
+   "B_market_position_benefit_rs": 3701.6559478065756,
+   "rewards_paid_A_rs": 876.507148925676,
+   "rewards_paid_B_rs": 1092.075299162364,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183043,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3900.541692450019,
+   "net_value_B_rs_day_eq": -3755.468512069114,
+   "verified_evening_kwh": 678.9171110727681,
+   "bill_changes_rs": -1112.6774177959107,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome",
+   "threshold_pct": null
+  }
+ ],
+ "F_max_feasible_margin": {
+  "max_feasible_margin_pct": 99.06,
+  "infeasible_at_pct": 99.05,
+  "fdr01_target_kw": 262.70712,
+  "headroom_kw": 2.49287999999999
+ },
+ "B_robustness": {
+  "labels": "DETERMINISTIC STRESS TESTS (not a forecast-error distribution): historical forecast-error series at FDR-01 resolution with their time structure are not stored in the repository, so no probability is attached to any multiplier",
+  "definitions": {
+   "total": "whole FDR-01 net flow x (1+e) (red-team definition, reproduced; scales PV and shifted loads too)",
+   "base": "non-controllable household base load of DT-01/02/03 x (1+e); devices, PV, facilities unchanged"
+  },
+  "mode1_fixed_judge_schedule": {
+   "-10": {
+    "total_def_overload_kwh": 0.0,
+    "base_def_overload_kwh": 0.0,
+    "base_def_worst_kw": 0.0,
+    "base_def_intervals": 0
+   },
+   "-5": {
+    "total_def_overload_kwh": 0.0,
+    "base_def_overload_kwh": 0.0,
+    "base_def_worst_kw": 0.0,
+    "base_def_intervals": 0
+   },
+   "-2": {
+    "total_def_overload_kwh": 0.0,
+    "base_def_overload_kwh": 0.0,
+    "base_def_worst_kw": 0.0,
+    "base_def_intervals": 0
+   },
+   "-1": {
+    "total_def_overload_kwh": 0.0,
+    "base_def_overload_kwh": 0.0,
+    "base_def_worst_kw": 0.0,
+    "base_def_intervals": 0
+   },
+   "1": {
+    "total_def_overload_kwh": 15.39590635364658,
+    "base_def_overload_kwh": 8.587141074206698,
+    "base_def_worst_kw": 1.6179500207398974,
+    "base_def_intervals": 23
+   },
+   "2": {
+    "total_def_overload_kwh": 31.365631439682744,
+    "base_def_overload_kwh": 17.47336635051812,
+    "base_def_worst_kw": 3.235900041479738,
+    "base_def_intervals": 24
+   },
+   "5": {
+    "total_def_overload_kwh": 85.5057409715118,
+    "base_def_overload_kwh": 45.510935306484754,
+    "base_def_worst_kw": 8.089750103699146,
+    "base_def_intervals": 26
+   },
+   "10": {
+    "total_def_overload_kwh": 182.7343152893245,
+    "base_def_overload_kwh": 98.21482210612224,
+    "base_def_worst_kw": 16.179500207398178,
+    "base_def_intervals": 29
+   }
+  },
+  "mode2_margin_hedged_plans": {
+   "100.0": {
+    "plan_status": "FEASIBLE",
+    "participation_pct": 88.0,
+    "approvable": true,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 8.587141074206741,
+     "2": 17.592046218763016,
+     "5": 46.716657685718786,
+     "10": 101.23228200367149
+    }
+   },
+   "99.75": {
+    "plan_status": "FEASIBLE",
+    "participation_pct": 90.0,
+    "approvable": true,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 4.987853771818479,
+     "2": 14.350191351907739,
+     "5": 43.931816032074096,
+     "10": 98.86844034192055
+    }
+   },
+   "99.5": {
+    "plan_status": "FEASIBLE",
+    "participation_pct": 91.0,
+    "approvable": true,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 1.0748385800888656,
+     "2": 10.437176160178126,
+     "5": 39.79449732620105,
+     "10": 95.4967244258013
+    }
+   },
+   "99.25": {
+    "plan_status": "FEASIBLE",
+    "participation_pct": 96.0,
+    "approvable": true,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.0,
+     "2": 6.526466165667188,
+     "5": 36.72115558334389,
+     "10": 91.52980361318374
+    }
+   },
+   "99.1": {
+    "plan_status": "FEASIBLE",
+    "participation_pct": 99.0,
+    "approvable": true,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.0,
+     "2": 4.084571178276121,
+     "5": 35.061352088950514,
+     "10": 91.11724724463733
+    }
+   },
+   "99.0": {
+    "plan_status": "NO FEASIBLE PLAN",
+    "participation_pct": 100.0,
+    "approvable": false,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.002347290804166846,
+     "2": 2.570473743632405,
+     "5": 34.57521447333326,
+     "10": 90.75036508151264
+    }
+   },
+   "98.0": {
+    "plan_status": "NO FEASIBLE PLAN",
+    "participation_pct": 100.0,
+    "approvable": false,
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 1.2312757969661732,
+     "-2": 2.399310801317,
+     "-1": 2.7886558027672663,
+     "1": 3.567345805667827,
+     "2": 3.9566908071180933,
+     "5": 21.763471193753702,
+     "10": 81.00132157626675
+    }
+   },
+   "95.0": {
+    "plan_status": "NO FEASIBLE PLAN",
+    "participation_pct": 100.0,
+    "approvable": false,
+    "overload_true_kwh_by_error": {
+     "-10": 4.092551964004528,
+     "-5": 6.039276971255902,
+     "-2": 8.149417286934352,
+     "-1": 8.978762396792888,
+     "1": 11.28224240907005,
+     "2": 12.433982415208604,
+     "5": 16.18014102026129,
+     "10": 37.05786637262031
+    }
+   },
+   "90.0": {
+    "plan_status": "NO FEASIBLE PLAN",
+    "participation_pct": 100.0,
+    "approvable": false,
+    "overload_true_kwh_by_error": {
+     "-10": 9.073126135513832,
+     "-5": 18.535476197765618,
+     "-2": 24.49422669559125,
+     "-1": 26.81957931996081,
+     "1": 32.11507436125996,
+     "2": 34.76282188190953,
+     "5": 42.70606444385825,
+     "10": 59.08600392315179
+    }
+   }
+  },
+  "mode3_reoptimised": {
+   "-10": {
+    "unmanaged_overload_kwh": 37.38627965242436,
+    "reoptimised_88pct_overload_kwh": 0.0,
+    "reoptimised_100pct_overload_kwh": 0.0,
+    "threshold_participation_pct": 42,
+    "at_threshold": {
+     "run_id": "e30571764de7e917",
+     "plan_status": "FEASIBLE",
+     "A_rs": 3789.7073131287993,
+     "overload_true_kwh": 0.0
+    }
+   },
+   "-5": {
+    "unmanaged_overload_kwh": 63.4689457837579,
+    "reoptimised_88pct_overload_kwh": 0.0,
+    "reoptimised_100pct_overload_kwh": 0.0,
+    "threshold_participation_pct": 63,
+    "at_threshold": {
+     "run_id": "5dcae0ff74a3ab23",
+     "plan_status": "FEASIBLE",
+     "A_rs": 3918.7079083486215,
+     "overload_true_kwh": 0.0
+    }
+   },
+   "-2": {
+    "unmanaged_overload_kwh": 81.37653093817585,
+    "reoptimised_88pct_overload_kwh": 0.0,
+    "reoptimised_100pct_overload_kwh": 0.0,
+    "threshold_participation_pct": 77,
+    "at_threshold": {
+     "run_id": "77b21ece3ad937a8",
+     "plan_status": "FEASIBLE",
+     "A_rs": 4020.729697133024,
+     "overload_true_kwh": 0.0
+    }
+   },
+   "-1": {
+    "unmanaged_overload_kwh": 87.3457259896484,
+    "reoptimised_88pct_overload_kwh": 0.0,
+    "reoptimised_100pct_overload_kwh": 0.0,
+    "threshold_participation_pct": 87,
+    "at_threshold": {
+     "run_id": "434a4ac0853595b7",
+     "plan_status": "FEASIBLE",
+     "A_rs": 4066.8092341256565,
+     "overload_true_kwh": 0.0
+    }
+   },
+   "1": {
+    "unmanaged_overload_kwh": 99.28411609259373,
+    "reoptimised_88pct_overload_kwh": 1.9847577230494529,
+    "reoptimised_100pct_overload_kwh": 0.0,
+    "threshold_participation_pct": 93,
+    "at_threshold": {
+     "run_id": "329f98217f8c3aa6",
+     "plan_status": "FEASIBLE",
+     "A_rs": 4104.448231087557,
+     "overload_true_kwh": 0.0
+    }
+   },
+   "2": {
+    "unmanaged_overload_kwh": 105.25331114406637,
+    "reoptimised_88pct_overload_kwh": 4.7005002543693015,
+    "reoptimised_100pct_overload_kwh": 1.0664873519935998,
+    "threshold_participation_pct": null,
+    "at_threshold": null
+   },
+   "5": {
+    "unmanaged_overload_kwh": 125.59149089932376,
+    "reoptimised_88pct_overload_kwh": 12.84772784832885,
+    "reoptimised_100pct_overload_kwh": 9.213714945953129,
+    "threshold_participation_pct": null,
+    "at_threshold": null
+   },
+   "10": {
+    "unmanaged_overload_kwh": 169.41428109204912,
+    "reoptimised_88pct_overload_kwh": 32.498143189949005,
+    "reoptimised_100pct_overload_kwh": 28.644130287573297,
+    "threshold_participation_pct": null,
+    "at_threshold": null
+   }
+  },
+  "mode3_max_absorbable_rise_pct": 1.6
+ },
+ "A_participation_vs_rating": [
+  {
+   "fdr01_rating_pct": 90.0,
+   "fdr01_rating_kw": 238.68,
+   "threshold_default": null,
+   "threshold_network_contribution": null
+  },
+  {
+   "fdr01_rating_pct": 95.0,
+   "fdr01_rating_kw": 251.94,
+   "threshold_default": null,
+   "threshold_network_contribution": null
+  },
+  {
+   "fdr01_rating_pct": 97.5,
+   "fdr01_rating_kw": 258.57,
+   "threshold_default": null,
+   "threshold_network_contribution": null
+  },
+  {
+   "fdr01_rating_pct": 100.0,
+   "fdr01_rating_kw": 265.2,
+   "threshold_default": 88,
+   "threshold_network_contribution": 48
+  },
+  {
+   "fdr01_rating_pct": 102.5,
+   "fdr01_rating_kw": 271.83,
+   "threshold_default": 66,
+   "threshold_network_contribution": 34
+  },
+  {
+   "fdr01_rating_pct": 105.0,
+   "fdr01_rating_kw": 278.46,
+   "threshold_default": 47,
+   "threshold_network_contribution": 24
+  },
+  {
+   "fdr01_rating_pct": 107.5,
+   "fdr01_rating_kw": 285.09,
+   "threshold_default": 40,
+   "threshold_network_contribution": 20
+  },
+  {
+   "fdr01_rating_pct": 110.0,
+   "fdr01_rating_kw": 291.72,
+   "threshold_default": 28,
+   "threshold_network_contribution": 12
+  }
+ ],
+ "E_segments": {
+  "residential": {
+   "value_A_rs": 545.0636302502246,
+   "evening_reduction_kwh": 126.36311323653224,
+   "reward_share_rs": 227.09782118031825,
+   "transaction_share_rs": 37.90893397095967,
+   "programme_or_ownership_rs_day_eq": 1512.2540548887994,
+   "net_A_rs_day_eq": -1232.1971797898527,
+   "costs_complete": true,
+   "fdr01_relief_kwh": 146.19813674495242,
+   "upstream_of_fdr01": true
+  },
+  "industrial": {
+   "value_A_rs": 1524.7030475,
+   "evening_reduction_kwh": 311.0,
+   "reward_share_rs": 558.9243615332217,
+   "transaction_share_rs": 93.3,
+   "programme_or_ownership_rs_day_eq": null,
+   "net_A_rs_day_eq": 872.4786859667782,
+   "costs_complete": false,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "commercial": {
+   "value_A_rs": 290.59927879722227,
+   "evening_reduction_kwh": 44.775950520833334,
+   "reward_share_rs": 80.47064166205755,
+   "transaction_share_rs": 13.432785156249999,
+   "programme_or_ownership_rs_day_eq": null,
+   "net_A_rs_day_eq": 196.69585197891473,
+   "costs_complete": false,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "hospital": {
+   "value_A_rs": 214.93587102382682,
+   "evening_reduction_kwh": 26.63270918367347,
+   "reward_share_rs": 47.863890599307595,
+   "transaction_share_rs": 7.98981275510204,
+   "programme_or_ownership_rs_day_eq": null,
+   "net_A_rs_day_eq": 159.08216766941717,
+   "costs_complete": false,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "water": {
+   "value_A_rs": 542.1887732525579,
+   "evening_reduction_kwh": 26.435696008187872,
+   "reward_share_rs": 47.50982158541075,
+   "transaction_share_rs": 7.930708802456361,
+   "programme_or_ownership_rs_day_eq": null,
+   "net_A_rs_day_eq": 486.7482428646908,
+   "costs_complete": false,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "ev_depot": {
+   "value_A_rs": 936.2489411983817,
+   "evening_reduction_kwh": 236.0363562150749,
+   "reward_share_rs": 424.200867190157,
+   "transaction_share_rs": 70.81090686452247,
+   "programme_or_ownership_rs_day_eq": null,
+   "net_A_rs_day_eq": 441.23716714370215,
+   "costs_complete": false,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "bess": {
+   "value_A_rs": 19.457721796615054,
+   "evening_reduction_kwh": 0.0,
+   "reward_share_rs": 0.0,
+   "transaction_share_rs": 0.0,
+   "programme_or_ownership_rs_day_eq": 4500.742505623851,
+   "net_A_rs_day_eq": -4481.2847838272355,
+   "costs_complete": true,
+   "fdr01_relief_kwh": -0.0,
+   "upstream_of_fdr01": false
+  },
+  "_reconciliation": {
+   "sum_value_A_rs": 4073.197263818828,
+   "total_A_rs": 4073.1972638188263
+  }
+ },
+ "judge_unchanged": {
+  "run_id": "2bdbb2a7df23e367",
+  "status": "FEASIBLE",
+  "max_abs_flow_diff_kw": 0.0,
+  "procurement_reduction_rs": 4073.1972638188263
+ },
+ "rows": [
+  {
+   "strategy": "BASELINE unmanaged (no SuryaSetu)",
+   "margin_pct": 100.0,
+   "run_id": "-",
+   "order": null,
+   "plan_status": "REFERENCE",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 93.31492104112107,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 0.0,
+   "net_energy_kwh": 0.0,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 0.0,
+   "B_market_position_benefit_rs": 0.0,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 0.0,
+   "net_value_B_rs_day_eq": 0.0,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0
+  },
+  {
+   "strategy": "FLEX",
+   "margin_pct": 100.0,
+   "run_id": "a68f014b1e02b3d1",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1606.5065575043454,
+   "net_energy_kwh": 1.709428517193544,
+   "evening_peak_reduction_kw": 147.2452037256587,
+   "evening_peak_reduction_pct": 8.289020530485809,
+   "A_procurement_reduction_rs": 4057.768355531361,
+   "B_market_position_benefit_rs": 4614.315900863061,
+   "rewards_paid_A_rs": 1388.539379281556,
+   "rewards_paid_B_rs": 1541.8800122664538,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.28200183996807,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 925.6929195210375,
+   "net_value_B_rs_day_eq": 1328.89983186784,
+   "verified_evening_kwh": 770.9400061332269,
+   "bill_changes_rs": -2047.9249671091718
+  },
+  {
+   "strategy": "HYBRID",
+   "margin_pct": 100.0,
+   "run_id": "aac11e5b28294105",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1609.8997213959524,
+   "net_energy_kwh": 1.7094285171966135,
+   "evening_peak_reduction_kw": 147.2452037256587,
+   "evening_peak_reduction_pct": 8.289020530485809,
+   "A_procurement_reduction_rs": 4073.1972638188263,
+   "B_market_position_benefit_rs": 4631.8577514294375,
+   "rewards_paid_A_rs": 1386.0674037504727,
+   "rewards_paid_B_rs": 1542.4876503286036,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.37314754929054,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3557.239847993587,
+   "net_value_B_rs_day_eq": -3154.9996069611066,
+   "verified_evening_kwh": 771.2438251643018,
+   "bill_changes_rs": -2050.2158170565276
+  },
+  {
+   "strategy": "BESS1_ONLY",
+   "margin_pct": 100.0,
+   "run_id": "94ee4451ec673ec6",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 93.31492104112107,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 9.25641952207684,
+   "net_energy_kwh": 1.000001000999987,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 59.68306974269248,
+   "B_market_position_benefit_rs": 64.80410050986393,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -4441.059435881159,
+   "net_value_B_rs_day_eq": -4435.938405113987,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "HOUSEHOLDS_ONLY",
+   "margin_pct": 100.0,
+   "run_id": "a5b26d0e5a3554fa",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 240.1424889488856,
+   "net_energy_kwh": 1.7094161464856938,
+   "evening_peak_reduction_kw": 35.72639812808211,
+   "evening_peak_reduction_pct": 2.0111816213432157,
+   "A_procurement_reduction_rs": 549.0923020420504,
+   "B_market_position_benefit_rs": 624.1867488775315,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 37.81779197284945,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": -1000.9795448195985,
+   "net_value_B_rs_day_eq": -925.8850979841174,
+   "verified_evening_kwh": 126.05930657616484,
+   "bill_changes_rs": -203.01592615850802
+  },
+  {
+   "strategy": "C&I_ONLY",
+   "margin_pct": 100.0,
+   "run_id": "9a3e90645570dfda",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 93.31492104112107,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 1389.2438939564322,
+   "net_energy_kwh": 4.547473508864641e-13,
+   "evening_peak_reduction_kw": 151.3612041216718,
+   "evening_peak_reduction_pct": 8.520726629718805,
+   "A_procurement_reduction_rs": 3508.675911771986,
+   "B_market_position_benefit_rs": 4002.2440693793833,
+   "rewards_paid_A_rs": 1289.761423855539,
+   "rewards_paid_B_rs": 1289.761423855539,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 193.46421357833086,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 2025.450274338116,
+   "net_value_B_rs_day_eq": 2519.018431945513,
+   "verified_evening_kwh": 644.8807119277695,
+   "bill_changes_rs": -1844.909129401222,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "REINFORCEMENT only (FDR-01 rating raised)",
+   "margin_pct": 100.0,
+   "run_id": "-",
+   "plan_status": "CONDITIONAL (cost unknown)",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "required_rating_kw": 315.42812211180467,
+   "added_capacity_kw": 50.22812211180468,
+   "net_value_A_rs_day_eq": null,
+   "net_value_B_rs_day_eq": null,
+   "note": "cost NOT AVAILABLE; see break-even"
+  },
+  {
+   "strategy": "BASELINE unmanaged (no SuryaSetu)",
+   "margin_pct": 95.0,
+   "run_id": "-",
+   "order": null,
+   "plan_status": "REFERENCE",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 159.65668027669946,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 0.0,
+   "net_energy_kwh": 0.0,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 0.0,
+   "B_market_position_benefit_rs": 0.0,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 0.0,
+   "net_value_B_rs_day_eq": 0.0,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0
+  },
+  {
+   "strategy": "FLEX",
+   "margin_pct": 95.0,
+   "run_id": "f381b3690d48b0e7",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1591.0431894805765,
+   "net_energy_kwh": 8.85948532128316,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4019.426526207174,
+   "B_market_position_benefit_rs": 4595.996600020662,
+   "rewards_paid_A_rs": 1281.513579241005,
+   "rewards_paid_B_rs": 1486.2602602523623,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.93903903785434,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 854.34238616067,
+   "net_value_B_rs_day_eq": 1226.165778962801,
+   "verified_evening_kwh": 743.1301301261811,
+   "bill_changes_rs": -1988.2797534258875,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "HYBRID",
+   "margin_pct": 95.0,
+   "run_id": "ee74332fd2c0efd0",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474502,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1593.4294492385438,
+   "net_energy_kwh": 8.85948532130925,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4030.709590794204,
+   "B_market_position_benefit_rs": 4609.490064893878,
+   "rewards_paid_A_rs": 1279.974062521767,
+   "rewards_paid_B_rs": 1486.6101378226563,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.99152067339844,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3633.6300197924575,
+   "net_value_B_rs_day_eq": -3261.485620993672,
+   "verified_evening_kwh": 743.3050689113281,
+   "bill_changes_rs": -1989.8267945916634,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "BESS1_ONLY",
+   "margin_pct": 95.0,
+   "run_id": "ee4737b9e2132636",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 159.65668027669946,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 9.25641952207684,
+   "net_energy_kwh": 1.000001000999987,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 59.68306974269248,
+   "B_market_position_benefit_rs": 64.80410050986393,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -4441.059435881159,
+   "net_value_B_rs_day_eq": -4435.938405113987,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "HOUSEHOLDS_ONLY",
+   "margin_pct": 95.0,
+   "run_id": "acf991d6a6d32374",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 10.13050240293147,
+   "margin_exceedance_kwh": 22.380526965474537,
+   "fdr01_max_utilisation_pct": 112.04525185295215,
+   "fdr01_min_headroom_kw": -31.9440079140291,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 237.53945108158132,
+   "net_energy_kwh": 8.859472950594864,
+   "evening_peak_reduction_kw": 18.542646972753346,
+   "evening_peak_reduction_pct": 1.0438396467777065,
+   "A_procurement_reduction_rs": 526.7012029356615,
+   "B_market_position_benefit_rs": 603.2705818723407,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 29.47482917073003,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": -1163.405148002713,
+   "net_value_B_rs_day_eq": -1086.835769066034,
+   "verified_evening_kwh": 98.2494305691001,
+   "bill_changes_rs": -146.97071247508808,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "C&I_ONLY",
+   "margin_pct": 95.0,
+   "run_id": "297fb2b40b548df5",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 159.65668027669946,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 1372.9940546131124,
+   "net_energy_kwh": 4.547473508864641e-13,
+   "evening_peak_reduction_kw": 151.3612041216718,
+   "evening_peak_reduction_pct": 8.520726629718805,
+   "A_procurement_reduction_rs": 3492.7253873949285,
+   "B_market_position_benefit_rs": 4004.0943393793787,
+   "rewards_paid_A_rs": 1289.761423855539,
+   "rewards_paid_B_rs": 1289.761423855539,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 193.46421357833086,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 2009.4997499610583,
+   "net_value_B_rs_day_eq": 2520.8687019455083,
+   "verified_evening_kwh": 644.8807119277695,
+   "bill_changes_rs": -1841.309129401222,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "FLEX(100%)+HYPOTHETICAL BESS below FDR-01",
+   "margin_pct": 95.0,
+   "run_id": "f381b3690d48b0e7",
+   "order": null,
+   "plan_status": "CONDITIONAL (hypothetical battery)",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 95.0,
+   "fdr01_min_headroom_kw": 13.259999999999991,
+   "system_max_utilisation_pct": 112.04525185295215,
+   "system_min_headroom_pct": -12.045251852952148,
+   "shifted_kwh": 1591.0431894805765,
+   "net_energy_kwh": 11.277326184589263,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 4076.753044660745,
+   "B_market_position_benefit_rs": null,
+   "rewards_paid_A_rs": 1281.513579241005,
+   "rewards_paid_B_rs": null,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 222.93903903785434,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 97.86250524133072,
+   "net_value_B_rs_day_eq": null,
+   "verified_evening_kwh": 743.1301301261811,
+   "bill_changes_rs": -1988.2797534258875,
+   "note": "hypothetical battery (route A base cost); flexibility part is the NO FEASIBLE PLAN best-effort schedule, made feasible by the battery; basis B NOT COMPUTED for the combination",
+   "hypothetical_bess_rs_day_eq": 813.8063993729105
+  },
+  {
+   "strategy": "REINFORCEMENT only (FDR-01 rating raised)",
+   "margin_pct": 95.0,
+   "run_id": "-",
+   "plan_status": "CONDITIONAL (cost unknown)",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "required_rating_kw": 332.0296022229523,
+   "added_capacity_kw": 66.8296022229523,
+   "net_value_A_rs_day_eq": null,
+   "net_value_B_rs_day_eq": null,
+   "note": "cost NOT AVAILABLE; see break-even"
+  },
+  {
+   "strategy": "BASELINE unmanaged (no SuryaSetu)",
+   "margin_pct": 90.0,
+   "run_id": "-",
+   "order": null,
+   "plan_status": "REFERENCE",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 265.54167462511407,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 0.0,
+   "net_energy_kwh": 0.0,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 0.0,
+   "B_market_position_benefit_rs": 0.0,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 0.0,
+   "net_value_B_rs_day_eq": 0.0,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0
+  },
+  {
+   "strategy": "FLEX",
+   "margin_pct": 90.0,
+   "run_id": "84c13a996317c947",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 29.467326840610383,
+   "margin_exceedance_kwh": 91.9553292066383,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1549.3052874641864,
+   "net_energy_kwh": 58.00840923625731,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3327.752651393577,
+   "B_market_position_benefit_rs": 3684.554281684621,
+   "rewards_paid_A_rs": 878.0675977824611,
+   "rewards_paid_B_rs": 1092.1485759570876,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183037,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 585.3783985216409,
+   "net_value_B_rs_day_eq": 728.0990506380585,
+   "verified_evening_kwh": 678.917111072768,
+   "bill_changes_rs": -1111.291479433265,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "HYBRID",
+   "margin_pct": 90.0,
+   "run_id": "24f073cd6588fd8a",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 29.46732684061041,
+   "margin_exceedance_kwh": 91.95532920663831,
+   "fdr01_max_utilisation_pct": 112.70814531631649,
+   "fdr01_min_headroom_kw": -33.70200137887133,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1551.8370721738784,
+   "net_energy_kwh": 58.00840923626379,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3341.0146171889824,
+   "B_market_position_benefit_rs": 3701.6559478065756,
+   "rewards_paid_A_rs": 876.507148925676,
+   "rewards_paid_B_rs": 1092.075299162364,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183043,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -3900.541692450019,
+   "net_value_B_rs_day_eq": -3755.468512069114,
+   "verified_evening_kwh": 678.9171110727681,
+   "bill_changes_rs": -1112.6774177959107,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "BESS1_ONLY",
+   "margin_pct": 90.0,
+   "run_id": "cef0c769230ed6e9",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 100.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 265.54167462511407,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 9.25641952207684,
+   "net_energy_kwh": 1.000001000999987,
+   "evening_peak_reduction_kw": 0.0,
+   "evening_peak_reduction_pct": 0.0,
+   "A_procurement_reduction_rs": 59.68306974269248,
+   "B_market_position_benefit_rs": 64.80410050986393,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 0.0,
+   "bess1_annualised_rs_day_eq": 4500.742505623851,
+   "net_value_A_rs_day_eq": -4441.059435881159,
+   "net_value_B_rs_day_eq": -4435.938405113987,
+   "verified_evening_kwh": 0.0,
+   "bill_changes_rs": 0.0,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "HOUSEHOLDS_ONLY",
+   "margin_pct": 90.0,
+   "run_id": "a7a6e926ff468857",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 29.467326840610383,
+   "margin_exceedance_kwh": 91.95532920663828,
+   "fdr01_max_utilisation_pct": 112.70814531631652,
+   "fdr01_min_headroom_kw": -33.70200137887139,
+   "system_max_utilisation_pct": 112.70814531631652,
+   "system_min_headroom_pct": -12.708145316316518,
+   "shifted_kwh": 210.46525522241603,
+   "net_energy_kwh": 58.00839686558203,
+   "evening_peak_reduction_kw": 9.41209619327401,
+   "evening_peak_reduction_pct": 0.5298444812254381,
+   "A_procurement_reduction_rs": 462.02145753193093,
+   "B_market_position_benefit_rs": 557.1777161049395,
+   "rewards_paid_A_rs": 0.0,
+   "rewards_paid_B_rs": 0.0,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 23.335919743499584,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": -1221.945983979213,
+   "net_value_B_rs_day_eq": -1126.7897254062045,
+   "verified_evening_kwh": 77.78639914499861,
+   "bill_changes_rs": 147.6175856404463,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "C&I_ONLY",
+   "margin_pct": 90.0,
+   "run_id": "e82f0ebe86e345d8",
+   "order": null,
+   "plan_status": "NO FEASIBLE PLAN",
+   "feasible_at_margin": false,
+   "feasible_at_true_rating": false,
+   "residential_participation_pct": 0.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 93.31492104112107,
+   "margin_exceedance_kwh": 265.5419411667888,
+   "fdr01_max_utilisation_pct": 118.9397142201375,
+   "fdr01_min_headroom_kw": -50.22812211180468,
+   "system_max_utilisation_pct": 118.9397142201375,
+   "system_min_headroom_pct": -18.939714220137503,
+   "shifted_kwh": 1371.764677091454,
+   "net_energy_kwh": 6.252776074688882e-13,
+   "evening_peak_reduction_kw": 100.36120412167179,
+   "evening_peak_reduction_pct": 5.649732965012358,
+   "A_procurement_reduction_rs": 2865.7317690450172,
+   "B_market_position_benefit_rs": 3125.741614003193,
+   "rewards_paid_A_rs": 1202.2619569388883,
+   "rewards_paid_B_rs": 1202.2619569388883,
+   "programme_cost_rs_day_eq": 0.0,
+   "transaction_rs": 180.33929354083324,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1483.1305185652957,
+   "net_value_B_rs_day_eq": 1743.1403635234713,
+   "verified_evening_kwh": 601.1309784694441,
+   "bill_changes_rs": -1258.90998233458,
+   "note": "NO FEASIBLE PLAN at this margin: least-exceedance schedule shown for diagnosis only; not an approvable operating plan, so its economics are not an outcome"
+  },
+  {
+   "strategy": "FLEX(100%)+HYPOTHETICAL BESS below FDR-01",
+   "margin_pct": 90.0,
+   "run_id": "84c13a996317c947",
+   "order": null,
+   "plan_status": "CONDITIONAL (hypothetical battery)",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 100.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 90.0,
+   "fdr01_min_headroom_kw": 26.519999999999982,
+   "system_max_utilisation_pct": 112.70814531631649,
+   "system_min_headroom_pct": -12.70814531631649,
+   "shifted_kwh": 1549.3052874641864,
+   "net_energy_kwh": 67.94264147741767,
+   "evening_peak_reduction_kw": 93.93720361527107,
+   "evening_peak_reduction_pct": 5.288100322738877,
+   "A_procurement_reduction_rs": 3561.829608010622,
+   "B_market_position_benefit_rs": null,
+   "rewards_paid_A_rs": 878.0675977824611,
+   "rewards_paid_B_rs": null,
+   "programme_cost_rs_day_eq": 1660.6315217676445,
+   "transaction_rs": 203.67513332183037,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": -264.7195303798112,
+   "net_value_B_rs_day_eq": null,
+   "verified_evening_kwh": 678.917111072768,
+   "bill_changes_rs": -1111.291479433265,
+   "note": "hypothetical battery (route A base cost); flexibility part is the NO FEASIBLE PLAN best-effort schedule, made feasible by the battery; basis B NOT COMPUTED for the combination",
+   "hypothetical_bess_rs_day_eq": 1084.1748855184971
+  },
+  {
+   "strategy": "REINFORCEMENT only (FDR-01 rating raised)",
+   "margin_pct": 90.0,
+   "run_id": "-",
+   "plan_status": "CONDITIONAL (cost unknown)",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "required_rating_kw": 350.4756912353385,
+   "added_capacity_kw": 85.27569123533851,
+   "net_value_A_rs_day_eq": null,
+   "net_value_B_rs_day_eq": null,
+   "note": "cost NOT AVAILABLE; see break-even"
+  },
+  {
+   "strategy": "FLEX order=default",
+   "margin_pct": 100.0,
+   "run_id": "af5abc4edbc2caea",
+   "order": null,
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 88.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1606.5065575043454,
+   "net_energy_kwh": 1.709428517193544,
+   "evening_peak_reduction_kw": 147.2452037256587,
+   "evening_peak_reduction_pct": 8.289020530485809,
+   "A_procurement_reduction_rs": 4057.768355531361,
+   "B_market_position_benefit_rs": 4614.315900863061,
+   "rewards_paid_A_rs": 1388.539379281556,
+   "rewards_paid_B_rs": 1541.8800122664538,
+   "programme_cost_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.28200183996807,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 925.6929195210375,
+   "net_value_B_rs_day_eq": 1328.89983186784,
+   "verified_evening_kwh": 770.9400061332269,
+   "bill_changes_rs": -2047.9249671091718
+  },
+  {
+   "strategy": "FLEX order=random_seed1001",
+   "margin_pct": 100.0,
+   "run_id": "030de9847f003e13",
+   "order": "5412948c46cf",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 93.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1617.971701371896,
+   "net_energy_kwh": 1.495588329506802,
+   "evening_peak_reduction_kw": 147.3292036217083,
+   "evening_peak_reduction_pct": 8.293749220081777,
+   "A_procurement_reduction_rs": 4087.8359710217837,
+   "B_market_position_benefit_rs": 4643.191336724281,
+   "rewards_paid_A_rs": 1364.327691766067,
+   "rewards_paid_B_rs": 1567.639789439922,
+   "programme_cost_rs_day_eq": 1578.8105163290172,
+   "transaction_rs": 235.14596841598828,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 909.5517945107113,
+   "net_value_B_rs_day_eq": 1261.5950625393539,
+   "verified_evening_kwh": 783.819894719961,
+   "bill_changes_rs": -2060.6832545102184
+  },
+  {
+   "strategy": "FLEX order=random_seed1002",
+   "margin_pct": 100.0,
+   "run_id": "c2a9f3c21bc1d34e",
+   "order": "8d10f660ba9d",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 90.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1606.326216665634,
+   "net_energy_kwh": 1.8115777428115507,
+   "evening_peak_reduction_kw": 144.9432036989558,
+   "evening_peak_reduction_pct": 8.159431756116826,
+   "A_procurement_reduction_rs": 4046.6871059336663,
+   "B_market_position_benefit_rs": 4599.583064430684,
+   "rewards_paid_A_rs": 1362.7494731823774,
+   "rewards_paid_B_rs": 1535.7348141418584,
+   "programme_cost_rs_day_eq": 1545.077761841759,
+   "transaction_rs": 230.36022212127875,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 908.4996487882515,
+   "net_value_B_rs_day_eq": 1288.4102663257886,
+   "verified_evening_kwh": 767.8674070709292,
+   "bill_changes_rs": -2042.8264775376094
+  },
+  {
+   "strategy": "FLEX order=random_seed1003",
+   "margin_pct": 100.0,
+   "run_id": "75a75a6cda64a3ca",
+   "order": "ff11bc0bb273",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 90.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829565,
+   "fdr01_min_headroom_kw": -4.00000004674439e-06,
+   "system_max_utilisation_pct": 100.00000150829565,
+   "system_min_headroom_pct": -1.5082956537071368e-06,
+   "shifted_kwh": 1606.8299591533846,
+   "net_energy_kwh": 1.6400308714617609,
+   "evening_peak_reduction_kw": 148.78520369228022,
+   "evening_peak_reduction_pct": 8.37571327848225,
+   "A_procurement_reduction_rs": 4067.9370885080357,
+   "B_market_position_benefit_rs": 4624.349351977216,
+   "rewards_paid_A_rs": 1382.0591650095603,
+   "rewards_paid_B_rs": 1541.5991612504338,
+   "programme_cost_rs_day_eq": 1533.26527263787,
+   "transaction_rs": 231.23987418756505,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 921.3727766730403,
+   "net_value_B_rs_day_eq": 1318.2450439013476,
+   "verified_evening_kwh": 770.7995806252169,
+   "bill_changes_rs": -2052.7112692332353
+  },
+  {
+   "strategy": "FLEX order=random_seed1004",
+   "margin_pct": 100.0,
+   "run_id": "66a11190e6a38406",
+   "order": "b9d998c61582",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 89.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1611.3997388479359,
+   "net_energy_kwh": 1.4666293522027445,
+   "evening_peak_reduction_kw": 147.49920388396845,
+   "evening_peak_reduction_pct": 8.303319213727802,
+   "A_procurement_reduction_rs": 4061.245912701238,
+   "B_market_position_benefit_rs": 4608.224978416321,
+   "rewards_paid_A_rs": 1380.3433521793263,
+   "rewards_paid_B_rs": 1553.680367118222,
+   "programme_cost_rs_day_eq": 1527.6216040012944,
+   "transaction_rs": 233.05205506773328,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 920.2289014528842,
+   "net_value_B_rs_day_eq": 1293.870952229072,
+   "verified_evening_kwh": 776.840183559111,
+   "bill_changes_rs": -2044.4212954006848
+  },
+  {
+   "strategy": "FLEX order=random_seed1005",
+   "margin_pct": 100.0,
+   "run_id": "e3831b26fce7cca3",
+   "order": "901e773adc9c",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 87.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1599.8814916543229,
+   "net_energy_kwh": 2.7296183205371563,
+   "evening_peak_reduction_kw": 147.02520369228,
+   "evening_peak_reduction_pct": 8.276635850053152,
+   "A_procurement_reduction_rs": 4011.961387740933,
+   "B_market_position_benefit_rs": 4562.047996197609,
+   "rewards_paid_A_rs": 1366.5401015126934,
+   "rewards_paid_B_rs": 1527.8865893334257,
+   "programme_cost_rs_day_eq": 1505.21156348643,
+   "transaction_rs": 229.18298840001384,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 911.0267343417956,
+   "net_value_B_rs_day_eq": 1299.7668549777393,
+   "verified_evening_kwh": 763.9432946667129,
+   "bill_changes_rs": -2025.7730246722863
+  },
+  {
+   "strategy": "FLEX order=max_flexible_kw",
+   "margin_pct": 100.0,
+   "run_id": "41eb5673230f2cd7",
+   "order": "afe67f4d2c06",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 89.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1577.9376139195288,
+   "net_energy_kwh": 3.305612284052245,
+   "evening_peak_reduction_kw": 145.19320359882,
+   "evening_peak_reduction_pct": 8.173505248836186,
+   "A_procurement_reduction_rs": 3961.998867849086,
+   "B_market_position_benefit_rs": 4506.5903761462905,
+   "rewards_paid_A_rs": 1298.6427574766453,
+   "rewards_paid_B_rs": 1465.0503810730213,
+   "programme_cost_rs_day_eq": 1577.8367148937236,
+   "transaction_rs": 219.75755716095318,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 865.7618383177637,
+   "net_value_B_rs_day_eq": 1243.9457230185924,
+   "verified_evening_kwh": 732.5251905365106,
+   "bill_changes_rs": -2002.9847521282388
+  },
+  {
+   "strategy": "FLEX order=network_contribution",
+   "margin_pct": 100.0,
+   "run_id": "bccb200a66f56e53",
+   "order": "974d07ce5266",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 48.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829565,
+   "fdr01_min_headroom_kw": -4.00000004674439e-06,
+   "system_max_utilisation_pct": 100.00000150829565,
+   "system_min_headroom_pct": -1.5082956537071368e-06,
+   "shifted_kwh": 1552.5102985633546,
+   "net_energy_kwh": 3.226682864010968,
+   "evening_peak_reduction_kw": 150.8352035313476,
+   "evening_peak_reduction_pct": 8.491115955945222,
+   "A_procurement_reduction_rs": 3914.64128099508,
+   "B_market_position_benefit_rs": 4461.252711937836,
+   "rewards_paid_A_rs": 1445.8106347465405,
+   "rewards_paid_B_rs": 1445.8106347465405,
+   "programme_cost_rs_day_eq": 1096.009280206904,
+   "transaction_rs": 216.87159521198106,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1155.9497708296544,
+   "net_value_B_rs_day_eq": 1702.5612017724102,
+   "verified_evening_kwh": 722.9053173732702,
+   "bill_changes_rs": -1981.1785497164028
+  },
+  {
+   "strategy": "FLEX order=economic_value",
+   "margin_pct": 100.0,
+   "run_id": "0a0c5640e0cc20ac",
+   "order": "8c3595796307",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 64.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1608.3020898153204,
+   "net_energy_kwh": 1.3162486646514822,
+   "evening_peak_reduction_kw": 148.80320339020386,
+   "evening_peak_reduction_pct": 8.376726553358825,
+   "A_procurement_reduction_rs": 4078.7938291059627,
+   "B_market_position_benefit_rs": 4637.576823788477,
+   "rewards_paid_A_rs": 1545.993105531091,
+   "rewards_paid_B_rs": 1566.6014782149066,
+   "programme_cost_rs_day_eq": 1267.1484314885747,
+   "transaction_rs": 234.99022173223597,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1030.662070354061,
+   "net_value_B_rs_day_eq": 1568.8366923527594,
+   "verified_evening_kwh": 783.3007391074533,
+   "bill_changes_rs": -2051.8222289461723
+  },
+  {
+   "strategy": "FLEX order=combined",
+   "margin_pct": 100.0,
+   "run_id": "7534df355d6f0751",
+   "order": "0193b002dd74",
+   "plan_status": "FEASIBLE",
+   "feasible_at_margin": true,
+   "feasible_at_true_rating": true,
+   "residential_participation_pct": 55.0,
+   "bess1_availability_pct": 0.0,
+   "overload_true_kwh": 0.0,
+   "margin_exceedance_kwh": 0.0,
+   "fdr01_max_utilisation_pct": 100.00000150829563,
+   "fdr01_min_headroom_kw": -3.999999989900971e-06,
+   "system_max_utilisation_pct": 100.00000150829563,
+   "system_min_headroom_pct": -1.5082956252854274e-06,
+   "shifted_kwh": 1581.4488170424936,
+   "net_energy_kwh": 1.6449240432843908,
+   "evening_peak_reduction_kw": 149.95520353134748,
+   "evening_peak_reduction_pct": 8.441577241730673,
+   "A_procurement_reduction_rs": 4015.2012600733487,
+   "B_market_position_benefit_rs": 4572.174035735887,
+   "rewards_paid_A_rs": 1512.3290871412887,
+   "rewards_paid_B_rs": 1512.3290871412887,
+   "programme_cost_rs_day_eq": 1171.6292133626177,
+   "transaction_rs": 226.8493630711933,
+   "bess1_annualised_rs_day_eq": 0.0,
+   "net_value_A_rs_day_eq": 1104.3935964982493,
+   "net_value_B_rs_day_eq": 1661.3663721607873,
+   "verified_evening_kwh": 756.1645435706444,
+   "bill_changes_rs": -2028.4566296218304
+  }
+ ],
+ "runtime_s": 1120.0,
+ "SUPPLEMENT": {
+  "mode2_targeted_plans": {
+   "100.0": {
+    "participation_pct": 48.0,
+    "run_id": "2a1702ddb2f68e75",
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 8.809232213729913,
+     "2": 17.767369793594042,
+     "5": 45.841209333995465,
+     "10": 98.47565281428261
+    }
+   },
+   "99.75": {
+    "participation_pct": 49.0,
+    "run_id": "0d33014b01ab410e",
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 4.74085357467645,
+     "2": 13.656448658890781,
+     "5": 42.10930497825906,
+     "10": 94.69624192162225
+    }
+   },
+   "99.5": {
+    "participation_pct": 55.0,
+    "run_id": "eb7d45c18a799644",
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.9286035746763872,
+     "2": 9.568744162954744,
+     "5": 38.41122882674112,
+     "10": 90.58123470405772
+    }
+   },
+   "99.25": {
+    "participation_pct": 56.0,
+    "run_id": "4741980d5b38c20d",
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.0,
+     "2": 5.912531150743135,
+     "5": 35.021474183565445,
+     "10": 88.1231911796162
+    }
+   },
+   "99.1": {
+    "participation_pct": 65.0,
+    "run_id": "ee7ab9d280fe35b3",
+    "overload_true_kwh_by_error": {
+     "-10": 0.0,
+     "-5": 0.0,
+     "-2": 0.0,
+     "-1": 0.0,
+     "1": 0.0,
+     "2": 3.8755811632712494,
+     "5": 34.74997113898502,
+     "10": 88.84855924655324
+    }
+   }
+  },
+  "reinforcement_break_even_100pct": {
+   "vs_FLEX_random_order_A": {
+    "required_rating_kw": 315.42812211180467,
+    "added_capacity_kw": 50.22812211180468,
+    "added_pct": 18.93971422013751,
+    "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+    "break_even_vs_rs_day_eq": 1099.7573548170785,
+    "break_even_annual_cost_rs": 401411.4345082337,
+    "break_even_annual_cost_rs_per_added_kw": 7991.766716157867,
+    "break_even_capex_rs_per_added_kw": {
+     "15y": 57467.75213695937,
+     "25y": 67304.61870306508,
+     "35y": 70769.01042742298
+    },
+    "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED",
+    "net_value_gap_rs_day_eq": 1099.7573548170785,
+    "meaning": "C&I flexibility + FDR-01 reinforcement beats household flexibility only if reinforcement costs less than this (annualised)"
+   },
+   "vs_FLEX_random_order_B": {
+    "required_rating_kw": 315.42812211180467,
+    "added_capacity_kw": 50.22812211180468,
+    "added_pct": 18.93971422013751,
+    "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+    "break_even_vs_rs_day_eq": 1190.118600077673,
+    "break_even_annual_cost_rs": 434393.2890283506,
+    "break_even_annual_cost_rs_per_added_kw": 8648.40791900239,
+    "break_even_capex_rs_per_added_kw": {
+     "15y": 62189.57338478049,
+     "25y": 72834.68324972139,
+     "35y": 76583.72571900253
+    },
+    "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED",
+    "net_value_gap_rs_day_eq": 1190.118600077673,
+    "meaning": "C&I flexibility + FDR-01 reinforcement beats household flexibility only if reinforcement costs less than this (annualised)"
+   },
+   "vs_FLEX_network_contribution_A": {
+    "required_rating_kw": 315.42812211180467,
+    "added_capacity_kw": 50.22812211180468,
+    "added_pct": 18.93971422013751,
+    "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+    "break_even_vs_rs_day_eq": 869.5005035084616,
+    "break_even_annual_cost_rs": 317367.6837805885,
+    "break_even_annual_cost_rs_per_added_kw": 6318.525766783551,
+    "break_even_capex_rs_per_added_kw": {
+     "15y": 45435.6947009432,
+     "25y": 53213.01066496974,
+     "35y": 55952.06063402476
+    },
+    "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED",
+    "net_value_gap_rs_day_eq": 869.5005035084616,
+    "meaning": "C&I flexibility + FDR-01 reinforcement beats household flexibility only if reinforcement costs less than this (annualised)"
+   },
+   "vs_FLEX_network_contribution_B": {
+    "required_rating_kw": 315.42812211180467,
+    "added_capacity_kw": 50.22812211180468,
+    "added_pct": 18.93971422013751,
+    "cost": "NOT AVAILABLE: no reinforcement quotation, rating-upgrade option or asset-life input in the repository",
+    "break_even_vs_rs_day_eq": 816.4572301731027,
+    "break_even_annual_cost_rs": 298006.8890131825,
+    "break_even_annual_cost_rs_per_added_kw": 5933.068497958926,
+    "break_even_capex_rs_per_added_kw": {
+     "15y": 42663.92175374031,
+     "25y": 49966.78796778887,
+     "35y": 52538.74409894323
+    },
+    "annuity_basis": "rate 11.00% (repository DISCOM discount rate); lives (15, 25, 35) y ASSUMED",
+    "net_value_gap_rs_day_eq": 816.4572301731027,
+    "meaning": "C&I flexibility + FDR-01 reinforcement beats household flexibility only if reinforcement costs less than this (annualised)"
+   }
+  },
+  "bess1_sunk_view": {
+   "incremental_value_A_rs": 15.42890828746522,
+   "incremental_value_B_rs": 17.541850566376525,
+   "throughput_wear_rs": 9.364618270492848,
+   "ownership_rs_day_eq": 4500.742505623851,
+   "fdr01_effect_kw": 0.0,
+   "note": "if BESS-1 already exists (capital sunk), operating it adds the incremental value minus wear; as a new investment its annualised ownership cost applies"
+  },
+  "generated": "2026-12-16 15:30:44"
+ }
+}

@@ -149,7 +149,7 @@ def main(repro=True):
         res[cid] = o
         hashes[cid] = canon(o)
         rt[cid] = dict(runtime_s=o["runtime_s"], residential_run_reused=o["residential_run_reused"])
-        (OUT / f"{cid}.json").write_text(json.dumps(scrub(o), indent=1, sort_keys=True, default=str))
+        (OUT / f"{cid}.json").write_text(json.dumps(scrub(o), indent=1, sort_keys=True, default=str), encoding="utf-8")
     attr = attribution(run)
     prof = run.profiles
     (OUT / "profiles.json").write_text(json.dumps(dict(
@@ -165,9 +165,9 @@ def main(repro=True):
                      for p in prof if p.sector == "residential"],
         unmapped_example=CU.unmapped_profile(run.city, run.cfg).to_json(),
         note="Per-home metered quantities and meter identifiers are deliberately not written (CEEW licence "
-             "unverified)."), indent=1, sort_keys=True, default=str))
+             "unverified)."), indent=1, sort_keys=True, default=str), encoding="utf-8")
     comp = comparison(unm, res, attr)
-    (OUT / "comparison.json").write_text(json.dumps(comp, indent=1, sort_keys=True, default=str))
+    (OUT / "comparison.json").write_text(json.dumps(comp, indent=1, sort_keys=True, default=str), encoding="utf-8")
     rep = dict(first_run=hashes)
     if repro:
         log("reproducibility: fresh re-run of every case ...")
@@ -177,10 +177,10 @@ def main(repro=True):
             h2[cid] = canon(run2.run_case(cid, share, fd, rq))
         rep.update(second_run=h2, identical={k: hashes[k] == h2[k] for k in hashes},
                    all_identical=all(hashes[k] == h2[k] for k in hashes))
-    (OUT / "reproducibility.json").write_text(json.dumps(rep, indent=1, sort_keys=True))
+    (OUT / "reproducibility.json").write_text(json.dumps(rep, indent=1, sort_keys=True), encoding="utf-8")
     (OUT / "runtime.json").write_text(json.dumps(dict(cases=rt, unmanaged_s=round(u["runtime_s"], 1),
                                                       total_wall_s=round(time.time() - t_all, 1),
-                                                      process_cpu_s=round(time.process_time(), 1)), indent=1))
+                                                      process_cpu_s=round(time.process_time(), 1)), indent=1), encoding="utf-8")
     log(json.dumps(rep.get("identical", {})), f"total {time.time() - t_all:.0f}s")
 
 

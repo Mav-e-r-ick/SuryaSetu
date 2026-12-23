@@ -32,7 +32,7 @@ MAPPED, INSUFFICIENT = "MAPPED", "INSUFFICIENT_DATA"
 
 
 def load_config(name="reference_city_customers"):
-    return json.loads((ROOT / "cities" / f"{name}.json").read_text())
+    return json.loads((ROOT / "cities" / f"{name}.json").read_text(encoding="utf-8"))
 
 
 @dataclass

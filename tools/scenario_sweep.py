@@ -44,7 +44,7 @@ STRATS = ("baseline", "tariff_diverse", "static_guarded", "suryasetu")
 LABEL = {"baseline": "Unmanaged", "tariff_diverse": "Tariff-only (diverse timers)",
          "static_guarded": "Static rules (guarded)", "suryasetu": "SuryaSetu"}
 YEAR_SAMPLE = [str(d.date()) for d in pd.date_range("2020-01-03", periods=52, freq="7D")][::2]   # 26 fortnightly
-HEAVY = json.loads((ROOT / "results" / "p_ev.json").read_text())["days"]
+HEAVY = json.loads((ROOT / "results" / "p_ev.json").read_text(encoding="utf-8"))["days"]
 ORDER = ["original_dt4417", "density_low", "density_high", "ev_low", "ev_high", "pv_low", "pv_high",
          "enrol_25", "enrol_50", "diversity_resample"]
 RD = None
@@ -177,7 +177,7 @@ def main():
         sample_days=dict(year=YEAR_SAMPLE, heavy=HEAVY), engine=dict(replan_blocks=4, warm_days=P.WARM_DAYS,
                                                                      warm_replan_blocks=12),
         mv="Stage 1 event-day design (suryasetu/mv_design.py, unchanged), sampled days as event days"),
-        indent=1, default=str))
+        indent=1, default=str), encoding="utf-8")
     # 1. unmanaged year per scenario (calculated loading)
     years = {}
     for n in ORDER:
@@ -199,13 +199,13 @@ def main():
     for c in cases:                                                   # resumable: each finished case is cached
         f = CACHE / f"case_{c[0]}_{c[1]}_{c[2]}.json"
         if f.exists():
-            rows.append(json.loads(f.read_text()))
+            rows.append(json.loads(f.read_text(encoding="utf-8")))
         else:
             todo.append(c)
     log(f"{len(todo)} cases to run, {len(rows)} cached")
     with mp.get_context("fork").Pool(2) as pool:
         for o in pool.imap_unordered(_case, todo):
-            (CACHE / f"case_{o['scenario']}_{o['date']}_{o['tag']}.json").write_text(json.dumps(o, default=float))
+            (CACHE / f"case_{o['scenario']}_{o['date']}_{o['tag']}.json").write_text(json.dumps(o, default=float), encoding="utf-8")
             rows.append(o)
             if len(rows) % 10 == 0:
                 log(f"{len(rows)}/{len(cases)} cases")
@@ -228,7 +228,7 @@ def main():
             mv=mv_estimates(n, list(mv_rows), [str(d.date()) for d in dates], Y, X),
             days=[{k: v for k, v in r.items() if k not in STRATS} |
                   {m: {k: v for k, v in r[m].items() if k != "net"} for m in STRATS} for r in rr])
-    OUT.write_text(json.dumps(res, indent=1, default=float))
+    OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     log(f"wrote {OUT.relative_to(ROOT)}")
 
 

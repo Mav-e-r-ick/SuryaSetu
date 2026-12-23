@@ -35,7 +35,7 @@ def ev():
     p = ROOT / "results/stage14/transformer_evidence.json"
     if not p.exists():
         pytest.skip("run python -m suryasetu.experiments.stage14.report first")
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------- mapping and data model
@@ -170,7 +170,7 @@ def test_classification_is_not_overstated(ev):
 
 # ---------------------------------------------------------------- privacy
 def test_outputs_carry_no_household_identifiers_or_series(ev):
-    txt = (ROOT / "results/stage14/transformer_evidence.json").read_text()
+    txt = (ROOT / "results/stage14/transformer_evidence.json").read_text(encoding="utf-8")
     assert not REAL_ID.search(txt)
 
     def walk(o, path=""):
@@ -185,5 +185,5 @@ def test_outputs_carry_no_household_identifiers_or_series(ev):
     walk(ev)
     doc = ROOT / "docs/STAGE14_TRANSFORMER_EVIDENCE.md"
     if doc.exists():
-        assert not REAL_ID.search(doc.read_text())
-    assert "results/stage14_cache/" in (ROOT / ".gitignore").read_text()
+        assert not REAL_ID.search(doc.read_text(encoding="utf-8"))
+    assert "results/stage14_cache/" in (ROOT / ".gitignore").read_text(encoding="utf-8")

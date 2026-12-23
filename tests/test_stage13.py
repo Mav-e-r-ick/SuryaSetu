@@ -106,7 +106,7 @@ def test_participation_threshold_is_88(ctx):
     base = EN.validate(HH.DEMO)
     assert DG.min_violation(ctx, DG._with(base, 88)) <= 1e-3
     assert DG.min_violation(ctx, DG._with(base, 87)) > 0.1
-    d = json.loads((ROOT / "results/stage13/feasibility_diagnostic.json").read_text())
+    d = json.loads((ROOT / "results/stage13/feasibility_diagnostic.json").read_text(encoding="utf-8"))
     assert d["residential_participation_threshold_pct"] == 88 and d["classification"]["code"] == "B"
 
 

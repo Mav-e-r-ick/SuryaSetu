@@ -28,7 +28,7 @@ def ok(name, cond, detail=""):
 
 
 def load(p):
-    return json.loads((OUT / p).read_text())
+    return json.loads((OUT / p).read_text(encoding="utf-8"))
 
 
 def main():
@@ -119,7 +119,7 @@ def main():
     # no raw curves / per-home arrays in public files
     for f in man["files"]:
         if f.endswith(".json"):
-            txt = (OUT / f).read_text()
+            txt = (OUT / f).read_text(encoding="utf-8")
             ok(f"no meter ids {f}", "meter_id" not in txt)
     print(f"\n{'AUDIT PASSED' if not FAIL else 'AUDIT FAILED'}: {len(FAIL)} failures")
     return 1 if FAIL else 0

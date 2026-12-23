@@ -42,12 +42,12 @@ def judge(client):
 
 
 def test_judge_run_is_reproducible_and_matches_the_demo_pack(judge):
-    sc = json.loads((ROOT / "docs/judge/DEMO_SCENARIO.json").read_text())
+    sc = json.loads((ROOT / "docs/judge/DEMO_SCENARIO.json").read_text(encoding="utf-8"))
     assert judge["run_id"] == sc["step_b_customer_decision"]["expected_run_id"]
     assert judge["plan"]["status"] == "FEASIBLE"
     res = ROOT / "results/submission/demo_results.json"
     if res.exists():
-        d = json.loads(res.read_text())
+        d = json.loads(res.read_text(encoding="utf-8"))
         assert d["judge_run"]["run_id"] == judge["run_id"]
         assert d["judge_run"]["energy"]["shifted_kwh"] == pytest.approx(judge["energy"]["shifted_kwh"], abs=1e-6)
         assert d["judge_run"]["economics"]["modelled_procurement_cost_reduction_rs"] == pytest.approx(

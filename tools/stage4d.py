@@ -54,7 +54,7 @@ def log(m):
 def manifest():
     raw = MANIFEST.read_bytes()
     h = hashlib.sha256(raw).hexdigest()
-    if SHA.exists() and SHA.read_text().split()[0] != h:
+    if SHA.exists() and SHA.read_text(encoding="utf-8").split()[0] != h:
         raise RuntimeError("experiment manifest changed after it was frozen (sha256 mismatch)")
     return json.loads(raw), h
 
@@ -148,9 +148,9 @@ def prepare():
     ac = ac_evaluation(rd, nets)
     integ = integrity(rd, nets)
     common = dict(label=man["label"], manifest_sha256=h, git_commit=_git(), ridge_alpha=alphas)
-    (OUT / "forecast_metrics.json").write_text(json.dumps(dict(common, **fm), indent=1, default=_np))
-    (OUT / "ac_forecast_evaluation.json").write_text(json.dumps(dict(common, **ac), indent=1, default=_np))
-    (OUT / "integrity.json").write_text(json.dumps(dict(common, **integ), indent=1, default=_np))
+    (OUT / "forecast_metrics.json").write_text(json.dumps(dict(common, **fm), indent=1, default=_np), encoding="utf-8")
+    (OUT / "ac_forecast_evaluation.json").write_text(json.dumps(dict(common, **ac), indent=1, default=_np), encoding="utf-8")
+    (OUT / "integrity.json").write_text(json.dumps(dict(common, **integ), indent=1, default=_np), encoding="utf-8")
 
 
 def forecast_metrics(rd):
@@ -393,7 +393,7 @@ def _zone_band(h, r):
 def run_unit(u):
     arm_id, fam, date, tag, scen = u
     f = _unit_file(arm_id, fam, date)
-    if f.exists() and json.loads(f.read_text()).get("version") == VERSION:
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("version") == VERSION:
         return f.name
     man, h = manifest()
     arm = next(a for a in man["arms"] if a["id"] == arm_id)
@@ -404,7 +404,7 @@ def run_unit(u):
     net0 = nets[scen[0]]
     tids = [t.id for t in net0.cfg.transformers]
     d = pd.Timestamp(date)
-    ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text())
+    ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
     base = {t: P.chain(d, "baseline", dtx=net0.dt[t], cfg=net0.txcfg[t])[2] for t in tids}
     hh = _household_fn(arm["household"], man["seeds"]["household_overrides_and_non_ack"]) if arm.get("household") else None
     kw = dict(fallback=arm["fallback"], planner_guard=arm["planner_guard"], exec_guard=arm["exec_guard"],
@@ -440,7 +440,7 @@ def run_unit(u):
         if arm["id"] == "L8":                            # exactness shortcut (objective study): identical to R2
             r2f = _unit_file("R2", fam, date)
             if r2f.exists():
-                r2 = json.loads(r2f.read_text())["coordinated"].get(s)
+                r2 = json.loads(r2f.read_text(encoding="utf-8"))["coordinated"].get(s)
                 if r2 and r2["relaxed"] == 0 and r2["warm_relaxed"] == 0:
                     out["coordinated"][s] = dict(r2, identical_by_construction="no relaxed re-plan in R2 (l1)")
                     continue
@@ -448,7 +448,7 @@ def run_unit(u):
         runs, fr = FO.chain_feeder(n2, d, "coordinated", lim, forecast=_provider(arm, key, n2, rd, sigma), **kw)
         out["coordinated"][s] = rec(n2, runs, fr, time.time() - t1)
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(out, default=_np))
+    f.write_text(json.dumps(out, default=_np), encoding="utf-8")
     return f.name
 
 
@@ -457,7 +457,7 @@ def run():
     us = units(man)
     order = {a["id"]: i for i, a in enumerate(man["arms"])}
     todo = [u for u in us if not _unit_file(*u[:3]).exists() or
-            json.loads(_unit_file(*u[:3]).read_text()).get("version") != VERSION]
+            json.loads(_unit_file(*u[:3]).read_text(encoding="utf-8")).get("version") != VERSION]
     todo.sort(key=lambda u: (order[u[0]] if u[0] != "L8" else 99, -len(u[4])))
     log(f"{len(us)} units, {len(todo)} to run")
     with mp.get_context("fork").Pool(2) as pool:
@@ -493,7 +493,7 @@ def summarise():
         f = _unit_file(arm_id, fam, date)
         if not f.exists():
             raise RuntimeError(f"missing unit {f.name}")
-        r = json.loads(f.read_text())
+        r = json.loads(f.read_text(encoding="utf-8"))
         for s in scen:
             for mode in ("independent", "coordinated"):
                 blk = r.get(mode) if mode == "independent" else r["coordinated"].get(s)
@@ -511,7 +511,7 @@ def summarise():
             dates = ([*spec["stress"]] if period == "stress" else [*spec["ordinary"]] if period == "ordinary"
                      else [*spec["stress"], *spec["ordinary"]])
             per, zones = {}, {}
-            refs = {d: json.loads((FC.CACHE / f"{fam}_{d}.json").read_text()) for d in dates}
+            refs = {d: json.loads((FC.CACHE / f"{fam}_{d}.json").read_text(encoding="utf-8")) for d in dates}
             for name, get in (("unmanaged", lambda r: r["strategies"]["baseline"]),
                               ("static_guarded", lambda r: r["strategies"]["static_guarded"]),
                               ("R0_stage4b_persistence|independent", lambda r: r["strategies"]["independent"]),
@@ -520,7 +520,7 @@ def summarise():
             for m4c in ("regression", "feeder_aware", "regression_no_ac"):        # Stage 4C historical (pre-as-of)
                 fs = [ROOT / "results" / "forecast4c_cache" / f"ops_{m4c}_{fam}_{d}.json" for d in dates]
                 if all(x.exists() for x in fs):
-                    rr = [json.loads(x.read_text()) for x in fs]
+                    rr = [json.loads(x.read_text(encoding="utf-8")) for x in fs]
                     if all(s in x["coordinated"] for x in rr):
                         per[f"stage4c_{m4c}_historical|independent"], _ = _evaluate(cfg, [x["independent"]["tx"] for x in rr])
                         per[f"stage4c_{m4c}_historical|coordinated"], _ = _evaluate(cfg, [x["coordinated"][s]["tx"] for x in rr])
@@ -590,7 +590,7 @@ def summarise():
                         d_worst_pct=b["max_violation_pct_of_limit"] - a["max_violation_pct_of_limit"],
                         transfer=FX._transfer(a, b))
             res["periods"][period] = dict(days=dates, results=per, comparisons=comp)
-        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=_np))
+        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=_np), encoding="utf-8")
         summary["scenarios"][s] = {k: dict(exceedance_kwh=v["total_exceedance_kwh"], hours=v["total_hours_above"],
                                            worst_pct=v["max_violation_pct_of_limit"], worst=v["worst_constraint"],
                                            ev_ready_pct=v["ev_readiness_pct"], ev_short_kwh=v["ev_short_kwh"],
@@ -598,7 +598,7 @@ def summarise():
                                            band_max_kh=v["ac_band"].get("max_kh"), cost=v["cost_rs_day"])
                                    for k, v in res["periods"]["stress"]["results"].items()}
         log(f"summarised {s}")
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=_np))
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=_np), encoding="utf-8")
 
 
 if __name__ == "__main__":

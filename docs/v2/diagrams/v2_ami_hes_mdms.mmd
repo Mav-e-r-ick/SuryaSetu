@@ -1,0 +1,12 @@
+flowchart LR
+  SM[Smart meters<br/>IS 16444 / IS 15959] -- RF / PLC --> DCU[Data concentrator]
+  SM -- cellular --> HES
+  DCU --> HES[Head-End System<br/>AMISP-operated]
+  HES -- IEC 61968-9 / CIM --> MDM[MDMS<br/>VEE, billing determinants]
+  MDM -- authorised export<br/>REST / SFTP batch / event --> ADP[SuryaSetu MDMS adapter<br/>mode A not configured<br/>mode B demonstration]
+  ADP --> MAP{meter to site<br/>mapping}
+  MAP -- unmapped --> ERR[mapping error log<br/>never guessed]
+  MAP -- mapped --> VEE[kWh x 4 = kW<br/>VEE flags kept<br/>quality checks]
+  VEE --> DB[(measurements<br/>data_class + processing)]
+  X[SuryaSetu never talks to meters or the HES directly]:::n
+  classDef n fill:#fde8e8,stroke:#9b1c1c

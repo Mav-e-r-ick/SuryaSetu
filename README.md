@@ -11,6 +11,72 @@ Yuva Yodha Energy Tech Hackathon 2026 (Schneider Electric) · Challenge 03, Grid
 > network, it has no live connection or physical relay, and it has not been deployed. See
 > [`docs/submission/PROJECT_STATUS_REGISTER.md`](docs/submission/PROJECT_STATUS_REGISTER.md).
 
+## Surya Nagar 300 (18 Dec 2026): the default demonstration network
+
+The product now opens on **Surya Nagar 300**, a hypothetical network from the Surya300 data foundation:
+
+- 280 homes, 10 malls and 9 offices;
+- one integrated ammonia–urea fertiliser facility;
+- 112 PV installations (18,059.5 kWp);
+- 3 stations, 11 feeders and 24 banks;
+- 15-minute data for 2–29 March 2026.
+
+**Windows:** double-click `run_surya300.bat`. It locates the Surya300 folder, or asks for it, then opens http://127.0.0.1:8097. You can also run it directly:
+
+```
+set SURYASETU_DATA_ROOT=C:\...\02_DATA_FOUNDATION\Surya300
+python -m suryasetu.v3
+```
+
+How it works:
+
+- **Read-only data.** The application reads the package read-only (DuckDB/Parquet). It executes new scenarios with the package's own documented method, which reproduces the stored run exactly (DISCOM −₹45,711.42 is computed, not hard-coded).
+- **One run end to end.** One run ID carries the result from site to bank, feeder, substation, DISCOM, SLDC and the stakeholder accounts.
+- **Earlier networks stay.** The Final city, V3.2 SS-A and the cement case are still available in the header's Network selector.
+
+Docs:
+
+- [`docs/integration/HANDOVER.md`](docs/integration/HANDOVER.md)
+- [`docs/integration/STARTUP_GUIDE.md`](docs/integration/STARTUP_GUIDE.md)
+- [`docs/integration/SURYA300_INTEGRATION_AUDIT.md`](docs/integration/SURYA300_INTEGRATION_AUDIT.md)
+
+## Platform demonstrator (Dec 2026)
+
+A working product layer built around the engine below:
+
+- six personas: household, commercial, industrial, DISCOM, SLDC, admin;
+- site onboarding and equipment registration;
+- a settlement-exact MILP scheduler;
+- recommendations with approvals and standing permissions;
+- an eight-step **simulated** automation pipeline;
+- DISCOM and SLDC (informational) views;
+- a DT-01 end-to-end run with 150 households modelled from the 84 real meters.
+
+```
+python -m suryasetu.platform.demo      # end-to-end DT-01 run
+python -m suryasetu.platform.app       # http://127.0.0.1:8096  (or run_platform.bat / run_platform.sh)
+```
+
+**Windows: double-click `run_v3.bat`** (finds Python, downloads the public data on first run, opens http://127.0.0.1:8097). Recovery notes: [`docs/recovery/HANDOVER.md`](docs/recovery/HANDOVER.md).
+
+**V3.2 — the original proposition end to end:** every distribution transformer as a neighbourhood virtual battery.
+One integrated run coordinates 408 modelled homes plus the reference home on DT-01/02/03 (Final city LP, hard
+transformer and feeder limits), adds the mall and cement unit at their HT connections, and carries the result through
+feeders, substation, DISCOM, SLDC (informational) and a reconciled stakeholder ledger, with one run ID. Start with
+Simulation Studio › ★ Household → grid value. Notes: [`docs/v3_2/HANDOVER.md`](docs/v3_2/HANDOVER.md); audit:
+[`docs/v3_2/PRODUCT_INTEGRATION_AUDIT.md`](docs/v3_2/PRODUCT_INTEGRATION_AUDIT.md).
+
+**V3 (17 Dec 2026)**: one product at `python -m suryasetu.v3` (http://127.0.0.1:8097) in the SuryaSetu design system, with residential, 6 commercial and 6 industrial facility models built from a 54-entry equipment and process library, a multi-substation network view, six guided demonstration journeys, a forecast benchmark against simple baselines and a source register of Indian data. Handover: [`docs/v3/README.md`](docs/v3/README.md).
+
+**V2 (17 Dec 2026)** adds a [Demo Studio](docs/v2/V2_DEMONSTRATION_GUIDE.md) at `/demo-studio` (one day, step by
+step, with weather, demand, approval, tariff and failure controls driving the real engines), a "Tomorrow" view with
+modify-time, a multi-DT DISCOM view on a three-DT feeder computed by the unchanged feeder engine, an MDMS adapter in
+demonstration mode, API keys, admin views and a pricing calculator with no built-in prices. V2 docs:
+[`docs/v2/README.md`](docs/v2/README.md).
+
+Documentation, limitations and the handover report: [`docs/platform/README.md`](docs/platform/README.md). The engine,
+the judge run and the stored results below are unchanged.
+
 ## 1. The problem
 
 India increasingly has surplus solar power at midday and a shortage in the evening. On most days in the recorded IEX

@@ -1,0 +1,16 @@
+erDiagram
+  organisations ||--o{ customers : serves
+  customers ||--o{ sites : owns
+  sites ||--o{ assets : has
+  sites ||--o{ measurements : records
+  sites ||--o{ recommendations : receives
+  recommendations ||--o{ commands : leads_to
+  assets ||--o{ automation_rules : governed_by
+  customers ||--o{ consents : grants
+  sites ||--o{ connectors : uses
+  network_units ||--o{ network_units : parent_of
+  network_units ||--o{ transformers : contains
+  transformers ||--o{ sites : supplies
+  users ||--o{ sessions : opens
+  api_keys }o--|| users : created_by
+  audit }o--|| users : actor

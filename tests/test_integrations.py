@@ -57,7 +57,7 @@ def test_api_contract():
     d = c.post("/v1/der-groups/DT4417/dispatch", json=dict(start="22:00", end="23:00", kw=5)).json()
     assert d["status"] in ("accepted", "partial") and len(d["offered_kw"]) == 5
     assert c.post("/v1/der-groups/DT4417/dispatch", json=dict(start="23:00", end="22:00", kw=5)).status_code == 422
-    key = json.loads((RES / "p_demo.json").read_text())["lake"]["meena_key"]
+    key = json.loads((RES / "p_demo.json").read_text(encoding="utf-8"))["lake"]["meena_key"]
     assert c.get(f"/v1/households/{key}/plan?purpose=settlement").status_code == 401           # no token
     assert c.get(f"/v1/households/{key}/plan?purpose=settlement", headers={"x-api-token": "demo-discom"}).status_code == 200
     assert c.get(f"/v1/households/{key}/plan?purpose=research", headers={"x-api-token": "demo-discom"}).status_code == 401

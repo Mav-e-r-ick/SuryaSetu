@@ -63,7 +63,7 @@ def main():
         o = EN.public(EN.run(ctx, cfg))
         results[k] = o
         rows.append(dict(preset=k, **EN.summary_row(o)))
-        (OUT / "intervals" / f"{k}.csv").write_text(EN.intervals_csv(o))
+        (OUT / "intervals" / f"{k}.csv").write_text(EN.intervals_csv(o), encoding="utf-8")
     sens_rows = []
     for k, cfg in sensitivity_configs().items():
         o = EN.public(EN.run(ctx, cfg))
@@ -76,21 +76,21 @@ def main():
                                  evening_removed_kwh=v["evening_removed_kwh"], net_change_kwh=v["net_change_kwh"],
                                  procurement_reduction_rs=v["procurement_reduction_rs"], label=v["label"]))
     strip = lambda o: {k: v for k, v in o.items() if k != "series"}
-    (OUT / "site_registry.json").write_text(json.dumps(EN.public(ctx.registry), indent=1, sort_keys=True))
+    (OUT / "site_registry.json").write_text(json.dumps(EN.public(ctx.registry), indent=1, sort_keys=True), encoding="utf-8")
     (OUT / "scenario_configs.json").write_text(json.dumps(dict(label=EN.PRESET_LABEL, presets=EN.PRESETS,
-                                                               sensitivity=sensitivity_configs()), indent=1, sort_keys=True))
-    (OUT / "scenario_comparison.csv").write_text(EN.rows_csv(rows))
-    (OUT / "segment_summary.csv").write_text(EN.rows_csv(seg_rows))
-    (OUT / "sensitivity.csv").write_text(EN.rows_csv(sens_rows))
+                                                               sensitivity=sensitivity_configs()), indent=1, sort_keys=True), encoding="utf-8")
+    (OUT / "scenario_comparison.csv").write_text(EN.rows_csv(rows), encoding="utf-8")
+    (OUT / "segment_summary.csv").write_text(EN.rows_csv(seg_rows), encoding="utf-8")
+    (OUT / "sensitivity.csv").write_text(EN.rows_csv(sens_rows), encoding="utf-8")
     (OUT / "network_feasibility.json").write_text(json.dumps({k: o["network"] for k, o in results.items()}, indent=1,
-                                                             sort_keys=True))
+                                                             sort_keys=True), encoding="utf-8")
     (OUT / "commercial_reconciliation.json").write_text(json.dumps(
-        {k: dict(economics=o["economics"], energy=o["energy"]) for k, o in results.items()}, indent=1, sort_keys=True))
+        {k: dict(economics=o["economics"], energy=o["energy"]) for k, o in results.items()}, indent=1, sort_keys=True), encoding="utf-8")
     (OUT / "customer_economics.json").write_text(json.dumps({k: o["customers"] for k, o in results.items()}, indent=1,
-                                                            sort_keys=True))
+                                                            sort_keys=True), encoding="utf-8")
     (OUT / "preset_results.json").write_text(json.dumps({k: strip(o) for k, o in results.items()}, indent=1,
-                                                        sort_keys=True))
-    (OUT / "slide_tables.md").write_text(slide_tables(results, sens_rows))
+                                                        sort_keys=True), encoding="utf-8")
+    (OUT / "slide_tables.md").write_text(slide_tables(results, sens_rows), encoding="utf-8")
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and "runs" not in p.parts and p.name != "manifest.json")
     man = dict(experiment="FULL-SITE DEMONSTRATOR", status=STATUS, branch=git("branch", "--show-current"),
                commit=git("rev-parse", "--short", "HEAD"), working_tree_clean=git("status", "--short") == "",
@@ -98,7 +98,7 @@ def main():
                inputs={f: sha(ROOT / f) for f in INPUTS}, n_presets=len(results), n_sensitivity=len(sens_rows),
                files={str(p.relative_to(OUT)): sha(p) for p in files},
                note="manifest commit = the commit the generator ran on; outputs are committed in the following commit")
-    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
+    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     print(f"{len(results)} presets + {len(sens_rows)} sensitivity runs in {time.time() - t0:.0f} s")
     for r in rows:
         print(f"{r['preset']:18s} shift {r['shifted_kwh']:7.0f}  red {r['modelled_procurement_cost_reduction_rs']:7.0f}  "

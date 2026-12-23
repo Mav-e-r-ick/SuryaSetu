@@ -26,7 +26,7 @@ def has_commit(commit: str) -> bool:
 
 
 def _manifest(commit: str) -> dict:
-    m = json.loads(MANIFEST.read_text())["commits"]
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))["commits"]
     key = next((k for k in m if k.startswith(commit) or commit.startswith(k)), None)
     if key is None:
         raise KeyError(f"commit {commit} not in {MANIFEST.name}")

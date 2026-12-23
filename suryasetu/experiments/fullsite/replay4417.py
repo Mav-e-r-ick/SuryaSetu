@@ -47,7 +47,7 @@ LABELS = dict(REAL_MEASURED="REAL — MEASURED", REAL_OFFICIAL_STATISTICS="REAL 
 
 @lru_cache(maxsize=1)
 def _raw():
-    return json.loads(SRC.read_text())
+    return json.loads(SRC.read_text(encoding="utf-8"))
 
 
 def _hourly(v):

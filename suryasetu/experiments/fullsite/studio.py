@@ -291,7 +291,7 @@ def reliability(ctx, run):
                     protected_energy_kwh=float(np.sum(v["protected_fixed"]) * DT_H),
                     total_energy_kwh=[float(np.sum(v["unmanaged"]) * DT_H), float(np.sum(v["optimised"]) * DT_H)])
             for f, v in fac.items()}
-    rec = json.loads((ROOT / "results/stage11/reliability/summary.json").read_text())
+    rec = json.loads((ROOT / "results/stage11/reliability/summary.json").read_text(encoding="utf-8"))
     recorded = [dict(id=k.split("__")[0], method=v["method"], title=v["title"], customers_interrupted=v["customers_interrupted"],
                      customer_hours=v["customer_hours"], saidi_min=v["saidi_min"], saifi=v["saifi"], ens_kwh=v["ens_kwh"],
                      critical={kk: vv.get("availability_window") for kk, vv in (v.get("critical") or {}).items()},

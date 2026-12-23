@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>SURYASETU · Distributed Energy Intelligence and Flexibility Orchestration</title>
+<link rel="icon" href="/app/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="/static/chart.umd.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="6" fill="#E58A2B"/>
+        <path d="M3 25h26" stroke="#126B4F" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M7 25c2-6 5-9 9-9s7 3 9 9" fill="none" stroke="#1E8560" stroke-width="1.8"/></svg>
+      <div><b>SURYASETU</b><span>Distribution-level flexibility orchestration</span></div>
+    </div>
+    <div class="areas" role="tablist" id="areas">
+      <button data-area="ops">Operations</button>
+      <button data-area="customer">Customer &amp; Plan</button>
+      <span class="grp">Planning &amp; analysis:</span><button data-area="sim">Simulation Studio</button>
+      <button data-area="plan">Flexibility Planner</button>
+      <button data-area="batch">Run Batch</button>
+      <button data-area="impact">Impact &amp; Performance</button>
+      <button data-area="re">Renewable &amp; Market</button>
+      <button data-area="ev">Verification &amp; Evidence</button>
+    </div>
+    <div class="site">
+      <label class="small muted" for="dsSel">Network</label>
+      <select id="dsSel"></select>
+      <span class="status-chip" id="dsChip">loading…</span>
+    </div>
+  </div>
+  <nav class="sub" id="subnav"></nav>
+  <div class="ctxbar" id="ctxbar"></div>
+</header>
+
+<main>
+  <!-- OPERATIONS -->
+  <section class="page" id="ops-overview"></section>
+  <section class="page" id="ops-explorer"></section>
+  <section class="page" id="ops-transformer"></section>
+  <section class="page" id="ops-feeder"></section>
+  <section class="page" id="ops-discom"></section>
+  <section class="page" id="ops-sldc"></section>
+  <section class="page" id="customer-sites"></section>
+  <section class="page" id="sim-scenario"></section>
+  <section class="page" id="plan-jobs"></section>
+  <section class="page" id="batch-run"></section>
+  <section class="page" id="impact-summary"></section>
+  <section class="page" id="re-solar"></section>
+  <section class="page" id="sim-fsops"></section>
+  <section class="page" id="sim-network"></section>
+  <section class="page" id="sim-dtops"></section>
+  <section class="page" id="sim-customer"></section>
+  <section class="page" id="sim-discomasset"></section>
+  <section class="page" id="sim-field"></section>
+  <!-- SIMULATION STUDIO (full-site backend) -->
+  <section class="page" id="sim-proof"></section>
+  <section class="page" id="sim-journeys"></section>
+  <section class="page" id="sim-batch"></section>
+  <section class="page" id="sim-day"></section>
+  <section class="page" id="sim-city"></section>
+  <section class="page" id="sim-prices"></section>
+  <section class="page" id="sim-studio"></section>
+  <section class="page" id="sim-market"></section>
+  <section class="page" id="sim-reliability"></section>
+  <!-- PLANNER (full-site backend) -->
+  <section class="page" id="plan-overview"></section>
+  <section class="page" id="plan-config"></section>
+  <section class="page" id="plan-run"></section>
+  <section class="page" id="plan-results"></section>
+  <section class="page" id="plan-compare"></section>
+  <!-- IMPACT & PERFORMANCE (canonical backend view: /api/impact, /api/pitch) -->
+  <section class="page" id="impact-energy"></section>
+  <section class="page" id="impact-network"></section>
+  <section class="page" id="impact-economic"></section>
+  <section class="page" id="impact-stakeholders"></section>
+  <section class="page" id="impact-finance"></section>
+  <section class="page" id="impact-customer"></section>
+  <section class="page" id="impact-carbon"></section>
+  <section class="page" id="impact-pitch"></section>
+  <!-- CUSTOMER & PLAN (Stage 13: /api/household, /api/discom, /api/stage13/*) -->
+  <section class="page" id="customer-tomorrow"></section>
+  <section class="page" id="customer-home"></section>
+  <section class="page" id="customer-commercial"></section>
+  <section class="page" id="customer-industrial"></section>
+  <section class="page" id="customer-library"></section>
+  <section class="page" id="customer-app"></section>
+  <section class="page" id="customer-plan"></section>
+  <section class="page" id="sim-discomprog"></section>
+  <!-- RENEWABLE ENERGY & MARKET OPPORTUNITY (Stage 12: /api/re/*) -->
+  <section class="page" id="re-utilisation"></section>
+  <section class="page" id="re-procurement"></section>
+  <section class="page" id="re-flexbess"></section>
+  <section class="page" id="re-adoption"></section>
+  <section class="page" id="re-risk"></section>
+  <section class="page" id="re-sldc"></section>
+  <!-- EVIDENCE -->
+  <section class="page" id="ev-verification"></section>
+  <section class="page" id="ev-sources"></section>
+  <section class="page" id="ev-forecast"></section>
+  <section class="page" id="ev-integration"></section>
+  <section class="page" id="ev-data"></section>
+  <section class="page" id="ev-limits"></section>
+  <section class="page" id="ev-protocols"></section>
+  <section class="page" id="ev-run"></section>
+</main>
+<footer id="foot">SURYASETU demonstration environment: hypothetical Surya Nagar 300 network (default) and earlier modelled networks, simulated execution, demonstration adapters. No live utility connection or device control. Sources, methods and classifications: <a href="#ev/sources">Verification &amp; Evidence</a>.</footer>
+
+<script src="/app/core.js"></script>
+<script src="/app/adapters.js"></script>
+<script src="/app/ops.js"></script>
+<script src="/app/planner.js"></script>
+<script src="/app/impact.js"></script>
+<script src="/app/sim.js"></script>
+<script src="/app/evidence.js"></script>
+<script src="/app/remarket.js"></script>
+<script src="/app/stage13.js"></script>
+<script src="/app/v3.js"></script>
+<script src="/app/tomorrow.js"></script>
+<script src="/app/vendor/leaflet/leaflet.js"></script>
+<script src="/app/v32.js"></script>
+<script src="/app/s300.js"></script>
+<script src="/app/portal.js"></script>
+<script src="/app/evaluator.js"></script>
+<script src="/app/finance.js"></script>
+<script src="/app/product.js"></script>
+<script>SS.boot();</script>
+</body>
+</html>

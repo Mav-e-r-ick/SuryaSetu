@@ -1,0 +1,240 @@
+{
+ "_note": "ILLUSTRATIVE tariffs (label ASSUMED). The structure follows the Electricity (Rights of Consumers) Amendment Rules 2023 ToD framework (solar-hours tariff 10-20 % below normal, peak-hours tariff 10-20 % above; periods set by the State Commission) and the net-metering / net-billing / gross-metering settlement options. The rupee values are placeholders of a realistic order of magnitude and MUST be replaced by the applicable SERC tariff order before any customer-facing use.",
+ "tariffs": [
+  {
+   "id": "UP-IL-RES",
+   "state": "UP",
+   "category": "residential",
+   "name": "Domestic urban (illustrative)",
+   "label": "ASSUMED",
+   "fixed_rs_per_kw_month": 110.0,
+   "energy_slabs": [
+    [
+     100,
+     5.5
+    ],
+    [
+     150,
+     5.5
+    ],
+    [
+     300,
+     6.0
+    ],
+    [
+     null,
+     6.5
+    ]
+   ],
+   "tod": {
+    "solar": {
+     "hours": [
+      9,
+      17
+     ],
+     "multiplier": 0.9
+    },
+    "peak": {
+     "hours": [
+      18,
+      22
+     ],
+     "multiplier": 1.1
+    }
+   },
+   "demand_charge_rs_per_kva_month": 0.0,
+   "settlement": {
+    "mode": "net_metering",
+    "export_rate_rs_kwh": 2.5,
+    "max_kw": 10.0
+   }
+  },
+  {
+   "id": "UP-IL-COM",
+   "state": "UP",
+   "category": "commercial",
+   "name": "Non-domestic LT/HT (illustrative)",
+   "label": "ASSUMED",
+   "fixed_rs_per_kw_month": 0.0,
+   "energy_slabs": [
+    [
+     null,
+     8.0
+    ]
+   ],
+   "tod": {
+    "solar": {
+     "hours": [
+      9,
+      17
+     ],
+     "multiplier": 0.8
+    },
+    "peak": {
+     "hours": [
+      18,
+      22
+     ],
+     "multiplier": 1.2
+    }
+   },
+   "demand_charge_rs_per_kva_month": 330.0,
+   "settlement": {
+    "mode": "net_billing",
+    "export_rate_rs_kwh": 2.5,
+    "max_kw": 500.0
+   }
+  },
+  {
+   "id": "UP-IL-IND",
+   "state": "UP",
+   "category": "industrial",
+   "name": "Industrial HT (illustrative)",
+   "label": "ASSUMED",
+   "fixed_rs_per_kw_month": 0.0,
+   "energy_slabs": [
+    [
+     null,
+     7.3
+    ]
+   ],
+   "tod": {
+    "solar": {
+     "hours": [
+      9,
+      17
+     ],
+     "multiplier": 0.8
+    },
+    "peak": {
+     "hours": [
+      18,
+      22
+     ],
+     "multiplier": 1.2
+    }
+   },
+   "demand_charge_rs_per_kva_month": 300.0,
+   "settlement": {
+    "mode": "gross_metering",
+    "export_rate_rs_kwh": 3.0,
+    "max_kw": 5000.0
+   }
+  },
+  {
+   "id": "RJ-IL-RES",
+   "state": "RJ",
+   "category": "residential",
+   "name": "Domestic (illustrative, net billing)",
+   "label": "ASSUMED",
+   "fixed_rs_per_kw_month": 100.0,
+   "energy_slabs": [
+    [
+     50,
+     4.75
+    ],
+    [
+     150,
+     6.5
+    ],
+    [
+     300,
+     7.35
+    ],
+    [
+     null,
+     7.95
+    ]
+   ],
+   "tod": {
+    "solar": {
+     "hours": [
+      9,
+      17
+     ],
+     "multiplier": 0.9
+    },
+    "peak": {
+     "hours": [
+      18,
+      22
+     ],
+     "multiplier": 1.1
+    }
+   },
+   "demand_charge_rs_per_kva_month": 0.0,
+   "settlement": {
+    "mode": "net_billing",
+    "export_rate_rs_kwh": 3.0,
+    "max_kw": 10.0
+   }
+  },
+  {
+   "id": "UP-LMV1-REPORTED",
+   "state": "UP",
+   "category": "residential",
+   "name": "UP LMV-1 other metered domestic, urban (reported rates)",
+   "label": "REPORTED",
+   "source": "PVVNL public notice of the UPERC FY2023-24 rate schedule (pvvnl.org/uploads/tarifforder/Public-Notice-English_FY2023-24.pdf): fixed Rs 110/kW/month; payable energy charge Rs 5.50 up to 150 kWh, Rs 6.00 for 151-300, Rs 6.50 above 300; no ToD rate for this category. UPERC kept tariffs unchanged for FY2025-26 (Business Standard, 23 Nov 2025) and FY2026-27 (Power Peak Digest, 6 Jul 2026). Verify against the current rate schedule before billing. Net-metering export credit ASSUMED.",
+   "fixed_rs_per_kw_month": 110.0,
+   "energy_slabs": [
+    [
+     150,
+     5.5
+    ],
+    [
+     300,
+     6.0
+    ],
+    [
+     null,
+     6.5
+    ]
+   ],
+   "tod": {},
+   "demand_charge_rs_per_kva_month": 0.0,
+   "settlement": {
+    "mode": "net_metering",
+    "export_rate_rs_kwh": 2.5,
+    "max_kw": 10.0
+   }
+  },
+  {
+   "id": "UP-CI-TOD-REPORTED",
+   "state": "UP",
+   "category": "industrial",
+   "name": "UP industrial/commercial with reported summer ToD (Apr-Sep)",
+   "label": "REPORTED (ToD) / ASSUMED (rates)",
+   "source": "ToD windows and +-15 % from Power Peak Digest's report of the UPERC FY2026-27 order (6 Jul 2026): Apr-Sep rebate 07:00-16:00, surcharge 19:00-02:00. Energy and demand charges are ASSUMED placeholders (the general HV rates were not verified). Gross metering ASSUMED.",
+   "fixed_rs_per_kw_month": 0.0,
+   "energy_slabs": [
+    [
+     null,
+     7.3
+    ]
+   ],
+   "tod": {
+    "solar": {
+     "hours": [
+      7,
+      16
+     ],
+     "multiplier": 0.85
+    },
+    "peak": {
+     "hours": [
+      19,
+      2
+     ],
+     "multiplier": 1.15
+    }
+   },
+   "demand_charge_rs_per_kva_month": 300.0,
+   "settlement": {
+    "mode": "gross_metering",
+    "export_rate_rs_kwh": 3.0,
+    "max_kw": 2000.0
+   }
+  }
+ ]
+}

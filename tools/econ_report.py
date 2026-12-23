@@ -25,15 +25,15 @@ def rs(x, k=0):
 
 
 def main():
-    S = json.loads((OUT / "reports" / "summary.json").read_text())
-    ctx = json.loads((OUT / "context" / "delhi_context.json").read_text())
-    au = json.loads((OUT / "audits" / "econ_audit.json").read_text())
-    ca = json.loads((OUT / "audits" / "city_context_audit.json").read_text())
-    man = json.loads((OUT / "manifest.json").read_text())
+    S = json.loads((OUT / "reports" / "summary.json").read_text(encoding="utf-8"))
+    ctx = json.loads((OUT / "context" / "delhi_context.json").read_text(encoding="utf-8"))
+    au = json.loads((OUT / "audits" / "econ_audit.json").read_text(encoding="utf-8"))
+    ca = json.loads((OUT / "audits" / "city_context_audit.json").read_text(encoding="utf-8"))
+    man = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     internal = {}
     ip = OUT / "internal" / "summary_internal.json"
     if ip.exists():
-        internal = json.loads(ip.read_text())
+        internal = json.loads(ip.read_text(encoding="utf-8"))
     N = S["normal"]
     L = []
     w = L.append
@@ -119,12 +119,12 @@ def main():
       "|---|---|---|---|---|---|")
     for k in ("E2", "E3", "E3b", "E4_p30", "E4_p60", "E4_p90", "E4_full_p60", "E5", "E6", "E7"):
         v = N[f"{k}__P-FLAT"]
-        d = json.loads((OUT / "scenarios" / f"{k}__P-FLAT.json").read_text())
+        d = json.loads((OUT / "scenarios" / f"{k}__P-FLAT.json").read_text(encoding="utf-8"))
         dec = d["physical"]["decomposition"]
         w(f"| {k}: {v['title']} | {d['counterfactual']['id']} | {f(dec['shifted_kwh'], 1)} | "
           f"{f(dec['net_change_kwh'], 2)} | {f(dec['inventory_adjusted_net_change_kwh'], 2)} | {dec['label']} |")
     w("")
-    d = json.loads((OUT / "scenarios" / "E2__P-FLAT.json").read_text())["physical"]["decomposition"]
+    d = json.loads((OUT / "scenarios" / "E2__P-FLAT.json").read_text(encoding="utf-8"))["physical"]["decomposition"]
     w(f"E2's lower import ({f(d['net_change_kwh'], 1)} kWh) is explained by emptier stores at midnight "
       f"({f(d['end_of_day_inventory_change_kwh'], 1)} kWh: "
       + ", ".join(f"{k} {f(v, 1)}" for k, v in d["inventory_detail"]["sites_kwh"].items())
@@ -156,14 +156,14 @@ def main():
     w("| Case | Tariff | Homes | Mean ₹/day | Median | p05 | p95 | Min | Max | Better off | Worse off | "
       "> ₹1 worse | > ₹10 worse |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for case in ("C1_p30", "C1_p60", "C1_p90"):
-        ex = json.loads((OUT / "inputs" / f"{case}.json").read_text())["household_bills"]
+        ex = json.loads((OUT / "inputs" / f"{case}.json").read_text(encoding="utf-8"))["household_bills"]
         for t in ("ASSUMED_base", "TPDDL_DOM_base"):
             a = ex[t]["all_flex_homes"]
             w(f"| {case} | {t} | {a['n']} | {f(a['mean'], 3)} | {f(a['median'], 3)} | {f(a['p05'], 3)} | "
               f"{f(a['p95'], 3)} | {f(a['min'], 2)} | {f(a['max'], 2)} | {a['better_off']} | {a['worse_off']} | "
               f"{a['worse_off_over_rs1']} | {a['worse_off_over_rs10']} |")
     w("")
-    ex = json.loads((OUT / "inputs" / "C1_p60.json").read_text())["household_bills"]["ASSUMED_base"]["cohorts"]
+    ex = json.loads((OUT / "inputs" / "C1_p60.json").read_text(encoding="utf-8"))["household_bills"]["ASSUMED_base"]["cohorts"]
     w("C1_p60 by persona and participation (ASSUMED base tariff):\n")
     w("| Cohort | Group | Homes | Mean ₹/day | Worse off | Better off |\n|---|---|---|---|---|---|")
     for gname in ("persona", "participation"):
@@ -175,10 +175,10 @@ def main():
       "demonstrated.** Incentives (TPDDL anchor ₹50–100 per event) are a transfer from the DISCOM; base case 0.\n")
     w("Sites (ASSUMED C&I tariff; BESS-1 excluded — it is a utility asset, not a customer):\n")
     for k in ("E2", "E3", "E7"):
-        dd = json.loads((OUT / "scenarios" / f"{k}__P-FLAT.json").read_text())["customer_ledger"]["sites"]
+        dd = json.loads((OUT / "scenarios" / f"{k}__P-FLAT.json").read_text(encoding="utf-8"))["customer_ledger"]["sites"]
         w(f"* {k}: " + ", ".join(f"{a} {rs(b, 1)}" for a, b in dd["day_bill_change_by_site_rs"].items()) + "\n")
     w("## 7. Battery: ownership comparison\n")
-    dd = json.loads((OUT / "scenarios" / "E3__P-FLAT.json").read_text())
+    dd = json.loads((OUT / "scenarios" / "E3__P-FLAT.json").read_text(encoding="utf-8"))
     vb = dd["variants"]["bess_contracted"]
     w(f"Route A (utility-owned; USD 115/kWh benchmark × ASSUMED distribution premium 1.6, 12 y, O&M 1.5 %): annual "
       f"cost {rs(dd['discom_ledger']['annualised_availability']['net_cost']['base'])} "
@@ -250,7 +250,7 @@ def main():
       "|---|---|---|---|---|---|---|---|")
     for k, v in S["reliability"].items():
         d = v["delta"]
-        dd = json.loads((OUT / "scenarios" / f"{k}__reliability.json").read_text())["physical"]["scenario"]
+        dd = json.loads((OUT / "scenarios" / f"{k}__reliability.json").read_text(encoding="utf-8"))["physical"]["scenario"]
         lit = sum((b["fuel_used_l"] or 0) for b in dd["backup"])
         crit = sum(c["unserved_critical_kwh"] for c in dd["critical"].values())
         w(f"| {k}: {v['title']} | {f(dd['ens_kwh'], 1)} | {f(d['ens_kwh'], 1)} | {f(crit, 1)} | "
@@ -280,7 +280,7 @@ def main():
       f"{all(v['checks_ok'] for v in N.values()) and all(v['checks_ok'] for v in S['reliability'].values())}.\n"
       f"* Export hash gate: {all(v['ok'] for v in man['export_hash_gate'].values())} (all 7 Stage 11C cases and both "
       "attribution rows reproduce the committed results).\n")
-    (ROOT / "docs" / "STAGE11D_ECONOMIC_REPORT.md").write_text("\n".join(L) + "\n")
+    (ROOT / "docs" / "STAGE11D_ECONOMIC_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("written docs/STAGE11D_ECONOMIC_REPORT.md")
 
 

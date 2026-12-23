@@ -1,0 +1,24 @@
+erDiagram
+  organisations ||--o{ network_units : has
+  network_units ||--o{ feeders : contains
+  feeders ||--o{ transformers : feeds
+  transformers ||--o{ sites : supplies
+  customers ||--o{ sites : owns
+  customers ||--|| customer_pii : "PII kept apart"
+  customers ||--o{ consents : grants
+  sites ||--o{ meters : has
+  sites ||--o{ assets : registers
+  meters ||--o{ measurements : records
+  sites ||--o{ recommendations : receives
+  recommendations ||--o{ approvals : "decided by"
+  assets ||--o{ automation_rules : "permitted by"
+  recommendations ||--o{ control_commands : executes
+  automation_rules ||--o{ control_commands : covers
+  transformers ||--o{ flex_events : "targeted by"
+  transformers ||--o{ mv_records : verified
+  customers ||--o{ transactions : "bills, rewards"
+  users ||--o{ sessions : opens
+  users }o--|| customers : "customer role"
+  users }o--|| organisations : "utility role"
+  sites ||--o{ connectors : "integrations"
+  tariffs ||--o{ customers : "billed under"

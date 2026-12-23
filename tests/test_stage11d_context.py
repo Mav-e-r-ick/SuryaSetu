@@ -53,7 +53,7 @@ def test_weather_resolution_and_classification(reg):
 def test_traffic_observed_vs_estimated(reg):
     assert reg["DCX-TR-01"]["data_classification"] == "REAL - MEASURED"
     assert reg["DCX-TR-02"]["data_classification"] == "MODELLED FROM REAL INPUTS"
-    city = json.loads((ROOT / "cities" / "reference_city.json").read_text())
+    city = json.loads((ROOT / "cities" / "reference_city.json").read_text(encoding="utf-8"))
     m = CC.mobility_context(city)
     assert m["overlap_with_charging_windows"]["observed_hours_cover_charging"] is False
     assert "No vehicle count is converted to kWh" in m["finding"]
@@ -68,7 +68,7 @@ def test_non_contemporaneous_alignment(reg):
 
 
 def test_context_pack_outputs():
-    p = json.loads((OUT / "delhi_context.json").read_text())
+    p = json.loads((OUT / "delhi_context.json").read_text(encoding="utf-8"))
     assert p["phrase"] == "Delhi-contextualised synthetic city simulation"
     assert "not a validated digital twin" in p["disclaimer"]
     for f in ("delhi_data_alignment.json", "delhi_source_coverage.json"):
@@ -93,7 +93,7 @@ def test_mutation_synthetic_topology_as_tpddl():
     with pytest.raises(CC.ContextError):
         CC.topology_label("FDR-01 is TPDDL's Rohini feeder")
     assert CC.topology_label("synthetic feeder FDR-01 (not TPDDL assets)")
-    city = json.loads((ROOT / "cities" / "reference_city.json").read_text())
+    city = json.loads((ROOT / "cities" / "reference_city.json").read_text(encoding="utf-8"))
     names = " ".join(str(n.get("id", "")) + str(n.get("name", "")) for n in city["nodes"])
     assert "tpddl" not in names.lower()
 

@@ -28,7 +28,7 @@ fx = call("GET", "/v1/der-groups/DT4417/flexibility", summary=lambda j: f"up to 
 d = call("POST", "/v1/der-groups/DT4417/dispatch", dict(start="22:00", end="23:45", kw=20),
          summary=lambda j: f"{j['status']}: firm {j['firm_kw']:.0f} kW over the window")
 call("GET", "/v1/der-groups/DT4417/mv", summary=lambda j: f"peak {j['peak_before_kw']:.0f} -> {j['peak_after_kw']:.0f} kW, verified")
-demo = json.loads((ROOT / "results" / "p_demo.json").read_text())
+demo = json.loads((ROOT / "results" / "p_demo.json").read_text(encoding="utf-8"))
 key = demo["lake"]["meena_key"]
 call("GET", f"/v1/households/{key}/plan?purpose=settlement", summary=lambda j: f"refused: {j.get('detail')}")
 call("GET", f"/v1/households/{key}/plan?purpose=settlement", token="demo-discom",
@@ -36,6 +36,6 @@ call("GET", f"/v1/households/{key}/plan?purpose=settlement", token="demo-discom"
 call("GET", f"/v1/households/{key}/plan?purpose=research", token="demo-discom", summary=lambda j: f"refused: {j.get('detail')}")
 call("GET", f"/v1/households/{key}/plan?purpose=research", token="demo-research", summary=lambda j: f"refused: {j.get('detail')}")
 out = dict(calls=calls, sample=json.dumps(d, indent=1)[:1600])
-(ROOT / "results" / "api_demo.json").write_text(json.dumps(out, indent=1))
+(ROOT / "results" / "api_demo.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 for x in calls:
     print(x["status"], x["call"], "->", x["summary"])

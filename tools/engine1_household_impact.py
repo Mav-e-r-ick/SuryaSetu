@@ -104,6 +104,6 @@ out = dict(
     note="Tariff: Engine 1 household ToD (normal Rs 6.50/kWh ASSUMED; solar hours -20 %, 18-23 h +10 % [STD]). "
          "Stored energy above the baseline at day end is credited at the normal rate (mv.household_bills).")
 Path(a.out).mkdir(parents=True, exist_ok=True)
-(Path(a.out) / "engine1_household_impact.json").write_text(json.dumps(out, indent=1))
+(Path(a.out) / "engine1_household_impact.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 print(json.dumps({k: out[k] for k in ("worse_off", "worse_off_material", "unchanged", "decomposition_check_max_abs_rs")},
                  indent=1))

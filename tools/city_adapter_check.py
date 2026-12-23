@@ -24,7 +24,7 @@ rd = R.load_real(verbose=False)
 ad = ResidentialFeederAdapter(name, rd)
 cache = None
 for f in sorted((ROOT / "results" / "feeder_opt_cache").glob(f"*_{date}.json")):
-    d = json.loads(f.read_text())
+    d = json.loads(f.read_text(encoding="utf-8"))
     if name in d.get("scenarios", []) and not f.name.startswith("oracle"):
         cache = d
 out = dict(feeder=name, date=date, commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
@@ -52,5 +52,5 @@ for m in ("baseline", "tariff_diverse", "static_guarded", "coordinated"):
 out["pass"] = all(v["direct_full_precision_identical"] and v.get("stage4b_cache_identical_4dp", True)
                   for v in out["modes"].values())
 (ROOT / "results" / "city").mkdir(parents=True, exist_ok=True)
-(ROOT / "results" / "city" / "adapter_check.json").write_text(json.dumps(out, indent=1))
+(ROOT / "results" / "city" / "adapter_check.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 print("PASS" if out["pass"] else "FAIL")

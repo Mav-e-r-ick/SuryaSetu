@@ -1,0 +1,577 @@
+{
+ "generated": "2026-12-16 14:45:55",
+ "runtime_s": 11.2,
+ "judge_run_id": {
+  "expected": "2bdbb2a7df23e367",
+  "reproduced": "2bdbb2a7df23e367",
+  "match": true
+ },
+ "plan_status": "FEASIBLE",
+ "engine_vs_raw_schedule_max_diff_kw": 0.0,
+ "figures": [
+  {
+   "item": "fdr01_limit_kw",
+   "claimed": 265.2,
+   "recomputed": 265.2,
+   "engine": 265.2,
+   "abs_diff_vs_claim": 0.0,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "unmanaged_overload_kwh",
+   "claimed": 93.3,
+   "recomputed": 93.31492104112107,
+   "engine": 93.31492104112107,
+   "abs_diff_vs_claim": 0.014921041121070289,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "optimised_overload_kwh",
+   "claimed": 0.0,
+   "recomputed": 1.0000000401078069e-06,
+   "engine": 1.0000000401078069e-06,
+   "abs_diff_vs_claim": 1.0000000401078069e-06,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "participation_pct",
+   "claimed": 88.0,
+   "recomputed": 88.0,
+   "engine": 88.0,
+   "abs_diff_vs_claim": 0.0,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "intervals_at_limit",
+   "claimed": 23,
+   "recomputed": 23,
+   "engine": 23,
+   "abs_diff_vs_claim": 0,
+   "abs_diff_vs_engine": 0,
+   "reproduced": true
+  },
+  {
+   "item": "ss1_evening_peak_unmanaged_kw",
+   "claimed": 1776.0,
+   "recomputed": 1776.388454873677,
+   "engine": 1776.388454873677,
+   "abs_diff_vs_claim": 0.388454873676892,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "ss1_evening_peak_optimised_kw",
+   "claimed": 1629.0,
+   "recomputed": 1629.1432511480182,
+   "engine": 1629.1432511480182,
+   "abs_diff_vs_claim": 0.14325114801818017,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "shifted_kwh",
+   "claimed": 1610.0,
+   "recomputed": 1609.8997213959524,
+   "engine": 1609.8997213959524,
+   "abs_diff_vs_claim": 0.10027860404761668,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "evening_removed_kwh",
+   "claimed": 808.0,
+   "recomputed": 807.9585573974506,
+   "engine": 807.9585573974506,
+   "abs_diff_vs_claim": 0.04144260254940946,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "daytime_added_kwh",
+   "claimed": 977.0,
+   "recomputed": 977.2532947834588,
+   "engine": 977.2532947834588,
+   "abs_diff_vs_claim": 0.25329478345884127,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  },
+  {
+   "item": "net_change_kwh",
+   "claimed": 1.71,
+   "recomputed": 1.7094285171966135,
+   "engine": 1.7094285171965566,
+   "abs_diff_vs_claim": 0.0005714828033864805,
+   "abs_diff_vs_engine": 5.684341886080802e-14,
+   "reproduced": true
+  },
+  {
+   "item": "procurement_reduction_rs",
+   "claimed": 4073.0,
+   "recomputed": 4073.1972638188263,
+   "engine": 4073.1972638188454,
+   "abs_diff_vs_claim": 0.1972638188262863,
+   "abs_diff_vs_engine": 1.9099388737231493e-11,
+   "reproduced": true
+  },
+  {
+   "item": "market_position_benefit_rs",
+   "claimed": 4632.0,
+   "recomputed": 4631.8577514294375,
+   "engine": 4631.8577514294375,
+   "abs_diff_vs_claim": 0.14224857056251494,
+   "abs_diff_vs_engine": 0.0,
+   "reproduced": true
+  }
+ ],
+ "stress_fixed_plan_fdr01": {
+  "method": "optimised FDR-01 flow of the judge schedule x (1+e), schedule held fixed, against the true 265.2 kW rating; DETERMINISTIC STRESS TEST, not a forecast-error distribution",
+  "results": {
+   "+1%": {
+    "overload_kwh": 15.39590635364658,
+    "intervals": 24,
+    "worst_kw": 2.6520040400000084,
+    "claimed": 15.4,
+    "reproduced": true
+   },
+   "+2%": {
+    "overload_kwh": 31.365631439682744,
+    "intervals": 25,
+    "worst_kw": 5.30400407999997,
+    "claimed": 31.4,
+    "reproduced": true
+   },
+   "+5%": {
+    "overload_kwh": 85.5057409715118,
+    "intervals": 29,
+    "worst_kw": 13.260004200000026,
+    "claimed": 85.5,
+    "reproduced": true
+   },
+   "+10%": {
+    "overload_kwh": 182.7343152893245,
+    "intervals": 31,
+    "worst_kw": 26.520004400000005,
+    "claimed": 182.7,
+    "reproduced": true
+   }
+  }
+ },
+ "benefits": {
+  "A_procurement_cost_reduction_rs": {
+   "value": 4073.1972638188263,
+   "definition": "sum over 96 intervals of (unmanaged SS-1 import - optimised SS-1 import) x P-DAM price x 0.25 h: every kWh valued at the run price",
+   "label": "MODELLED"
+  },
+  "B_market_position_benefit_rs": {
+   "value": 4631.8577514294375,
+   "definition": "baseline market net cost - optimised market net cost under the ASSUMED contracted portfolio (take-or-pay conventional block, contracted solar, DAM/G-DAM/RTM)",
+   "label": "MODELLED on an ASSUMED portfolio",
+   "conventional_change_kwh": 331.2247839259762,
+   "dam_kwh": [
+    10855.56778806681,
+    10052.787451251217
+   ],
+   "gdam_kwh": [
+    362.85816875469357,
+    324.30520391052255
+   ],
+   "contracted_re_spilled_kwh": [
+    960.6488814082869,
+    448.8309351573016
+   ],
+   "ledger_reconciles": true
+  },
+  "why_they_differ": "A values every kWh moved at the DAM price. B prices only the market purchases that change: the +331 kWh of extra conventional energy taken inside the take-or-pay block costs nothing at the margin, and contracted solar that was spilled is used instead of bought. B is therefore higher than A only because of the ASSUMED portfolio; it is not trading profit.",
+  "rule": "Two views of the same physical change. They are never added.",
+  "difference_rs": 558.6604876106112
+ },
+ "fdr01_series_kw": {
+  "unmanaged": [
+   315.4281,
+   306.3082,
+   287.2546,
+   282.8377,
+   283.8861,
+   281.7733,
+   272.9157,
+   261.7806,
+   252.075,
+   258.564,
+   256.836,
+   258.112,
+   256.944,
+   252.3344,
+   249.748,
+   248.504,
+   250.38,
+   257.756,
+   243.316,
+   233.2431,
+   227.1902,
+   217.2974,
+   200.2725,
+   194.3088,
+   164.5132,
+   134.4816,
+   132.8059,
+   118.6884,
+   117.4349,
+   126.7254,
+   116.8039,
+   112.9674,
+   119.663,
+   110.5186,
+   97.2102,
+   90.8071,
+   105.836,
+   117.0929,
+   110.7977,
+   103.256,
+   95.1942,
+   79.8084,
+   76.0267,
+   72.2087,
+   73.1347,
+   88.0968,
+   101.5508,
+   117.0088,
+   130.4628,
+   127.9608,
+   126.7588,
+   140.3221,
+   158.6615,
+   146.9129,
+   156.0243,
+   148.5203,
+   168.1163,
+   176.7643,
+   158.6483,
+   163.1122,
+   162.2402,
+   170.9881,
+   173.1681,
+   187.6619,
+   191.5957,
+   208.4095,
+   203.7433,
+   212.6348,
+   217.3742,
+   203.7657,
+   189.5892,
+   188.5572,
+   186.0851,
+   157.753,
+   165.809,
+   188.0597,
+   193.6425,
+   180.9453,
+   190.876,
+   206.408,
+   232.6232,
+   239.908,
+   245.64,
+   248.3484,
+   251.3199,
+   250.1957,
+   261.2693,
+   273.6804,
+   278.4629,
+   280.0413,
+   287.8063,
+   291.2976,
+   301.3834,
+   295.3923,
+   292.5153,
+   285.4765
+  ],
+  "optimised": [
+   265.2,
+   263.1561,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   241.1196,
+   257.364,
+   256.9002,
+   259.6916,
+   265.2,
+   265.2,
+   260.2464,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   199.1064,
+   253.3493,
+   136.6832,
+   166.1356,
+   165.151,
+   152.7425,
+   171.3358,
+   149.2842,
+   117.9159,
+   113.7414,
+   121.245,
+   110.5186,
+   97.4882,
+   92.8091,
+   108.854,
+   135.5222,
+   96.0127,
+   97.831,
+   95.4522,
+   93.3548,
+   61.0947,
+   72.6827,
+   81.8427,
+   93.1588,
+   90.3628,
+   118.2948,
+   149.1668,
+   149.6048,
+   148.0368,
+   161.1766,
+   195.203,
+   265.2,
+   207.277,
+   168.2662,
+   183.4967,
+   171.0633,
+   189.3479,
+   187.2798,
+   177.8362,
+   182.9365,
+   183.7477,
+   198.6109,
+   184.9197,
+   177.0045,
+   209.3813,
+   225.3536,
+   205.5662,
+   213.8917,
+   185.8682,
+   174.7602,
+   190.2011,
+   157.217,
+   157.364,
+   170.9737,
+   175.1755,
+   164.5703,
+   171.75,
+   183.164,
+   206.483,
+   209.125,
+   211.21,
+   212.622,
+   211.939,
+   210.7103,
+   220.192,
+   234.3648,
+   240.378,
+   246.8794,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2,
+   265.2
+  ]
+ },
+ "all_assets_true_rating": {
+  "unmanaged": {
+   "by_asset": {
+    "FDR-01": {
+     "kwh": 93.31492104112107,
+     "intervals": 16,
+     "worst_kw": 50.22812211180468
+    }
+   },
+   "total_kwh": 93.31492104112107,
+   "overloaded_intervals": 16
+  },
+  "optimised": {
+   "by_asset": {},
+   "total_kwh": 0.0,
+   "overloaded_intervals": 0
+  }
+ },
+ "segments_rs": {
+  "residential": 545.0636302502246,
+  "industrial": 1524.7030475,
+  "commercial": 290.59927879722227,
+  "hospital": 214.93587102382682,
+  "water": 542.1887732525579,
+  "ev_depot": 936.2489411983817,
+  "bess": 19.457721796615054,
+  "sum": 4073.197263818828
+ },
+ "economics": {
+  "basis_A_procurement": {
+   "gross_value_rs": 4073.1972638188263,
+   "bess_only_value_rs": 19.457721796615008,
+   "customer_attributable_value_rs": 4053.7395420222115,
+   "residential_programme_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.37314754929054,
+   "reward_requested_rs": 1542.4876503286036,
+   "reward_cap_rs": 1386.0674037504727,
+   "reward_paid_rs": 1386.0674037504727,
+   "reward_pro_rata": 0.8985922211145043,
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "net_system_value_before_bess_rs": 943.5026576302639,
+   "net_system_value_rs_day_eq": -3557.239847993587,
+   "capacity_value": "NOT COMPUTED: no defensible capacity mechanism",
+   "facility_programme_cost": "NOT COMPUTED: unknown -> net value is an UPPER BOUND"
+  },
+  "basis_B_market_position": {
+   "gross_value_rs": 4631.8577514294375,
+   "bess_only_value_rs": 21.12726715359895,
+   "customer_attributable_value_rs": 4610.7304842758385,
+   "residential_programme_rs_day_eq": 1512.2540548887994,
+   "transaction_rs": 231.37314754929054,
+   "reward_requested_rs": 1542.4876503286036,
+   "reward_cap_rs": 1720.2619691026493,
+   "reward_paid_rs": 1542.4876503286036,
+   "reward_pro_rata": 1.0,
+   "bess_annualised_rs_day_eq": 4500.742505623851,
+   "net_system_value_before_bess_rs": 1345.7428986627442,
+   "net_system_value_rs_day_eq": -3154.9996069611066,
+   "capacity_value": "NOT COMPUTED: no defensible capacity mechanism",
+   "facility_programme_cost": "NOT COMPUTED: unknown -> net value is an UPPER BOUND",
+   "conventional_change_kwh": 331.2247839259762,
+   "take_or_pay_note": "conventional energy treated as sunk (ASSUMED portfolio); if it is not sunk, basis B overstates value by that energy's charge (charge NOT AVAILABLE in the repository)"
+  },
+  "never_add": "Basis A and basis B are two views of the same physical change; they are never added.",
+  "verified_evening_kwh": 771.2438251643018,
+  "bess_throughput_wear_rs": 9.364618270492848,
+  "bill_changes_total_rs": -2050.2158170565276,
+  "discom_position_upper_bound_rs_day_eq": -3990.0151137503326,
+  "non_delivery": {
+   "R100": {
+    "fdr01_or_total_overload_kwh": 0.0,
+    "overloaded_assets": [],
+    "market_benefit_rs": 4631.8577514294375,
+    "rtm_buy_kwh": 0.0,
+    "verified_kwh": 771.2438251643018
+   },
+   "R75": {
+    "fdr01_or_total_overload_kwh": 20.65895955235453,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 3485.42560342246,
+    "rtm_buy_kwh": 5.684341886080802e-14,
+    "verified_kwh": 578.4328688732263
+   },
+   "R50": {
+    "fdr01_or_total_overload_kwh": 41.82890291297993,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 2336.870873109481,
+    "rtm_buy_kwh": 2.2737367544323206e-13,
+    "verified_kwh": 385.6219125821509
+   },
+   "R25": {
+    "fdr01_or_total_overload_kwh": 65.57196157108537,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 1182.119042410959,
+    "rtm_buy_kwh": 1.7053025658242404e-13,
+    "verified_kwh": 192.81095629107546
+   },
+   "R0": {
+    "fdr01_or_total_overload_kwh": 93.31492104112107,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 21.12726715359895,
+    "rtm_buy_kwh": 1.7053025658242404e-13,
+    "verified_kwh": 0.0
+   },
+   "DECLINE": {
+    "fdr01_or_total_overload_kwh": 93.31492104112107,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 4023.3713365329822,
+    "rtm_buy_kwh": 5.684341886080802e-14,
+    "verified_kwh": 644.8807119277695
+   },
+   "ACCEPT_FAIL": {
+    "fdr01_or_total_overload_kwh": 93.31492104112107,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": -395.2467618909068,
+    "rtm_buy_kwh": 1606.8819671706785,
+    "verified_kwh": 0.0
+   },
+   "LATER": {
+    "fdr01_or_total_overload_kwh": 454.3402010991312,
+    "overloaded_assets": [
+     "DT-01",
+     "DT-02",
+     "DT-03",
+     "FDR-01"
+    ],
+    "market_benefit_rs": 3880.448163086825,
+    "rtm_buy_kwh": 298.5700995495656,
+    "verified_kwh": 644.8807119277695
+   },
+   "TWICE": {
+    "fdr01_or_total_overload_kwh": 123.30373971666381,
+    "overloaded_assets": [
+     "FDR-01"
+    ],
+    "market_benefit_rs": 3722.198165802096,
+    "rtm_buy_kwh": 300.4863414574382,
+    "verified_kwh": 644.8807119277695
+   },
+   "UNAVAILABLE": {
+    "fdr01_or_total_overload_kwh": 0.0,
+    "overloaded_assets": [],
+    "market_benefit_rs": 2803.6784876794336,
+    "rtm_buy_kwh": 593.625,
+    "verified_kwh": 460.24382516430194
+   },
+   "METER_FAIL": {
+    "fdr01_or_total_overload_kwh": 0.0,
+    "overloaded_assets": [],
+    "market_benefit_rs": 4631.8577514294375,
+    "rtm_buy_kwh": 0.0,
+    "verified_kwh": 644.8807119277695
+   }
+  },
+  "incentive_params": {
+   "delivery_reward_rs_per_verified_kwh": 2.0,
+   "availability_rs_per_kw_day": 0.0,
+   "repeat_bonus_pct": 0.0,
+   "shared_savings_pct": 0.0,
+   "transaction_rs_per_verified_kwh": 0.3,
+   "other_costs_rs_day": 0.0,
+   "max_customer_share_of_net_value": 0.6
+  }
+ },
+ "repository": {
+  "branch": "experiment/reliability-economic-frontier",
+  "head": "7dfc77f",
+  "main": "7dfc77f",
+  "status_porcelain": [
+   "?? experiments/reliability_economic_frontier/"
+  ],
+  "stored_judge_run_id": "2bdbb2a7df23e367",
+  "stored_results_unchanged": true
+ },
+ "all_reproduced": true
+}

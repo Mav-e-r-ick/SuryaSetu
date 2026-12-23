@@ -41,7 +41,7 @@ LABEL = {"baseline": "Unmanaged", "tariff": "Tariff-only (synchronised timers)",
          "tariff_diverse": "Tariff-only (diverse timers)", "static_guarded": "Static rules (guarded)",
          "suryasetu": "SuryaSetu", "offline": "Static rules (original, prior results)"}
 YEAR_DAYS = [str(d.date()) for d in pd.date_range("2020-01-03", periods=52, freq="7D")]   # = annual stage
-HEAVY_DAYS = json.loads((ROOT / "results" / "p_ev.json").read_text())["days"]             # = EV stage selection
+HEAVY_DAYS = json.loads((ROOT / "results" / "p_ev.json").read_text(encoding="utf-8"))["days"]             # = EV stage selection
 CASES = [("year", d, 0.15) for d in YEAR_DAYS] + [("heavy", d, 0.15) for d in HEAVY_DAYS] + \
         [("heavy30", d, 0.30) for d in HEAVY_DAYS]
 T0 = time.time()
@@ -199,7 +199,7 @@ def main():
                     peak_hours=cfg.tariff.peak_hours, solar_discount=cfg.tariff.solar_discount,
                     peak_premium=cfg.tariff.peak_premium),
         prices="IEX DAM 2024, same calendar date", homes=g["n"], provenance=g["dt"].provenance())
-    CFG_OUT.write_text(json.dumps(config, indent=1, default=str))
+    CFG_OUT.write_text(json.dumps(config, indent=1, default=str), encoding="utf-8")
     log(f"{len(CASES)} cases x {len(STRATS)} strategies")
     rows = []
     with mp.get_context("fork").Pool(2) as pool:
@@ -217,7 +217,7 @@ def main():
                         static_vs_tariff_diverse=incremental(rr, "static_guarded", "tariff_diverse"),
                         suryasetu_vs_static=incremental(rr, "suryasetu", "static_guarded"),
                         static_vs_tariff=incremental(rr, "static_guarded", "tariff"))
-    old = json.loads((ROOT / "results" / "p_annual.json").read_text())["annual"]
+    old = json.loads((ROOT / "results" / "p_annual.json").read_text(encoding="utf-8"))["annual"]
     res["old_vs_new"] = dict(
         note="Old = results/p_annual.json (26 Nov run, same 52 days). New = this run.",
         suryasetu_peak_cut_kw=dict(old=old["peak_cut_kw_mean"], new=res["year"]["summary"]["suryasetu"]["peak_cut_kw_mean"]),
@@ -229,7 +229,7 @@ def main():
     res["days"] = [{k: v for k, v in r.items() if k not in STRATS} |
                    {m: {k: v for k, v in r[m].items() if k != "net"} for m in STRATS} for r in rows]
     res["series"] = {f"{r['tag']}:{r['date']}": {m: r[m]["net"] for m in STRATS} for r in rows if r["tag"] != "year"}
-    OUT.write_text(json.dumps(res, indent=1, default=float))
+    OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     log(f"wrote {OUT.relative_to(ROOT)}")
 
 

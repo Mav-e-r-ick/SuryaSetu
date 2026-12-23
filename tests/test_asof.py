@@ -174,7 +174,7 @@ def test_default_path_reproduces_accepted_stage4b_unit(rd):
     f = FC.CACHE / f"{job[0]}_{job[1]}.json" if job else None
     if not f or not f.exists():
         pytest.skip("Stage 4B cache not present")
-    ref = json.loads(f.read_text())
+    ref = json.loads(f.read_text(encoding="utf-8"))
     n = F.Network(F.FeederConfig.load("uc_pv_mix"), rd)
     runs, _ = FO.chain_feeder(n, pd.Timestamp(job[1]), "independent")
     for (h, a, r), t in zip(runs, [x.id for x in n.cfg.transformers]):

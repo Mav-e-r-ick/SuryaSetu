@@ -1,0 +1,33 @@
+{
+ "label": "Day-ahead uncertainty factors calibrated on 2020 Mathura/Bareilly data, March-June. Solar: persistence error of daily PV energy. Demand: daily energy vs previous-7-day mean.",
+ "solar_daily_ratio": {
+  "q10": 0.792291771989407,
+  "q50": 0.9933735074073493,
+  "q90": 1.2725289036567193,
+  "n": 122
+ },
+ "household_daily_ratio": {
+  "q10": 0.8168512144805533,
+  "q50": 1.1050272040557139,
+  "q90": 1.948215109013514,
+  "n": 6656
+ },
+ "aggregate_daily_ratio": {
+  "q10": 0.8220324845047503,
+  "q50": 1.0523731450268725,
+  "q90": 1.2781408343696212,
+  "n": 122
+ },
+ "assumed": {
+  "mall": {
+   "q10": 0.92,
+   "q90": 1.08,
+   "basis": "ASSUMED \u00b18 %: no Indian mall interval data held"
+  },
+  "cement": {
+   "q10": 0.97,
+   "q90": 1.03,
+   "basis": "ASSUMED \u00b13 % on auxiliaries: production plan is set"
+  }
+ }
+}

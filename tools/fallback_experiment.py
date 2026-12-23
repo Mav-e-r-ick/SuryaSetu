@@ -72,7 +72,7 @@ def _coord_record(n2, runs, fr, base, tids, lim):
 def _unit(fam, date, tag, scen_names, forecast):
     pre = "oracle_" if forecast == "oracle" else ""
     f = CACHE / f"{pre}{fam}_{date}.json"
-    if f.exists() and json.loads(f.read_text()).get("exp_version") == EXP_VERSION:
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("exp_version") == EXP_VERSION:
         return f.name
     rd = R.load_real(verbose=False)
     nets = {s: F.Network(F.FeederConfig.load(s), rd) for s in scen_names}
@@ -80,7 +80,7 @@ def _unit(fam, date, tag, scen_names, forecast):
     tids = [t.id for t in net.cfg.transformers]
     d = pd.Timestamp(date)
     base = {t: P.chain(d, "baseline", dtx=net.dt[t], cfg=net.txcfg[t])[2] for t in tids}
-    ref = json.loads((FC.CACHE / f"{pre}{fam}_{date}.json").read_text())
+    ref = json.loads((FC.CACHE / f"{pre}{fam}_{date}.json").read_text(encoding="utf-8"))
     if ref.get("coord_version") != FC.COORD_VERSION:
         raise RuntimeError(f"{f.name}: Stage 4B reference is not COORD_VERSION {FC.COORD_VERSION}")
     out = dict(family=fam, date=date, tag=tag, forecast=forecast, scenarios=list(scen_names),
@@ -115,7 +115,7 @@ def _unit(fam, date, tag, scen_names, forecast):
         out["variants"]["minimax"][s]["warm_relaxed"] = fr.warm_relaxed
     out["inputs_identical_to_stage4b"] = True
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(out, default=FC._np))
+    f.write_text(json.dumps(out, default=FC._np), encoding="utf-8")
     return f.name
 
 
@@ -128,7 +128,7 @@ def run_oracle_unit(arg):
 
 
 def _stale(f):
-    return not f.exists() or json.loads(f.read_text()).get("exp_version") != EXP_VERSION
+    return not f.exists() or json.loads(f.read_text(encoding="utf-8")).get("exp_version") != EXP_VERSION
 
 
 def run():
@@ -211,14 +211,14 @@ def summarise():
     fams, jobs = FC.units()
     by_s = {}
     for fam, date, tag, scen in jobs:
-        base = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text())
-        exp = json.loads((CACHE / f"{fam}_{date}.json").read_text())
+        base = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
+        exp = json.loads((CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
         if base.get("coord_version") != FC.COORD_VERSION or exp.get("exp_version") != EXP_VERSION:
             raise RuntimeError(f"stale unit {fam} {date}")
         orc = CACHE / f"oracle_{fam}_{date}.json"
         orb = FC.CACHE / f"oracle_{fam}_{date}.json"
-        orc = json.loads(orc.read_text()) if orc.exists() else None
-        orb = json.loads(orb.read_text()) if orb.exists() else None
+        orc = json.loads(orc.read_text(encoding="utf-8")) if orc.exists() else None
+        orb = json.loads(orb.read_text(encoding="utf-8")) if orb.exists() else None
         for s in scen:
             row = dict(tag=tag, date=date, l1=base["coordinated"][s], independent=dict(tx=base["strategies"]["independent"]))
             for v in VARIANTS:
@@ -260,7 +260,7 @@ def summarise():
                 po["transfer_vs_l1"] = {v: _transfer(po["l1"], po[v]) for v in VARIANTS}
                 per["oracle_DIAGNOSTIC_not_deployable"] = po
             res["periods"][tag] = dict(days=[r["date"] for r in rr], **per)
-        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=FC._np))
+        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=FC._np), encoding="utf-8")
         st = res["periods"]["stress"]
         summary["scenarios"][s] = {v: dict(max_violation_pct=st[v]["max_violation_pct_of_limit"],
                                            worst=st[v]["worst_constraint"],
@@ -271,7 +271,7 @@ def summarise():
                                            relaxed_replans=st[v].get("solver", {}).get("relaxed_replans"))
                                    for v in ("independent",) + ALL}
         log(f"summarised {s}")
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=FC._np))
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=FC._np), encoding="utf-8")
 
 
 def _merge(ds):

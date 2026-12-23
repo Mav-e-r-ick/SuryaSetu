@@ -66,7 +66,7 @@ def test_fullsite_energy_reconciles(fs, run):
 
 
 def test_dt4417_energy_matches_recorded_mv():
-    src = json.loads((ROOT / "results/p_demo.json").read_text())
+    src = json.loads((ROOT / "results/p_demo.json").read_text(encoding="utf-8"))
     d = IM.dt4417("suryasetu")
     f = d["energy"]["site_window_flows"]
     assert f["evening"]["out_kwh"] == pytest.approx(src["mv"]["evening_kwh_shifted"], abs=0.02)      # 18-23 M&V window
@@ -165,11 +165,11 @@ def test_impact_datasets_separate(client, fs):
 
 
 def test_white_theme_and_no_hardcoded_results():
-    css = (WEB / "app.css").read_text()
+    css = (WEB / "app.css").read_text(encoding="utf-8")
     assert "--bg:#FFFFFF" in css and "color-scheme:light" in css and "prefers-color-scheme: dark" not in css
     for tok in ("#176B45", "#E98A2B", "#3279B8", "#BE3E3E"):
         assert tok in css
-    js = "".join(p.read_text() for p in WEB.glob("*.js"))
+    js = "".join(p.read_text(encoding="utf-8") for p in WEB.glob("*.js"))
     for tok in ("#121519", "#1b2026", "#4ea1ff", "#f29b38"):              # dark theme remnants
         assert tok not in js and tok not in css
     for n in ("41.3", "5,076", "1,65,375", "153,375", "1,879", "4,368", "7,556", "98.9"):

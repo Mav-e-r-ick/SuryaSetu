@@ -23,7 +23,7 @@ from suryasetu.econ.inputs import EconomicInputs, InputIntegrityError
 from suryasetu.econ.params import ParamError, ParamSet, TypeMismatch, NonContemporaneousError, convert_year
 
 ROOT = Path(__file__).resolve().parents[1]
-SC = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text())
+SC = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text(encoding="utf-8"))
 OUT = ROOT / "results" / "stage11d"
 
 
@@ -300,7 +300,7 @@ def test_inputs_hash_verified(I, tmp_path, monkeypatch):
     d = tmp_path / "inputs"
     shutil.copytree(OUT / "inputs", d)
     f = d / "C1_p60.json"
-    f.write_text(f.read_text().replace('"case"', '"case "', 1))
+    f.write_text(f.read_text(encoding="utf-8").replace('"case"', '"case "', 1))
     with pytest.raises(InputIntegrityError):
         EconomicInputs(d).export("C1_p60")
     from suryasetu.econ import inputs as IN
@@ -315,7 +315,7 @@ def test_iex_privacy_and_output_filtering(P):
     with pytest.raises(SCH.PrivacyError):
         SCH.scan_public(dict(x=list(iex.price)), [iex.price])
     for p in list((OUT / "scenarios").glob("*.json")) + [OUT / "econ_11g.json", OUT / "reports" / "summary.json"]:
-        SCH.scan_public(json.loads(p.read_text()), [iex.price])
+        SCH.scan_public(json.loads(p.read_text(encoding="utf-8")), [iex.price])
         assert "P-IEX" not in p.name
 
 
@@ -327,7 +327,7 @@ def test_no_per_home_output_leakage():
     for p in OUT.rglob("*.json"):
         if "internal" in p.parts:
             continue
-        SCH.scan_public(json.loads(p.read_text()))
+        SCH.scan_public(json.loads(p.read_text(encoding="utf-8")))
 
 
 def test_sensitivity_consistency_and_joint_order(I, P, unm):
@@ -345,7 +345,7 @@ def test_sensitivity_consistency_and_joint_order(I, P, unm):
 
 def test_legacy_economics_not_imported():
     for p in (ROOT / "suryasetu" / "econ").glob("*.py"):
-        txt = p.read_text()
+        txt = p.read_text(encoding="utf-8")
         assert "import mv" not in txt and "from .. import mv" not in txt and "economics import" not in txt
         assert "from ..mv" not in txt and "from ..economics" not in txt
 
@@ -358,7 +358,7 @@ def test_econ_run_reproducible(tmp_path):
         out = tmp_path / f"r{k}"
         subprocess.run([sys.executable, str(ROOT / "tools" / "econ_run.py"), "--out", str(out)], check=True,
                        capture_output=True)
-        h.append(json.loads((out / "manifest.json").read_text())["canonical_outputs_hash"])
+        h.append(json.loads((out / "manifest.json").read_text(encoding="utf-8"))["canonical_outputs_hash"])
     assert h[0] == h[1]
 
 
@@ -375,8 +375,8 @@ def test_export_reproduces_committed_stage11c_case():
     sc = CH.load_scenarios()
     cid, share, fd, rq = CR.cases(sc)[0]
     o = run.run_case(cid, share, fd, rq)
-    rep = json.loads((ROOT / "results" / "stage11c_final" / "reproducibility.json").read_text())["first_run"]
+    rep = json.loads((ROOT / "results" / "stage11c_final" / "reproducibility.json").read_text(encoding="utf-8"))["first_run"]
     assert CR.canon(o) == rep[cid]
     agg = EX.residential_aggregates(run.captured[cid]["rr"], run.adapter.network())
-    want = json.loads((OUT / "inputs" / f"{cid}.json").read_text())["residential"]
+    want = json.loads((OUT / "inputs" / f"{cid}.json").read_text(encoding="utf-8"))["residential"]
     assert json.loads(json.dumps(agg, sort_keys=True)) == want

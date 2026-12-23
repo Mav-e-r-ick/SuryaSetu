@@ -118,7 +118,7 @@ def _tx_record(cfg_t, h, a, r, base_r, enrolled_mask):
 def run_unit(arg):
     fam, date, tag, scen_names = arg
     f = CACHE / f"{fam}_{date}.json"
-    old = json.loads(f.read_text()) if f.exists() else None
+    old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
     if old is not None and old.get("coord_version") == COORD_VERSION:
         return f.name
     rd = R.load_real(verbose=False)
@@ -180,7 +180,7 @@ def run_unit(arg):
         raise RuntimeError(f"{fam} {date}: strategies saw different inputs {sigs}")
     out["inputs_identical"] = True
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(out, default=_np))
+    f.write_text(json.dumps(out, default=_np), encoding="utf-8")
     return f.name
 
 
@@ -201,10 +201,10 @@ ORACLE_SCEN = ("uc_head_constraint", "s4b_head_tight", "s4b_head_insufficient", 
 def run_oracle_unit(arg):
     fam, date, tag, scen_names = arg
     f = CACHE / f"oracle_{fam}_{date}.json"
-    if f.exists() and json.loads(f.read_text()).get("coord_version") == COORD_VERSION:
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("coord_version") == COORD_VERSION:
         return f.name
     rd = R.load_real(verbose=False)
-    base_rec = json.loads((CACHE / f"{fam}_{date}.json").read_text())
+    base_rec = json.loads((CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
     nets = {s: F.Network(F.FeederConfig.load(s), rd) for s in scen_names}
     net = nets[scen_names[0]]
     tids = [t.id for t in net.cfg.transformers]
@@ -240,7 +240,7 @@ def run_oracle_unit(arg):
     for t in tids:                                      # same inputs as the deployable runs
         if out["independent_oracle"]["tx"][t]["sig"] != base_rec["strategies"]["baseline"][t]["sig"]:
             raise RuntimeError(f"oracle run inputs differ for {t} on {date}")
-    f.write_text(json.dumps(out, default=_np))
+    f.write_text(json.dumps(out, default=_np), encoding="utf-8")
     return f.name
 
 
@@ -271,7 +271,7 @@ def units():
 
 def _stale(f):
     """A cached unit must be (re)computed if missing or produced by another coordination version."""
-    return not f.exists() or json.loads(f.read_text()).get("coord_version") != COORD_VERSION
+    return not f.exists() or json.loads(f.read_text(encoding="utf-8")).get("coord_version") != COORD_VERSION
 
 
 def run():
@@ -538,13 +538,13 @@ def summarise():
     OUT.mkdir(parents=True, exist_ok=True)
     allrows = {}
     for fam, date, tag, scen in jobs:
-        r = json.loads((CACHE / f"{fam}_{date}.json").read_text())
+        r = json.loads((CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
         if r.get("coord_version") != COORD_VERSION:
             raise RuntimeError(f"{fam} {date}: cached unit is coord_version {r.get('coord_version')}, "
                                f"expected {COORD_VERSION}; run `feeder_compare.py run` first")
         fo = CACHE / f"oracle_{fam}_{date}.json"
-        if fo.exists() and json.loads(fo.read_text()).get("coord_version") == COORD_VERSION:
-            o = json.loads(fo.read_text())
+        if fo.exists() and json.loads(fo.read_text(encoding="utf-8")).get("coord_version") == COORD_VERSION:
+            o = json.loads(fo.read_text(encoding="utf-8"))
             r["strategies"]["independent_oracle"] = o["independent_oracle"]["tx"]
             r["coordinated_oracle"] = o["coordinated_oracle"]
         for s in scen:
@@ -556,13 +556,13 @@ def summarise():
     for s in SCENARIOS:
         res = summarise_scenario(s, allrows[s])
         res.update(git_commit=commit, working_tree_dirty=dirty, coord_version=COORD_VERSION, config=F.FeederConfig.load(s).to_dict())
-        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=_np))
+        (OUT / f"{s}.json").write_text(json.dumps(res, indent=1, default=_np), encoding="utf-8")
         summ[s] = {m: {tag: dict(head_peak_kw=v["feeder"]["peak_kw"], head_hours_above_limit=v["feeder"]["hours_above_limit"],
                                  all_limits_met=v["all_limits_met"], ev_readiness_pct=v["feeder"]["ev_readiness_pct"])
                        for tag, v in res["strategies"][m].items()} for m in STRATS}
         log(f"summarised {s}")
     (OUT / "summary.json").write_text(json.dumps(dict(git_commit=commit, working_tree_dirty=dirty, coord_version=COORD_VERSION, scenarios=summ,
-                                                      families={k: v["scen"] for k, v in fams.items()}), indent=1))
+                                                      families={k: v["scen"] for k, v in fams.items()}), indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

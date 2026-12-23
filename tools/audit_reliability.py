@@ -62,7 +62,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     rep = {}
     for f in sorted(RAW.glob("R*__*.json")):
-        rep[f.stem] = check(json.loads(f.read_text()))
-    (OUT / "audit_report.json").write_text(json.dumps(rep, indent=1))
+        rep[f.stem] = check(json.loads(f.read_text(encoding="utf-8")))
+    (OUT / "audit_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     bad = {k: v["problems"] for k, v in rep.items() if not v["ok"]}
     print(f"{len(rep)} scenario runs audited; {len(rep) - len(bad)} clean" + (f"; problems: {bad}" if bad else ""))

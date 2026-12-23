@@ -4,12 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 C = ROOT / "results" / "stage11" / "closure"
-rep = json.loads((C / "reproducibility.json").read_text())
-ev = json.loads((C / "depot_ev_R1.json").read_text())
-hb = json.loads((C / "hospital_balance.json").read_text())
-cf = json.loads((C / "residential_comfort.json").read_text())
-ac = json.loads((C / "accounting.json").read_text())
-grp = json.loads((ROOT / "results/stage11/reliability/R4__unmanaged.json").read_text())["customer_groups"]
+rep = json.loads((C / "reproducibility.json").read_text(encoding="utf-8"))
+ev = json.loads((C / "depot_ev_R1.json").read_text(encoding="utf-8"))
+hb = json.loads((C / "hospital_balance.json").read_text(encoding="utf-8"))
+cf = json.loads((C / "residential_comfort.json").read_text(encoding="utf-8"))
+ac = json.loads((C / "accounting.json").read_text(encoding="utf-8"))
+grp = json.loads((ROOT / "results/stage11/reliability/R4__unmanaged.json").read_text(encoding="utf-8"))["customer_groups"]
 L = []
 w = L.append
 w("# Stage 11B: closure audit\n")
@@ -103,5 +103,5 @@ for k, v in ac.items():
     w(f"| {k} | {'all match' if not v['ens_record_recompute_errors'] else v['ens_record_recompute_errors']} | "
       f"{v['momentary_excluded']} | {'PASS' if v['audit_match'] else 'FAIL'} | {tt} |")
 w("\nThe unserved demand of the transfer case is DEP-1's record (DT-T1 not transferred, 19:00–23:00).\n")
-(ROOT / "docs" / "STAGE11B_CLOSURE_AUDIT.md").write_text("\n".join(L) + "\n")
+(ROOT / "docs" / "STAGE11B_CLOSURE_AUDIT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("written")

@@ -155,12 +155,12 @@ def audit_case(o, preauth):
 
 def main(res_dir=None):
     RES = Path(res_dir) if res_dir else ROOT / "results" / "stage11c_final"
-    sc = json.loads((ROOT / "cities" / "choice_scenarios.json").read_text())
+    sc = json.loads((ROOT / "cities" / "choice_scenarios.json").read_text(encoding="utf-8"))
     preauth = {x["customer_id"]: x for x in sc["pre_authorisations"]}
     files = sorted(p for p in RES.glob("C*.json"))
     findings, checked, cases, summaries = [], [], {}, {}
     for p in files:
-        o = json.loads(p.read_text())
+        o = json.loads(p.read_text(encoding="utf-8"))
         cases[o["case"]] = o
         fs, summ = audit_case(o, preauth)
         findings += fs
@@ -179,7 +179,7 @@ def main(res_dir=None):
         r = [x for x in cases["C4"]["sectors"]["decisions"] if x["asset"] == "WTR-1"][0]
         if not (r["binding"] or r["feasibility"] == "INFEASIBLE"):
             findings.append("C4: water service requirement not recorded as binding")
-    rep = json.loads((RES / "reproducibility.json").read_text()) if (RES / "reproducibility.json").exists() else {}
+    rep = json.loads((RES / "reproducibility.json").read_text(encoding="utf-8")) if (RES / "reproducibility.json").exists() else {}
     if rep and not rep.get("all_identical", False):
         findings.append("reproducibility: re-run not identical")
     nested = []
@@ -194,7 +194,7 @@ def main(res_dir=None):
                 findings.append(f"participants of {a} not a subset of {b}")
     out = dict(results_dir=str(RES.relative_to(ROOT)), cases_checked=checked, findings=findings, clean=not findings,
                nested_participation=nested, reproducibility=rep.get("identical"), summaries=summaries)
-    (RES / "audit_report.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    (RES / "audit_report.json").write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
     print(json.dumps(dict(cases=checked, findings=len(findings), clean=not findings)))
     for x in findings[:20]:
         print(" -", x)

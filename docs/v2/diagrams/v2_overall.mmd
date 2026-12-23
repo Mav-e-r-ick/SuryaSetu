@@ -1,0 +1,42 @@
+flowchart LR
+  subgraph Customer["Customer side (behind the meter)"]
+    H[Homes]:::c --- B[Commercial buildings]:::c --- I[Industrial plants]:::c
+  end
+  subgraph Data["Data sources"]
+    MD[MDMS export<br/>mode B demo file]:::d
+    W[Weather: Mathura 2020 observations<br/>forecast = persistence]:::d
+    CSV[Customer CSV upload]:::d
+    TAR[Tariff config<br/>ASSUMED + REPORTED UP]:::d
+  end
+  subgraph Core["SuryaSetu platform (FastAPI + SQLite)"]
+    Q[Quality / VEE checks]-->F[Forecasting<br/>P10/P50/P90]
+    F-->O[Site MILP optimiser<br/>HiGHS, 5 strategies]
+    O-->R[Recommendations<br/>+ no-action]
+    R-->A[Approval & permissions]
+    A-->X[8-gate automation<br/>SIMULATED devices]
+    X-->M[Measurement & verification]
+    M-->G[Aggregation by DT / feeder]
+  end
+  subgraph Engines["Unchanged production engines"]
+    E1[simulate.run_day]:::e
+    E2[feeder.Network /<br/>feeder_opt.chain_feeder]:::e
+    E3[thermal.day_cycle<br/>IEC 60076-7]:::e
+  end
+  subgraph Users["Interfaces"]
+    S[Demo Studio /demo-studio]:::u
+    C[Customer app]:::u
+    D[DISCOM: network, events, report]:::u
+    L[SLDC information view]:::u
+    AD[Admin: integrations, keys, models]:::u
+  end
+  Customer -- meters --> MD
+  Customer -- uploads --> CSV
+  Data-->Q
+  G-->E1 & E2 & E3
+  E1 & E2 & E3-->D
+  Core-->C & S & AD
+  D-->L
+  classDef c fill:#fff7e0,stroke:#d4a017
+  classDef d fill:#e8f1fb,stroke:#1d4e89
+  classDef e fill:#eee,stroke:#555
+  classDef u fill:#e3f4e6,stroke:#15803d

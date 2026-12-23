@@ -48,7 +48,7 @@ def sha(p):
 
 
 def J(p):
-    return json.loads((SRC / p).read_text())
+    return json.loads((SRC / p).read_text(encoding="utf-8"))
 
 
 def hhmm(b):
@@ -305,7 +305,7 @@ def main():
     for name, d in docs.items():
         d = SC.round_floats(d)
         SC.scan_public(d, c["curves"])
-        (OUT / name).write_text(json.dumps(d, indent=1, sort_keys=True, default=str))
+        (OUT / name).write_text(json.dumps(d, indent=1, sort_keys=True, default=str), encoding="utf-8")
     after = {str(p.relative_to(SRC)): sha(p) for p in sorted(SRC.rglob("*")) if p.is_file() and
              "internal" not in p.parts}
     if before != after:
@@ -313,7 +313,7 @@ def main():
     man = dict(experiment="STAGE11E", status=STATUS, review=REVIEW, reviewed_commit="b0ef67c",
                reviewed_outputs_unchanged=True, reviewed_output_hashes=before,
                files={n: sha(OUT / n) for n in docs}, generator="tools/s11e_correct.py")
-    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
+    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     s6 = docs["commercial_reconciliation.json"]["perspectives"]["S6-P-DAM"]
     r = docs["restoration_reserve.json"]["cases"]
     co = docs["coordination_conventions.json"]["network_blind_alternative"]

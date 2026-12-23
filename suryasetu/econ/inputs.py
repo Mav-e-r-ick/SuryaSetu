@@ -67,7 +67,7 @@ class EconomicInputs:
         man = self.export_dir / "export_manifest.json"
         if not man.exists():
             raise InputIntegrityError("aggregate export missing: run tools/econ_export.py")
-        self.manifest = json.loads(man.read_text())
+        self.manifest = json.loads(man.read_text(encoding="utf-8"))
         if not all(v["ok"] for v in self.manifest["hash_gate"].values()):
             raise InputIntegrityError("export hash gate did not pass")
         up = [R11C / f"{c}.json" for c in self.CASES_11C] + [R11C / "comparison.json", R11C / "reproducibility.json"]
@@ -78,17 +78,17 @@ class EconomicInputs:
     def export(self, name):
         if name not in self._cache:
             p = self.export_dir / f"{name}.json"
-            txt = p.read_text()
+            txt = p.read_text(encoding="utf-8")
             if hashlib.sha256(txt.encode()).hexdigest() != self.manifest["files"].get(name):
                 raise InputIntegrityError(f"export file {name} does not match its manifest hash")
             self._cache[name] = json.loads(txt)
         return self._cache[name]
 
     def c11(self, case):
-        return json.loads((R11C / f"{case}.json").read_text())
+        return json.loads((R11C / f"{case}.json").read_text(encoding="utf-8"))
 
     def r11b(self, rid, method="multi_sector"):
-        return json.loads((R11B / f"{rid}__{method}.json").read_text())
+        return json.loads((R11B / f"{rid}__{method}.json").read_text(encoding="utf-8"))
 
     def source(self, name):
         return f"results/stage11d/inputs/{name}.json"

@@ -526,7 +526,7 @@ def write(c, H, sec, P2, G, SH, ST, ST_TOD, ST_FLAT, CONG, PAR, REP, SENS, REL, 
         SC.scan_public(doc, c.internal_curves)
         p = OUT / path
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str))
+        p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str), encoding="utf-8")
 
     for key, rows in H.items():
         if key == "pv":
@@ -581,16 +581,16 @@ def write(c, H, sec, P2, G, SH, ST, ST_TOD, ST_FLAT, CONG, PAR, REP, SENS, REL, 
     INT.mkdir(parents=True, exist_ok=True)
     (INT / "runtimes_INTERNAL.json").write_text(json.dumps(
         {k: dict(runtime_s=v.get("runtime_s"), solve_s=v.get("info", {}).get("solve_s"),
-                 n_vars=v.get("info", {}).get("n_vars")) for k, v in c.cases.items()}, indent=1, default=float))
+                 n_vars=v.get("info", {}).get("n_vars")) for k, v in c.cases.items()}, indent=1, default=float), encoding="utf-8")
     s6 = ST["S6"]["_res"]["flows"]
-    (INT / "s6_flows_INTERNAL.json").write_text(json.dumps({k: np.round(v, 3).tolist() for k, v in s6.items()}))
-    (INT / "s0_flows_INTERNAL.json").write_text(json.dumps({k: np.round(v, 3).tolist() for k, v in c.base["flows"].items()}))
+    (INT / "s6_flows_INTERNAL.json").write_text(json.dumps({k: np.round(v, 3).tolist() for k, v in s6.items()}), encoding="utf-8")
+    (INT / "s0_flows_INTERNAL.json").write_text(json.dumps({k: np.round(v, 3).tolist() for k, v in c.base["flows"].items()}), encoding="utf-8")
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and "internal" not in p.parts and p.name != "manifest.json")
     man = dict(experiment="STAGE11E", status=status, label=LABEL, branch="experiment/stage11e-citywide-optimisation",
                baseline="829e96b (+ review cac5dac)", input_hashes=c.hashes, n_cases=len(c.checks),
                runtime_s=round(time.time() - c.t0, 1),
                files={str(p.relative_to(OUT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
-    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
+    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     return man
 
 
@@ -613,7 +613,7 @@ def main():
         import shutil
         shutil.copy(REVIEWED / "topology_validation.json", OUT / "topology_validation.json")
     c = setup(a.quick)
-    gate = json.loads((OUT / "topology_validation.json").read_text())
+    gate = json.loads((OUT / "topology_validation.json").read_text(encoding="utf-8"))
     if gate.get("stop_gate") != "PASSED":
         raise SystemExit("topology stop gate not passed: run tools/s11e_inventory.py and fix blockers first")
     log = lambda s: print(f"[{time.time() - c.t0:6.0f}s] {s}", flush=True)

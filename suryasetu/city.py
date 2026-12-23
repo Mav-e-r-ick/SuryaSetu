@@ -58,7 +58,7 @@ class City:
     @classmethod
     def load(cls, name="reference_city", scenario=None):
         p = Path(name) if str(name).endswith(".json") else CITY_DIR / f"{name}.json"
-        raw = json.loads(p.read_text())
+        raw = json.loads(p.read_text(encoding="utf-8"))
         d = copy.deepcopy(raw)
         sc = {}
         if scenario is not None:

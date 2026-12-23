@@ -63,7 +63,7 @@ def test_payloads_do_not_mix(client, base_run):
 
 # --------------------------------------------------------------------------------------------- DT #4417 replay
 def test_replay_matches_source_and_hides_raw_prices():
-    src = json.loads((ROOT / "results/p_demo.json").read_text())
+    src = json.loads((ROOT / "results/p_demo.json").read_text(encoding="utf-8"))
     v = R4.load()
     assert v["meta"]["homes"] == 251 and v["meta"]["real_meters"] == 84 and v["meta"]["limit_kw"] == 200.0
     assert v["scenarios"]["baseline"]["evening_peak_kw"] == src["mv"]["baseline"]["evening_peak_kw"]
@@ -140,7 +140,7 @@ def test_static_app_served_and_safe(client):
 
 
 def test_no_hardcoded_results_in_frontend():
-    text = "".join(p.read_text() for p in WEB.glob("*.js"))
+    text = "".join(p.read_text(encoding="utf-8") for p in WEB.glob("*.js"))
     for n in ("1,776", "1,627", "5,076", "8,536", "184.8", "169.48", "195.36", "196.09", "93.3", "29.3", "1,879"):
         assert n not in text, n
     assert "/api/run" in text and "/api/dt4417" in text

@@ -69,7 +69,7 @@ def price_day(rng: np.random.Generator, evening_level: float = 9.8, midday_level
 def load_price_csv(path: str | Path) -> np.ndarray:
     """Load a real 96-block IEX price file: columns `block,price_rs_kwh` (Rs/kWh, or Rs/MWh if >100)."""
     vals = []
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             vals.append(float(row["price_rs_kwh"]))
     arr = np.array(vals[:BLOCKS])
@@ -79,7 +79,7 @@ def load_price_csv(path: str | Path) -> np.ndarray:
 def load_weather_csv(path: str | Path):
     """Load hourly or 15-min weather: columns `temp_c,irr_frac` (irr_frac = GHI / 1000)."""
     t, g = [], []
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             t.append(float(row["temp_c"]))
             g.append(float(row["irr_frac"]))

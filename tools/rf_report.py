@@ -16,7 +16,7 @@ STATUS = "IMPLEMENTED — EXPERIMENTAL RESULTS GENERATED — NOT A VALIDATED COM
 
 
 def J(p):
-    return json.loads((OUT / p).read_text())
+    return json.loads((OUT / p).read_text(encoding="utf-8"))
 
 
 def r(x, n=0):
@@ -487,8 +487,8 @@ def main():
             "RENEWABLE_MARKET_PRICE_ANALYSIS.md": market_doc(pp, gm, audit),
             "EXPERIMENT_LIMITATIONS.md": LIMITS}
     for k, v in docs.items():
-        (DOCS / k).write_text(v)
-    (OUT / "reports" / "summary.md").write_text(docs["RENEWABLE_PRICE_FLEXIBILITY_EXPERIMENT.md"])
+        (DOCS / k).write_text(v, encoding="utf-8")
+    (OUT / "reports" / "summary.md").write_text(docs["RENEWABLE_PRICE_FLEXIBILITY_EXPERIMENT.md"], encoding="utf-8")
     print({k: len(v) for k, v in docs.items()})
 
 

@@ -75,7 +75,7 @@ if __name__ == "__main__":
         for s in scen:
             r = sim.run(s, m)
             L = sim.last
-            saved = json.loads((RAW / f"{s}__{m}.json").read_text())
+            saved = json.loads((RAW / f"{s}__{m}.json").read_text(encoding="utf-8"))
             a, b = canon(r), canon(saved)
             repro[f"{s}__{m}"] = dict(identical=a == b, hash_rerun=h(a), hash_saved=h(b),
                                       input_signature=r["input_signature"],
@@ -219,5 +219,5 @@ if __name__ == "__main__":
                       ("depot_ev_R1", ev_tab), ("hospital_balance", hosp), ("residential_comfort",
                                                                              dict(threshold_k_hours=MATERIAL_KH, runs=comfort)),
                       ("accounting", acct)]:
-        (OUT / f"{name}.json").write_text(json.dumps(obj, indent=1, default=default))
+        (OUT / f"{name}.json").write_text(json.dumps(obj, indent=1, default=default), encoding="utf-8")
     log(f"done; all identical {all(v['identical'] for v in repro.values())}; CPU {time.process_time():.0f}s")

@@ -48,13 +48,13 @@ def ctx():
 @app.get("/", response_class=HTMLResponse)
 def index():
     """The SuryaSetu product website: operations, flexibility planner, verification and evidence."""
-    return (APP / "index.html").read_text()
+    return (APP / "index.html").read_text(encoding="utf-8")
 
 
 @app.get("/legacy", response_class=HTMLResponse)
 def legacy():
     """The earlier five-step full-site demonstrator page (kept unchanged)."""
-    return (WEB / "index.html").read_text()
+    return (WEB / "index.html").read_text(encoding="utf-8")
 
 
 @app.get("/app/{name}")
@@ -129,9 +129,9 @@ def _execute(cfg, rid):
     out["completed_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
     d = RUNS / rid
     d.mkdir(parents=True, exist_ok=True)
-    (d / "config.json").write_text(json.dumps(cfg, indent=1, sort_keys=True))
+    (d / "config.json").write_text(json.dumps(cfg, indent=1, sort_keys=True), encoding="utf-8")
     out["stages"].append(dict(stage=f"result saved to results/full_site_demo/runs/{rid}/", ended_s=round(time.time() - t0, 3)))
-    (d / "result.json").write_text(json.dumps(out, indent=1))
+    (d / "result.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     _state["runs"][rid] = out
     return out
 
@@ -190,7 +190,7 @@ def strategies(cfg: dict):
 @app.get("/api/evidence")
 def evidence():
     man = ROOT / "results" / "full_site_demo" / "manifest.json"
-    return dict(fullsite_manifest=json.loads(man.read_text()) if man.exists() else None,
+    return dict(fullsite_manifest=json.loads(man.read_text(encoding="utf-8")) if man.exists() else None,
                 field_rules=EN.FIELD_RULES, public_safe=_state["public_safe"],
                 dt4417_source=dict(file="results/p_demo.json", commit=R4.SOURCE_COMMIT))
 
@@ -206,7 +206,7 @@ def _get(rid):
         f = RUNS / rid / "result.json"                      # runs stored by an earlier server process
         if not (len(rid) == 16 and all(c in "0123456789abcdef" for c in rid) and f.is_file()):
             raise HTTPException(404, "unknown run")
-        _state["runs"][rid] = json.loads(f.read_text())
+        _state["runs"][rid] = json.loads(f.read_text(encoding="utf-8"))
     return _state["runs"][rid]
 
 
@@ -346,7 +346,7 @@ def price_context():
     v = R4.load(public_safe=True)
     h = v["series"]["price_rs_kwh_hourly"]
     ev, mid = sum(h[72:92]) / 20, sum(h[40:60]) / 20
-    data = json.loads((ROOT / "results" / "p_data.json").read_text())
+    data = json.loads((ROOT / "results" / "p_data.json").read_text(encoding="utf-8"))
     return dict(day_spread=ev - mid, day="2025-06-19 (IEX DAM, hourly means; evening 18–23 minus midday 10–15)",
                 annual={y: d["spread_mean"] for y, d in data["iex"]["years"].items()},
                 annual_note="IEX DAM yearly mean of the daily evening − solar-hours spread (results/p_data.json)")
@@ -358,7 +358,7 @@ def pitch(run: str | None = None):
     i, src = _intensity()
     fs = IM.fullsite(_run_or_default(run), i, src)
     dt = IM.dt4417("suryasetu", public_safe=True)
-    pilot = json.loads((ROOT / "results" / "p_pilot.json").read_text())["total"]
+    pilot = json.loads((ROOT / "results" / "p_pilot.json").read_text(encoding="utf-8"))["total"]
     pilot = {k: pilot[k] for k in ("dts", "homes", "overloaded_without", "overloaded_with", "peak_cut_kw")}
     sp = price_context()
     return dict(deck=dict(file=str(PI.DECK.relative_to(ROOT)), sha256=PI.deck_sha256(), slides=len(PI.deck_text())),
@@ -579,7 +579,7 @@ def _budget(o, nd, scen, params=None):
 def stage13_diagnostic():
     if not DIAG_FILE.exists():
         raise HTTPException(404, "run: python -m suryasetu.experiments.stage13.diagnose")
-    return _json.loads(DIAG_FILE.read_text())
+    return _json.loads(DIAG_FILE.read_text(encoding="utf-8"))
 
 
 @app.get("/api/stage13/demo")

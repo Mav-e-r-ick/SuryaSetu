@@ -25,11 +25,11 @@ def tbl(head, rows):
 
 
 def main():
-    comp = json.loads((RES / "comparison.json").read_text())
-    audit = json.loads((RES / "audit_report.json").read_text())
-    rep = json.loads((RES / "reproducibility.json").read_text())
-    rt = json.loads((RES / "runtime.json").read_text())
-    case = {c: json.loads((RES / f"{c}.json").read_text()) for c in CASES}
+    comp = json.loads((RES / "comparison.json").read_text(encoding="utf-8"))
+    audit = json.loads((RES / "audit_report.json").read_text(encoding="utf-8"))
+    rep = json.loads((RES / "reproducibility.json").read_text(encoding="utf-8"))
+    rt = json.loads((RES / "runtime.json").read_text(encoding="utf-8"))
+    case = {c: json.loads((RES / f"{c}.json").read_text(encoding="utf-8")) for c in CASES}
     cols = ["Unmanaged"] + CASES
     rel = RES.relative_to(ROOT)
     L = [f"# Stage 11C {'final-fix revision' if 'final' in str(rel) else 'corrected revision'}: customer-choice "
@@ -159,7 +159,7 @@ def main():
               "re-planned in C1 either, so C3 shows no network difference; it does not demonstrate a network "
               "benefit or penalty.", "", "## 9. Differences from the original submission (different policy)", ""]
     try:
-        oc = json.loads((ORIG / "comparison.json").read_text())
+        oc = json.loads((ORIG / "comparison.json").read_text(encoding="utf-8"))
         rows = []
         for c in CASES:
             rows.append([c, oc[c]["network"]["FDR-01:head"]["overload_kwh"], comp[c]["network"]["FDR-01:head"]["overload_kwh"],
@@ -170,7 +170,7 @@ def main():
     except FileNotFoundError:
         L.append("Original results not found.")
     try:
-        cc = json.loads((ROOT / "results" / "stage11c_corrected" / "comparison.json").read_text())
+        cc = json.loads((ROOT / "results" / "stage11c_corrected" / "comparison.json").read_text(encoding="utf-8"))
         if "final" in str(rel):
             L += ["", "Against the corrected revision (`6a4f32d`, `results/stage11c_corrected/`):", ""]
             L += tbl(["Case", "Head overload kWh (corrected)", "(final)", "AC K·h (corrected)", "(final)",
@@ -192,7 +192,7 @@ def main():
           f"{', '.join(audit['cases_checked'])}; nested participation {audit['nested_participation']}.",
           f"- Reproducibility: {'all 7 cases identical on a fresh re-run' if rep.get('all_identical') else rep.get('identical')}.",
           f"- Run time: {rt['total_wall_s']} s wall, {rt['process_cpu_s']} s process CPU (both passes).", ""]
-    OUT.write_text("\n".join(L))
+    OUT.write_text("\n".join(L), encoding="utf-8")
     print("written", OUT.relative_to(ROOT))
 
 

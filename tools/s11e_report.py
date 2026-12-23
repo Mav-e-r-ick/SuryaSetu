@@ -19,11 +19,11 @@ LABEL = "REPRESENTATIVE SYNTHETIC DISTRIBUTION NETWORK — NOT AN ACTUAL TPDDL N
 
 
 def J(p):
-    return json.loads((OUT / p).read_text())
+    return json.loads((OUT / p).read_text(encoding="utf-8"))
 
 
 def C(p):
-    return json.loads((CORR_DIR / p).read_text())
+    return json.loads((CORR_DIR / p).read_text(encoding="utf-8"))
 
 
 def r(x, n=0):
@@ -228,7 +228,7 @@ def individual_doc(status):
                 continue
             name = str(sd.relative_to(base))
             if name == "pv":
-                pv = json.loads((sd / "pv.json").read_text())["unmanaged"]
+                pv = json.loads((sd / "pv.json").read_text(encoding="utf-8"))["unmanaged"]
                 L.append("### PV (not controllable)\n")
                 L.append(table(["Bus", "Generation kWh", "Exported from bus kWh", "Local utilisation"],
                                [[k, r(v["generation_kwh"], 1), r(v["export_kwh"], 1), pct(v["local_utilisation"])]
@@ -240,7 +240,7 @@ def individual_doc(status):
             L.append(f"### {name}\n")
             rows = []
             for f in files:
-                d = json.loads(f.read_text())["case"]
+                d = json.loads(f.read_text(encoding="utf-8"))["case"]
                 m = d["metrics"]
                 sec = m.get("sector_energy", {})
                 se = next(iter(sec.values())) if sec else {}
@@ -266,7 +266,7 @@ def individual_doc(status):
     L.append("## Sector-level (each sector alone, cost objective)\n")
     rows = []
     for f in sorted((OUT / "sector_optimisation").glob("*.json")):
-        d = json.loads(f.read_text())["case"]
+        d = json.loads(f.read_text(encoding="utf-8"))["case"]
         m = d["metrics"]
         se = m["sector_energy"].get(f.stem if f.stem != "bess" else "bess", {})
         rows.append([f.stem, r(val(d)), r(se.get("shifted_kwh"), 1), r(se.get("net_change_kwh"), 1),
@@ -344,7 +344,7 @@ STRAT = {"S0": "Unmanaged complete city", "S1": "Independent local optimisation 
          "S8": "Complete-city peak and price (cost-min with SS-1 peak ≤ unmanaged peak; Pareto in full_city.json)"}
 
 
-RT = json.loads((OUT / "internal/runtimes_INTERNAL.json").read_text()) \
+RT = json.loads((OUT / "internal/runtimes_INTERNAL.json").read_text(encoding="utf-8")) \
     if (OUT / "internal/runtimes_INTERNAL.json").exists() else {}
 
 
@@ -581,7 +581,7 @@ def final_table(st, cv, comm):
                " | ".join(netcomm(k, d) for k, d in cols.items()) + " |")
     out.append("| DISCOM position UPPER BOUND (₹/day-eq.: after retail bill changes, programme and BESS; facility "
                "programme cost NOT_COMPUTED) | " + " | ".join(discom(k, d) for k, d in cols.items()) + " |")
-    s1res = json.loads((OUT / "sector_optimisation/residential.json").read_text())["case"]["metrics"]
+    s1res = json.loads((OUT / "sector_optimisation/residential.json").read_text(encoding="utf-8"))["case"]["metrics"]
     def comfort(name, d):
         rc = (s1res if name == "Independent optimisation" else d["metrics"]).get("residential_comfort", {})
         return ("all hard constraints met (verified); household AC uses its 1 K borrow band for "
@@ -595,9 +595,9 @@ def final_table(st, cv, comm):
 def questions(st, cv, comm, nat, fc, inv):
     s6 = st["S6"]["metrics"]
     sec = {k: v for k, v in cv["shapley"].get("standalone_rs", {}).items()} if "standalone_rs" in cv["shapley"] else {}
-    ind = json.loads((OUT / "sector_optimisation/residential.json").read_text())["case"]["metrics"]
+    ind = json.loads((OUT / "sector_optimisation/residential.json").read_text(encoding="utf-8"))["case"]["metrics"]
     def sector_case(s):
-        return json.loads((OUT / f"sector_optimisation/{s}.json").read_text())["case"]["metrics"]
+        return json.loads((OUT / f"sector_optimisation/{s}.json").read_text(encoding="utf-8"))["case"]["metrics"]
     cases = {s: sector_case(s) for s in ("residential", "industrial", "commercial", "institutional", "municipal",
                                           "transport", "bess")}
     best_val = max(cases, key=lambda s: cases[s]["net_procurement_benefit_after_wear_rs"])
@@ -606,7 +606,7 @@ def questions(st, cv, comm, nat, fc, inv):
         "solar_window_increase_kwh", 0))
     dts = {}
     for t in ("DT-01", "DT-02", "DT-03"):
-        d = json.loads((OUT / f"individual_optimisation/residential/{t}/price_only.json").read_text())["case"]["metrics"]
+        d = json.loads((OUT / f"individual_optimisation/residential/{t}/price_only.json").read_text(encoding="utf-8"))["case"]["metrics"]
         dts[t] = d["sector_energy"]["residential"]
     res_inv = inv["sectors"]["residential"]["all_408"]
     ci = comm["cases"]["S6-P-DAM"]
@@ -614,7 +614,7 @@ def questions(st, cv, comm, nat, fc, inv):
     lim = max(((k, v["loading_proxy_pct"]) for k, v in s6["network"].items() if v.get("loading_proxy_pct")),
               key=lambda x: x[1])
     iv = {**cv["integrated_vs_independent"], "congested_S1_head": cv.get("congested_S1_head")}
-    fac = json.loads((OUT / "facility_substation_inventory.json").read_text())["facilities"]
+    fac = json.loads((OUT / "facility_substation_inventory.json").read_text(encoding="utf-8"))["facilities"]
     ex = inv["exact_counts"]
     qa = [
         ("Total flexible capacity across all 408 homes",
@@ -1007,12 +1007,12 @@ def main():
         docs["STAGE11E_CROSS_SECTOR_RESULTS.md"] = cross_doc(cv, status)
         docs["STAGE11E_FULL_CITY_OPTIMISATION.md"] = full_city_doc(fc, st, st_tod, st_flat, cong, cv, comm, nat, ci, status)
         docs["STAGE11E_COMMERCIAL_RESULTS.md"] = commercial_doc(comm, st, nat, status)
-        tests = (DOCS / "_s11e_tests.md").read_text() if (DOCS / "_s11e_tests.md").exists() else ""
+        tests = (DOCS / "_s11e_tests.md").read_text(encoding="utf-8") if (DOCS / "_s11e_tests.md").exists() else ""
         docs["STAGE11E_IMPLEMENTATION_STATUS.md"] = status_doc(man, tests, status)
     docs["STAGE11E_INDEPENDENT_REVIEW_RESOLUTION.md"] = resolution_doc(status) if CORR_DIR.exists() else None
     docs = {k: v for k, v in docs.items() if v is not None}
     for k, v in docs.items():
-        (DOCS / k).write_text(v.rstrip() + "\n")
+        (DOCS / k).write_text(v.rstrip() + "\n", encoding="utf-8")
     print({k: len(v) for k, v in docs.items()})
 
 

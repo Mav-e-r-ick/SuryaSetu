@@ -52,7 +52,7 @@ def dump(name, doc):
     SC.scan_public(doc)
     p = OUT / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str))
+    p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str), encoding="utf-8")
 
 
 def sector_inventory(inp):

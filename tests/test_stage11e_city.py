@@ -59,7 +59,7 @@ def test_01_02_households_reconcile(inp):
 
 
 def test_03_facility_inventory_reconciles_to_configuration(inp):
-    cfg = json.loads((ROOT / "cities/reference_city.json").read_text())
+    cfg = json.loads((ROOT / "cities/reference_city.json").read_text(encoding="utf-8"))
     assert sorted(a["id"] for a in cfg["assets"]) == sorted(a.id for a in inp.assets)
     for a in cfg["assets"]:
         if a["sector"] != "resource":
@@ -243,7 +243,7 @@ def test_21b_saved_outputs_pass_privacy_scan():
     for p in OUT.rglob("*.json"):
         if "internal" in p.parts or p.name == "manifest.json":
             continue
-        SC.scan_public(json.loads(p.read_text()), curves)
+        SC.scan_public(json.loads(p.read_text(encoding="utf-8")), curves)
 
 
 def test_23_deterministic(inp):

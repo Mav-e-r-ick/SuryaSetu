@@ -120,7 +120,7 @@ def forecasts(key):
     for m in Q.MODELS:
         f = CACHE / f"fc_{key}_{m}.npz"
         if f.exists():
-            meta[m] = json.loads((CACHE / f"fc_{key}_{m}.json").read_text())
+            meta[m] = json.loads((CACHE / f"fc_{key}_{m}.json").read_text(encoding="utf-8"))
             continue
         t1 = time.time()
         alpha, scores = (select_alpha(ds, cfg, m) if m in ("regression", "feeder_aware") else (None, None))
@@ -132,7 +132,7 @@ def forecasts(key):
         meta[m] = dict(alpha=alpha, validation_scores=scores, seconds=time.time() - t1,
                        bands="model quantiles + conformal widening (existing DTForecaster)" if m == "lgbm" else
                        "empirical P10/P90 of the model's own past 28 days of out-of-sample residuals")
-        (CACHE / f"fc_{key}_{m}.json").write_text(json.dumps(meta[m]))
+        (CACHE / f"fc_{key}_{m}.json").write_text(json.dumps(meta[m]), encoding="utf-8")
         log(f"{key} {m}: {time.time() - t1:.0f}s alpha={alpha}")
     return meta
 
@@ -265,8 +265,8 @@ def forecast():
                   periods=dict(train_from_day_index=Q.TRAIN_START, validation=Q.VALID, test=Q.TEST,
                                refit_every_days=Q.REFIT_EVERY, lgbm_refit_every_days=Q.LGBM_REFIT_EVERY,
                                min_train_days=Q.MIN_TRAIN_DAYS))
-    (OUT / "forecast_metrics.json").write_text(json.dumps(dict(common, model_meta=meta, metrics=fm), indent=1, default=_np))
-    (OUT / "constraint_detection.json").write_text(json.dumps(dict(common, scenarios=det), indent=1, default=_np))
+    (OUT / "forecast_metrics.json").write_text(json.dumps(dict(common, model_meta=meta, metrics=fm), indent=1, default=_np), encoding="utf-8")
+    (OUT / "constraint_detection.json").write_text(json.dumps(dict(common, scenarios=det), indent=1, default=_np), encoding="utf-8")
 
 
 # ============================================================================================ operational runs
@@ -292,7 +292,7 @@ def _limit_detection(fr, lim):
 def run_ops_unit(arg):
     m, fam, date, tag, scen = arg
     f = CACHE / f"ops_{m}_{fam}_{date}.json"
-    if f.exists() and json.loads(f.read_text()).get("version") == VERSION:
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("version") == VERSION:
         return f.name
     rd = R.load_real(verbose=False)
     nets = {s: F.Network(F.FeederConfig.load(s), rd) for s in scen}
@@ -303,7 +303,7 @@ def run_ops_unit(arg):
     prov = Q.Provider(load_fc(key, m), ds)
     d = pd.Timestamp(date)
     base = {t: P.chain(d, "baseline", dtx=net.dt[t], cfg=net.txcfg[t])[2] for t in tids}
-    ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text())
+    ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
 
     def rec(n2, runs):
         r = {}
@@ -334,13 +334,13 @@ def run_ops_unit(arg):
                                      service_slack_excess_max=max(l.get("service_slack_plan", 0.0) -
                                                                   l.get("service_slack_ref", 0.0) for l in fr.logs))
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(out, default=_np))
+    f.write_text(json.dumps(out, default=_np), encoding="utf-8")
     return f.name
 
 
 def run():
     todo = [u for u in ops_units() if not (CACHE / f"ops_{u[0]}_{u[1]}_{u[2]}.json").exists() or
-            json.loads((CACHE / f"ops_{u[0]}_{u[1]}_{u[2]}.json").read_text()).get("version") != VERSION]
+            json.loads((CACHE / f"ops_{u[0]}_{u[1]}_{u[2]}.json").read_text(encoding="utf-8")).get("version") != VERSION]
     log(f"{len(ops_units())} operational units, {len(todo)} to run")
     todo.sort(key=lambda u: (-len(u[4]), Q.OPS_MODELS.index(u[0])))
     with mp.get_context("fork").Pool(2) as pool:
@@ -354,10 +354,10 @@ def summarise():
     units = ops_units()
     rows = {}
     for m, fam, date, tag, scen in units:
-        r = json.loads((CACHE / f"ops_{m}_{fam}_{date}.json").read_text())
-        ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text())
+        r = json.loads((CACHE / f"ops_{m}_{fam}_{date}.json").read_text(encoding="utf-8"))
+        ref = json.loads((FC.CACHE / f"{fam}_{date}.json").read_text(encoding="utf-8"))
         orc = FC.CACHE / f"oracle_{fam}_{date}.json"
-        orc = json.loads(orc.read_text()) if orc.exists() else None
+        orc = json.loads(orc.read_text(encoding="utf-8")) if orc.exists() else None
         for s in scen:
             rows.setdefault(s, {}).setdefault(date, dict(tag=tag, ref=ref, oracle=orc, fam=fam))[m] = r
     OUT.mkdir(parents=True, exist_ok=True)
@@ -435,14 +435,14 @@ def summarise():
                     max_violation_pct_of_limit=b["max_violation_pct_of_limit"] - a["max_violation_pct_of_limit"],
                     cost_rs_day=b["cost_rs_day"] - a["cost_rs_day"])
             res["periods"][tag] = dict(days=dd, **per)
-        (OUT / f"operational_{s}.json").write_text(json.dumps(res, indent=1, default=_np))
+        (OUT / f"operational_{s}.json").write_text(json.dumps(res, indent=1, default=_np), encoding="utf-8")
         st = res["periods"]["stress"]
         allres["scenarios"][s] = {k: dict(exceedance_kwh=v["total_exceedance_kwh"], hours_above=v["total_hours_above"],
                                           max_violation_pct=v["max_violation_pct_of_limit"],
                                           worst=v["worst_constraint"], ev_readiness_pct=v["ev_readiness_pct"])
                                   for k, v in st.items() if isinstance(v, dict) and "worst_constraint" in v}
         log(f"summarised {s}")
-    (OUT / "operational_summary.json").write_text(json.dumps(allres, indent=1, default=_np))
+    (OUT / "operational_summary.json").write_text(json.dumps(allres, indent=1, default=_np), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+flowchart TB
+  U[User] -- password or demo login --> AUTH[Session token<br/>PBKDF2 passwords]
+  SYS[AMISP system] -- X-API-Key scope mdms:ingest --> KEY[API key check<br/>SHA-256 hash only stored]
+  AUTH --> RBAC{Role permissions}
+  KEY --> RBAC
+  RBAC -- customer --> OWN[Own sites only]
+  RBAC -- discom --> AGG[Aggregates in its scope]
+  RBAC -- sldc --> INFO[Informational reports]
+  RBAC -- admin --> ADM[Admin, integrations, audit]
+  RBAC -- denied --> A403[403 + audit entry]
+  OWN & AGG & INFO & ADM --> AUD[(Audit log)]
+  CONS[(Consent records)] --> AGG

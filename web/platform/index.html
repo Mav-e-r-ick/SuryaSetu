@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuryaSetu platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side" hidden>
+    <div class="brand"><span class="sun" aria-hidden="true"></span><div><b>SuryaSetu</b><small>Distributed flexibility platform</small></div></div>
+    <div id="who" class="who"></div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-foot">
+      <span class="pill demo">DEMO ENVIRONMENT</span>
+      <button class="link" id="logout">Switch persona</button>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="banner" class="banner" hidden></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

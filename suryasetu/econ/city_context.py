@@ -42,7 +42,7 @@ class ContextError(ValueError):
 
 # ---------------------------------------------------------------------------------------------- register rules
 def load_register(path=REGISTER):
-    rows = list(csv.DictReader(Path(path).read_text().splitlines()))
+    rows = list(csv.DictReader(Path(path).read_text(encoding="utf-8").splitlines()))
     for r in rows:
         validate_record(r)
     return {r["source_id"]: r for r in rows}

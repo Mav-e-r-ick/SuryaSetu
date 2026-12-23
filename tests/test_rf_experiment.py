@@ -433,17 +433,17 @@ outputs = pytest.mark.skipif(not (OUT / "manifest.json").exists(), reason="exper
 
 @outputs
 def test_36_outputs_have_envelope_and_pass_scan():
-    man = json.loads((OUT / "manifest.json").read_text())
+    man = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     assert man["accounting_all_ok"] is True
     for f in ("transformer_results.json", "business_case_reconciliation.json", "price_profiles.json"):
-        d = json.loads((OUT / f).read_text())
+        d = json.loads((OUT / f).read_text(encoding="utf-8"))
         assert all(k in d for k in SC.REQUIRED), f
         assert SC.scan_public(d)
 
 
 @outputs
 def test_37_reconciliation_statuses_valid():
-    d = json.loads((OUT / "business_case_reconciliation.json").read_text())
+    d = json.loads((OUT / "business_case_reconciliation.json").read_text(encoding="utf-8"))
     assert {r["status"] for r in d["table"]} <= {"VERIFIED", "PARTIAL", "NOT VERIFIED", "CONDITIONAL"}
     claims = {r["claim"] for r in d["table"]}
     assert any("110.25" in c for c in claims) and any("9.4" in c for c in claims)
@@ -454,5 +454,5 @@ def test_38_status_never_claims_validated_deployment():
     for p in OUT.rglob("*.json"):
         if "internal" in p.parts:
             continue
-        t = p.read_text()
+        t = p.read_text(encoding="utf-8")
         assert "VALIDATED COMMERCIAL DEPLOYMENT\"" not in t.replace("NOT A VALIDATED COMMERCIAL DEPLOYMENT", "")

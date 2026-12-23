@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/suryasetu_public
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 24 items
+
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_judge_config_hash_is_the_judge_run PASSED [  4%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_baseline_figures_reproduced PASSED [  8%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_judge_run_live_unchanged PASSED [ 12%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_judge_unchanged_after_experiments PASSED [ 16%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_feasible_label_implies_zero_exceedance PASSED [ 20%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_exceedance_never_labelled_feasible PASSED [ 25%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_margin_never_relaxed PASSED [ 29%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_true_ratings_never_change PASSED [ 33%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_only_households_relieve_fdr01 PASSED [ 37%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_flows_are_sum_of_leaves PASSED [ 41%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_energy_figures_reconcile PASSED [ 45%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_service_checklist_passes_on_feasible_plans PASSED [ 50%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_bess1_soc_within_limits PASSED [ 54%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_hypothetical_bess_sizing_consistent PASSED [ 58%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_stress_reproduction_and_monotonicity PASSED [ 62%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_reoptimisation_never_worse_than_fixed_schedule PASSED [ 66%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_orders_are_permutations_and_nested PASSED [ 70%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_order_context_restored PASSED [ 75%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_segment_values_reconcile_to_total PASSED [ 79%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_procurement_ledger_reconciles PASSED [ 83%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_two_benefits_never_added PASSED [ 87%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_net_value_formula_per_basis PASSED [ 91%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_rewards_only_for_verified_delivery PASSED [ 95%]
+experiments/reliability_economic_frontier/test_reliability_economic_frontier.py::test_only_experiment_folder_changed PASSED [100%]
+
+============================= 24 passed in 31.28s ==============================

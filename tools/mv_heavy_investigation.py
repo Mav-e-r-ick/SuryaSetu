@@ -159,7 +159,7 @@ def sweep_managed(ctx, bl, spec, strat):
     idx = {str(d.date()): i for i, d in enumerate(ctx["dates"])}
     rows = []
     for f in sorted(SC_CACHE.glob(f"case_{ctx['name']}_*.json")):
-        r = json.loads(f.read_text())
+        r = json.loads(f.read_text(encoding="utf-8"))
         i = idx[r["date"]]
         obs = np.asarray(r[strat]["net"])
         tr = np.ones(len(ctx["Y"]), bool)
@@ -425,7 +425,7 @@ def analyse():
                                           for c in H.CONDITIONS} for st, v in rows.items()}
     orig_sweep = {k: {st: {c: H.summarise([e for i, e, t in sweep_managed(ctx, bl, s, st) if ctx["cond"][i] == c])
                            for c in H.CONDITIONS} for st in STRATS} for k, s in specs.items()}
-    stage3_heavy = json.loads((ROOT / "results" / "p_ev.json").read_text())["days"]
+    stage3_heavy = json.loads((ROOT / "results" / "p_ev.json").read_text(encoding="utf-8"))["days"]
     idx = {str(d.date()): i for i, d in enumerate(ctx["dates"])}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
@@ -446,7 +446,7 @@ def analyse():
         heldout_original=res, campaigns=camp, household_holdout=hold,
         robustness_placebo=robust, robustness_sweep_managed=robust_sweep, original_sweep_managed=orig_sweep,
         verdict=verdict(res, robust))
-    OUT.write_text(json.dumps(out, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+    OUT.write_text(json.dumps(out, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)), encoding="utf-8")
     log(f"wrote {OUT.relative_to(ROOT)}")
 
 

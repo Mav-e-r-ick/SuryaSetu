@@ -88,7 +88,7 @@ def transformer_search():
         if found:
             hits["data_columns"].append(dict(file=str(p.relative_to(ROOT)), columns=found))
     for p in list((ROOT / "feeders").glob("*.json")) + list((ROOT / "cities").glob("*.json")):
-        txt = p.read_text()
+        txt = p.read_text(encoding="utf-8")
         if re.search(r"\"DT-", txt):
             hits["configs"].append(str(p.relative_to(ROOT)))
     meter_cols = list(pd.read_parquet(D.CEEW).columns)

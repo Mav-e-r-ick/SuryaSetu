@@ -125,7 +125,7 @@ def run():
             arrays = {k: v for k, v in o.items() if isinstance(v, np.ndarray)}
             meta = {k: v for k, v in o.items() if not isinstance(v, np.ndarray)}
             np.savez_compressed(CACHE / f"{stem}.npz", **arrays)
-            (CACHE / f"{stem}.json").write_text(json.dumps(meta, default=float))
+            (CACHE / f"{stem}.json").write_text(json.dumps(meta, default=float), encoding="utf-8")
             log(f"done {stem}")
 
 
@@ -133,7 +133,7 @@ def run():
 def _load_cases(scen):
     out = []
     for f in sorted(CACHE.glob(f"case_{scen}_*.json")):
-        meta = json.loads(f.read_text())
+        meta = json.loads(f.read_text(encoding="utf-8"))
         meta.update({k: v for k, v in np.load(f.with_suffix(".npz")).items()})
         out.append(meta)
     return out
@@ -228,7 +228,7 @@ def holdout_study():
 
 def demo_day_side_by_side():
     """The original 0.98 kW result next to the corrected measures, on the same demo-day runs (results/p_demo.json)."""
-    d = json.loads((ROOT / "results" / "p_demo.json").read_text())
+    d = json.loads((ROOT / "results" / "p_demo.json").read_text(encoding="utf-8"))
     Bd, Sd = np.array(d["net"]["baseline"]), np.array(d["net"]["suryasetu"])
     F = np.array(d["forecast"]["total"]["p50"])
     B = np.load(CACHE / "baseline_ev15.npz")
@@ -272,7 +272,7 @@ def analyse():
                          acknowledged_devices=float(np.mean([c["ledger"]["acknowledged"] for c in s5])),
                          devices=s5[0]["ledger"]["devices"] if s5 else 0,
                          true_window_avg_kw=float(np.mean([c["true"]["window_avg_kw"] for c in s5])))
-    OUT.write_text(json.dumps(res, indent=1, default=float))
+    OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     log(f"wrote {OUT.relative_to(ROOT)} in {time.time() - t:.0f}s")
 
 

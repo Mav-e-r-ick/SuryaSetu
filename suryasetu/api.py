@@ -32,7 +32,7 @@ def write_openapi(path):
     """Write this app's OpenAPI document (JSON, indent 1) to `path`. Called by run_prototype.py after the demo stage.
     (Restored City-PoC Workstream A: run_prototype imported it, but it was missing from this module since c47fc52.)"""
     path = Path(path)
-    path.write_text(json.dumps(app.openapi(), indent=1))
+    path.write_text(json.dumps(app.openapi(), indent=1), encoding="utf-8")
     return path
 
 
@@ -40,7 +40,7 @@ def _load(name):
     p = RES / name
     if not p.exists():
         raise HTTPException(503, f"{name} not generated; run run_prototype.py")
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def _block(hhmm: str) -> int:
@@ -54,7 +54,7 @@ def _groups():
                         homes=demo["meta"]["homes"], devices=demo["meta"]["devices"], source="demo")}
     pilot = RES / "p_pilot.json"
     if pilot.exists():
-        for d in json.loads(pilot.read_text())["dts"]:
+        for d in json.loads(pilot.read_text(encoding="utf-8"))["dts"]:
             g[d["mRID"]] = dict(mRID=d["mRID"], name=d["name"], ratedS_kVA=d["rating_kva"], homes=d["homes"],
                                 devices=d["devices"], source="pilot")
     return g

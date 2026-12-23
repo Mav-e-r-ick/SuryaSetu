@@ -1,0 +1,12 @@
+flowchart TB
+  SS[33/11 kV substation] --> F1[Feeder F-1 11 kV]
+  SS --> F2[Feeder F-2 11 kV<br/>head 331.5 kVA = 265.2 kW limit]
+  F1 --> DT01[DT-01 160 kVA<br/>150 modelled households]
+  F2 --> D21[F2-DT-01 250 kVA<br/>200 homes]
+  F2 --> D22[F2-DT-02 160 kVA<br/>128 homes]
+  F2 --> D23[F2-DT-03 100 kVA<br/>80 homes]
+  DT01 --> LV1[LV network: homes, PV, EV, AC, pumps]
+  D21 --> LV2[LV]
+  D22 --> LV3[LV]
+  D23 --> LV4[LV]
+  note1[Active power only: no voltage, losses or reactive power modelled]

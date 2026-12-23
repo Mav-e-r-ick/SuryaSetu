@@ -11,7 +11,7 @@ RES = ROOT / "results"
 
 def load(n):
     p = RES / n
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def L(v):
@@ -65,7 +65,7 @@ def main():
         t = pilot["total"]
         md += [f"Pilot cluster: {t['dts']} DTs, {t['homes']:,} real homes; above nameplate on their worst real day {t['overloaded_without']} → {t['overloaded_with']}.", ""]
     md += ["### Claims ledger (Challenge 03)", "", ledger(load("claims.json"))]
-    (ROOT / "RESULTS.md").write_text("\n".join(md))
+    (ROOT / "RESULTS.md").write_text("\n".join(md), encoding="utf-8")
     print("wrote RESULTS.md")
 
 

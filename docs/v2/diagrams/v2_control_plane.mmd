@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> recommendation
+  recommendation --> approval: customer or standing rule
+  approval --> prepare
+  prepare --> permission: window, runtime, expiry, consent
+  permission --> compatibility: controller present, online
+  compatibility --> execute: SIMULATED only
+  execute --> verify: acknowledgement
+  verify --> notify_audit
+  notify_audit --> [*]
+  permission --> blocked
+  compatibility --> blocked
+  execute --> released: no ack after 2 retries
+  execute --> overridden: customer override / emergency stop
+  blocked --> [*]
+  released --> [*]
+  overridden --> [*]
+  note right of execute: AI forecasts never command equipment directly; critical loads are refused at permission

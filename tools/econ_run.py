@@ -265,8 +265,8 @@ def main(out=ROOT / "results" / "stage11d"):
     out = Path(out)
     P = ParamSet.load()
     I = EconomicInputs()
-    sc = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text())
-    city = json.loads((ROOT / "cities" / "reference_city.json").read_text())
+    sc = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text(encoding="utf-8"))
+    city = json.loads((ROOT / "cities" / "reference_city.json").read_text(encoding="utf-8"))
     c0 = I.export("C1_p00")["household_bills"]
     unm = {k: v["revenue_all_homes_rs"]["counterfactual_unmanaged"] for k, v in c0.items()}
     commit = git("rev-parse", "HEAD")
@@ -287,7 +287,7 @@ def main(out=ROOT / "results" / "stage11d"):
         if public:
             SC.scan_public(obj, internal_arrays)
         txt = json.dumps(obj, indent=1, sort_keys=True, default=str)
-        path.write_text(txt)
+        path.write_text(txt, encoding="utf-8")
         w[str(path.relative_to(out))] = hashlib.sha256(txt.encode()).hexdigest()
 
     wj(ctxdir / "delhi_context.json", rnd(pack))
@@ -424,7 +424,7 @@ def main(out=ROOT / "results" / "stage11d"):
                upstream_acceptance=UPSTREAM_STATUS,
                environment=dict(python=platform.python_version(), numpy=np.__version__, platform=platform.platform()),
                outputs=w, canonical_outputs_hash=canon_hash)
-    (out / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True, default=str))
+    (out / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True, default=str), encoding="utf-8")
     print(json.dumps(dict(outputs=len(w), canonical_outputs_hash=canon_hash, runtime_s=man["runtime_s"])))
     return man
 

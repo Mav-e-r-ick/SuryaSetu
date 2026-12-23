@@ -134,7 +134,7 @@ class Scenario:
     def save(self, path=None):
         path = Path(path or SCENARIO_DIR / f"{self.name}.json")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(self.to_dict(), indent=1) + "\n")
+        path.write_text(json.dumps(self.to_dict(), indent=1) + "\n", encoding="utf-8")
         return path
 
     @classmethod
@@ -156,7 +156,7 @@ class Scenario:
         p = Path(name_or_path)
         if not p.suffix:
             p = SCENARIO_DIR / f"{name_or_path}.json"
-        return cls.from_dict(json.loads(p.read_text()))
+        return cls.from_dict(json.loads(p.read_text(encoding="utf-8")))
 
     # ------------------------------------------------------------------ build
     def config(self) -> Config:

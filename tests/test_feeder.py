@@ -32,7 +32,7 @@ def test_catalogue_files_validate_and_match_the_generator():
     assert {p.stem for p in files} == {c["name"] for c in FC.catalogue()}
     for p in files:
         cfg = F.FeederConfig.load(p)
-        assert json.loads(p.read_text()) == cfg.to_dict()
+        assert json.loads(p.read_text(encoding="utf-8")) == cfg.to_dict()
     r = F.FeederConfig.load("three_dt_reference")
     assert [(t.id, t.rating_kva) for t in r.transformers] == [("DT-01", 250.0), ("DT-02", 160.0), ("DT-03", 100.0)]
 

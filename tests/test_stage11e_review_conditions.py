@@ -20,7 +20,7 @@ need = pytest.mark.skipif(not (CORR / "manifest.json").exists(), reason="correct
 
 
 def doc(n):
-    return (DOCS / n).read_text()
+    return (DOCS / n).read_text(encoding="utf-8")
 
 
 # 1-4 commercial perspectives (pure function: no data needed)
@@ -52,12 +52,12 @@ def test_04_facility_programme_not_computed():
 
 @need
 def test_04b_corrected_outputs_match_review_figures():
-    c = json.loads((CORR / "commercial_reconciliation.json").read_text())["perspectives"]["S6-P-DAM"]
+    c = json.loads((CORR / "commercial_reconciliation.json").read_text(encoding="utf-8"))["perspectives"]["S6-P-DAM"]
     assert c["society_resource_upper_bound_rs_day_eq"] == pytest.approx(2361.1, abs=0.2)
     assert c["discom_position_upper_bound_rs_day_eq"] == pytest.approx(-743.6, abs=0.2)
     assert c["operating_benefit_net_of_wear_rs"] == pytest.approx(7815.0, abs=0.1)
     assert c["original_double_counted_wear_rs"] == pytest.approx(707.5, abs=0.1)
-    assert "NOT_COMPUTED" in (DOCS / "STAGE11E_COMMERCIAL_RESULTS.md").read_text()
+    assert "NOT_COMPUTED" in (DOCS / "STAGE11E_COMMERCIAL_RESULTS.md").read_text(encoding="utf-8")
 
 
 # 5-6 restoration
@@ -70,7 +70,7 @@ def test_05_restoration_warning_present():
 
 @need
 def test_06_tie_and_healthy_feeder_documented():
-    r = json.loads((CORR / "restoration_reserve.json").read_text())["cases"]
+    r = json.loads((CORR / "restoration_reserve.json").read_text(encoding="utf-8"))["cases"]
     assert r["S6"]["tie_excess_blocks"] == ["10:00", "10:15", "11:15", "12:45", "13:00", "13:15"]
     assert r["S6"]["pf1_excess_blocks"] == ["12:30", "12:45", "13:00", "13:15"]
     assert r["S6"]["pf1_max_excess_kw"] == pytest.approx(159.7, abs=0.1)
@@ -86,7 +86,7 @@ def test_06_tie_and_healthy_feeder_documented():
 def test_07_coordination_convention_dependent():
     d = doc("STAGE11E_CROSS_SECTOR_RESULTS.md")
     assert "convention-dependent" in d and "network-blind" in d
-    c = json.loads((CORR / "coordination_conventions.json").read_text())
+    c = json.loads((CORR / "coordination_conventions.json").read_text(encoding="utf-8"))
     assert c["network_aware_reported"]["coordination_value_rs"] == pytest.approx(443.37, abs=0.01)
     assert c["network_blind_alternative"]["coordination_value_rs"] == pytest.approx(-430, abs=1)
     assert c["network_blind_alternative"]["combined_overload_kwh"] == pytest.approx(1299.8, abs=0.5)
@@ -96,7 +96,7 @@ def test_07_coordination_convention_dependent():
 # 8 margins
 @need
 def test_08_both_zero_margin_assets():
-    m = json.loads((CORR / "loading_margin.json").read_text())["zero_margin_assets"]
+    m = json.loads((CORR / "loading_margin.json").read_text(encoding="utf-8"))["zero_margin_assets"]
     assert m["FDR-01"]["blocks_at_or_above_99_9_pct"] == 24 and m["IND-1-HT"]["blocks_at_or_above_99_9_pct"] == 38
     d = doc("STAGE11E_FULL_CITY_OPTIMISATION.md")
     assert "FDR-01" in d and "IND-1-HT" in d and "zero modelled operating margin" in d
@@ -105,7 +105,7 @@ def test_08_both_zero_margin_assets():
 # 9 national costs
 @need
 def test_09_national_costs_present():
-    n = json.loads((CORR / "national_costs.json").read_text())["cases"]
+    n = json.loads((CORR / "national_costs.json").read_text(encoding="utf-8"))["cases"]
     for v in n.values():
         assert v["investment_crore"] == pytest.approx(1200) and v["software_crore_per_year"] == pytest.approx(120)
         assert "operating_days" in v and "factors" in v
@@ -122,7 +122,7 @@ def test_10_historical_test_scope_described():
 # immutability and guard
 @need
 def test_11_reviewed_outputs_unchanged():
-    man = json.loads((CORR / "manifest.json").read_text())
+    man = json.loads((CORR / "manifest.json").read_text(encoding="utf-8"))
     for f, h in man["reviewed_output_hashes"].items():
         assert hashlib.sha256((SRC / f).read_bytes()).hexdigest() == h, f
     from suryasetu import provenance as PV          # git history if present, else the recorded blob hashes

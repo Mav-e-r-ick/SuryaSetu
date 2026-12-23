@@ -138,7 +138,7 @@ def main(names):
     OUT.mkdir(parents=True, exist_ok=True)
     with mp.get_context("fork").Pool(2) as pool:
         for s in pool.imap_unordered(run_year, names):
-            (OUT / f"{s['name']}.json").write_text(json.dumps(s, indent=1))
+            (OUT / f"{s['name']}.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
             h = s["head"]
             print(f"[{time.time() - T0:6.0f}s] {s['name']:22s} head peak {h['peak_kva']:.0f} kVA "
                   f"({h['max_utilisation_pct']:.0f}% of {h['capacity_kva']:.0f}); "

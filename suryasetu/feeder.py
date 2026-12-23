@@ -123,7 +123,7 @@ class FeederConfig:
         p = Path(name_or_path)
         if not p.suffix:
             p = FEEDER_DIR / f"{name_or_path}.json"
-        return cls.from_dict(json.loads(p.read_text()))
+        return cls.from_dict(json.loads(p.read_text(encoding="utf-8")))
 
     def to_dict(self):
         d = asdict(self)
@@ -140,7 +140,7 @@ class FeederConfig:
     def save(self, path=None):
         path = Path(path or FEEDER_DIR / f"{self.name}.json")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(self.to_dict(), indent=1) + "\n")
+        path.write_text(json.dumps(self.to_dict(), indent=1) + "\n", encoding="utf-8")
         return path
 
     # ------------------------------------------------------------------ validation

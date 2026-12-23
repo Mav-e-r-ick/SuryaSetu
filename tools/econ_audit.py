@@ -26,7 +26,7 @@ def tod(normal, solar_disc, peak_prem, solar=(9, 17), peak=(18, 23)):
 def main(out=ROOT / "results" / "stage11d"):
     out = Path(out)
     inp = out / "inputs"
-    sc = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text())
+    sc = json.loads((ROOT / "cities" / "economic_scenarios.json").read_text(encoding="utf-8"))
     findings, checks = [], 0
 
     def cmp(name, got, want, tol):
@@ -35,7 +35,7 @@ def main(out=ROOT / "results" / "stage11d"):
         if abs(got - want) > tol:
             findings.append(dict(check=name, saved=got, recomputed=want, diff=got - want))
 
-    ex = {p.stem: json.loads(p.read_text()) for p in inp.glob("*.json") if p.stem != "export_manifest"}
+    ex = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in inp.glob("*.json") if p.stem != "export_manifest"}
     shape = np.ones(96)
     shape[72:92] = 1.25
     shape[36:68] = 0.75
@@ -46,7 +46,7 @@ def main(out=ROOT / "results" / "stage11d"):
         imp_s, imp_c = np.asarray(S["nodes"]["GRID-33"]["kw"]), np.asarray(C["nodes"]["GRID-33"]["kw"])
         N = (imp_s - imp_c).sum() * DT
         for basis, price in (("P-FLAT", np.full(96, 4.25)), ("P-TOD", ptod)):
-            d = json.loads((out / "scenarios" / f"{s['id']}__{basis}.json").read_text())
+            d = json.loads((out / "scenarios" / f"{s['id']}__{basis}.json").read_text(encoding="utf-8"))
             cmp(f"{s['id']} {basis} net energy change", d["physical"]["decomposition"]["net_change_kwh"], N, 1e-3)
             proc = ((imp_s - imp_c) * price).sum() * DT
             pf = next(f for f in d["flows"] if f["id"] == "procurement")
@@ -75,24 +75,24 @@ def main(out=ROOT / "results" / "stage11d"):
                 findings.append(dict(check=f"{s['id']} {basis} reconciliation",
                                      failed=[c["check"] for c in d["reconciliation"] if not c["ok"]]))
     # BESS losses vs committed Stage 11C
-    c11 = json.loads((ROOT / "results" / "stage11c_final" / "C1_p60.json").read_text())
+    c11 = json.loads((ROOT / "results" / "stage11c_final" / "C1_p60.json").read_text(encoding="utf-8"))
     p = np.asarray(c11["sectors"]["outcomes"]["assets"]["BESS-1"]["components"]["battery"]["p_kw"])
-    d = json.loads((out / "scenarios" / "E3__P-FLAT.json").read_text())
+    d = json.loads((out / "scenarios" / "E3__P-FLAT.json").read_text(encoding="utf-8"))
     b = d["physical"]["components"]["bess_scenario"]
     cmp("BESS charge kWh vs Stage 11C C1_p60", b["charge_kwh"], np.clip(p, 0, None).sum() * DT, 0.05)
     cmp("BESS discharge kWh vs Stage 11C C1_p60", b["discharge_kwh"], np.clip(-p, 0, None).sum() * DT, 0.05)
     # reliability vs committed Stage 11B
     for s in sc["reliability"]:
-        d = json.loads((out / "scenarios" / f"{s['id']}__reliability.json").read_text())
+        d = json.loads((out / "scenarios" / f"{s['id']}__reliability.json").read_text(encoding="utf-8"))
         a = json.loads((ROOT / "results" / "stage11" / "reliability" /
-                        f"{s['scenario_case']}__{s['scenario_method']}.json").read_text())["metrics"]["ens_kwh"]
+                        f"{s['scenario_case']}__{s['scenario_method']}.json").read_text(encoding="utf-8"))["metrics"]["ens_kwh"]
         c = json.loads((ROOT / "results" / "stage11" / "reliability" /
-                        f"{s['counterfactual_case']}__{s['counterfactual_method']}.json").read_text())["metrics"]["ens_kwh"]
+                        f"{s['counterfactual_case']}__{s['counterfactual_method']}.json").read_text(encoding="utf-8"))["metrics"]["ens_kwh"]
         cmp(f"{s['id']} ENS delta vs Stage 11B", d["physical"]["delta"]["ens_kwh"], a - c, 2e-3)
     rep = dict(checks=checks, findings=findings, clean=not findings,
                note="independent recomputation from inputs; results are never modified by this audit")
     (out / "audits").mkdir(parents=True, exist_ok=True)
-    (out / "audits" / "econ_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True, default=float))
+    (out / "audits" / "econ_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True, default=float), encoding="utf-8")
     print(json.dumps(dict(checks=checks, findings=len(findings), clean=not findings)))
     return rep
 

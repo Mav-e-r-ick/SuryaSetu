@@ -28,7 +28,7 @@ R = Path(__file__).parent / "results"
 
 def load(name):
     p = R / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def build():
@@ -319,7 +319,7 @@ def build():
 
 if __name__ == "__main__":
     out = build()
-    (R / "claims.json").write_text(json.dumps(out, indent=1, default=float))
+    (R / "claims.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8")
     for x in out["claims"]:
         print(f"{x['status']:10s} {x['claim'][:70]:70s} | {x['prototype'][:110]}")
     print(out["counts"])

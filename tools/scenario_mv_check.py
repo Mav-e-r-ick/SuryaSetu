@@ -39,7 +39,7 @@ def run(name, strat, only_tag=None):
     for d, t in cases:
         if only_tag and t != only_tag:
             continue
-        r = json.loads((CACHE / f"case_{name}_{d}_{t}.json").read_text())
+        r = json.loads((CACHE / f"case_{name}_{d}_{t}.json").read_text(encoding="utf-8"))
         Y[idx[d]] = np.asarray(r[strat]["net"])
         mask[idx[d]] = True
         tag[idx[d]] = t
@@ -76,7 +76,7 @@ def main():
     out.write_text(json.dumps(dict(
         metric=METRIC, method="suryasetu/mv_design.py event_day_verify (unchanged), seed 7",
         note="heavy days are selected on the outcome (the year's most loaded days); the weather-regression baseline "
-             "under-predicts them, so the effect is under-credited there", scenarios=res), indent=1))
+             "under-predicts them, so the effect is under-credited there", scenarios=res), indent=1), encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
 
 

@@ -46,7 +46,7 @@ def summary_row(res):
 
 
 if __name__ == "__main__":
-    city = json.loads((ROOT / "cities" / "reference_city.json").read_text())
+    city = json.loads((ROOT / "cities" / "reference_city.json").read_text(encoding="utf-8"))
     scen = sys.argv[1:] or list(city["scenarios"])
     OUT.mkdir(parents=True, exist_ok=True)
     rd = R.load_real(verbose=False)
@@ -58,13 +58,13 @@ if __name__ == "__main__":
         res = CityRun("reference_city", s, rd, log=log).run(METHODS)
         res["provenance"] = dict(commit=commit, code_modified_since_commit=dirty, generated=time.strftime("%Y-%m-%d %H:%M"),
                                  command="python tools/city_run.py " + " ".join(sys.argv[1:]))
-        (OUT / f"{s}.json").write_text(json.dumps(res, separators=(",", ":"), default=float))
+        (OUT / f"{s}.json").write_text(json.dumps(res, separators=(",", ":"), default=float), encoding="utf-8")
         log(f"scenario {s} done in {res['wall_s']}s")
     summ = {}
     for f in sorted(OUT.glob("S*.json")):
-        r = json.loads(f.read_text())
+        r = json.loads(f.read_text(encoding="utf-8"))
         summ[f.stem] = dict(purpose=r["scenario"].get("purpose"), date=r["date"], feeder=r["residential"]["feeder"],
                             forecast_constraints=r["forecast_constraints"], methods=summary_row(r),
                             provenance=r.get("provenance"))
-    (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
+    (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=float), encoding="utf-8")
     log("summary written")

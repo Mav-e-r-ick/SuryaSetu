@@ -1,0 +1,47 @@
+flowchart TB
+  subgraph Sources["Data sources"]
+    M["Smart meters<br/>DLMS/COSEM (MOCK adapter)<br/>CEEW 2020 files (REAL)"]
+    W["Weather<br/>NASA POWER (REAL file)"]
+    P["Market prices<br/>IEX DAM (REAL, hourly means published)"]
+    D["Devices: inverter, BMS, OCPP charger,<br/>Modbus, relays (MOCK)"]
+    C["CSV / manual entry"]
+  end
+  subgraph Platform["suryasetu/platform"]
+    Q["quality.py<br/>11 data checks, flags"]
+    DB[("db.py SQLite<br/>26 tables")]
+    F["forecasting.py + engine forecast.py<br/>P10/P50/P90"]
+    FX["flexibility.py<br/>theoretical / controllable / approved"]
+    S["scheduler.py MILP (HiGHS)<br/>strategies A–E, rebound guard"]
+    B["balance.py<br/>net metering / net billing / gross"]
+    R["recommend.py"]
+    T["triggers.py (24)"]
+    A["automation.py<br/>8-step pipeline, e-stop, override"]
+    AG["aggregation.py<br/>DT view, IEC 60076-7"]
+    EC["economics.py<br/>NPV/IRR, DISCOM cases"]
+    SEC["security.py<br/>auth, RBAC, consent, audit"]
+    API["app.py FastAPI"]
+  end
+  subgraph Engine["Existing engine (unchanged)"]
+    RDT["realdt.py / twin.py"]
+    SIM["simulate.run_day<br/>6 control modes"]
+    MV["mv.py"]
+    TH["thermal.py"]
+  end
+  UI["web/platform<br/>6 personas"]
+  M --> Q
+  C --> Q
+  W --> DB
+  P --> AG
+  Q --> DB
+  DB --> F --> FX --> S
+  B --> S
+  S --> R --> A
+  T --> A
+  A --> D
+  RDT --> SIM --> AG
+  SIM --> MV --> AG
+  TH --> AG
+  AG --> EC
+  DB --> API
+  SEC --> API
+  API --> UI

@@ -35,7 +35,7 @@ def main():
     ap.add_argument("--sim", action="store_true", help="run a software relay instead of the ESP32")
     a = ap.parse_args()
 
-    sched = json.loads((ROOT / "results" / "relay_schedules_meena.json").read_text())[a.relay]
+    sched = json.loads((ROOT / "results" / "relay_schedules_meena.json").read_text(encoding="utf-8"))[a.relay]
     hh, mm = map(int, a.start.split(":"))
     start_block = (hh * 60 + mm) // 15
     base = f"suryasetu/{a.dt}/relay/{a.relay}"

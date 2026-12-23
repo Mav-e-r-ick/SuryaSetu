@@ -1,0 +1,139 @@
+[14:58:35] context built in 4.0s
+[14:58:42]   solved 2bdbb2a7df23e367 "Stage 13 feasible plan (88 % households) + Meena's" margin=100.0 res=88.0 status=FEASIBLE (7.9s)
+[14:58:42] D: enrolment orders
+[14:58:42] A/C: margins x strategies
+[14:58:42]  margin 100.0
+[14:58:50]   solved 4434c593577b535a 'relecon hybrid m100' margin=100.0 res=88.0 status=FEASIBLE (7.7s)
+[14:59:11]   solved a68f014b1e02b3d1 'relecon flex m100 p88' margin=100.0 res=88.0 status=FEASIBLE (6.7s)
+[14:59:22]   solved aac11e5b28294105 'relecon hybrid m100 p88' margin=100.0 res=88.0 status=FEASIBLE (10.9s)
+[14:59:22]   solved 94ee4451ec673ec6 'relecon bess-only m100' margin=100.0 res=0.0 status=NO FEASIBLE PLAN (0.2s)
+[14:59:30]   solved a5b26d0e5a3554fa 'relecon households-only m100 p88' margin=100.0 res=88.0 status=FEASIBLE (7.7s)
+[14:59:30]   solved 9a3e90645570dfda 'relecon C&I-only m100' margin=100.0 res=0.0 status=NO FEASIBLE PLAN (0.3s)
+[14:59:39]   solved 8322a720df7e05cf 'relecon flex m100 p100' margin=100.0 res=100.0 status=FEASIBLE (9.4s)
+[14:59:39]  margin 95.0
+[14:59:50]   solved 776262907fdcf84e 'relecon hybrid m95' margin=95.0 res=88.0 status=NO FEASIBLE PLAN (10.4s)
+[15:00:05]   solved f381b3690d48b0e7 'relecon flex m95 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (10.4s)
+[15:00:18]   solved ee74332fd2c0efd0 'relecon hybrid m95 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (12.6s)
+[15:00:18]   solved ee4737b9e2132636 'relecon bess-only m95' margin=95.0 res=0.0 status=NO FEASIBLE PLAN (0.3s)
+[15:00:28]   solved acf991d6a6d32374 'relecon households-only m95 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (10.1s)
+[15:00:29]   solved 297fb2b40b548df5 'relecon C&I-only m95' margin=95.0 res=0.0 status=NO FEASIBLE PLAN (0.3s)
+[15:00:29]  margin 90.0
+[15:00:38]   solved 59d3a30a773c0000 'relecon hybrid m90' margin=90.0 res=88.0 status=NO FEASIBLE PLAN (8.9s)
+[15:00:52]   solved 84c13a996317c947 'relecon flex m90 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (10.7s)
+[15:01:02]   solved 24f073cd6588fd8a 'relecon hybrid m90 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (9.8s)
+[15:01:02]   solved cef0c769230ed6e9 'relecon bess-only m90' margin=90.0 res=0.0 status=NO FEASIBLE PLAN (0.2s)
+[15:01:12]   solved a7a6e926ff468857 'relecon households-only m90 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (9.8s)
+[15:01:12]   solved e82f0ebe86e345d8 'relecon C&I-only m90' margin=90.0 res=0.0 status=NO FEASIBLE PLAN (0.3s)
+[15:01:12] A/F: intermediate margins (frontier)
+[15:01:12] D: thresholds per enrolment order (100 % margin, flexibility without BESS-1)
+[15:01:26]   solved af5abc4edbc2caea 'relecon order default p88' margin=100.0 res=88.0 status=FEASIBLE (7.2s)
+[15:01:26]   order default: threshold 88
+[15:01:44]   solved 030de9847f003e13 'relecon order random_seed1001 p93' margin=100.0 res=93.0 status=FEASIBLE (10.9s)
+[15:01:44]   order random_seed1001: threshold 93
+[15:02:01]   solved c2a9f3c21bc1d34e 'relecon order random_seed1002 p90' margin=100.0 res=90.0 status=FEASIBLE (7.7s)
+[15:02:01]   order random_seed1002: threshold 90
+[15:02:18]   solved 75a75a6cda64a3ca 'relecon order random_seed1003 p90' margin=100.0 res=90.0 status=FEASIBLE (8.4s)
+[15:02:18]   order random_seed1003: threshold 90
+[15:02:35]   solved 66a11190e6a38406 'relecon order random_seed1004 p89' margin=100.0 res=89.0 status=FEASIBLE (9.3s)
+[15:02:35]   order random_seed1004: threshold 89
+[15:02:50]   solved e3831b26fce7cca3 'relecon order random_seed1005 p87' margin=100.0 res=87.0 status=FEASIBLE (7.4s)
+[15:02:50]   order random_seed1005: threshold 87
+[15:03:09]   solved 41eb5673230f2cd7 'relecon order max_flexible_kw p89' margin=100.0 res=89.0 status=FEASIBLE (10.2s)
+[15:03:09]   order max_flexible_kw: threshold 89
+[15:03:21]   solved bccb200a66f56e53 'relecon order network_contribution p48' margin=100.0 res=48.0 status=FEASIBLE (5.4s)
+[15:03:21]   order network_contribution: threshold 48
+[15:03:36]   solved 0a0c5640e0cc20ac 'relecon order economic_value p64' margin=100.0 res=64.0 status=FEASIBLE (6.6s)
+[15:03:36]   order economic_value: threshold 64
+[15:03:50]   solved 7534df355d6f0751 'relecon order combined p55' margin=100.0 res=55.0 status=FEASIBLE (6.8s)
+[15:03:50]   order combined: threshold 55
+[15:04:00]   solved 334c70be0223d690 'relecon households-only default p88' margin=100.0 res=88.0 status=FEASIBLE (9.9s)
+[15:04:05]   solved 5e0e3593935f6ed4 'relecon households-only network_contribution p48' margin=100.0 res=48.0 status=FEASIBLE (5.0s)
+[15:04:11]   solved a9b9cbaf97ddacd6 'relecon households-only economic_value p64' margin=100.0 res=64.0 status=FEASIBLE (5.6s)
+[15:04:16]   solved 82ca25309cb8b05a 'relecon households-only combined p55' margin=100.0 res=55.0 status=FEASIBLE (5.2s)
+[15:04:24]   solved fc8a3626c93ad1e1 'relecon households-only max_flexible_kw p89' margin=100.0 res=89.0 status=FEASIBLE (8.2s)
+[15:04:40]   solved 199d59da3198b59f 'relecon frontier m100 default b0 p88' margin=100.0 res=88.0 status=FEASIBLE (9.1s)
+[15:04:58]   solved cc4890422876a4e1 'relecon frontier m100 default b100 p88' margin=100.0 res=88.0 status=FEASIBLE (10.2s)
+[15:05:10]   solved 2a1702ddb2f68e75 'relecon frontier m100 network_contribution b0 p48' margin=100.0 res=48.0 status=FEASIBLE (5.8s)
+[15:05:23]   solved 45422c9e8191cc4c 'relecon frontier m100 network_contribution b100 p4' margin=100.0 res=48.0 status=FEASIBLE (5.5s)
+[15:05:23]   frontier margin 100.0 done
+[15:05:40]   solved ff253c1ed6b6bf3a 'relecon frontier m99.75 default b0 p90' margin=99.75 res=90.0 status=FEASIBLE (8.1s)
+[15:05:58]   solved 7c38a9f565328392 'relecon frontier m99.75 default b100 p90' margin=99.75 res=90.0 status=FEASIBLE (9.5s)
+[15:06:13]   solved 0d33014b01ab410e 'relecon frontier m99.75 network_contribution b0 p4' margin=99.75 res=49.0 status=FEASIBLE (8.4s)
+[15:06:27]   solved c9013d3e68f9a834 'relecon frontier m99.75 network_contribution b100 ' margin=99.75 res=49.0 status=FEASIBLE (5.0s)
+[15:06:27]   frontier margin 99.75 done
+[15:06:43]   solved 35a2d4445f6012c3 'relecon frontier m99.5 default b0 p91' margin=99.5 res=91.0 status=FEASIBLE (9.9s)
+[15:07:01]   solved 2a913968f89d264d 'relecon frontier m99.5 default b100 p91' margin=99.5 res=91.0 status=FEASIBLE (10.2s)
+[15:07:21]   solved eb7d45c18a799644 'relecon frontier m99.5 network_contribution b0 p55' margin=99.5 res=55.0 status=FEASIBLE (7.7s)
+[15:07:37]   solved 820258c3f6d0f2cd 'relecon frontier m99.5 network_contribution b100 p' margin=99.5 res=55.0 status=FEASIBLE (6.4s)
+[15:07:37]   frontier margin 99.5 done
+[15:07:58]   solved 3a026eb5988ad5eb 'relecon frontier m99.25 default b0 p96' margin=99.25 res=96.0 status=FEASIBLE (10.1s)
+[15:08:19]   solved e06a527c5bd69649 'relecon frontier m99.25 default b100 p96' margin=99.25 res=96.0 status=FEASIBLE (11.6s)
+[15:08:35]   solved 4741980d5b38c20d 'relecon frontier m99.25 network_contribution b0 p5' margin=99.25 res=56.0 status=FEASIBLE (7.7s)
+[15:08:51]   solved 8b35c8d3d11b5da0 'relecon frontier m99.25 network_contribution b100 ' margin=99.25 res=56.0 status=FEASIBLE (7.2s)
+[15:08:51]   frontier margin 99.25 done
+[15:09:14]   solved a0ef0c80f1ff2aa7 'relecon frontier m99.1 default b0 p99' margin=99.1 res=99.0 status=FEASIBLE (11.6s)
+[15:09:38]   solved 2fda6f3739d82940 'relecon frontier m99.1 default b100 p99' margin=99.1 res=99.0 status=FEASIBLE (12.9s)
+[15:09:57]   solved ee7ab9d280fe35b3 'relecon frontier m99.1 network_contribution b0 p65' margin=99.1 res=65.0 status=FEASIBLE (10.7s)
+[15:10:15]   solved 03d7e9d3218a339d 'relecon frontier m99.1 network_contribution b100 p' margin=99.1 res=65.0 status=FEASIBLE (8.6s)
+[15:10:15]   frontier margin 99.1 done
+[15:10:31]   solved 15da93d0f2a3f45b 'relecon frontier m99 default b0 p100' margin=99.0 res=100.0 status=NO FEASIBLE PLAN (14.5s)
+[15:10:45]   solved af83ab1a27d8b6db 'relecon frontier m99 default b100 p100' margin=99.0 res=100.0 status=NO FEASIBLE PLAN (12.1s)
+[15:10:57]   solved 2a4a9c409857532f 'relecon frontier m99 network_contribution b0 p100' margin=99.0 res=100.0 status=NO FEASIBLE PLAN (10.6s)
+[15:11:12]   solved 33fec0b992220839 'relecon frontier m99 network_contribution b100 p10' margin=99.0 res=100.0 status=NO FEASIBLE PLAN (13.3s)
+[15:11:12]   frontier margin 99.0 done
+[15:11:29]   solved dd0b5755afef5d3b 'relecon frontier m98 default b0 p100' margin=98.0 res=100.0 status=NO FEASIBLE PLAN (15.2s)
+[15:11:42]   solved bccd034f026309a6 'relecon frontier m98 default b100 p100' margin=98.0 res=100.0 status=NO FEASIBLE PLAN (12.5s)
+[15:11:59]   solved ba0ce437df6ae65d 'relecon frontier m98 network_contribution b0 p100' margin=98.0 res=100.0 status=NO FEASIBLE PLAN (14.8s)
+[15:12:14]   solved 0440686b5e3c05f0 'relecon frontier m98 network_contribution b100 p10' margin=98.0 res=100.0 status=NO FEASIBLE PLAN (13.5s)
+[15:12:14]   frontier margin 98.0 done
+[15:12:31]   solved 7a8aea501b25700d 'relecon frontier m95 default b0 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (14.4s)
+[15:12:45]   solved 98a11dfc7642228d 'relecon frontier m95 default b100 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (12.5s)
+[15:12:57]   solved 8ec992f77f82fd26 'relecon frontier m95 network_contribution b0 p100' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (10.4s)
+[15:13:09]   solved 0a6253e5c3bfa903 'relecon frontier m95 network_contribution b100 p10' margin=95.0 res=100.0 status=NO FEASIBLE PLAN (10.2s)
+[15:13:09]   frontier margin 95.0 done
+[15:13:23]   solved e1ce1e09d6ca4c07 'relecon frontier m90 default b0 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (12.2s)
+[15:13:36]   solved 7f20ab4ae31a5e8d 'relecon frontier m90 default b100 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (11.6s)
+[15:13:50]   solved 1b9623f3fbbfb641 'relecon frontier m90 network_contribution b0 p100' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (12.2s)
+[15:14:02]   solved 8c23661cb7a96721 'relecon frontier m90 network_contribution b100 p10' margin=90.0 res=100.0 status=NO FEASIBLE PLAN (11.5s)
+[15:14:02]   frontier margin 90.0 done
+[15:14:18] B: robustness
+[15:14:30]   solved e30571764de7e917 'relecon reopt e-10 p42' margin=100.0 res=42.0 status=FEASIBLE (4.0s)
+[15:14:30]   e=-10%: unmanaged 37.4, reopt@88 0.00, reopt@100 0.00, threshold 42
+[15:14:43]   solved 5dcae0ff74a3ab23 'relecon reopt e-5 p63' margin=100.0 res=63.0 status=FEASIBLE (5.3s)
+[15:14:43]   e=-5%: unmanaged 63.5, reopt@88 0.00, reopt@100 0.00, threshold 63
+[15:14:57]   solved 77b21ece3ad937a8 'relecon reopt e-2 p77' margin=100.0 res=77.0 status=FEASIBLE (6.1s)
+[15:14:57]   e=-2%: unmanaged 81.4, reopt@88 0.00, reopt@100 0.00, threshold 77
+[15:15:13]   solved 434a4ac0853595b7 'relecon reopt e-1 p87' margin=100.0 res=87.0 status=FEASIBLE (7.2s)
+[15:15:13]   e=-1%: unmanaged 87.3, reopt@88 0.00, reopt@100 0.00, threshold 87
+[15:15:33]   solved 329f98217f8c3aa6 'relecon reopt e1 p93' margin=100.0 res=93.0 status=FEASIBLE (7.7s)
+[15:15:33]   e=+1%: unmanaged 99.3, reopt@88 1.98, reopt@100 0.00, threshold 93
+[15:15:36]   e=+2%: unmanaged 105.3, reopt@88 4.70, reopt@100 1.07, threshold None
+[15:15:40]   e=+5%: unmanaged 125.6, reopt@88 12.85, reopt@100 9.21, threshold None
+[15:15:45]   e=+10%: unmanaged 169.4, reopt@88 32.50, reopt@100 28.64, threshold None
+[15:15:59] A: participation vs FDR-01 rating (rating scaled; all other assets at their rating)
+[15:16:01]   rating 90.0: {'fdr01_rating_pct': 90.0, 'fdr01_rating_kw': 238.68, 'threshold_default': None, 'threshold_network_contribution': None}
+[15:16:04]   rating 95.0: {'fdr01_rating_pct': 95.0, 'fdr01_rating_kw': 251.94, 'threshold_default': None, 'threshold_network_contribution': None}
+[15:16:07]   rating 97.5: {'fdr01_rating_pct': 97.5, 'fdr01_rating_kw': 258.57, 'threshold_default': None, 'threshold_network_contribution': None}
+[15:16:21]   rating 100.0: {'fdr01_rating_pct': 100.0, 'fdr01_rating_kw': 265.2, 'threshold_default': 88, 'threshold_network_contribution': 48}
+[15:16:34]   rating 102.5: {'fdr01_rating_pct': 102.5, 'fdr01_rating_kw': 271.83, 'threshold_default': 66, 'threshold_network_contribution': 34}
+[15:16:44]   rating 105.0: {'fdr01_rating_pct': 105.0, 'fdr01_rating_kw': 278.46, 'threshold_default': 47, 'threshold_network_contribution': 24}
+[15:16:54]   rating 107.5: {'fdr01_rating_pct': 107.5, 'fdr01_rating_kw': 285.09, 'threshold_default': 40, 'threshold_network_contribution': 20}
+[15:17:03]   rating 110.0: {'fdr01_rating_pct': 110.0, 'fdr01_rating_kw': 291.72, 'threshold_default': 28, 'threshold_network_contribution': 12}
+[15:17:03] E: segment economics
+[15:17:11] done in 1120.0 s; 76 schedules solved
+[15:18:42] context built in 4.3s
+[15:18:51]   solved 2bdbb2a7df23e367 "Stage 13 feasible plan (88 % households) + Meena's" margin=100.0 res=88.0 status=FEASIBLE (8.2s)
+[15:18:58]   solved 2a1702ddb2f68e75 'relecon frontier m100 network_contribution b0 p48' margin=100.0 res=48.0 status=FEASIBLE (7.3s)
+[15:19:06]   solved 0d33014b01ab410e 'relecon frontier m99.75 network_contribution b0 p4' margin=99.75 res=49.0 status=FEASIBLE (8.6s)
+[15:19:14]   solved eb7d45c18a799644 'relecon frontier m99.5 network_contribution b0 p55' margin=99.5 res=55.0 status=FEASIBLE (7.3s)
+[15:19:20]   solved 4741980d5b38c20d 'relecon frontier m99.25 network_contribution b0 p5' margin=99.25 res=56.0 status=FEASIBLE (6.4s)
+[15:19:30]   solved ee7ab9d280fe35b3 'relecon frontier m99.1 network_contribution b0 p65' margin=99.1 res=65.0 status=FEASIBLE (9.6s)
+[15:19:30] supplement written
+[15:30:07] context built in 4.8s
+[15:30:15]   solved 2bdbb2a7df23e367 "Stage 13 feasible plan (88 % households) + Meena's" margin=100.0 res=88.0 status=FEASIBLE (8.3s)
+[15:30:20]   solved 2a1702ddb2f68e75 'relecon frontier m100 network_contribution b0 p48' margin=100.0 res=48.0 status=FEASIBLE (5.6s)
+[15:30:26]   solved 0d33014b01ab410e 'relecon frontier m99.75 network_contribution b0 p4' margin=99.75 res=49.0 status=FEASIBLE (5.7s)
+[15:30:33]   solved eb7d45c18a799644 'relecon frontier m99.5 network_contribution b0 p55' margin=99.5 res=55.0 status=FEASIBLE (6.4s)
+[15:30:38]   solved 4741980d5b38c20d 'relecon frontier m99.25 network_contribution b0 p5' margin=99.25 res=56.0 status=FEASIBLE (5.8s)
+[15:30:44]   solved ee7ab9d280fe35b3 'relecon frontier m99.1 network_contribution b0 p65' margin=99.1 res=65.0 status=FEASIBLE (6.0s)
+[15:30:44] supplement written

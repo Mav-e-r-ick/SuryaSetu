@@ -21,7 +21,7 @@ from pathlib import Path
 from openleadr import OpenADRClient, OpenADRServer
 
 ROOT = Path(__file__).resolve().parents[1]
-res = json.loads((ROOT / "results" / "p_demo.json").read_text())
+res = json.loads((ROOT / "results" / "p_demo.json").read_text(encoding="utf-8"))
 base, ss = res["net"]["baseline"], res["net"]["suryasetu"]
 W0, W1 = 88, 96                                  # 22:00 - 24:00, the real DT's late-night peak
 planned = [round(max(base[b] - ss[b], 0.0), 1) for b in range(W0, W1)]
@@ -95,7 +95,7 @@ async def main():
     await vtn.stop()
     out = dict(planned_kw=planned, window="22:00-24:00", messages=LOG,
                note="Local run of openleadr (OpenADR 2.0b VTN and VEN), signatures disabled for the demo.")
-    (ROOT / "results" / "openadr_live_log.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "results" / "openadr_live_log.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"saved {len(LOG)} messages")
 
 

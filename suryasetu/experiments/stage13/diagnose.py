@@ -172,7 +172,7 @@ def classify(plan, thr, kinds, up, assets):
 def main():
     out = run()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(EN.public(out), indent=1))
+    OUT.write_text(json.dumps(EN.public(out), indent=1), encoding="utf-8")
     print(json.dumps(out["classification"], indent=1))
     print(OUT)
 

@@ -64,3 +64,9 @@ results/full_site_demo/runs/
 
 # --- Stage 14 cache (per-household CEEW-derived interval table; never commit) ---
 results/stage14_cache/
+
+# --- Platform demo: local database and household-level demo data (CEEW-derived; keep local only) ---
+var/
+
+# --- local pointer to the Surya300 data package (user-specific path) ---
+surya300_path.txt

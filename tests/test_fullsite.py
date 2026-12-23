@@ -53,7 +53,7 @@ def test_01_counts_agree_with_source(ctx):
     assert (devs["ac"]["count"], devs["pump"]["count"], devs["ev"]["count"], reg["residential"]["pv_systems"]) == \
         (173, 185, 61, 61)
     assert sum(d["count"] for d in devs.values()) + reg["residential"]["pv_systems"] == 480   # 480 = devices, not homes
-    cfgj = json.loads((ROOT / "cities/reference_city.json").read_text())
+    cfgj = json.loads((ROOT / "cities/reference_city.json").read_text(encoding="utf-8"))
     assert sorted(EN.ASSET_OF.values()) == sorted(a["id"] for a in cfgj["assets"])
     assert reg["ev_depot"]["vehicles"] == 16 and reg["ev_depot"]["present_09_17"] == 0
 
@@ -189,7 +189,7 @@ def test_17_results_come_from_backend(ctx, client):
         assert web["economics"][k] == pytest.approx(direct["economics"][k])
     assert web["energy"]["shifted_kwh"] == pytest.approx(direct["energy"]["shifted_kwh"])
     assert client.get(f"/api/runs/{web['run_id']}/download/csv").status_code == 200
-    html = (ROOT / "web/fullsite/index.html").read_text()
+    html = (ROOT / "web/fullsite/index.html").read_text(encoding="utf-8")
     assert "/api/run" in html and "7,273" not in html and "8,536" not in html          # no hard-coded results
 
 
@@ -213,6 +213,6 @@ def test_19_historical_results_unchanged():
 
 def test_20_stage11e_default_behaviour_unchanged(ctx):
     """The optional store_adder hook leaves the reviewed Stage 11E optimiser unchanged by default."""
-    st = json.loads((ROOT / "results/stage11e/strategy_comparison/strategies_P-DAM.json").read_text())["strategies"]
+    st = json.loads((ROOT / "results/stage11e/strategy_comparison/strategies_P-DAM.json").read_text(encoding="utf-8"))["strategies"]
     r = CX.CityProblem(ctx.inp, CX.PLAYERS, wear_rs_kwh=ctx.wear).solve("cost", price=ctx.prices["P-DAM"])[0]
     assert float(r["flows"]["SS-1"].max()) == pytest.approx(st["S6"]["metrics"]["network"]["SS-1"]["peak_kw"], abs=1e-3)

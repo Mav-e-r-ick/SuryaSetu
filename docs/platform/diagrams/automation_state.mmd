@@ -1,0 +1,23 @@
+stateDiagram-v2
+  [*] --> Recommended
+  Recommended --> Rejected: customer rejects
+  Recommended --> Approved: approve once
+  Recommended --> Approved: covered by a standing permission
+  Approved --> Prepared: command built
+  Prepared --> Blocked: e-stop / no consent / critical asset / over limit
+  Prepared --> Compatible: controller supports the command and connector online
+  Prepared --> Blocked: incompatible controller / connector offline
+  Compatible --> Sent: SIMULATED device bus (HIL only if explicitly enabled)
+  Sent --> Retrying: no acknowledgement
+  Retrying --> Sent: attempt <= 2 retries
+  Retrying --> Released: retries exhausted (fail-safe)
+  Sent --> Verified: response matched
+  Sent --> Failed: acknowledged, no load change
+  Failed --> Released
+  Verified --> Overridden: one-tap override
+  Verified --> Executed
+  Executed --> [*]
+  Released --> [*]
+  Blocked --> [*]
+  Rejected --> [*]
+  Overridden --> [*]

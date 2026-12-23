@@ -309,7 +309,7 @@ def build(scenario=None, feeder_name=None, ind_tx_case="base", rd=None, resident
     city = City.load("reference_city", scenario)
     fname = feeder_name or city.residential["feeder"]
     fcfg = FeederConfig.load(fname)
-    rel = json.loads((ROOT / REL_FILE).read_text())
+    rel = json.loads((ROOT / REL_FILE).read_text(encoding="utf-8"))
     A = []
     n = city.nodes
     cf = CITY_FILE

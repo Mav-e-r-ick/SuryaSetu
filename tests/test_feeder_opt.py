@@ -195,7 +195,7 @@ def test_branch_capacity_schema():
     ref = F.FeederConfig.load("three_dt_reference").to_dict()
     assert all("capacity_kva" not in b for b in ref["branches"])
     p = F.FEEDER_DIR / "s4b_branch_limit.json"
-    assert json.loads(p.read_text()) == F.FeederConfig.load(p).to_dict()
+    assert json.loads(p.read_text(encoding="utf-8")) == F.FeederConfig.load(p).to_dict()
 
 
 def test_stress_scenarios_change_only_limits_or_enrolment():

@@ -132,14 +132,14 @@ def main():
     (OUT / "renewable_profiles").mkdir(parents=True, exist_ok=True)
     (OUT / "internal").mkdir(parents=True, exist_ok=True)
     txt = json.dumps(SC.round_floats(env), indent=1, sort_keys=True, default=str)
-    (OUT / "price_profiles.json").write_text(txt)
+    (OUT / "price_profiles.json").write_text(txt, encoding="utf-8")
     (OUT / "market_profiles" / "period_statistics.json").write_text(json.dumps(SC.round_floats(
         dict(periods=pub["periods"], market_differences=pub["market_differences"], windows=pub["windows"])), indent=1,
-        sort_keys=True))
+        sort_keys=True), encoding="utf-8")
     (OUT / "renewable_profiles" / "generation_mix_relationship.json").write_text(json.dumps(SC.round_floats(
         dict(generation_mix_relationship=pub["generation_mix_relationship"],
-             bid_volume_relationship=pub["bid_volume_relationship"])), indent=1, sort_keys=True))
-    (OUT / "internal" / "hourly_price_profiles_INTERNAL.json").write_text(json.dumps(SC.round_floats(hourly), indent=1))
+             bid_volume_relationship=pub["bid_volume_relationship"])), indent=1, sort_keys=True), encoding="utf-8")
+    (OUT / "internal" / "hourly_price_profiles_INTERNAL.json").write_text(json.dumps(SC.round_floats(hourly), indent=1), encoding="utf-8")
     d = pub["market_differences"]
     print(json.dumps({k: (round(v["dam"], 2), round(v["gdam"], 2), round(v["rtm"], 2)) for k, v in d.items()}))
 

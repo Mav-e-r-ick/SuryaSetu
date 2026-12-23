@@ -87,14 +87,14 @@ def main():
         non_delivery=[nd(s) for s in ("R100", "R25", "ACCEPT_FAIL")])
     out["runtime_s"] = round(time.time() - t0, 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1, default=str))
+    OUT.write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(OUT, rid, out["runtime_s"], "s")
     return out
 
 
 def report(d=None):
     """Write docs/judge/DEMO_RESULTS.md from results/submission/demo_results.json (no hand-typed values)."""
-    d = d or json.loads(OUT.read_text())
+    d = d or json.loads(OUT.read_text(encoding="utf-8"))
     j, e, ec = d["judge_run"], d["judge_run"]["energy"], d["judge_run"]["economics"]
     pr, ca, cu = d["procurement"]["benefit"], d["carbon"], d["customer"]
     m = d["procurement"]["markets"]
@@ -158,7 +158,7 @@ def report(d=None):
                  f"{f(r['rtm_buy_kwh'])} kWh (₹{f(r['rtm_cost_rs'])}) | {f(r['verified_kwh'])} | ₹{f(r['reward_paid_rs'])} |")
     L += ["", "R25 pays no rewards because its net system value is negative, so the budget cap is zero."]
     p = ROOT / "docs/judge/DEMO_RESULTS.md"
-    p.write_text(("\n".join(L) + "\n").replace("₹-", "−₹"))
+    p.write_text(("\n".join(L) + "\n").replace("₹-", "−₹"), encoding="utf-8")
     return p
 
 

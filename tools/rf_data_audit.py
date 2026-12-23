@@ -78,7 +78,7 @@ def audit():
 def main():
     rep = audit()
     (OUT / "data_audit").mkdir(parents=True, exist_ok=True)
-    (OUT / "data_audit" / "data_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True, default=str))
+    (OUT / "data_audit" / "data_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True, default=str), encoding="utf-8")
     print(json.dumps({r["source_id"]: r["access_status"] for r in rep["sources"]}))
     return rep
 

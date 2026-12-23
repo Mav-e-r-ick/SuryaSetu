@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "stage11" / "reliability"
 AUD = ROOT / "results" / "stage11" / "audit"
-S = json.loads((RAW / "summary.json").read_text())
+S = json.loads((RAW / "summary.json").read_text(encoding="utf-8"))
 L = []
 w = L.append
 prov = next(iter(S.values()))["provenance"]
@@ -27,11 +27,11 @@ for k, v in S.items():
     w(f"| {k.split('__')[0]} {v['title']} | {v['method']} | {v['customers_interrupted']} | {v['customer_hours']:.2f} | "
       f"{v['saidi_min']:.2f} | {v['saifi']:.4f} | {v['caidi_min']} | {v['ens_kwh']:.1f} | {ca} | "
       f"{'PASS' if v['audit_match'] else 'FAIL'} |")
-aud = json.loads((AUD / "audit_report.json").read_text())
-rep = json.loads((AUD / "reproducibility.json").read_text()) if (AUD / "reproducibility.json").exists() else {}
+aud = json.loads((AUD / "audit_report.json").read_text(encoding="utf-8"))
+rep = json.loads((AUD / "reproducibility.json").read_text(encoding="utf-8")) if (AUD / "reproducibility.json").exists() else {}
 w(f"\nIndependent audit (`tools/audit_reliability.py`, plain arithmetic, no suryasetu import): "
   f"{sum(v['ok'] for v in aud.values())} of {len(aud)} runs clean. Reproducibility: {json.dumps(rep)}\n")
-r2 = json.loads((RAW / "R2b__unmanaged.json").read_text())
+r2 = json.loads((RAW / "R2b__unmanaged.json").read_text(encoding="utf-8"))
 w("## 2. Fault-tracing example: R2b, PF-2 trunk fault at 19:00, TIE-12 available\n")
 t = r2["trace"]
 w(f"- Isolating device: {t['isolating_device']}; affected nodes: {', '.join(t['affected_nodes'])}")
@@ -84,5 +84,5 @@ for k, v in S.items():
       f"{', '.join(bad) or 'none'} | {', '.join(c['component'] + f' {c[chr(111)+'verload_kwh']:.1f} kWh' for c in v['congestion']) or 'none'} |")
 w("\nResidential AC warm K·h differs between methods because the coordinated no-fault plan itself uses the comfort "
   "band (City PoC finding); the outage effect is the difference from the no-fault value of the same method.\n")
-(ROOT / "docs" / "STAGE11B_SCENARIO_RELIABILITY_REPORT.md").write_text("\n".join(L) + "\n")
+(ROOT / "docs" / "STAGE11B_SCENARIO_RELIABILITY_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("written")

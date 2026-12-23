@@ -1,0 +1,18 @@
+flowchart TD
+  I["Ingest: CSV / DLMS profile / weather"] --> Q{"Quality checks"}
+  Q -->|GOOD / ESTIMATED / SUSPECT| ST["measurements (flag + data class)"]
+  Q -->|REJECTED| AU["report to user"]
+  ST --> FC["Next-day forecast P10/P50/P90<br/>(model chosen on validation split)"]
+  W["Yesterday's weather (no future data)"] --> FC
+  FC --> FL["Flexibility tiers"]
+  FL --> OPT["MILP: A–E on the same day"]
+  TAR["Tariff + settlement"] --> OPT
+  OPT --> REC["Recommendations"]
+  REC --> DEC{"Customer decision"}
+  DEC -->|approve once / standing| EX["8-step execution (SIMULATED)"]
+  DEC -->|reject| LRN["BEH-1: not proposed again today"]
+  EX --> VER["Verification + audit"]
+  VER --> AGG["DT aggregation, rebound, thermal"]
+  AGG --> MVR["M&V (counterfactual + deployable baseline)"]
+  MVR --> DIS["DISCOM report (estimates vs verified)"]
+  AGG --> SL["SLDC informational report"]

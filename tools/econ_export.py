@@ -218,15 +218,15 @@ def programme_counts(hrows):
 def wjson(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(obj, indent=1, sort_keys=True, default=str)
-    path.write_text(txt)
+    path.write_text(txt, encoding="utf-8")
     return hashlib.sha256(txt.encode()).hexdigest()
 
 
 def main():
     t0 = time.time()
     P = ParamSet.load()
-    rep = json.loads((COMMITTED / "reproducibility.json").read_text())["first_run"]
-    comp = json.loads((COMMITTED / "comparison.json").read_text())
+    rep = json.loads((COMMITTED / "reproducibility.json").read_text(encoding="utf-8"))["first_run"]
+    comp = json.loads((COMMITTED / "comparison.json").read_text(encoding="utf-8"))
     rd = R.load_real(verbose=False)
     sc = CH.load_scenarios()
     run = CaptureRun(rd, log=lambda *a: print(*a, flush=True))
@@ -287,7 +287,7 @@ def main():
                hash_gate=gate, files=hashes, parameter_file_sha256=P.sha256, min_cohort=MIN_COHORT,
                note="aggregates only; no per-home bills or per-home energy arrays are written (CEEW licence, Q3); "
                     "no IEX price array is written")
-    (OUT / "export_manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
+    (OUT / "export_manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     print(json.dumps({k: v["ok"] for k, v in gate.items()}), f"{time.time() - t0:.0f}s", flush=True)
 
 

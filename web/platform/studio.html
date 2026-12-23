@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuryaSetu Demo Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="studio">
+  <header><span class="sun" aria-hidden="true"></span><div><h1 style="margin:0">SuryaSetu Demo Studio</h1>
+    <div class="muted small">One representative day, step by step, computed by the real platform engines.</div></div>
+    <span class="sp"></span><a class="btn ghost" href="/">Open the full application</a></header>
+  <div class="banner">DEMO ENVIRONMENT. Nothing on this page is live electricity data. Forecasts are <b>FORECAST</b>, plans are
+    <b>MODELLED</b>, device execution and the "actual" day are <b>SIMULATED</b>; tariffs are ASSUMED unless marked REPORTED.
+    Integrations run in mode B (demonstration).</div>
+  <div class="seg" id="seg"></div>
+  <div class="card"><div class="row"><h2 style="margin:0">Simulation controls</h2><span class="sp"></span>
+    <label class="small"><input type="checkbox" id="guide" checked> Guided walkthrough</label>
+    <button class="btn" id="run">Run the day</button></div>
+    <p class="small muted" id="ctlhelp">Every control changes the engine inputs. Hover a control for what it does.</p>
+    <div class="ctl" id="ctl"></div></div>
+  <div id="out" style="margin-top:14px"><div class="empty">Pick a role, set the controls and press <b>Run the day</b>.</div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/studio.js"></script>
+</body>
+</html>

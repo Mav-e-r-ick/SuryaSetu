@@ -46,16 +46,16 @@ def test_hierarchy_is_executable_and_complete():
 
 
 def test_invalid_configurations_are_refused(tmp_path):
-    raw = json.loads((CITY_DIR / "reference_city.json").read_text())
+    raw = json.loads((CITY_DIR / "reference_city.json").read_text(encoding="utf-8"))
     bad = copy.deepcopy(raw)
     bad["assets"][0]["node"] = "FDR-01"
     p = tmp_path / "bad.json"
-    p.write_text(json.dumps(bad))
+    p.write_text(json.dumps(bad), encoding="utf-8")
     with pytest.raises(ValueError, match="inside the Engine 2 feeder"):
         City.load(str(p))
     bad = copy.deepcopy(raw)
     bad["nodes"][1]["parent"] = "PF-1"                      # cycle SS-1 -> PF-1 -> SS-1
-    p.write_text(json.dumps(bad))
+    p.write_text(json.dumps(bad), encoding="utf-8")
     with pytest.raises(ValueError):
         City.load(str(p))
 

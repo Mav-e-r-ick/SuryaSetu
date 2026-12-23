@@ -1,0 +1,14 @@
+flowchart LR
+  A[Raw interval data] --> B[Quality: gaps, duplicates,<br/>order, range, VEE]
+  B --> C[(measurements)]
+  C --> D[Forecast: validation-selected<br/>baseline + empirical bands]
+  W[Weather forecast] --> E[PV model]
+  D & E --> F[MILP: strategies A-E]
+  T[Tariff + settlement] --> F
+  P[Device windows, limits,<br/>comfort, contract demand] --> F
+  F --> G[Recommendations]
+  G --> H[Decisions / permissions]
+  H --> I[Commands SIMULATED]
+  I --> J[Measured day vs counterfactual]
+  J --> K[Pseudonymous DT aggregate]
+  K --> L[DISCOM / SLDC reports]

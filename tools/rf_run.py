@@ -362,7 +362,7 @@ def write(R):
     def dump(path, obj, **env):
         doc = SC.round_floats(SC.envelope(**dict(ENV_COMMON, **env), **obj) if env is not None else obj)
         SC.scan_public(doc, IC)
-        Path(path).write_text(json.dumps(doc, indent=1, sort_keys=True, default=str))
+        Path(path).write_text(json.dumps(doc, indent=1, sort_keys=True, default=str), encoding="utf-8")
 
     pm = "P0 flat; P1 ASSUMED ToD; P2 IEX DAM; P3 IEX G-DAM (GREEN_MARKET_PRICE_REFERENCE - NOT " \
          "TOTAL_DISCOM_PROCUREMENT_COST); P4 IEX RTM; P5 DAM seasonal mean"
@@ -411,7 +411,7 @@ def write(R):
                accounting_all_ok=R["acc_ok"], n_checks=len(R["checks"]), runtime_s=round(R["runtime_s"], 1),
                files={str(p.relative_to(OUT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
                internal_dir="internal/ (gitignored: IEX-derived curves, replay day series)")
-    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
+    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     return man
 
 

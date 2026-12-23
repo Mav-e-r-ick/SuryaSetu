@@ -95,7 +95,7 @@ class CustomerGroup:
 
 def load_config(name="reference_city_reliability"):
     p = Path(name) if str(name).endswith(".json") else ROOT / "cities" / f"{name}.json"
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 class GridModel:

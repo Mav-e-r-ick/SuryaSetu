@@ -68,5 +68,5 @@ class Lake:
         return pd.concat(parts) if parts else pd.DataFrame()
 
     def save_registry(self):
-        (self.root / "consent.json").write_text(json.dumps({k: sorted(v) for k, v in self.consent.items()}, indent=1))
-        (self.root / "access_log.json").write_text(json.dumps(self.log, indent=1))
+        (self.root / "consent.json").write_text(json.dumps({k: sorted(v) for k, v in self.consent.items()}, indent=1), encoding="utf-8")
+        (self.root / "access_log.json").write_text(json.dumps(self.log, indent=1), encoding="utf-8")

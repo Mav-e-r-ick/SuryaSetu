@@ -30,10 +30,10 @@ def main():
             else:
                 inspected.append(sid)
     out = ROOT / "results" / "stage11d"
-    texts = {p: p.read_text() for p in list((out / "context").glob("*.json")) + [out / "reports" / "summary.json"]}
+    texts = {p: p.read_text(encoding="utf-8") for p in list((out / "context").glob("*.json")) + [out / "reports" / "summary.json"]}
     docs = ROOT / "docs"
     for p in docs.glob("STAGE11D_*.md"):
-        texts[p] = p.read_text()
+        texts[p] = p.read_text(encoding="utf-8")
     pat = re.compile(r"(delhi (household )?smart[- ]meter (data|records))", re.I)
     for p, t in texts.items():
         for m in pat.finditer(t):
@@ -55,7 +55,7 @@ def main():
                read_online_only=[s for s, r in reg.items() if r["access_status"] == "READ_ONLINE_ONLY"],
                smart_meter=CC.smart_meter_status(reg), findings=findings, clean=not findings)
     (out / "audits").mkdir(parents=True, exist_ok=True)
-    (out / "audits" / "city_context_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True))
+    (out / "audits" / "city_context_audit.json").write_text(json.dumps(rep, indent=1, sort_keys=True), encoding="utf-8")
     print(json.dumps(dict(sources=len(reg), inspected=len(inspected), findings=len(findings))))
     return rep
 

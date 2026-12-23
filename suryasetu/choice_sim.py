@@ -41,7 +41,7 @@ TOL_HOME_KH = 1.0       # reporting threshold for "materially warmer" (not a sta
 
 
 def load_scenarios(name="choice_scenarios"):
-    return json.loads((ROOT / "cities" / f"{name}.json").read_text())
+    return json.loads((ROOT / "cities" / f"{name}.json").read_text(encoding="utf-8"))
 
 
 def _r(x, k=3):

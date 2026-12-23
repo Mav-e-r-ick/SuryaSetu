@@ -57,13 +57,13 @@ if __name__ == "__main__":
             r = sim.run(s, m)
             r["provenance"] = dict(commit=commit, code_modified_since_commit=dirty,
                                    generated=time.strftime("%Y-%m-%d %H:%M"), cpu_s=round(time.process_time(), 1))
-            (OUT / f"{s}__{m}.json").write_text(json.dumps(r, indent=1, default=default))
+            (OUT / f"{s}__{m}.json").write_text(json.dumps(r, indent=1, default=default), encoding="utf-8")
             mt = r["metrics"]
             log(f"{s} {m}: customers {mt['distinct_customers_interrupted']}, SAIDI {mt['saidi_min_per_customer']:.2f} "
                 f"min, ENS {mt['ens_kwh']:.0f} kWh, audit {r['audit_match']}, {r['runtime_s']}s")
     summ = {}
     for f in sorted(OUT.glob("R*__*.json")):
-        r = json.loads(f.read_text())
+        r = json.loads(f.read_text(encoding="utf-8"))
         mt = r["metrics"]
         summ[f.stem] = dict(title=r["scenario"]["title"], method=r["method"],
                             customers_interrupted=mt["distinct_customers_interrupted"],
@@ -82,5 +82,5 @@ if __name__ == "__main__":
                             sector_service_ok={k: v["service_ok"] for k, v in r["sector_service"].items()},
                             fleet=r["sector_service"]["DEP-1"]["fleet"], audit_match=r["audit_match"],
                             runtime_s=r["runtime_s"], provenance=r.get("provenance"))
-    (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=default))
+    (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=default), encoding="utf-8")
     log(f"done; process CPU {time.process_time():.0f} s")

@@ -53,7 +53,7 @@ def log(msg):
 
 
 def jdump(path, obj):
-    path.write_text(json.dumps(obj, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
+    path.write_text(json.dumps(obj, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)), encoding="utf-8")
 
 
 # ----------------------------------------------------------------------------------------------- setup
@@ -361,9 +361,9 @@ def stage_demo(quick=False):
     # relays are wired in parallel with the household's own switch, so a schedule only carries the PRE-RUN share
     sched = {f"meena-{devs[i].kind}": json.loads(gw.publish_schedule(
         f"meena-{devs[i].kind}", str(day.date()), np.clip(ss.dev_kw[i] - base.dev_kw[i], 0, None), devs[i].p_max)) for i in m_idx}
-    (OUT / "relay_schedules_meena.json").write_text(json.dumps(sched, indent=1))
+    (OUT / "relay_schedules_meena.json").write_text(json.dumps(sched, indent=1), encoding="utf-8")
     from suryasetu.ocpp import charging_profiles
-    (OUT / "ocpp_profiles.json").write_text(json.dumps(charging_profiles(devs, ss, str(day.date())), indent=1))
+    (OUT / "ocpp_profiles.json").write_text(json.dumps(charging_profiles(devs, ss, str(day.date())), indent=1), encoding="utf-8")
     with open(OUT / "dt4417_profiles.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["block", "time", "price_rs_kwh", "ambient_c", "forecast_p10_kw", "forecast_p50_kw", "forecast_p90_kw",
@@ -421,20 +421,20 @@ def write_openadr(res=None):
     """OpenADR 2.0b messages for the demo night: the DISCOM's LOAD_DISPATCH event over the late-night peak
     (22:00-24:00), SuryaSetu's delivered-kW report, and the sub-division's flexibility registration."""
     from suryasetu.openadr import distribute_event, register_flex, update_report
-    res = res or json.loads((OUT / "p_demo.json").read_text())
+    res = res or json.loads((OUT / "p_demo.json").read_text(encoding="utf-8"))
     base, ss = np.array(res["net"]["baseline"]), np.array(res["net"]["suryasetu"])
     d = pd.Timestamp(res["meta"]["date_iso"])
     start = d.to_pydatetime().replace(year=2026, hour=22, minute=0)
     win = slice(block_of(22), BLOCKS)
     target = np.full(win.stop - win.start, res["mv"]["day_peak_cut_kw"])
-    (OUT / "openadr_distribute_event.xml").write_text(distribute_event("SURYASETU-VEN-01", "DT4417", start, -target))
-    (OUT / "openadr_update_report.xml").write_text(update_report("SURYASETU-VEN-01", "DT4417", start, (base - ss)[win]))
+    (OUT / "openadr_distribute_event.xml").write_text(distribute_event("SURYASETU-VEN-01", "DT4417", start, -target), encoding="utf-8")
+    (OUT / "openadr_update_report.xml").write_text(update_report("SURYASETU-VEN-01", "DT4417", start, (base - ss)[win]), encoding="utf-8")
     reg = [("DT4417", float(np.max(base - ss)))]
     pp = OUT / "p_pilot.json"
     if pp.exists():                                    # only transformers that were really run (red-team M8)
-        for x in json.loads(pp.read_text())["dts"]:
+        for x in json.loads(pp.read_text(encoding="utf-8"))["dts"]:
             reg.append((x["mRID"], float(np.max(np.array(x["demo_base_net"]) - np.array(x["demo_ss_net"])))))
-    (OUT / "openadr_register_flex.xml").write_text(register_flex("SURYASETU-VEN-01", reg, start))
+    (OUT / "openadr_register_flex.xml").write_text(register_flex("SURYASETU-VEN-01", reg, start), encoding="utf-8")
 
 
 # ----------------------------------------------------------------------------------------------- annual

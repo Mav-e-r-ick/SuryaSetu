@@ -26,7 +26,7 @@ def rd():
 def cache():
     if not CACHE.exists():
         pytest.skip("Stage 4B cache not present (git-ignored)")
-    return json.loads(CACHE.read_text())
+    return json.loads(CACHE.read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("mode", ["baseline", "tariff_diverse", "static_guarded"])
