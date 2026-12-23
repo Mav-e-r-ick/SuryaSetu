@@ -1,9 +1,14 @@
 """
 Business (mall) workspace → the one site optimiser (suryasetu/core/site_optimiser.py).
 
-Inputs are the Surya300 mall sites SITE-281 … SITE-290 (SYNTHETIC: 15-minute load, solar, the package's day-ahead
-forecast bands and equipment), billed under an official tariff order (REAL_PUBLIC: MERC TPC-D HT II Commercial
-FY2025-26). Nothing is executed here: plans are SIMULATED decisions on synthetic sites.
+Inputs are the Surya300 mall sites SITE-281 … SITE-290 (SYNTHETIC: 15-minute load, solar, weather forecast and
+equipment), billed under an official tariff order (REAL_PUBLIC: MERC TPC-D HT II Commercial FY2025-26). Nothing is
+executed here: plans are SIMULATED decisions on synthetic sites.
+
+Forecast (WP3): P10/P50/P90 of mall load and solar from the forecasting service (suryasetu/core/forecasting.py),
+issued at 00:00 IST from the package history before the day, pooled over the ten malls. Until the service has
+MIN_TRAIN_DAYS of training history (package days before SERVICE_FROM) the package's own fixed-ratio bands are used and
+labelled as a fallback.
 
 Interpretations the package does not state (registered in data/catalogue/ASSUMPTIONS_REGISTER.csv):
   A-OPT-01  mall average power factor 0.98 for kVAh / kVA billing
@@ -15,9 +20,12 @@ Interpretations the package does not state (registered in data/catalogue/ASSUMPT
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
+import pandas as pd
 
+from ..core import forecasting as FC
 from ..core import site_optimiser as SO
 from ..tariff import engine as TE
 from ..tariff import model as TM
@@ -29,6 +37,9 @@ CD_MARGIN, CD_STEP = 1.10, 50.0  # A-OPT-02
 BANNER = "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION"
 FORECAST_NOTE = ("SYNTHETIC — Surya300 package day-ahead forecast; q10/q90 demand = 0.78/1.22 x q50, "
                  "q10/q90 solar = 0.6/1.35 x q50 (capped at inverter)")
+FALLBACK_NOTE = ("package fallback: the forecasting service has fewer than {n} training days before {date} "
+                 "(each needs 7 earlier days); " + FORECAST_NOTE)
+SERVICE_FROM = "2026-03-16"      # first package day with MIN_TRAIN_DAYS (7) training days, each with 7 lag days
 
 
 def _run():
@@ -49,10 +60,45 @@ def _site_day(sid, date):
     return SV.site_day(run, sid, date)
 
 
+def package_days() -> list:
+    return _days(_run()[1])
+
+
+@lru_cache(maxsize=1)
+def history_sites():
+    """The ten malls' package history as forecasting-service inputs (SYNTHETIC), plus the package's own forecast
+    as a reference: ({site_id: SiteDays}, {site_id: {date: dict(p10, p50, p90, pv10, pv50, pv90)}})."""
+    SV, run = _run()
+    rows, ref, caps = [], {"_label": "Surya300 package forecast (SYNTHETIC generator; fixed bands 0.78 / 1.22 x q50)"}, {}
+    for sid in MALLS:
+        for d in _days(run):
+            x = SV.site_day(run, sid, d)
+            rows.append(pd.DataFrame(dict(site_id=sid, ts=pd.date_range(d, periods=96, freq="15min"),
+                                          load_kw=x["load_kw"], pv_kw=x["pv_kw"], temp_c=x["weather"]["temp_c"],
+                                          temp_fc_c=x["weather"]["forecast_c"], pv_fc_kw=x["pv50"])))
+            ref.setdefault(sid, {})[pd.Timestamp(d).date()] = dict(p10=x["d10"], p50=x["d50"], p90=x["d90"],
+                                                                   pv10=x["pv10"], pv50=x["pv50"], pv90=x["pv90"])
+            caps[sid] = float(x["inverter_kw"])
+    H = pd.concat(rows, ignore_index=True)
+    return {sid: FC.site_days(H, sid, caps[sid]) for sid in MALLS}, ref
+
+
+@lru_cache(maxsize=32)
+def _model(date: str):
+    return FC.LoadForecaster().fit(history_sites()[0], date)
+
+
 def forecast(sid: str, date: str) -> dict:
+    """P10/P50/P90 load and solar for the planner, issued at 00:00 IST on `date` from earlier package days only."""
     d = _site_day(sid, date)
-    return dict(base_q10=d["d10"], base_q50=d["d50"], base_q90=d["d90"], pv_q10=d["pv10"], pv_q50=d["pv50"], pv_q90=d["pv90"],
-                temp_c=d["weather"]["forecast_c"], provenance=FORECAST_NOTE)
+    try:
+        f = FC.forecast_day(history_sites()[0], sid, date, _model(date))
+    except FC.InsufficientHistory:
+        return dict(base_q10=d["d10"], base_q50=d["d50"], base_q90=d["d90"], pv_q10=d["pv10"], pv_q50=d["pv50"],
+                    pv_q90=d["pv90"], temp_c=d["weather"]["forecast_c"], source="package fallback",
+                    provenance=FALLBACK_NOTE.format(n=FC.MIN_TRAIN_DAYS, date=date))
+    f["source"] = "service"
+    return f
 
 
 def actual(sid: str, date: str) -> dict:

@@ -1,0 +1,1577 @@
+{
+ "run_id": "FC-F33A131CCDB3",
+ "version": "forecasting/1",
+ "label": "Surya300 malls SITE-281..SITE-290, package days 2026-03-16..2026-03-29",
+ "data_provenance": "SYNTHETIC",
+ "sites": [
+  "SITE-281",
+  "SITE-282",
+  "SITE-283",
+  "SITE-284",
+  "SITE-285",
+  "SITE-286",
+  "SITE-287",
+  "SITE-288",
+  "SITE-289",
+  "SITE-290"
+ ],
+ "test_days": [
+  "2026-03-16",
+  "2026-03-17",
+  "2026-03-18",
+  "2026-03-19",
+  "2026-03-20",
+  "2026-03-21",
+  "2026-03-22",
+  "2026-03-23",
+  "2026-03-24",
+  "2026-03-25",
+  "2026-03-26",
+  "2026-03-27",
+  "2026-03-28",
+  "2026-03-29"
+ ],
+ "refit_every_days": 1,
+ "calib_days": 4,
+ "target_coverage_pct": 80.0,
+ "coverage_tolerance_pp": 5.0,
+ "issue_rule": "forecast for day d issued at 00:00 IST on d; models fitted and features computed from observations before d only",
+ "features": [
+  "quarter_hour",
+  "sin",
+  "cos",
+  "weekday",
+  "weekend",
+  "yesterday",
+  "same_weekday_last_week",
+  "mean7",
+  "median7",
+  "std7",
+  "temp_forecast",
+  "temp_forecast_minus_7day"
+ ],
+ "lightgbm": {
+  "n_estimators": 300,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 20,
+  "n_jobs": 1,
+  "deterministic": true,
+  "force_row_wise": true,
+  "seed": 20261223
+ },
+ "methods": {
+  "service": "SuryaSetu forecasting service (LightGBM quantiles + split-conformal widening)",
+  "baseline_7day": "mandatory baseline: mean of the previous 7 days at the same quarter-hour; band = their P10-P90",
+  "reference": "Surya300 package forecast (SYNTHETIC generator; fixed bands 0.78 / 1.22 x q50)"
+ },
+ "results": {
+  "service": {
+   "n_site_days": 140,
+   "n_intervals": 13440,
+   "mae_kw": 89.01494012482972,
+   "wape_pct": 9.473938532100664,
+   "bias_kw": 2.1899034789782132,
+   "peak_mae_kw": 136.71054436941313,
+   "peak_bias_kw": -12.512483163346467,
+   "peak_mape_pct": 8.99009967238273,
+   "coverage_p10_p90_pct": 82.7827380952381,
+   "band_width_kw": 288.6327622556903,
+   "below_p10_pct": 8.154761904761905,
+   "above_p90_pct": 9.0625,
+   "coverage_verdict": "on target",
+   "pinball_p10": 19.816293573829817,
+   "pinball_p90": 21.272305031275884,
+   "pinball_p50": 44.50747006241486
+  },
+  "baseline_7day": {
+   "n_site_days": 140,
+   "n_intervals": 13440,
+   "mae_kw": 99.39209152848638,
+   "wape_pct": 10.578387902045499,
+   "bias_kw": 4.559139678996594,
+   "peak_mae_kw": 168.68486938775507,
+   "peak_bias_kw": -48.62110816326529,
+   "peak_mape_pct": 10.673961322246466,
+   "coverage_p10_p90_pct": 61.979166666666664,
+   "band_width_kw": 228.79540305059524,
+   "below_p10_pct": 20.60267857142857,
+   "above_p90_pct": 17.418154761904763,
+   "coverage_verdict": "under-covers",
+   "pinball_p10": 22.845434090773814,
+   "pinball_p90": 26.485504086309522,
+   "pinball_p50": 49.69604576424319
+  },
+  "reference": {
+   "n_site_days": 140,
+   "n_intervals": 13440,
+   "mae_kw": 127.05454925595238,
+   "wape_pct": 13.522527658690056,
+   "bias_kw": -43.236909672619056,
+   "peak_mae_kw": 188.53392857142856,
+   "peak_bias_kw": -170.9153,
+   "peak_mape_pct": 11.289787321784114,
+   "coverage_p10_p90_pct": 82.03869047619048,
+   "band_width_kw": 394.38960357142855,
+   "below_p10_pct": 6.674107142857142,
+   "above_p90_pct": 11.287202380952381,
+   "coverage_verdict": "on target",
+   "pinball_p10": 33.83698193452381,
+   "pinball_p90": 33.6881306547619,
+   "pinball_p50": 63.52727462797619
+  }
+ },
+ "solar": {
+  "service": {
+   "n_site_days": 140,
+   "mae_kw": 22.814481101190477,
+   "wape_pct": 17.461514005013264,
+   "bias_kw": -6.244743898809524,
+   "daylight_coverage_p10_p90_pct": 72.43401759530792,
+   "daylight_below_p10_pct": 9.237536656891496,
+   "daylight_above_p90_pct": 18.328445747800586,
+   "band_width_daylight_kw": 122.9536474950194,
+   "coverage_verdict": "under-covers",
+   "daily_energy_mae_kwh": 500.9059714285715,
+   "daily_energy_bias_kwh": -149.87385357142847
+  },
+  "baseline_7day": {
+   "n_site_days": 140,
+   "mae_kw": 27.48289730017007,
+   "wape_pct": 21.034578607190838,
+   "bias_kw": 2.3943602040816336,
+   "daylight_coverage_p10_p90_pct": 54.98533724340176,
+   "daylight_below_p10_pct": 24.193548387096776,
+   "daylight_above_p90_pct": 20.821114369501466,
+   "band_width_daylight_kw": 120.6397970967742,
+   "coverage_verdict": "under-covers",
+   "daily_energy_mae_kwh": 616.6073653061226,
+   "daily_energy_bias_kwh": 57.46464489795918
+  },
+  "reference": {
+   "n_site_days": 140,
+   "mae_kw": 22.814481101190477,
+   "wape_pct": 17.461514005013264,
+   "bias_kw": -6.244743898809524,
+   "daylight_coverage_p10_p90_pct": 78.00586510263929,
+   "daylight_below_p10_pct": 0.0,
+   "daylight_above_p90_pct": 21.994134897360702,
+   "band_width_daylight_kw": 177.24189252199412,
+   "coverage_verdict": "on target",
+   "daily_energy_mae_kwh": 500.9059714285715,
+   "daily_energy_bias_kwh": -149.87385357142847
+  }
+ },
+ "skill": {
+  "mae_vs_baseline_pct": 10.440620822112889,
+  "wape_points_vs_baseline": 1.1044493699448346,
+  "peak_mae_vs_baseline_pct": 18.955064040060833
+ },
+ "verdict": {
+  "beats_baseline_mae": true,
+  "beats_baseline_peak": true,
+  "coverage": "on target"
+ },
+ "per_site_day": [
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 48.08129962262285,
+   "mae_baseline": 96.68656696428569,
+   "peak": 1352.647,
+   "peak_service": 1392.9191519098397,
+   "peak_baseline": 1478.0447142857142
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 89.21508650713436,
+   "mae_baseline": 137.7021488095238,
+   "peak": 1300.043,
+   "peak_service": 1469.460060898918,
+   "peak_baseline": 1495.5964285714288
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 83.58847940691861,
+   "mae_baseline": 112.34237797619046,
+   "peak": 1054.266,
+   "peak_service": 1171.5987096386405,
+   "peak_baseline": 1231.9132857142856
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 71.8866500203351,
+   "mae_baseline": 76.82980208333333,
+   "peak": 1665.972,
+   "peak_service": 1778.9446612562272,
+   "peak_baseline": 1734.0417142857143
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 82.29123965027102,
+   "mae_baseline": 125.1201517857143,
+   "peak": 1577.849,
+   "peak_service": 1719.2758483251628,
+   "peak_baseline": 1755.3178571428573
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 69.70475219361187,
+   "mae_baseline": 101.87402083333332,
+   "peak": 1855.914,
+   "peak_service": 1732.606384850465,
+   "peak_baseline": 1837.5737142857142
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 127.01947674646073,
+   "mae_baseline": 152.90100892857143,
+   "peak": 1496.911,
+   "peak_service": 1692.5786567120101,
+   "peak_baseline": 1705.6967142857143
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 43.13815516021125,
+   "mae_baseline": 31.288276785714288,
+   "peak": 1086.447,
+   "peak_service": 1086.4370698301884,
+   "peak_baseline": 1072.4947142857145
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 33.473611365366715,
+   "mae_baseline": 44.66582589285715,
+   "peak": 906.31,
+   "peak_service": 899.2519380470958,
+   "peak_baseline": 929.2955714285715
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-16",
+   "fitted_as_of": "2026-03-16",
+   "mae_service": 130.28471209617922,
+   "mae_baseline": 165.77238690476193,
+   "peak": 1425.854,
+   "peak_service": 1633.9448156283838,
+   "peak_baseline": 1628.6117142857142
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 128.41366837757172,
+   "mae_baseline": 130.07664285714284,
+   "peak": 1768.178,
+   "peak_service": 1493.9934293339052,
+   "peak_baseline": 1466.0352857142857
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 145.09071831598771,
+   "mae_baseline": 140.3751101190476,
+   "peak": 1886.827,
+   "peak_service": 1489.6876032393952,
+   "peak_baseline": 1490.3304285714287
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 169.0450190950868,
+   "mae_baseline": 159.9508273809524,
+   "peak": 1495.932,
+   "peak_service": 1196.396060634972,
+   "peak_baseline": 1215.767857142857
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 75.75627220520188,
+   "mae_baseline": 81.22689136904762,
+   "peak": 1938.041,
+   "peak_service": 1800.6982162636634,
+   "peak_baseline": 1753.658285714286
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 87.89317546977054,
+   "mae_baseline": 98.9731755952381,
+   "peak": 1807.234,
+   "peak_service": 1703.6121150575937,
+   "peak_baseline": 1724.492714285714
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 101.27746057819824,
+   "mae_baseline": 93.48875595238093,
+   "peak": 2027.071,
+   "peak_service": 1952.8975013019833,
+   "peak_baseline": 1845.4441428571429
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 207.80828750837392,
+   "mae_baseline": 205.34454464285713,
+   "peak": 2176.548,
+   "peak_service": 1724.8660306097884,
+   "peak_baseline": 1698.8472857142856
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 227.90950184080873,
+   "mae_baseline": 247.34314583333335,
+   "peak": 1519.0,
+   "peak_service": 1108.60365815523,
+   "peak_baseline": 1050.9205714285715
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 112.32589089803646,
+   "mae_baseline": 122.01119345238097,
+   "peak": 1204.515,
+   "peak_service": 967.8978050003592,
+   "peak_baseline": 915.0832857142858
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-17",
+   "fitted_as_of": "2026-03-17",
+   "mae_service": 78.6768561616912,
+   "mae_baseline": 76.15123809523811,
+   "peak": 1773.212,
+   "peak_service": 1518.5224829962178,
+   "peak_baseline": 1550.516857142857
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 74.18111146667509,
+   "mae_baseline": 86.45054315476187,
+   "peak": 1327.214,
+   "peak_service": 1538.6370829543166,
+   "peak_baseline": 1488.6021428571428
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 64.09795750078746,
+   "mae_baseline": 56.952477678571405,
+   "peak": 1671.713,
+   "peak_service": 1618.6737715959418,
+   "peak_baseline": 1529.1090000000002
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 78.7060544112437,
+   "mae_baseline": 79.29125892857144,
+   "peak": 1367.231,
+   "peak_service": 1240.4094239098313,
+   "peak_baseline": 1253.5605714285714
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 50.68347982245148,
+   "mae_baseline": 27.692491071428602,
+   "peak": 1771.882,
+   "peak_service": 1710.2713856011048,
+   "peak_baseline": 1768.176714285714
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 72.12397555374976,
+   "mae_baseline": 46.577428571428584,
+   "peak": 1860.047,
+   "peak_service": 1733.9131370732227,
+   "peak_baseline": 1773.4408571428573
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 71.03362300152409,
+   "mae_baseline": 65.38125148809523,
+   "peak": 1828.037,
+   "peak_service": 1847.7136088707407,
+   "peak_baseline": 1839.8287142857146
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 78.98861914146696,
+   "mae_baseline": 59.17949404761905,
+   "peak": 1853.542,
+   "peak_service": 1861.8628062275131,
+   "peak_baseline": 1757.875142857143
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 51.76452405627797,
+   "mae_baseline": 55.986483630952385,
+   "peak": 1215.033,
+   "peak_service": 1192.1004516076837,
+   "peak_baseline": 1103.0532857142857
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 46.450309964199676,
+   "mae_baseline": 55.59199999999999,
+   "peak": 995.501,
+   "peak_service": 1038.3255222050507,
+   "peak_baseline": 954.1895714285714
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-18",
+   "fitted_as_of": "2026-03-18",
+   "mae_service": 124.6539519857863,
+   "mae_baseline": 58.97390922619048,
+   "peak": 1752.99,
+   "peak_service": 1426.6831447997818,
+   "peak_baseline": 1586.177857142857
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 62.26454925380827,
+   "mae_baseline": 48.60329910714287,
+   "peak": 1569.914,
+   "peak_service": 1379.1546386426535,
+   "peak_baseline": 1491.9058571428573
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 42.62947061410501,
+   "mae_baseline": 39.925340773809516,
+   "peak": 1505.775,
+   "peak_service": 1472.3421915908712,
+   "peak_baseline": 1582.6915714285715
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 95.52601291216551,
+   "mae_baseline": 87.34416815476187,
+   "peak": 1540.511,
+   "peak_service": 1267.8406497520357,
+   "peak_baseline": 1278.73
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 78.01264553322623,
+   "mae_baseline": 45.239688988095224,
+   "peak": 1859.382,
+   "peak_service": 1642.1589337742373,
+   "peak_baseline": 1788.5720000000001
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 71.32525445807069,
+   "mae_baseline": 44.00927678571427,
+   "peak": 1935.716,
+   "peak_service": 1738.1935723682454,
+   "peak_baseline": 1804.3435714285715
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 67.89718032132244,
+   "mae_baseline": 62.727433035714284,
+   "peak": 1857.151,
+   "peak_service": 1748.4266792059555,
+   "peak_baseline": 1853.2935714285716
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 83.08821644222674,
+   "mae_baseline": 50.91431994047618,
+   "peak": 1827.134,
+   "peak_service": 1655.4716879139219,
+   "peak_baseline": 1782.6724285714283
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 31.673730586153777,
+   "mae_baseline": 22.847494047619033,
+   "peak": 1168.039,
+   "peak_service": 1088.0423714309693,
+   "peak_baseline": 1143.7887142857144
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 61.93223257814486,
+   "mae_baseline": 51.73027678571429,
+   "peak": 1086.089,
+   "peak_service": 904.8642325417378,
+   "peak_baseline": 947.5665714285714
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-19",
+   "fitted_as_of": "2026-03-19",
+   "mae_service": 174.5191194240078,
+   "mae_baseline": 106.00606845238094,
+   "peak": 1898.182,
+   "peak_service": 1475.8256407135002,
+   "peak_baseline": 1614.205857142857
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 69.7898045264842,
+   "mae_baseline": 75.97880803571427,
+   "peak": 1560.118,
+   "peak_service": 1560.0192191670624,
+   "peak_baseline": 1517.0894285714287
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 92.12806919688819,
+   "mae_baseline": 91.84530505952382,
+   "peak": 1553.33,
+   "peak_service": 1607.0793853056427,
+   "peak_baseline": 1616.6984285714284
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 142.61350221358614,
+   "mae_baseline": 120.80630357142859,
+   "peak": 1147.146,
+   "peak_service": 1366.141009742143,
+   "peak_baseline": 1310.606857142857
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 62.65081549209458,
+   "mae_baseline": 57.92357291666667,
+   "peak": 1959.287,
+   "peak_service": 1906.4264782607524,
+   "peak_baseline": 1842.760142857143
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 217.1075524511597,
+   "mae_baseline": 210.9367961309524,
+   "peak": 1584.642,
+   "peak_service": 1892.3766998102212,
+   "peak_baseline": 1828.0594285714287
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 52.02792607780631,
+   "mae_baseline": 51.495500000000014,
+   "peak": 1918.791,
+   "peak_service": 1908.27228138564,
+   "peak_baseline": 1832.4224285714288
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 74.68434473073152,
+   "mae_baseline": 71.46171130952382,
+   "peak": 1814.069,
+   "peak_service": 1858.5473075849031,
+   "peak_baseline": 1825.3591428571424
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 47.7976417439981,
+   "mae_baseline": 37.01509821428571,
+   "peak": 1172.506,
+   "peak_service": 1189.2985919515124,
+   "peak_baseline": 1158.989
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 62.43239111351331,
+   "mae_baseline": 58.326080357142864,
+   "peak": 859.783,
+   "peak_service": 979.6330207991059,
+   "peak_baseline": 976.4957142857144
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-20",
+   "fitted_as_of": "2026-03-20",
+   "mae_service": 51.91041091881774,
+   "mae_baseline": 44.53708928571427,
+   "peak": 1698.707,
+   "peak_service": 1811.2731766701554,
+   "peak_baseline": 1654.403142857143
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 98.57297632777401,
+   "mae_baseline": 103.21605059523809,
+   "peak": 1672.403,
+   "peak_service": 1551.2201856762495,
+   "peak_baseline": 1489.3104285714285
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 39.677827820572354,
+   "mae_baseline": 48.74575446428571,
+   "peak": 1559.456,
+   "peak_service": 1589.8797937487318,
+   "peak_baseline": 1621.2312857142856
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 86.91263164835702,
+   "mae_baseline": 53.48118005952379,
+   "peak": 1396.584,
+   "peak_service": 1406.106496278958,
+   "peak_baseline": 1290.5110000000002
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 80.78667866541922,
+   "mae_baseline": 54.78081696428571,
+   "peak": 1988.546,
+   "peak_service": 2038.3763653306007,
+   "peak_baseline": 1877.8765714285714
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 147.9685591435695,
+   "mae_baseline": 107.92817410714288,
+   "peak": 1935.575,
+   "peak_service": 1962.3204975432093,
+   "peak_baseline": 1792.2457142857147
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 135.53813969445693,
+   "mae_baseline": 80.35480952380952,
+   "peak": 1885.462,
+   "peak_service": 2004.774217899485,
+   "peak_baseline": 1871.364714285714
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 89.48583205385,
+   "mae_baseline": 79.99339434523809,
+   "peak": 2005.946,
+   "peak_service": 1844.5204993415853,
+   "peak_baseline": 1819.4287142857142
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 46.32542816805415,
+   "mae_baseline": 32.94703720238095,
+   "peak": 1246.105,
+   "peak_service": 1276.0452307881037,
+   "peak_baseline": 1190.0985714285714
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 75.38892008250811,
+   "mae_baseline": 61.32187946428571,
+   "peak": 1106.751,
+   "peak_service": 1046.347920379359,
+   "peak_baseline": 993.9710000000001
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-21",
+   "fitted_as_of": "2026-03-21",
+   "mae_service": 54.85128212927992,
+   "mae_baseline": 38.986284226190485,
+   "peak": 1737.872,
+   "peak_service": 1686.1437954697508,
+   "peak_baseline": 1657.2377142857144
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 60.4727998630864,
+   "mae_baseline": 99.26874851190478,
+   "peak": 1737.856,
+   "peak_service": 1757.7179031504088,
+   "peak_baseline": 1507.3302857142858
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 49.53302900627319,
+   "mae_baseline": 84.61792261904763,
+   "peak": 1748.253,
+   "peak_service": 1673.4376475262548,
+   "peak_baseline": 1569.3012857142858
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 85.81132644419374,
+   "mae_baseline": 138.43693601190475,
+   "peak": 1619.603,
+   "peak_service": 1455.375054714788,
+   "peak_baseline": 1295.7302857142859
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 108.2719177984995,
+   "mae_baseline": 184.9816011904762,
+   "peak": 2313.765,
+   "peak_service": 2115.5305734660838,
+   "peak_baseline": 1863.2905714285716
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 172.00762790544488,
+   "mae_baseline": 259.3780074404762,
+   "peak": 2372.61,
+   "peak_service": 2157.6000998965146,
+   "peak_baseline": 1768.9462857142858
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 79.93550224244596,
+   "mae_baseline": 157.4056800595238,
+   "peak": 2191.279,
+   "peak_service": 2163.1105822208087,
+   "peak_baseline": 1832.6727142857142
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 95.87295903961358,
+   "mae_baseline": 92.0591785714286,
+   "peak": 2135.611,
+   "peak_service": 2066.375794408918,
+   "peak_baseline": 1839.2842857142857
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 61.842485128475836,
+   "mae_baseline": 75.63989285714285,
+   "peak": 1380.444,
+   "peak_service": 1343.42568273118,
+   "peak_baseline": 1200.2254285714287
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 49.51328485823864,
+   "mae_baseline": 82.68698660714286,
+   "peak": 1162.377,
+   "peak_service": 1140.5203844831826,
+   "peak_baseline": 1013.3990000000001
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-22",
+   "fitted_as_of": "2026-03-22",
+   "mae_service": 108.69960161426616,
+   "mae_baseline": 94.68771726190478,
+   "peak": 1864.302,
+   "peak_service": 1770.1671978967713,
+   "peak_baseline": 1634.443714285714
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 45.66290948101959,
+   "mae_baseline": 81.82348660714285,
+   "peak": 1452.538,
+   "peak_service": 1389.4699044865363,
+   "peak_baseline": 1508.2012857142856
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 46.03187824540603,
+   "mae_baseline": 62.77728720238094,
+   "peak": 1503.33,
+   "peak_service": 1417.7973126529264,
+   "peak_baseline": 1545.316857142857
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 60.27969271654829,
+   "mae_baseline": 93.92873958333332,
+   "peak": 1196.155,
+   "peak_service": 1266.1101115459967,
+   "peak_baseline": 1304.7990000000002
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 93.07757805053772,
+   "mae_baseline": 159.57011458333332,
+   "peak": 1624.024,
+   "peak_service": 1677.994462548354,
+   "peak_baseline": 1877.1535714285715
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 53.632374230210075,
+   "mae_baseline": 84.4579836309524,
+   "peak": 1790.001,
+   "peak_service": 1710.4175683350882,
+   "peak_baseline": 1771.8485714285714
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 78.72697051400064,
+   "mae_baseline": 185.7526205357143,
+   "peak": 1489.84,
+   "peak_service": 1693.5162648046216,
+   "peak_baseline": 1830.6170000000002
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 62.56894236169159,
+   "mae_baseline": 91.54941964285716,
+   "peak": 1718.602,
+   "peak_service": 1628.49391797507,
+   "peak_baseline": 1820.51
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 55.23763787325843,
+   "mae_baseline": 98.64756845238098,
+   "peak": 1106.154,
+   "peak_service": 1131.018982144065,
+   "peak_baseline": 1206.4445714285716
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 38.384529984351644,
+   "mae_baseline": 77.55677678571429,
+   "peak": 915.424,
+   "peak_service": 949.1700417471246,
+   "peak_baseline": 1014.1265714285713
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-23",
+   "fitted_as_of": "2026-03-23",
+   "mae_service": 73.8744945064348,
+   "mae_baseline": 65.17938988095237,
+   "peak": 1529.436,
+   "peak_service": 1446.7009889981712,
+   "peak_baseline": 1646.4935714285714
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 154.21732616295992,
+   "mae_baseline": 121.5240431547619,
+   "peak": 1373.618,
+   "peak_service": 1659.5094987629318,
+   "peak_baseline": 1536.2888571428573
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 93.61527318130983,
+   "mae_baseline": 102.10415773809522,
+   "peak": 1430.549,
+   "peak_service": 1587.176643568061,
+   "peak_baseline": 1591.163142857143
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 171.51052056719018,
+   "mae_baseline": 131.98570833333335,
+   "peak": 1193.701,
+   "peak_service": 1506.0658009562214,
+   "peak_baseline": 1323.5030000000002
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 192.4953109579723,
+   "mae_baseline": 183.5470238095238,
+   "peak": 1538.129,
+   "peak_service": 2001.9098752770485,
+   "peak_baseline": 1884.104714285714
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 171.667823336335,
+   "mae_baseline": 160.59571279761903,
+   "peak": 1555.124,
+   "peak_service": 1849.2382477292456,
+   "peak_baseline": 1811.203142857143
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 86.85203148550892,
+   "mae_baseline": 65.6043125,
+   "peak": 1752.292,
+   "peak_service": 1958.8163156119924,
+   "peak_baseline": 1789.5684285714285
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 143.75989220308392,
+   "mae_baseline": 134.38670238095239,
+   "peak": 1580.127,
+   "peak_service": 1925.5700097427762,
+   "peak_baseline": 1870.579714285714
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 195.52479166145608,
+   "mae_baseline": 146.15569791666667,
+   "peak": 1051.556,
+   "peak_service": 1392.9803606692647,
+   "peak_baseline": 1217.3857142857144
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 88.84761279881127,
+   "mae_baseline": 56.72224404761905,
+   "peak": 948.108,
+   "peak_service": 1139.5451861696015,
+   "peak_baseline": 1011.4608571428571
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-24",
+   "fitted_as_of": "2026-03-24",
+   "mae_service": 117.11099966905277,
+   "mae_baseline": 147.17876934523807,
+   "peak": 1483.237,
+   "peak_service": 1595.4853116751294,
+   "peak_baseline": 1666.3484285714287
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 83.98343639388288,
+   "mae_baseline": 72.09173660714285,
+   "peak": 1381.046,
+   "peak_service": 1575.9861424896765,
+   "peak_baseline": 1468.7547142857143
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 91.43036508992732,
+   "mae_baseline": 92.33612648809522,
+   "peak": 1378.024,
+   "peak_service": 1519.7064262008423,
+   "peak_baseline": 1525.069857142857
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 140.33135078890695,
+   "mae_baseline": 96.4142455357143,
+   "peak": 1178.638,
+   "peak_service": 1361.836347000445,
+   "peak_baseline": 1276.7338571428572
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 93.4452273831392,
+   "mae_baseline": 70.00433333333332,
+   "peak": 1752.604,
+   "peak_service": 1957.5562314529595,
+   "peak_baseline": 1824.1571428571426
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 171.6464555428753,
+   "mae_baseline": 143.0357306547619,
+   "peak": 1735.125,
+   "peak_service": 1893.6899246361504,
+   "peak_baseline": 1778.7198571428569
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 172.47771431776744,
+   "mae_baseline": 154.99971726190475,
+   "peak": 1532.545,
+   "peak_service": 1826.4069186680426,
+   "peak_baseline": 1769.213714285714
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 134.8207166184399,
+   "mae_baseline": 127.44275595238094,
+   "peak": 1557.074,
+   "peak_service": 1865.1252256481218,
+   "peak_baseline": 1796.4641428571429
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 126.68015485318499,
+   "mae_baseline": 112.81234375000001,
+   "peak": 944.386,
+   "peak_service": 1243.6964764721547,
+   "peak_baseline": 1145.1552857142858
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 130.74543287173148,
+   "mae_baseline": 117.60959375,
+   "peak": 820.168,
+   "peak_service": 1022.356541454057,
+   "peak_baseline": 973.4527142857141
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-25",
+   "fitted_as_of": "2026-03-25",
+   "mae_service": 106.64076076291572,
+   "mae_baseline": 88.40728869047616,
+   "peak": 1467.803,
+   "peak_service": 1709.283144534357,
+   "peak_baseline": 1644.0685714285717
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 73.09397466009267,
+   "mae_baseline": 127.15535863095238,
+   "peak": 1320.869,
+   "peak_service": 1358.1072619380727,
+   "peak_baseline": 1475.2664285714286
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 38.54251118704271,
+   "mae_baseline": 107.23624553571426,
+   "peak": 1299.301,
+   "peak_service": 1332.392670037076,
+   "peak_baseline": 1485.6565714285714
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 54.105172091331895,
+   "mae_baseline": 53.072296130952374,
+   "peak": 1191.908,
+   "peak_service": 1218.148539736712,
+   "peak_baseline": 1259.3867142857143
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 41.20794616607437,
+   "mae_baseline": 113.77571726190473,
+   "peak": 1580.953,
+   "peak_service": 1688.1623522301416,
+   "peak_baseline": 1825.8465714285715
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 73.22833169066182,
+   "mae_baseline": 135.6289732142857,
+   "peak": 1583.865,
+   "peak_service": 1632.3613566275076,
+   "peak_baseline": 1738.7528571428572
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 56.72362107564217,
+   "mae_baseline": 87.5477425595238,
+   "peak": 1598.378,
+   "peak_service": 1667.8295698732554,
+   "peak_baseline": 1752.339
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 56.76112016599069,
+   "mae_baseline": 109.3447142857143,
+   "peak": 1612.889,
+   "peak_service": 1569.98507030618,
+   "peak_baseline": 1760.0408571428572
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 89.80779504027578,
+   "mae_baseline": 134.55501339285715,
+   "peak": 899.187,
+   "peak_service": 1049.2613412804455,
+   "peak_baseline": 1108.6777142857143
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 37.99084847968038,
+   "mae_baseline": 66.30051785714285,
+   "peak": 892.026,
+   "peak_service": 905.8847692572467,
+   "peak_baseline": 952.8907142857141
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-26",
+   "fitted_as_of": "2026-03-26",
+   "mae_service": 29.612980456692156,
+   "mae_baseline": 82.61157886904762,
+   "peak": 1469.08,
+   "peak_service": 1480.8809163837989,
+   "peak_baseline": 1603.3088571428573
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 45.699488475491364,
+   "mae_baseline": 56.466825892857145,
+   "peak": 1430.243,
+   "peak_service": 1307.971546170576,
+   "peak_baseline": 1428.1104285714287
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 74.74573575988215,
+   "mae_baseline": 41.47535119047619,
+   "peak": 1487.046,
+   "peak_service": 1321.846854865804,
+   "peak_baseline": 1457.948142857143
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 75.32337293220074,
+   "mae_baseline": 67.72579166666668,
+   "peak": 1250.672,
+   "peak_service": 1096.1068468830222,
+   "peak_baseline": 1218.528
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 136.65381970664228,
+   "mae_baseline": 67.73955803571431,
+   "peak": 1899.053,
+   "peak_service": 1591.3808153059597,
+   "peak_baseline": 1782.9775714285715
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 66.09234235649798,
+   "mae_baseline": 60.81144047619049,
+   "peak": 1693.463,
+   "peak_service": 1576.091525850862,
+   "peak_baseline": 1679.4761428571426
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 40.94997334008628,
+   "mae_baseline": 92.27723363095241,
+   "peak": 1556.277,
+   "peak_service": 1548.6667116431877,
+   "peak_baseline": 1719.1675714285714
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 91.47147406667024,
+   "mae_baseline": 131.27752083333334,
+   "peak": 1672.823,
+   "peak_service": 1546.9816319077472,
+   "peak_baseline": 1718.1104285714287
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 36.805357074976556,
+   "mae_baseline": 50.15971130952382,
+   "peak": 1020.434,
+   "peak_service": 967.3377226417923,
+   "peak_baseline": 1070.0615714285716
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 31.170342984955557,
+   "mae_baseline": 57.72836160714286,
+   "peak": 852.018,
+   "peak_service": 842.2257023876822,
+   "peak_baseline": 928.476857142857
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-27",
+   "fitted_as_of": "2026-03-27",
+   "mae_service": 115.96030350794878,
+   "mae_baseline": 53.829043154761884,
+   "peak": 1599.006,
+   "peak_service": 1383.4643072447147,
+   "peak_baseline": 1538.4141428571427
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 154.63553609194966,
+   "mae_baseline": 191.5000074404762,
+   "peak": 1951.286,
+   "peak_service": 1572.047038946394,
+   "peak_baseline": 1414.0822857142855
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 58.705606313681415,
+   "mae_baseline": 57.99077678571428,
+   "peak": 1490.2,
+   "peak_service": 1533.4129375193193,
+   "peak_baseline": 1441.0064285714286
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 49.13499155353799,
+   "mae_baseline": 43.21721577380953,
+   "peak": 1340.24,
+   "peak_service": 1364.733494932111,
+   "peak_baseline": 1244.0437142857143
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 88.30575166827292,
+   "mae_baseline": 125.7107931547619,
+   "peak": 2069.817,
+   "peak_service": 1925.0442748977025,
+   "peak_baseline": 1746.6585714285713
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 84.34388588182206,
+   "mae_baseline": 117.41234077380955,
+   "peak": 1934.673,
+   "peak_service": 1817.8769212097284,
+   "peak_baseline": 1688.991142857143
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 100.19371485536958,
+   "mae_baseline": 119.9895818452381,
+   "peak": 1933.748,
+   "peak_service": 1793.2846690607616,
+   "peak_baseline": 1673.5149999999999
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 79.57258466770013,
+   "mae_baseline": 69.65709523809525,
+   "peak": 1766.382,
+   "peak_service": 1801.664224240407,
+   "peak_baseline": 1670.5285714285715
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 40.51242849232843,
+   "mae_baseline": 37.42240327380952,
+   "peak": 1105.263,
+   "peak_service": 1134.7273711569424,
+   "peak_baseline": 1048.3370000000002
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 81.45781488243794,
+   "mae_baseline": 98.03375892857143,
+   "peak": 1112.715,
+   "peak_service": 1027.657789641594,
+   "peak_baseline": 932.1712857142858
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-28",
+   "fitted_as_of": "2026-03-28",
+   "mae_service": 58.83497620741296,
+   "mae_baseline": 69.57415922619047,
+   "peak": 1699.343,
+   "peak_service": 1671.8789850213952,
+   "peak_baseline": 1521.866857142857
+  },
+  {
+   "site_id": "SITE-281",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 160.22828432161305,
+   "mae_baseline": 49.0065119047619,
+   "peak": 1611.159,
+   "peak_service": 1866.7945486311087,
+   "peak_baseline": 1458.081
+  },
+  {
+   "site_id": "SITE-282",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 51.432190812655456,
+   "mae_baseline": 130.88986904761904,
+   "peak": 1807.831,
+   "peak_service": 1656.201146435428,
+   "peak_baseline": 1420.8735714285715
+  },
+  {
+   "site_id": "SITE-283",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 76.39877396298273,
+   "mae_baseline": 174.8640848214286,
+   "peak": 1589.948,
+   "peak_service": 1497.1353991820465,
+   "peak_baseline": 1234.068
+  },
+  {
+   "site_id": "SITE-284",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 107.44932249338962,
+   "mae_baseline": 259.64994047619047,
+   "peak": 2463.013,
+   "peak_service": 2193.1267062681313,
+   "peak_baseline": 1764.327857142857
+  },
+  {
+   "site_id": "SITE-285",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 97.84328803772307,
+   "mae_baseline": 181.2699404761905,
+   "peak": 2108.617,
+   "peak_service": 2099.767099361337,
+   "peak_baseline": 1698.625142857143
+  },
+  {
+   "site_id": "SITE-286",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 110.89608141620646,
+   "mae_baseline": 253.4184568452381,
+   "peak": 2121.141,
+   "peak_service": 2064.3380605392167,
+   "peak_baseline": 1683.9595714285713
+  },
+  {
+   "site_id": "SITE-287",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 128.91795063404535,
+   "mae_baseline": 234.64419494047624,
+   "peak": 2190.491,
+   "peak_service": 1934.6638406471307,
+   "peak_baseline": 1645.112142857143
+  },
+  {
+   "site_id": "SITE-288",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 95.17174588129983,
+   "mae_baseline": 184.59440773809524,
+   "peak": 1509.167,
+   "peak_service": 1276.1255916463308,
+   "peak_baseline": 1022.6041428571428
+  },
+  {
+   "site_id": "SITE-289",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 35.65520168562433,
+   "mae_baseline": 116.78013690476189,
+   "peak": 1172.961,
+   "peak_service": 1135.978517326857,
+   "peak_baseline": 922.813857142857
+  },
+  {
+   "site_id": "SITE-290",
+   "date": "2026-03-29",
+   "fitted_as_of": "2026-03-29",
+   "mae_service": 66.13117144067091,
+   "mae_baseline": 73.5533988095238,
+   "peak": 1719.51,
+   "peak_service": 1776.296817841297,
+   "peak_baseline": 1542.171285714286
+  }
+ ]
+}

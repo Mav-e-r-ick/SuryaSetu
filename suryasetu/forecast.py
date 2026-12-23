@@ -74,13 +74,10 @@ class DTForecaster:
                     e = np.maximum(pr[name]["p10"] - y, y - pr[name]["p90"])
                     self._scores.setdefault(name, []).extend(e.tolist())
             for name in ("uncontrolled", "total"):
-                sc = np.array(self._scores[name])
-                n = len(sc)
-                self.widen[name] = float(max(np.quantile(sc, min(1.0, np.ceil((n + 1) * target_coverage) / n)), 0.0))
+                self.widen[name] = conformal_margin(self._scores[name], target_coverage)
         return self._fit(days)
 
     def _fit(self, days):
-        import lightgbm as lgb
         X, Yu, Yt = [], [], []
         for i in range(1, len(days)):
             d, p = days[i], days[i - 1]
@@ -89,10 +86,7 @@ class DTForecaster:
             Yt.append(d["total"])
         X = np.vstack(X)
         for name, Y in (("uncontrolled", np.concatenate(Yu)), ("total", np.concatenate(Yt))):
-            for q in QUANTILES:
-                m = lgb.LGBMRegressor(objective="quantile", alpha=q, n_estimators=400, learning_rate=0.05,
-                                      num_leaves=31, min_child_samples=20, verbose=-1)
-                m.fit(X, Y)
+            for q, m in fit_quantile_models(X, Y).items():
                 self.models[(name, q)] = m
         return self
 
@@ -107,6 +101,30 @@ class DTForecaster:
             qs[2] += w
             out[name] = {f"p{int(q * 100)}": qs[i] for i, q in enumerate(QUANTILES)}
         return out
+
+
+def fit_quantile_models(X, Y, quantiles=QUANTILES, **params) -> dict:
+    """One LightGBM quantile regressor per quantile (shared by DTForecaster and suryasetu/core/forecasting.py)."""
+    import lightgbm as lgb
+    kw = dict(n_estimators=400, learning_rate=0.05, num_leaves=31, min_child_samples=20, verbose=-1)
+    kw.update(params)
+    out = {}
+    for q in quantiles:
+        m = lgb.LGBMRegressor(objective="quantile", alpha=q, **kw)
+        m.fit(X, Y)
+        out[q] = m
+    return out
+
+
+def conformal_margin(scores, target_coverage=0.8) -> float:
+    """Split-conformal (CQR) widening: the finite-sample quantile of the nonconformity scores
+    max(p10 - y, y - p90) on held-out calibration data, so [p10 - m, p90 + m] covers ~target of outcomes."""
+    sc = np.asarray(scores, float)
+    sc = sc[np.isfinite(sc)]
+    n = len(sc)
+    if n == 0:
+        return 0.0
+    return float(max(np.quantile(sc, min(1.0, np.ceil((n + 1) * target_coverage) / n)), 0.0))
 
 
 def pinball(y, q_pred, q):
