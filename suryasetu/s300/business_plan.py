@@ -27,6 +27,7 @@ import pandas as pd
 
 from ..core import forecasting as FC
 from ..core import site_optimiser as SO
+from ..sites import mall as ML
 from ..tariff import engine as TE
 from ..tariff import model as TM
 
@@ -94,10 +95,19 @@ def forecast(sid: str, date: str) -> dict:
     try:
         f = FC.forecast_day(history_sites()[0], sid, date, _model(date))
     except FC.InsufficientHistory:
-        return dict(base_q10=d["d10"], base_q50=d["d50"], base_q90=d["d90"], pv_q10=d["pv10"], pv_q50=d["pv50"],
-                    pv_q90=d["pv90"], temp_c=d["weather"]["forecast_c"], source="package fallback",
-                    provenance=FALLBACK_NOTE.format(n=FC.MIN_TRAIN_DAYS, date=date))
+        return _with_irradiance(sid, dict(base_q10=d["d10"], base_q50=d["d50"], base_q90=d["d90"], pv_q10=d["pv10"],
+                                          pv_q50=d["pv50"], pv_q90=d["pv90"], temp_c=d["weather"]["forecast_c"],
+                                          source="package fallback", provenance=FALLBACK_NOTE.format(n=FC.MIN_TRAIN_DAYS, date=date)))
     f["source"] = "service"
+    return _with_irradiance(sid, f)
+
+
+def _with_irradiance(sid, f):
+    """Solar gains for the mall model: irradiance implied by the solar P50 forecast (the package carries no
+    irradiance forecast): W/m2 = P50 / (kWp x 0.86 derate x 0.96 inverter) x 1000 (platform/solar.py constants)."""
+    kwp = ML.from_surya300(sid).pv_kwp
+    if kwp > 0:
+        f["ghi_wm2"] = np.asarray(f["pv_q50"], float) / (kwp * 0.86 * 0.96) * 1000.0
     return f
 
 
@@ -139,11 +149,27 @@ def mall_site(sid: str, contract: str = "sized", md_target=None) -> SO.Site:
     if m["category"] != "Mall":
         raise ValueError(f"{sid} is a {m['category']}, not a mall")
     cd, unit, note = contract_demand(sid, contract)
-    return SO.Site(site_id=sid, assets=ST._seed_equipment(sid, sd, m), tariff=TM.load(TARIFF_ID + ".json"),
+    return SO.Site(site_id=sid, assets=mall_assets(sid, ST._seed_equipment(sid, sd, m)), tariff=TM.load(TARIFF_ID + ".json"),
                    contract_demand=cd, contract_unit=unit, pf=PF, open=(int(m["opening"]), int(m["closing"])),
                    md_target=md_target, provenance="SYNTHETIC",
                    labels=dict(banner=BANNER, contract_note=note, pf_note="ASSUMED (A-OPT-01): average power factor 0.98",
                                site_name=f"Modelled Mall {sid[-3:]} (Surya300, synthetic)"))
+
+
+def mall_assets(sid: str, assets: list) -> list:
+    """WP4: the chiller becomes the mall's chiller plant (chillers + chilled-water pumps + tower fans) driven by the
+    mall model (suryasetu/sites/mall.py); the separate pump and tower-fan rows are folded into it."""
+    mm = ML.from_surya300(sid)
+    out = []
+    for a in assets:
+        if a["type"] in ("chw_pump", "cooling_tower"):
+            continue
+        if a["type"] == "chiller":
+            a = dict(a)
+            a.update(name="Chiller plant (chillers, chilled-water pumps, tower fans)", rated_kw=round(mm.plant_rated_kw, 2),
+                     params=ML.planner_params(mm), source=f"{a.get('source', '')}; mall model {ML.MODEL} (WP4, A-MALL-*)")
+        out.append(a)
+    return out
 
 
 def month_state(site: SO.Site, date: str) -> TE.MonthState:

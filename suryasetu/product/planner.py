@@ -39,6 +39,7 @@ import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import lil_matrix
 
+from ..sites import mall as ML
 from ..tariff import engine as TE
 from . import tariff as TF
 
@@ -153,6 +154,8 @@ def usual(a: dict, ctx: dict) -> np.ndarray:
         s = slot(p["usual_start"])
         out[s:s + k] = kw
         return out
+    if t == "chiller" and p.get("model") == ML.MODEL:
+        return mall_usual(a, ctx)["plant_kw"]
     if t in ("split_ac", "window_ac", "chiller", "cold_room"):
         return thermal_hold(a, ctx)
     if t == "ahu":
@@ -202,6 +205,19 @@ def thermal_hold(a, ctx):
             q[i] = min(a["rated_kw"], max(lo, need))
         T = T + DT / C * (UA * (tout[i] - T) - cop * q[i])
     return q
+
+
+def mall_drive(a, ctx):
+    """WP4 mall model (suryasetu/sites/mall.py): zone coefficients for the day from the forecast weather."""
+    mm = ML.from_params(a["params"])
+    drv = ML.drive(mm, ctx["temp_c"], ctx.get("ghi_wm2"), ctx.get("qv_g_kg"))
+    t0 = a["params"].get("t0_c")
+    return mm, drv, float(ML.periodic_t0(mm, drv) if t0 is None else t0)
+
+
+def mall_usual(a, ctx):
+    mm, drv, t0 = mall_drive(a, ctx)
+    return ML.usual(mm, drv, t0)
 
 
 def usual_tank_end(a, ctx):
@@ -661,6 +677,70 @@ def _r(v):
     return [round(float(x), 3) for x in v]
 
 
+def _mall_plant(m: P, a, ctx, load) -> dict:
+    """Chiller plant of a mall (WP4 model): plant cooling qc, plant electric P >= every segment of the convex part-load
+    curve, the RC zone exactly as the model integrates it, latent load served while open, optional chilled-water
+    storage, comfort band while open (or no worse than usual), and no cooling borrowed from tomorrow (the zone and the
+    store end the day no worse than usual)."""
+    p = a["params"]
+    mm, drv, t0 = mall_drive(a, ctx)
+    ub_ = ML.usual(mm, drv, t0)
+    Tb = ub_["temp_c"]
+    occ = drv["open"]
+    pre = in_window((mm.open_h - p.get("precool_h", ML.PRECOOL_H)) % 24, mm.open_h)
+    lat = np.where(occ, drv["latent_served"], 0.0)
+    qc = m.var(N, lat, np.where(occ | pre, mm.qc_rated_kw, np.maximum(ub_["qc"], 0.0)))
+    P_ = m.var(N, 0, mm.plant_rated_kw, 1e-6 * DT)
+    for s_, b_ in ML.plant_segments(mm):
+        for i in range(N):
+            m.row([P_[i], qc[i]], [1, -s_], b_, np.inf)
+    tes = mm.tes_kwh_th > 0 and mm.tes_kw_th > 0
+    if tes:
+        ch, dis = m.var(N, 0, mm.tes_kw_th), m.var(N, 0, mm.tes_kw_th)
+        S = m.var(N + 1, 0, mm.tes_kwh_th)
+        s0 = float(min(p.get("tes_soc_kwh", 0.0), mm.tes_kwh_th))
+        m.row([S[0]], [1], s0, s0)
+        for i in range(N):
+            m.row([S[i + 1], S[i], ch[i], dis[i]], [1, -(1 - ML.TES_LOSS_PER_H * DT), -DT, DT], 0, 0)
+        m.row([S[N]], [1], s0, np.inf)                       # the store ends the day at least as full as it began
+    T = m.var(N + 1, -60, 60)
+    m.row([T[0]], [1], t0, t0)
+    lo_c, hi_c = mm.comfort_c
+    lo = np.where(occ, np.minimum(lo_c, Tb[1:] - 1e-6), -60.0)
+    hi = np.where(occ, np.maximum(hi_c, Tb[1:] + 1e-6), 60.0)
+    k0 = int((ctx.get("actual") or {}).get("until", 0))       # re-plan: temperatures before k0 are facts, not limits
+    for i in range(N):
+        a_, c_, d_ = float(drv["a"][i]), float(drv["c"][i]), float(drv["d"][i])
+        ix, cf = [T[i + 1], T[i], qc[i]], [1.0, -a_, d_]      # T[i+1] = a T[i] + c - d (qc - latent - charge + discharge)
+        if tes:
+            ix += [ch[i], dis[i]]
+            cf += [-d_, d_]
+            m.row([qc[i], ch[i], dis[i]], [1, -1, 1], lat[i], np.inf)      # no negative sensible cooling
+        m.row(ix, cf, c_ + d_ * lat[i], c_ + d_ * lat[i])
+        if i + 1 > k0:
+            m.row([T[i + 1]], [1], lo[i], hi[i])
+        load[i].append((P_[i], 1))
+    m.row([T[N]], [1], -60, float(Tb[N]) + 1e-6)              # no warmer than usual at midnight: nothing borrowed
+    policy = p.get("policy", "comfort_neutral")
+    if policy == "comfort_neutral":                          # on average no warmer than usual while open: flexibility, not a setpoint change
+        ko = [T[i + 1] for i in range(N) if occ[i] and i + 1 > k0]
+        if ko:
+            m.row(ko, np.ones(len(ko)), -np.inf, float(sum(Tb[i + 1] for i in range(N) if occ[i] and i + 1 > k0)) + 1e-6)
+    k_env = ML.envelope_start(mm, drv, ub_)
+    env = dict(start=f"{k_env // 4:02d}:{k_env % 4 * 15:02d}",
+               as_is=ML.envelope(mm, drv, t0, k_env / 4), precooled=ML.envelope(mm, drv, t0, k_env / 4, precool=True))
+    out = dict(power=lambda s: s[P_])
+    out["extra"] = lambda s: dict(
+        temp_c=_r(s[T]), band=[lo_c, hi_c], occupied=[bool(v) for v in occ], usual_temp_c=_r(Tb), top_c=float(hi_c),
+        model=ML.MODEL, cooling_kw_th=_r(s[qc]), usual_cooling_kw_th=_r(ub_["qc"]), latent_kw_th=_r(lat),
+        tes_soc_kwh=_r(s[S]) if tes else None, start_c=round(t0, 3), flex_envelope=env, policy=policy,
+        mean_open_temp_c=round(float(np.mean(s[T][1:][occ])), 3) if occ.any() else None,
+        usual_mean_open_temp_c=round(float(np.mean(Tb[1:][occ])), 3) if occ.any() else None,
+        avoided_note=("plant energy not used: better part-load COP and cooler hours" if policy == "comfort_neutral" else
+                      "plant energy not used: includes running warmer within the comfort band (a set-point change)"))
+    return out
+
+
 def _asset(m: P, a, u, ctx, price, load):
     p, t, kw = a["params"], a["type"], a["rated_kw"]
     res = {}
@@ -734,6 +814,8 @@ def _asset(m: P, a, u, ctx, price, load):
         for i in range(N):
             load[i].append((h[i], 1))
         res["power"] = lambda s: s[h]
+    elif t == "chiller" and p.get("model") == ML.MODEL:
+        res.update(_mall_plant(m, a, ctx, load))
     elif t in ("split_ac", "chiller", "cold_room"):
         occ, tout = occupied(a, ctx), ambient(a, ctx)
         if t == "chiller":
@@ -759,7 +841,7 @@ def _asset(m: P, a, u, ctx, price, load):
             if i + 1 > k0:
                 m.row([T[i + 1]], [1], lo[i], hi[i])
             load[i].append((q[i], 1))
-        m.row([T[N]], [1], -60, max(float(Tb[N]), t0) + (0.5 if t != "cold_room" else 0))
+        m.row([T[N]], [1], -60, max(float(Tb[N]), t0) + (0.5 if t not in ("cold_room", "chiller") else 0))   # a chiller ends no warmer than usual: nothing borrowed from tomorrow
         res["power"] = lambda s: s[q]
         res["extra"] = lambda s: dict(temp_c=_r(s[T]), band=[p["min_c"], p["max_c"]], occupied=[bool(v) for v in occ],
                                       usual_temp_c=_r(Tb), top_c=float(top))
@@ -811,6 +893,9 @@ def _row(a, u, prof, extra, price, ctx, why, fixed=False, saving=0.0):
         moved = 0.0
     if a["type"] == "ahu":
         avoided = float(extra.get("reduced_kwh", 0) - extra.get("recovered_kwh", 0))
+    if (extra or {}).get("model") == ML.MODEL:              # mall chiller plant: net plant energy not used is avoided
+        added = float(np.maximum(prof - u, 0).sum() * DT)
+        avoided, moved = max(0.0, moved - added), min(moved, added)
     ev = (prof > 1e-6)
     start = float(np.argmax(ev) / 4) if ev.any() else None
     end = float((N - np.argmax(ev[::-1])) / 4) if ev.any() else None

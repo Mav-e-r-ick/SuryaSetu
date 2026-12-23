@@ -4,6 +4,8 @@ run `bash data/fetch_data.sh` to place them under data/external/ (see data/DATA_
 
   * CEEW smart-meter data, Mathura (38 homes) and Bareilly (46 homes), 2019-2021, resampled to 15 min
   * NASA POWER hourly weather for Mathura / Bareilly (temperature, irradiance)
+  * NASA POWER hourly weather for Mumbai, 2024-01 .. 2026-03 (tools/fetch_nasa_power.py; temperature, irradiance,
+    humidity): the equal mix of the two grid cells the city straddles (A-MALL-15)
   * IEX day-ahead market (DAM) clearing prices, 15-min blocks, Jan 2023 - Sep 2025
   * IEX DAM market snapshot for 24 May 2026
 """
@@ -19,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EXT = Path(os.environ.get("SURYASETU_DATA", ROOT / "data" / "external"))
 CEEW = EXT / "MYTH-09_IEMS_CC" / "data" / "processed" / "meters_15min.parquet"
 WEATHER = EXT / "MYTH-09_IEMS_CC" / "data" / "solar"
+NASA_POWER = EXT / "nasa_power"
+MUMBAI_CELLS = dict(inland="Mumbai_2024-01-01_2026-03-31.parquet",          # cell centre 19.0 N 73.125 E (elevation 97 m)
+                    coastal="Mumbai-coastal_2024-01-01_2026-03-31.parquet")  # cell centre 19.0 N 72.5 E (elevation 0 m)
+MUMBAI_INLAND_SHARE = 0.5          # A-MALL-15: Mumbai (Santacruz 72.85 E) lies on the cell boundary at 72.81 E
 IEX_CSV = EXT / "iexinsider" / "IEX_Market_Data.csv"
 IEX_SNAPSHOT = EXT / "rohaniyer27_iex-dam-market-analysis" / "DATA" / "DAM_Market Snapshot.xlsx"
 
@@ -45,6 +51,24 @@ def weather(city: str, year: int) -> pd.DataFrame:
     w = w.set_index(pd.to_datetime(w["timestamp"]))[["temp_air", "ghi"]]
     idx = pd.date_range(f"{year}-01-01", f"{year + 1}-01-01", freq="15min", inclusive="left")
     return w.reindex(w.index.union(idx)).interpolate(limit_direction="both").reindex(idx)
+
+
+def mumbai_weather(start: str, end: str, inland_share: float = MUMBAI_INLAND_SHARE) -> pd.DataFrame:
+    """NASA POWER hourly for Mumbai (REAL_PUBLIC; grid cells, not a station), mixed inland_share : 1 - inland_share
+    from the inland and coastal cells, interpolated to 15 min (IST) for start <= day <= end.
+    Columns: temp_air (C), ghi (W/m2), qv_g_kg (specific humidity), rh_pct, wind_speed (m/s)."""
+    cols = ["temp_air", "ghi", "qv_g_kg", "rh_pct", "wind_speed"]
+    a, b = (pd.read_parquet(NASA_POWER / MUMBAI_CELLS[k]).set_index("timestamp")[cols] for k in ("inland", "coastal"))
+    w = inland_share * a + (1 - inland_share) * b
+    lo, hi = pd.Timestamp(start), pd.Timestamp(end).normalize() + pd.DateOffset(days=1)
+    first, last = pd.Timestamp(w.index.min()), pd.Timestamp(w.index.max())
+    if lo < first - pd.DateOffset(hours=1) or hi > last + pd.DateOffset(hours=1):
+        raise ValueError(f"Mumbai weather covers {w.index.min()}..{w.index.max()}, not {start}..{end}: run tools/fetch_nasa_power.py")
+    idx = pd.date_range(start, pd.Timestamp(end).normalize() + pd.DateOffset(days=1), freq="15min", inclusive="left")
+    out = w.reindex(w.index.union(idx)).interpolate(method="time", limit_direction="both").reindex(idx)
+    if out.isna().any().any():
+        raise ValueError(f"Mumbai weather does not cover {start}..{end}: run tools/fetch_nasa_power.py")
+    return out
 
 
 def iex_dam() -> pd.DataFrame:

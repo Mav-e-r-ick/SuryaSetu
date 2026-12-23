@@ -92,7 +92,8 @@ def context(site: Site, day, forecast: dict, state: TE.MonthState | None = None,
     return dict(**f, temp_c=np.asarray(forecast.get("temp_c", np.full(PL.N, 30.0)), float), open=site.open,
                 tariff_version=site.tariff, date=str(day)[:10], pf=site.pf, contract=site.contract,
                 month_state=state or TE.MonthState(), md_target=site.md_target, contract_hard=site.contract_hard,
-                objective=objective, actual=actual, outage=outage, diesel=site.diesel)
+                objective=objective, actual=actual, outage=outage, diesel=site.diesel,
+                **{k: np.asarray(forecast[k], float) for k in ("ghi_wm2", "qv_g_kg") if forecast.get(k) is not None})
 
 
 def optimise(site: Site, day, forecast: dict, state: TE.MonthState | None = None, objective: str = "full",
