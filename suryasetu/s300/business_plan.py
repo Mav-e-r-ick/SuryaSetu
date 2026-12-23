@@ -1,0 +1,146 @@
+"""
+Business (mall) workspace → the one site optimiser (suryasetu/core/site_optimiser.py).
+
+Inputs are the Surya300 mall sites SITE-281 … SITE-290 (SYNTHETIC: 15-minute load, solar, the package's day-ahead
+forecast bands and equipment), billed under an official tariff order (REAL_PUBLIC: MERC TPC-D HT II Commercial
+FY2025-26). Nothing is executed here: plans are SIMULATED decisions on synthetic sites.
+
+Interpretations the package does not state (registered in data/catalogue/ASSUMPTIONS_REGISTER.csv):
+  A-OPT-01  mall average power factor 0.98 for kVAh / kVA billing
+  A-OPT-02  contract demand sized at 110 % of the site's highest unmanaged 30-minute kVA in the sizing days, rounded up
+            to 50 kVA (alternative: the package's sanctioned limit converted at the order's 0.8)
+  A-OPT-03  month-to-date demand from the package's unmanaged import on earlier package days of the same month;
+            no preceding months in the package, so the 11-month history floor is not applied
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from ..core import site_optimiser as SO
+from ..tariff import engine as TE
+from ..tariff import model as TM
+
+MALLS = tuple(f"SITE-{i}" for i in range(281, 291))
+TARIFF_ID = "MH_TPC-D_HT-II-Commercial_FY2025-26"
+PF = 0.98                        # A-OPT-01
+CD_MARGIN, CD_STEP = 1.10, 50.0  # A-OPT-02
+BANNER = "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION"
+FORECAST_NOTE = ("SYNTHETIC — Surya300 package day-ahead forecast; q10/q90 demand = 0.78/1.22 x q50, "
+                 "q10/q90 solar = 0.6/1.35 x q50 (capped at inverter)")
+
+
+def _run():
+    from . import service as SV
+    return SV, SV.compute({})
+
+
+def _days(run):
+    return list(run.model.dates)
+
+
+def _site_day(sid, date):
+    SV, run = _run()
+    if sid not in MALLS:
+        raise ValueError(f"{sid} is not a Surya300 mall site ({MALLS[0]}…{MALLS[-1]})")
+    if date not in _days(run):
+        raise ValueError(f"{date} is outside the Surya300 reference period ({_days(run)[0]} to {_days(run)[-1]})")
+    return SV.site_day(run, sid, date)
+
+
+def forecast(sid: str, date: str) -> dict:
+    d = _site_day(sid, date)
+    return dict(base_q10=d["d10"], base_q50=d["d50"], base_q90=d["d90"], pv_q10=d["pv10"], pv_q50=d["pv50"], pv_q90=d["pv90"],
+                temp_c=d["weather"]["forecast_c"], provenance=FORECAST_NOTE)
+
+
+def actual(sid: str, date: str) -> dict:
+    """The package's own outcome for the day without SuryaSetu control (SYNTHETIC): site load, solar, grid import."""
+    d = _site_day(sid, date)
+    return dict(load_kw=np.asarray(d["load_kw"], float), pv_kw=np.asarray(d["pv_kw"], float),
+                grid_kw=np.asarray(d["baseline_grid_kw"], float), provenance="SYNTHETIC — Surya300 package replay (unmanaged)")
+
+
+def _kva_md(grid_kw, tv):
+    D = tv.demand
+    iv = np.clip(np.asarray(grid_kw, float), 0, None) * 0.25 / PF
+    return (TE.max_demand(iv, 15, D.integration_min, D.alignment, TE.in_window(np.arange(96) / 4, *D.window)),
+            TE.max_demand(iv, 15, D.integration_min, D.alignment))
+
+
+def contract_demand(sid: str, basis: str = "sized", sizing_days=None) -> tuple[float, str, str]:
+    """(value, unit, note). sized: A-OPT-02 over sizing_days (default: every package day); package: sanctioned limit."""
+    SV, run = _run()
+    if basis == "package":
+        lim = float(SV.site_detail(run, sid)["site"]["limit_kw"])
+        return lim, "kW", "Surya300 sanctioned limit (SYNTHETIC), converted to kVA at the order's 0.8 (p.333)"
+    if basis != "sized":
+        raise ValueError("contract basis must be 'sized' or 'package'")
+    tv = TM.load(TARIFF_ID + ".json")
+    days = sizing_days or _days(run)
+    peak = max(_kva_md(actual(sid, d)["grid_kw"], tv)[1] for d in days)
+    cd = math.ceil(peak * CD_MARGIN / CD_STEP) * CD_STEP
+    return cd, "kVA", (f"ASSUMED (A-OPT-02): 110 % of the highest unmanaged 30-min demand {peak:.0f} kVA over "
+                       f"{len(days)} package days ({days[0]}…{days[-1]}), rounded up to 50 kVA")
+
+
+def mall_site(sid: str, contract: str = "sized", md_target=None) -> SO.Site:
+    from ..product import store as ST
+    SV, run = _run()
+    sd = SV.site_detail(run, sid)
+    m = sd["site"]
+    if m["category"] != "Mall":
+        raise ValueError(f"{sid} is a {m['category']}, not a mall")
+    cd, unit, note = contract_demand(sid, contract)
+    return SO.Site(site_id=sid, assets=ST._seed_equipment(sid, sd, m), tariff=TM.load(TARIFF_ID + ".json"),
+                   contract_demand=cd, contract_unit=unit, pf=PF, open=(int(m["opening"]), int(m["closing"])),
+                   md_target=md_target, provenance="SYNTHETIC",
+                   labels=dict(banner=BANNER, contract_note=note, pf_note="ASSUMED (A-OPT-01): average power factor 0.98",
+                               site_name=f"Modelled Mall {sid[-3:]} (Surya300, synthetic)"))
+
+
+def month_state(site: SO.Site, date: str) -> TE.MonthState:
+    """A-OPT-03: the month's demand so far from the package's unmanaged import on earlier package days."""
+    SV, run = _run()
+    prev = [d for d in _days(run) if d[:7] == date[:7] and d < date]
+    mw = mr = 0.0
+    for d in prev:
+        w, r = _kva_md(actual(site.site_id, d)["grid_kw"], site.tariff)
+        mw, mr = max(mw, w), max(mr, r)
+    first = f"{date[:7]}-01"
+    start = prev[0] if prev else date
+    missing = (np.datetime64(start) - np.datetime64(first)).astype(int)
+    last_missing = str(np.datetime64(start) - np.timedelta64(1, "D"))
+    gap = "" if missing <= 0 else (f"; {first}{'' if missing == 1 else ' … ' + last_missing} "
+                                   f"{'is' if missing == 1 else 'are'} not in the package and taken to add no demand")
+    return TE.MonthState(md_window=mw, md_recorded=mr, history_billing_demand=(), days=len(prev), provenance="SYNTHETIC",
+                         note=f"ASSUMED (A-OPT-03): month to date from {len(prev)} unmanaged package days{gap}; "
+                              "no preceding months, so the 11-month history floor is not applied")
+
+
+def plan_day(sid: str, date: str, contract: str = "sized", objective: str = "full", md_target=None) -> dict:
+    site = mall_site(sid, contract, md_target)
+    res = SO.optimise(site, date, forecast(sid, date), month_state(site, date), objective)
+    res["banner"] = BANNER
+    res["labels"] = site.labels
+    return res
+
+
+def compare_day(sid: str, date: str, contract: str = "sized") -> dict:
+    site = mall_site(sid, contract)
+    out = SO.compare(site, date, forecast(sid, date), month_state(site, date))
+    out.update(banner=BANNER, labels=site.labels)
+    return out
+
+
+def replan_day(sid: str, from_ts: str, previous: dict | None = None, contract: str = "sized") -> dict:
+    """Re-plan from from_ts with the package's own outcome as the (SYNTHETIC) actuals for the elapsed intervals."""
+    date = from_ts[:10]
+    site = mall_site(sid, contract)
+    a = actual(sid, date)
+    res = SO.replan(site, from_ts, dict(load_kw=a["load_kw"], pv_kw=a["pv_kw"]), forecast=forecast(sid, date),
+                    previous=previous, state=month_state(site, date))
+    res["banner"] = BANNER
+    res["labels"] = site.labels
+    return res

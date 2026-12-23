@@ -22,17 +22,29 @@ subject to each asset's own constraints:
                 plan peak ≤ unmanaged peak unless that is infeasible (penalised)
 Essential (class F) assets are fixed. Assets whose request cannot be met are left on their usual schedule and the
 reason is reported; if the whole programme is infeasible the usual schedule is kept for every asset.
+
+This is the one site optimiser. Under an official tariff order (ctx['tariff_version'], driven by
+suryasetu/core/site_optimiser.py) the demand-charge proxy is replaced by the bill engine's own terms: kVAh energy with
+ToD and wheeling, the month's billing demand B ≥ pct x 30-minute MD on P90 demand − P10 solar (the demand guard) above
+what the month already owes, the contract-excess penalty, hard contract / target caps reported as NO FEASIBLE PLAN when
+they cannot be met (never relaxed), executed intervals fixed for a rolling re-plan, and diesel in outages. Every plan
+carries a plan status (suryasetu/core/plan_status.py).
 """
 from __future__ import annotations
 
+import datetime as dt
+
 import numpy as np
+import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import lil_matrix
 
+from ..tariff import engine as TE
 from . import tariff as TF
 
 N, DT = 96, 0.25
 HOURS = np.arange(N) / 4
+FIX_TOL_KW = 1e-3          # executed intervals in a re-plan are held to what was executed within this tolerance
 
 
 def slot(h: float) -> int:
@@ -252,14 +264,94 @@ def starts(a):
 
 
 # ------------------------------------------------------------------ the programme
+def _official(ctx: dict) -> dict:
+    """Prices and demand terms of an official TariffVersion: the same terms the bill engine (suryasetu/tariff) bills."""
+    tv = ctx["tariff_version"]
+    day = _date(ctx["date"])
+    if not tv.valid_on(day):
+        raise ValueError(f"{tv.id} is not valid on {day} (valid {tv.valid_from} to {tv.valid_to})")
+    pf = ctx.get("pf")
+    sp = TE.slot_prices(tv, day, interval_min=15, pf=pf)
+    if sp["price_per_kwh"] is None:
+        raise ValueError(f"{tv.id} bills {tv.energy.unit}: the site's power factor (ctx['pf']) is needed")
+    D, C = tv.demand, tv.contract
+    if D is not None and D.unit == "kVA" and not pf:
+        raise ValueError(f"{tv.id} bills demand in kVA: the site's power factor (ctx['pf']) is needed")
+    div = pf if (D is not None and D.unit == "kVA") else 1.0
+    cd = ctx.get("contract")
+    st = ctx.get("month_state") or TE.MonthState()
+    kb = 1
+    if D is not None:
+        kb = int(round(D.integration_min / (DT * 60)))
+        if kb < 1 or abs(kb * DT * 60 - D.integration_min) > 1e-9:
+            raise ValueError(f"15-minute slots do not divide the {D.integration_min}-minute demand period")
+        starts = np.arange(0, N - kb + 1, kb) if D.alignment == "clock" else np.arange(0, N - kb + 1)
+    else:
+        starts = np.arange(0)
+    win = TE.in_window(HOURS, *D.window) if (D is not None and D.window) else np.ones(N, bool)
+    hist = tuple(st.history_billing_demand)
+    mult = C.excess_multiplier if (C is not None and cd) else 0.0
+    allh = C is None or C.excess_window == "all"
+    e0 = max((st.md_recorded if allh else st.md_window) - cd, 0.0) if mult else 0.0
+    ex = tv.export
+    return dict(tv=tv, day=day, pf=pf, price=np.asarray(sp["price_per_kwh"], float), D=D, cd=cd, state=st, div=div,
+                kb=kb, starts=starts, win=win, hist=hist, rate=(D.rate_inr_month if D is not None else 0.0),
+                pct=(D.actual_md_pct / 100.0 if D is not None else 1.0), mult=mult, excess_all=allh,
+                bd0=TE.billing_demand(tv, st.md_window, cd, hist) if D is not None else 0.0, e0=e0,
+                export_rate=float(ex.rate_inr or 0.0) if ex.scheme in ("net_billing", "net_metering", "gross") else 0.0,
+                unit=D.unit if D is not None else None)
+
+
+def _date(d):
+    return d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d)[:10])
+
+
+def day_intervals(day, net_kw) -> pd.DataFrame:
+    """A day of 15-minute grid intervals (IST, interval start) for the bill engine; net = import − export (kW)."""
+    net = np.asarray(net_kw, float)
+    return pd.DataFrame(dict(ts=pd.date_range(pd.Timestamp(_date(day)), periods=len(net), freq="15min"),
+                             import_kwh=np.clip(net, 0, None) * DT, export_kwh=np.clip(-net, 0, None) * DT))
+
+
+def _cost(off, net_kw):
+    """What a day's grid profile adds to the month's bill, by the bill engine (energy + demand + excess increases)."""
+    c = TE.day_cost(day_intervals(off["day"], net_kw), off["tv"], off["cd"], off["unit"], off["state"],
+                    options=dict(pf=off["pf"], interval_min=15))
+    b = c.pop("bill")
+    c["lines"] = [dict(code=l.code, label=l.label, amount_inr=round(l.amount_inr, 2), provenance=l.provenance) for l in b.lines]
+    c["notes"] = list(b.notes)
+    return c
+
+
 def plan(ctx: dict, assets: list[dict]) -> dict:
-    """ctx: base_q10/q50/q90 (kW, all site load), pv_q10/q50/q90 (kW), temp_c, tariff, contract_kw, open, wear etc."""
-    tar = ctx["tariff"]
-    price = TF.price_vector(tar)
-    exp_rate = tar["export"]["rate"] if tar["export"]["scheme"] in ("net_billing", "net_metering") else 0.0
-    md_day = tar["demand"]["rate_inr_month"] / 30
+    """ctx: base_q10/q50/q90 (kW, all site load), pv_q10/q50/q90 (kW), temp_c, open, and either
+         tariff + contract_kw                 customer-entered tariff (product tariff dict; demand-charge proxy), or
+         tariff_version + date + pf + contract (official order through suryasetu.tariff, contract in the tariff's
+                                              demand unit) with optional month_state (engine.MonthState), md_target
+                                              (hard demand level, tariff unit), contract_hard (default True),
+                                              objective ('full' | 'energy_only').
+       Optional for both: actual = dict(until=k, load_kw, pv_kw, asset_kw={asset_id: kW}) fixes intervals < k to what
+       was executed (rolling re-plan); outage (bool per slot) with diesel = dict(cost_inr_kwh, capacity_kw)."""
+    off = _official(ctx) if ctx.get("tariff_version") is not None else None
+    if off is not None:
+        price, exp_rate, tar = off["price"], off["export_rate"], None
+    else:
+        tar = ctx["tariff"]
+        price = TF.price_vector(tar)
+        exp_rate = tar["export"]["rate"] if tar["export"]["scheme"] in ("net_billing", "net_metering") else 0.0
+        md_day = tar["demand"]["rate_inr_month"] / 30
     base50, base90 = np.asarray(ctx["base_q50"], float), np.asarray(ctx["base_q90"], float)
-    pv50, pv10 = np.asarray(ctx["pv_q50"], float), np.asarray(ctx["pv_q10"], float)
+    pv50, pv10 = np.array(ctx["pv_q50"], float), np.array(ctx["pv_q10"], float)
+    pv90 = np.array(ctx["pv_q90"], float)
+    act = ctx.get("actual")
+    k = int(act["until"]) if act else 0
+    if k:
+        apv = np.asarray(act["pv_kw"], float)[:k]
+        pv50[:k] = pv10[:k] = pv90[:k] = apv
+    outage = np.zeros(N, bool) if ctx.get("outage") is None else np.asarray(ctx["outage"], bool)
+    diesel = ctx.get("diesel")
+    if outage.any() and not diesel:
+        raise ValueError("outage intervals need a backup supply: ctx['diesel'] = dict(cost_inr_kwh, capacity_kw)")
     planned, fixed, notes = [], [], []
     for a in assets:
         if a["type"] not in USUAL_TYPES:
@@ -283,45 +375,132 @@ def plan(ctx: dict, assets: list[dict]) -> dict:
         notes.append(f"In some hours the configured equipment uses more than the site forecast ({clip:.1f} kWh in total); the plan uses the configured equipment values (equipment split is MODELLED).")
     other90 = np.maximum(base90 - usual_ctrl, 0)
     fixed_load = sum((u for _, u, _ in fixed), np.zeros(N))
+    executed = {}
+    if k:                                        # intervals already executed: site load and asset power are facts
+        akw = act.get("asset_kw") or {}
+        for a, u, _ in planned + fixed:
+            executed[a["asset_id"]] = np.asarray(akw.get(a["asset_id"], u), float)[:k]
+        ex_all = sum(executed.values(), np.zeros(k))
+        oth = np.asarray(act["load_kw"], float)[:k] - ex_all
+        if oth.min() < -1e-6:
+            notes.append(f"measured site load is below the executed equipment power in {int((oth < -1e-6).sum())} past intervals; other load set to 0 there")
+        other50[:k] = other90[:k] = np.maximum(oth, 0)
+        for a, u, _ in fixed:
+            fixed_load[:k] += executed[a["asset_id"]] - u[:k]
     base_peak = float(np.maximum(other50 + usual_ctrl - pv50, 0).max())
     stressed_usual = other90 + usual_ctrl - pv10
-    lim = ctx.get("contract_kw")
+    lim = ctx.get("contract_kw") if off is None else None
     limit = np.maximum(lim, stressed_usual) if lim else None
+    full = off is not None and ctx.get("objective", "full") == "full"
+    caps = {}
+    if off is not None and full and off["D"] is not None:
+        if off["cd"] and ctx.get("contract_hard", True):
+            caps["contract demand"] = (float(off["cd"]), "all")
+        if ctx.get("md_target") is not None:
+            caps["demand target"] = (float(ctx["md_target"]), "window")
 
-    def build(include):
+    def build(include, hard=True, diag=False):
         m = P()
-        g = m.var(N, 0, np.inf, price * DT)                        # import
-        x = m.var(N, 0, np.inf, -exp_rate * DT)                    # export
-        pk = m.var(1, 0, np.inf, md_day + 0.5)                     # daily peak (demand-charge proxy + small rebound weight)
-        over = m.var(1, 0, np.inf, 1e4)                            # peak above the unmanaged peak (penalised)
+        g = m.var(N, 0, np.where(outage, 0.0, np.inf), price * DT)  # import (q50)
+        x = m.var(N, 0, np.inf, np.where(outage, 0.0, -exp_rate * DT))   # export (q50); in an outage: solar spilled, no credit
+        dg = m.var(N, 0, np.where(outage, diesel["capacity_kw"], 0.0), diesel["cost_inr_kwh"] * DT) if outage.any() else None
         load = [[] for _ in range(N)]                              # (index, coef) of controllable kW at each slot
-        out = {}
+        const = np.zeros(N)                                        # power of planned assets that is not a variable (AHU, lighting)
+        out, fix_rows = {}, []
         for a, u, _ in include:
-            out[a["asset_id"]] = _asset(m, a, u, ctx, price, load)
+            n0 = [len(v) for v in load]
+            out[a["asset_id"]] = r = _asset(m, a, u, ctx, price, load)
+            c = r.get("const")
+            if c is not None:
+                const += c
+            if k:                                                  # executed intervals stay as executed
+                pw = executed[a["asset_id"]]
+                for t in range(k):
+                    ents = load[t][n0[t]:]
+                    rhs = float(pw[t] - (0.0 if c is None else c[t]))
+                    if ents:                                       # ± reporting precision (plans are rounded to 0.001 kW)
+                        m.row([i for i, _ in ents], [cf for _, cf in ents], rhs - FIX_TOL_KW, rhs + FIX_TOL_KW)
+                fix_rows.append(a["asset_id"])
         for t in range(N):
-            ix = [g[t], x[t]] + [i for i, _ in load[t]]
-            cf = [1, -1] + [-c for _, c in load[t]]
-            rhs = other50[t] + fixed_load[t] - pv50[t]
-            m.row(ix, cf, rhs, rhs)                                # g − x − Σ controllable = other + fixed − pv
-            m.row([g[t], pk[0]], [1, -1], -np.inf, 0)
-            if limit is not None:                                  # stressed import stays within the conservative limit
-                ix2 = [i for i, _ in load[t]]
-                cf2 = [c for _, c in load[t]]
+            ix = [g[t], x[t]] + ([dg[t]] if dg is not None else []) + [i for i, _ in load[t]]
+            cf = [1, -1] + ([1] if dg is not None else []) + [-c for _, c in load[t]]
+            rhs = other50[t] + fixed_load[t] + const[t] - pv50[t]
+            m.row(ix, cf, rhs, rhs)                                # g − x (+ diesel) − Σ controllable = other + fixed − pv
+        terms = {}
+        if off is None:                                            # customer tariff: daily peak proxy and site limit
+            pk = m.var(1, 0, np.inf, md_day + 0.5)                 # daily peak (demand-charge proxy + small rebound weight)
+            over = m.var(1, 0, np.inf, 1e4)                        # peak above the unmanaged peak (penalised)
+            for t in range(N):
+                m.row([g[t], pk[0]], [1, -1], -np.inf, 0)
+                if limit is not None:                              # stressed import stays within the conservative limit
+                    ix2 = [i for i, _ in load[t]]
+                    cf2 = [c for _, c in load[t]]
+                    if ix2:
+                        m.row(ix2, cf2, -np.inf, limit[t] - (other90[t] + fixed_load[t] + const[t] - pv10[t]))
+            m.row([pk[0], over[0]], [1, -1], -np.inf, base_peak)
+            terms.update(pk=pk)
+        elif off["D"] is not None:                                 # official tariff: demand guard on q90 demand − q10 solar
+            s = m.var(N, 0, np.inf, 1e-6 * DT)                     # stressed grid import (kW), tight at the optimum
+            for t in range(N):
+                if outage[t]:
+                    continue
+                ents = load[t]
+                m.row([s[t]] + [i for i, _ in ents], [1] + [-c for _, c in ents],
+                      other90[t] + fixed_load[t] + const[t] - pv10[t], np.inf)
+            for t in np.flatnonzero(outage):                       # backup supply must carry the stressed load
+                ents = load[t]
+                ix2, cf2 = [i for i, _ in ents], [c for _, c in ents]
+                rhs = diesel["capacity_kw"] - (other90[t] + fixed_load[t] + const[t] - pv10[t])
                 if ix2:
-                    m.row(ix2, cf2, -np.inf, limit[t] - (other90[t] + fixed_load[t] - pv10[t]))
-        m.row([pk[0], over[0]], [1, -1], -np.inf, base_peak)
-        return m, g, x, pk, out
+                    m.row(ix2, cf2, -np.inf, rhs)
+                elif rhs < -1e-9:
+                    m.row([g[t]], [0.0], 1.0, 1.0)                 # infeasible on purpose: reported, never relaxed
+            B = m.var(1, off["bd0"], np.inf, off["rate"] if full else 0.0)
+            E = m.var(1, off["e0"], np.inf, off["rate"] * off["mult"] if (full and off["mult"]) else 0.0)
+            kb, w = off["kb"], 1.0 / (off["kb"] * off["div"])
+            Z = {nm: m.var(1, 0, np.inf, 1e4) for nm in caps} if diag else {}   # diagnostic: lowest achievable demand
+            for st0 in off["starts"]:
+                sl = list(range(st0, st0 + kb))
+                ss = [s[i] for i in sl]
+                inwin = bool(off["win"][st0])
+                if inwin:
+                    m.row([B[0]] + ss, [1.0] + [-off["pct"] * w] * kb, 0.0, np.inf)
+                if off["mult"] and (off["excess_all"] or inwin):
+                    m.row([E[0]] + ss, [1.0] + [-w] * kb, -off["cd"], np.inf)
+                if sl[-1] >= k:
+                    for name, (cap, where) in caps.items():
+                        if where == "all" or inwin:
+                            if hard:
+                                m.row(ss, [w] * kb, -np.inf, cap)
+                            if diag:
+                                m.row([Z[name][0]] + ss, [1.0] + [-w] * kb, 0.0, np.inf)
+            terms.update(s=s, B=B, E=E, Z=Z)
+        return m, g, x, dg, out, terms
 
-    res = None
+    res, sol, diag = None, None, None
+    m = g = x = dg = None
+    out, terms = {}, {}
     for attempt in range(2):
-        m, g, x, pk, out = build(planned)
+        m, g, x, dg, out, terms = build(planned)
         res = m.solve()
         if res.status in (0, 1) and res.x is not None:
             break
-        notes.append("the combined programme was infeasible; every asset keeps its usual schedule")
+        if off is not None and caps:                               # official tariff: report, never relax
+            md, gd, xd, dgd, outd, td = build(planned, hard=False, diag=True)
+            rd = md.solve()
+            if rd.x is not None:                                   # the lowest P90 demand any schedule of these assets reaches
+                diag = dict(min_achievable={nm: round(float(rd.x[z][0]), 1) for nm, z in td["Z"].items()},
+                            caps={nm: c for nm, (c, _) in caps.items()}, unit=off["unit"],
+                            basis="separate solve minimising the P90 30-minute demand in future intervals (caps removed)")
+            notes.append("no plan meets the hard demand caps at P90 demand and P10 solar; nothing is dispatched (usual schedule)")
+        else:
+            notes.append("the combined programme was infeasible; every asset keeps its usual schedule")
         fixed += [(a, u, "infeasible together with the other assets; usual schedule kept") for a, u, _ in planned]
         planned = []
+        if off is not None and caps:
+            break
     sol = res.x if (res is not None and res.x is not None) else None
+    infeasible = bool(off is not None and caps and sol is None)
     rows = []
     plan_ctrl = np.zeros(N)
     profs = []
@@ -331,44 +510,147 @@ def plan(ctx: dict, assets: list[dict]) -> dict:
         plan_ctrl += prof
         profs.append((a, u, prof, extra, why))
     for a, u, why in fixed:
-        plan_ctrl += u
-    total_plan = TF.bill(tar, other50 + plan_ctrl, pv50, net_kw=other50 + plan_ctrl - pv50, days=1)["total"]
-    tar_e = dict(tar, demand=dict(tar["demand"], rate_inr_month=0.0))
-    energy_plan = TF.bill(tar_e, other50 + plan_ctrl, pv50, net_kw=other50 + plan_ctrl - pv50, days=1)["total"]
+        plan_ctrl += u if not k else np.r_[executed[a["asset_id"]], u[k:]]
+    dg_plan = np.asarray(sol[dg], float) if (dg is not None and sol is not None) else np.zeros(N)
+    plan_net50 = other50 + plan_ctrl - pv50
+    usual_net50 = other50 + usual_ctrl - pv50
+    stress_plan = other90 + plan_ctrl - pv10
+    if outage.any():                                               # backup supply covers the site in an outage
+        dg_usual = np.where(outage, np.maximum(usual_net50, 0), 0.0)
+        if sol is None:
+            dg_plan = np.where(outage, np.maximum(plan_net50, 0), 0.0)
+        grid = lambda net, d: np.where(outage, 0.0, net)          # noqa: E731
+    else:
+        dg_usual = np.zeros(N)
+        grid = lambda net, d: net                                 # noqa: E731
+    if off is None:
+        bill_of = lambda net, ld, pv: TF.bill(tar, ld, pv, net_kw=net, days=1)          # noqa: E731
+        total_plan = bill_of(plan_net50, other50 + plan_ctrl, pv50)["total"]
+        tar_e = dict(tar, demand=dict(tar["demand"], rate_inr_month=0.0))
+        energy_plan = TF.bill(tar_e, other50 + plan_ctrl, pv50, net_kw=plan_net50, days=1)["total"]
+    else:
+        dcost = (diesel or {}).get("cost_inr_kwh", 0.0)
+
+        def cost_of(net, d):
+            c = _cost(off, grid(net, d))
+            dsl = float(np.asarray(d, float).sum() * DT * dcost)
+            return dict(c, diesel_inr=dsl, total_inr=c["total_inr"] + dsl)
+        c_plan = cost_of(plan_net50, dg_plan)
     for a, u, prof, extra, why in profs:                      # marginal attribution: plan with only this asset back on its usual schedule
         alt = plan_ctrl - prof + u
-        sav = TF.bill(tar, other50 + alt, pv50, net_kw=other50 + alt - pv50, days=1)["total"] - total_plan
-        sav_e = TF.bill(tar_e, other50 + alt, pv50, net_kw=other50 + alt - pv50, days=1)["total"] - energy_plan
+        if off is None:
+            sav = TF.bill(tar, other50 + alt, pv50, net_kw=other50 + alt - pv50, days=1)["total"] - total_plan
+            sav_e = TF.bill(tar_e, other50 + alt, pv50, net_kw=other50 + alt - pv50, days=1)["total"] - energy_plan
+        else:
+            d_alt = np.where(outage, np.maximum(other50 + alt - pv50, 0), 0.0) if outage.any() else dg_plan
+            c_alt = cost_of(other50 + alt - pv50, d_alt)
+            sav = c_alt["total_inr"] - c_plan["total_inr"]
+            sav_e = c_alt["energy_inr"] + c_alt["diesel_inr"] - c_plan["energy_inr"] - c_plan["diesel_inr"]
         row = _row(a, u, prof, extra, price, ctx, why, saving=sav)
         row["saving_energy_inr"], row["saving_demand_inr"] = round(sav_e, 2), round(sav - sav_e, 2)
         rows.append(row)
     for a, u, why in fixed:
-        row = _row(a, u, u, {}, price, ctx, why, fixed=True, saving=0.0)
+        uu = u if not k else np.r_[executed[a["asset_id"]], u[k:]]
+        row = _row(a, uu, uu, {}, price, ctx, ("no feasible plan: " + why) if infeasible else why, fixed=True, saving=0.0)
         row["saving_energy_inr"] = row["saving_demand_inr"] = 0.0
         rows.append(row)
-    plan_net50 = other50 + plan_ctrl - pv50
-    usual_net50 = other50 + usual_ctrl - pv50
-    stress_plan = other90 + plan_ctrl - pv10
-    b_usual = TF.bill(tar, other50 + usual_ctrl, pv50, net_kw=usual_net50, days=1)
-    b_plan = TF.bill(tar, other50 + plan_ctrl, pv50, net_kw=plan_net50, days=1)
-    b_plan_low = TF.bill(tar, other90 + plan_ctrl, pv10, net_kw=stress_plan, days=1)
-    b_usual_low = TF.bill(tar, other90 + usual_ctrl, pv10, net_kw=other90 + usual_ctrl - pv10, days=1)
     shifted = float(np.maximum(usual_ctrl - plan_ctrl, 0).sum() * DT)
     avoided = float(sum(r["avoided_kwh"] for r in rows))
     self0 = float(np.minimum(other50 + usual_ctrl, pv50).sum() * DT)
     self1 = float(np.minimum(other50 + plan_ctrl, pv50).sum() * DT)
-    return dict(status=("optimal" if res.status == 0 else "best plan found within the time limit") if planned else ("usual schedule kept" if fixed else "nothing to plan"), solver=f"HiGHS MILP via scipy.optimize.milp ({'status ' + str(res.status) if res is not None else 'not run'})",
-                assets=rows, notes=notes,
-                site=dict(usual_kw=_r(usual_net50), plan_kw=_r(plan_net50), base_q10=_r(ctx["base_q10"]), base_q50=_r(base50), base_q90=_r(base90),
-                          pv_q10=_r(pv10), pv_q50=_r(pv50), pv_q90=_r(np.asarray(ctx["pv_q90"])), stressed_plan_kw=_r(stress_plan), stressed_usual_kw=_r(stressed_usual),
-                          limit_kw=None if limit is None else _r(limit), contract_kw=lim, usual_controllable_kw=_r(usual_ctrl), plan_controllable_kw=_r(plan_ctrl), price=_r(price)),
-                money=dict(usual_bill=b_usual, plan_bill=b_plan, saving_q50=round(b_usual["total"] - b_plan["total"], 2),
-                           saving_low_solar_high_demand=round(b_usual_low["total"] - b_plan_low["total"], 2), plan_bill_stressed=b_plan_low),
-                energy=dict(shifted_kwh=round(shifted, 3), avoided_kwh=round(avoided, 3), rebound_kwh=round(shifted, 3),
-                            self_consumption_kwh=[round(self0, 3), round(self1, 3)], import_kwh=[b_usual["import_kwh"], b_plan["import_kwh"]],
-                            peak_kw=[round(float(np.maximum(usual_net50, 0).max()), 3), round(float(np.maximum(plan_net50, 0).max()), 3)],
-                            stressed_peak_kw=[round(float(stressed_usual.max()), 3), round(float(stress_plan.max()), 3)],
-                            new_peak=bool(np.maximum(plan_net50, 0).max() > base_peak + 1e-6)))
+    info = dict(solved=sol is not None, solver=f"HiGHS status {res.status if res is not None else 'not run'}", fixed_until=k)
+    if sol is not None and planned:                               # g − x + diesel must equal the plan's net site load
+        info["solver_net"] = sol[g] - sol[x] + (sol[dg] if dg is not None else 0.0)
+    if off is not None and not full:
+        info["guard_note"] = "not applied: objective 'energy_only' (strategy comparison)"
+    if k:
+        info["fixed_error_kw"] = max([float(np.abs(np.asarray(r["plan_kw"], float)[:k] - executed[r["asset_id"]]).max()) for r in rows] or [0.0])
+    site = dict(usual_kw=_r(usual_net50), plan_kw=_r(plan_net50), base_q10=_r(ctx["base_q10"]), base_q50=_r(base50), base_q90=_r(base90),
+                pv_q10=_r(pv10), pv_q50=_r(pv50), pv_q90=_r(pv90), stressed_plan_kw=_r(stress_plan), stressed_usual_kw=_r(stressed_usual),
+                limit_kw=None if limit is None else _r(limit), contract_kw=lim, usual_controllable_kw=_r(usual_ctrl), plan_controllable_kw=_r(plan_ctrl), price=_r(price))
+    out_d = dict(assets=rows, notes=notes, site=site)
+    if off is None:
+        b_usual = TF.bill(tar, other50 + usual_ctrl, pv50, net_kw=usual_net50, days=1)
+        b_plan = TF.bill(tar, other50 + plan_ctrl, pv50, net_kw=plan_net50, days=1)
+        b_plan_low = TF.bill(tar, other90 + plan_ctrl, pv10, net_kw=stress_plan, days=1)
+        b_usual_low = TF.bill(tar, other90 + usual_ctrl, pv10, net_kw=other90 + usual_ctrl - pv10, days=1)
+        money = dict(usual_bill=b_usual, plan_bill=b_plan, saving_q50=round(b_usual["total"] - b_plan["total"], 2),
+                     saving_low_solar_high_demand=round(b_usual_low["total"] - b_plan_low["total"], 2), plan_bill_stressed=b_plan_low)
+        if limit is not None:
+            info["legacy_limit"] = dict(slots_over_contract=int((stress_plan > lim + 1e-3).sum()))
+    else:
+        c_usual = cost_of(usual_net50, dg_usual)
+        c_plan_low = cost_of(stress_plan, np.where(outage, np.maximum(stress_plan, 0), 0.0) if outage.any() else dg_plan)
+        c_usual_low = cost_of(stressed_usual, np.where(outage, np.maximum(stressed_usual, 0), 0.0) if outage.any() else dg_usual)
+        guarded = lambda c50, c90: dict(energy_inr=c50["energy_inr"] + c50["diesel_inr"], demand_increase_inr=c90["demand_increase_inr"],  # noqa: E731
+                                        excess_increase_inr=c90["excess_increase_inr"],
+                                        total_inr=c50["energy_inr"] + c50["diesel_inr"] + c90["demand_increase_inr"] + c90["excess_increase_inr"])
+        g_plan, g_usual = guarded(c_plan, c_plan_low), guarded(c_usual, c_usual_low)
+        money = dict(basis="day cost = energy-type charges of the day + increase in the month's demand charge and contract-excess "
+                           "penalty over the month to date (bill engine, suryasetu/tariff)",
+                     usual_cost=c_usual, plan_cost=c_plan, usual_cost_stressed=c_usual_low, plan_cost_stressed=c_plan_low,
+                     usual_guarded=g_usual, plan_guarded=g_plan,
+                     saving_q50=round(c_usual["total_inr"] - c_plan["total_inr"], 2),
+                     saving_guarded=round(g_usual["total_inr"] - g_plan["total_inr"], 2),
+                     saving_low_solar_high_demand=round(c_usual_low["total_inr"] - c_plan_low["total_inr"], 2),
+                     diesel_kwh=[round(float(dg_usual.sum() * DT), 3), round(float(dg_plan.sum() * DT), 3)])
+        if sol is not None and off["D"] is not None:
+            T = terms
+            milp = float((price * sol[g]).sum() * DT - exp_rate * sol[x].sum() * DT) + (float(sol[dg].sum() * DT * dcost) if dg is not None else 0.0)
+            if full:
+                milp += off["rate"] * (float(sol[T["B"]][0]) - off["bd0"]) + off["rate"] * off["mult"] * (float(sol[T["E"]][0]) - off["e0"])
+            eng = g_plan["total_inr"] if full else g_plan["energy_inr"]
+            money["objective_check"] = dict(milp_tariff_inr=round(milp, 4), engine_inr=round(eng, 4), difference_inr=round(milp - eng, 4))
+            su = np.clip(grid(stress_plan, 0), 0, None) * DT / off["div"]          # stressed grid kVAh (kWh) per slot
+            mdf = lambda mask: TE.max_demand(su, 15, off["D"].integration_min, off["D"].alignment, mask)   # noqa: E731
+            if full:                                       # M*: the window demand the plan pays for (B = pct x M*)
+                info["guard"] = dict(level=float(sol[T["B"]][0]) / off["pct"], p90_window_md=mdf(off["win"]), unit=off["unit"])
+            cap_rep = {}
+            for nm, (cap, wh) in caps.items():
+                mask = np.ones(N, bool) if wh == "all" else off["win"].copy()
+                mask[: max(k - off["kb"] + 1, 0)] = False                   # blocks that end before the re-plan are facts
+                cap_rep[nm] = dict(cap=cap, p90_md=mdf(mask), unit=off["unit"])
+            info["caps"] = cap_rep or None
+        if off["D"] is not None:
+            out_d["demand"] = dict(unit=off["unit"], contract_demand=off["cd"], contract_hard=bool(caps.get("contract demand")),
+                                   md_target=ctx.get("md_target"), month_to_date=dict(md_window=off["state"].md_window, md_recorded=off["state"].md_recorded,
+                                                                                    days=off["state"].days, note=off["state"].note),
+                                   billing_demand_floor=round(off["bd0"], 3), integration_min=off["D"].integration_min, window=off["D"].window,
+                                   guard_level=None if not info.get("guard") else round(info["guard"]["level"], 3),
+                                   p90_window_md=None if not info.get("guard") else round(info["guard"]["p90_window_md"], 3),
+                                   p50_window_md=round(c_plan["window_md"], 3), usual_p50_window_md=round(c_usual["window_md"], 3),
+                                   objective=ctx.get("objective", "full"))
+            site["guard_kw"] = None if not info.get("guard") else round(info["guard"]["level"] * off["div"], 3)
+        out_d["tariff"] = dict(id=off["tv"].id, provenance=off["tv"].provenance, order_no=off["tv"].source.order_no if off["tv"].source else None,
+                               date=off["day"].isoformat(), pf=off["pf"])
+        if diag is not None or infeasible:
+            from ..core import plan_status as PS
+            out_d["diagnostic"] = PS.diagnostic(**(diag or {}), causes=[w for _, _, w in fixed if w and w.startswith("infeasible:")] +
+                                                ([f"the stressed load with every asset on its usual schedule already reaches "
+                                                  f"{TE.max_demand(np.clip(stressed_usual, 0, None) * DT / off['div'], 15, off['D'].integration_min, off['D'].alignment):.1f} {off['unit']}"]
+                                                 if off["D"] is not None else []))
+    out_d["money"] = money
+    out_d["energy"] = dict(shifted_kwh=round(shifted, 3), avoided_kwh=round(avoided, 3), rebound_kwh=round(shifted, 3),
+                           self_consumption_kwh=[round(self0, 3), round(self1, 3)],
+                           import_kwh=[round(float(np.clip(grid(usual_net50, 0), 0, None).sum() * DT), 3), round(float(np.clip(grid(plan_net50, 0), 0, None).sum() * DT), 3)],
+                           peak_kw=[round(float(np.maximum(usual_net50, 0).max()), 3), round(float(np.maximum(plan_net50, 0).max()), 3)],
+                           stressed_peak_kw=[round(float(stressed_usual.max()), 3), round(float(stress_plan.max()), 3)],
+                           new_peak=bool(np.maximum(plan_net50, 0).max() > base_peak + 1e-6))
+    if off is None:
+        out_d["energy"]["import_kwh"] = [b_usual["import_kwh"], b_plan["import_kwh"]]
+    from ..core import plan_status as PS
+    out_d["energy_accounting"] = PS.energy_accounting(usual_ctrl, plan_ctrl, DT, avoided)
+    status = ("optimal" if res.status == 0 else "best plan found within the time limit") if planned else (
+        "no feasible plan" if infeasible else "usual schedule kept" if fixed else "nothing to plan")
+    out_d = dict(status=status, solver=f"HiGHS MILP via scipy.optimize.milp ({'status ' + str(res.status) if res is not None else 'not run'})", **out_d)
+    ps_checks = PS.site_plan_checks(out_d, assets, info)
+    if infeasible:
+        ps_checks.insert(0, PS.check("0 hard demand caps can be met at P90 demand and P10 solar", False,
+                                     "; ".join(f"{nm}: cap {c:.1f}, lowest achievable {diag['min_achievable'].get(nm, float('nan')):.1f} {off['unit']}"
+                                               f" ({'cannot be met' if diag['min_achievable'].get(nm, 0) > c + 1e-3 else 'met alone'})"
+                                               for nm, (c, _) in caps.items()) if diag else "no solution even without the caps"))
+    out_d["plan_status"] = PS.status_block(ps_checks)
+    return out_d
 
 
 USUAL_TYPES = {"split_ac", "window_ac", "water_pump", "borewell_pump", "geyser", "ev_ac_charger", "ev_smart_charger", "washing_machine", "dishwasher", "dryer",
@@ -411,7 +693,8 @@ def _asset(m: P, a, u, ctx, price, load):
     elif t in ("water_pump", "borewell_pump", "domestic_pumps_biz"):
         w = in_window(p["earliest"], p["latest"])
         on = m.var(N, 0, np.where(w, 1, 0), integer=True)
-        lvl = m.var(N + 1, p["min_level_l"], p["tank_l"])
+        k0 = int((ctx.get("actual") or {}).get("until", 0))   # re-plan: levels before k0 are facts, not limits
+        lvl = m.var(N + 1, np.where(np.arange(N + 1) <= k0, 0.0, p["min_level_l"]) if k0 else p["min_level_l"], p["tank_l"])
         dem = water_demand(p["demand_l_day"], p["demand_profile"], ctx.get("open", (9, 21)))
         per = p["flow_lpm"] * 15
         m.row([lvl[0]], [1], p["level_l"], p["level_l"])
@@ -470,13 +753,16 @@ def _asset(m: P, a, u, ctx, price, load):
         hi = np.where(occ, np.maximum(top, Tb[1:] + 1e-6), 60.0 if t != "cold_room" else max(p["max_c"], float(Tb.max()) + 1e-6))
         T = m.var(N + 1, -60, 60)
         m.row([T[0]], [1], t0, t0)
+        k0 = int((ctx.get("actual") or {}).get("until", 0))   # re-plan: temperatures before k0 are facts, not limits
         for i in range(N):                                  # C (T[i+1] − T[i]) / Δt = UA (Tout − T[i]) − cop q[i]
             m.row([T[i + 1], T[i], q[i]], [C / DT, -(C / DT) + UA, cop], UA * tout[i], UA * tout[i])
-            m.row([T[i + 1]], [1], lo[i], hi[i])
+            if i + 1 > k0:
+                m.row([T[i + 1]], [1], lo[i], hi[i])
             load[i].append((q[i], 1))
         m.row([T[N]], [1], -60, max(float(Tb[N]), t0) + (0.5 if t != "cold_room" else 0))
         res["power"] = lambda s: s[q]
-        res["extra"] = lambda s: dict(temp_c=_r(s[T]), band=[p["min_c"], p["max_c"]], occupied=[bool(v) for v in occ])
+        res["extra"] = lambda s: dict(temp_c=_r(s[T]), band=[p["min_c"], p["max_c"]], occupied=[bool(v) for v in occ],
+                                      usual_temp_c=_r(Tb), top_c=float(top))
     elif t in ("ahu", "lighting_nonessential"):
         w = in_window(p["window_from"], p["window_to"]) & (u > 0)
         red = m.var(N, 0, np.where(w, p["max_reduction_pct"] / 100 * u, 0))
@@ -493,6 +779,7 @@ def _asset(m: P, a, u, ctx, price, load):
             load[i].append((red[i], -1))
             if rec is not None:
                 load[i].append((rec[i], 1))
+        res["const"] = np.asarray(u, float).copy()          # the usual power is not a variable: it enters the site balance as a constant
         res["power"] = lambda s: u - s[red] + (s[rec] if rec is not None else 0)
         res["extra"] = lambda s: dict(reduced_kwh=round(float(s[red].sum() * DT), 3), recovered_kwh=round(float(s[rec].sum() * DT), 3) if rec is not None else 0.0)
     elif t in ("home_battery", "commercial_bess"):

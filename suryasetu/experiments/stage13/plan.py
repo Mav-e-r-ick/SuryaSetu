@@ -1,5 +1,5 @@
 """
-Stage 13 plan status: FEASIBLE or NO FEASIBLE PLAN, a ten-item hard-constraint checklist and energy accounting
+Stage 13 plan status (built with suryasetu/core/plan_status.py): FEASIBLE or NO FEASIBLE PLAN, a ten-item hard-constraint checklist and energy accounting
 that keeps shifted, removed, added, additional and lost energy apart.
 
 A plan is FEASIBLE only if every check passes. Otherwise the schedule is a DIAGNOSTIC: it is reported with the
@@ -13,6 +13,7 @@ import numpy as np
 from suryasetu.experiments.stage11e import DT_H
 from suryasetu.experiments.stage11e import accounting as AC
 from suryasetu.experiments.stage11e import network as NW
+from suryasetu.core import plan_status as PS
 
 from .feasible import TOL_KW
 
@@ -105,12 +106,12 @@ def plan_block(ctx, inp, res, base, info, out, cfg):
          f"{max(dev_rows or [0]):.2f} kWh"),
         ("10 energy accounting reconciles", rec["all_passed"] and leaf_sum_err < 1e-6,
          f"{len(rec['identities'])} identities; network aggregation error {leaf_sum_err:.1e} kW")]
-    checks_out = [dict(check=k, passed=bool(ok), evidence=ev) for k, ok, ev in C]
+    checks_out = [PS.check(k, ok, ev) for k, ok, ev in C]
     mv = info.get("min_violation_kwh")
     feasible = all(c["passed"] for c in checks_out) and (mv is None or mv <= 1e-3)
     acct = accounting(res, base, out)
     block = dict(
-        mode=cfg.get("mode", "standard"), status="FEASIBLE" if feasible else "NO FEASIBLE PLAN",
+        mode=cfg.get("mode", "standard"), status=PS.FEASIBLE if feasible else PS.INFEASIBLE,
         approved_operating_schedule=feasible,
         checks=checks_out, network=net, energy_accounting=acct,
         min_violation_kwh=info.get("min_violation_kwh"), min_energy_stage_kwh=info.get("min_energy_kwh"),
@@ -140,7 +141,7 @@ def diagnostic(inp, net, comps):
                          bess_note=None if bess_below else
                          "BESS-1 is not downstream of this asset (it connects at PF-1 through BESS-1-TX), so it cannot "
                          "reduce this asset's loading"))
-    return dict(label="DIAGNOSTIC — NOT AN APPROVED OPERATING SCHEDULE", assets=rows,
+    return PS.diagnostic(assets=rows,
                 remaining_overload_kwh=net["total_overload_kwh"],
                 options=["more confirmed flexible resources downstream of the overloaded asset (see the feasibility "
                          "diagnostic for the participation needed)",

@@ -60,9 +60,52 @@ def _clean(x):
         return int(x)
     if isinstance(x, np.bool_):
         return bool(x)
+    if isinstance(x, np.ndarray):
+        return _clean(x.tolist())
     if isinstance(x, float) and x != x:
         return None
     return x
+
+
+# ------------------------------------------------------------------ Business (mall) workspace: the one site optimiser
+def _business(request: Request):
+    acc = _acc(request)
+    if acc.get("kind") != "business":
+        raise HTTPException(403, "the Business workspace needs a business account")
+    return acc
+
+
+@router.get("/business/malls")
+def business_malls(request: Request):
+    from ..s300 import business_plan as BP
+    _business(request)
+    return dict(sites=list(BP.MALLS), tariff_id=BP.TARIFF_ID, banner=BP.BANNER,
+                note="Surya300 mall sites (SYNTHETIC) billed under MERC TPC-D HT II Commercial FY2025-26 (REAL_PUBLIC)")
+
+
+@router.get("/business/plan")
+def business_plan(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20", contract: str = "sized",
+                  objective: str = "full", md_target: float | None = None):
+    from ..s300 import business_plan as BP
+    _business(request)
+    with _LOCK:
+        return _do(lambda: BP.plan_day(site_id, date, contract, objective, md_target))
+
+
+@router.get("/business/compare")
+def business_compare(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20", contract: str = "sized"):
+    from ..s300 import business_plan as BP
+    _business(request)
+    with _LOCK:
+        return _do(lambda: BP.compare_day(site_id, date, contract))
+
+
+@router.post("/business/replan")
+def business_replan(request: Request, site_id: str = "SITE-281", from_ts: str = "2026-03-20T13:00", contract: str = "sized"):
+    from ..s300 import business_plan as BP
+    _business(request)
+    with _LOCK:
+        return _do(lambda: BP.replan_day(site_id, from_ts, BP.plan_day(site_id, from_ts[:10], contract), contract))
 
 
 @router.get("/catalogue")

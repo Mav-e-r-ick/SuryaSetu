@@ -199,6 +199,46 @@ class _Iv:
     start_minute: float
 
 
+def contract_in_unit(tv: TariffVersion, contract_demand, contract_unit=None):
+    """Contract demand in the tariff's demand unit (kW <-> kVA at the order's conversion power factor)."""
+    D, cd = tv.demand, contract_demand
+    if cd is not None and D is not None and contract_unit and contract_unit != D.unit:
+        pfc = tv.contract.kw_to_kva_pf if tv.contract else 0.8
+        cd = cd / pfc if (contract_unit == "kW" and D.unit == "kVA") else cd * pfc
+    return cd
+
+
+def demand_floor(tv: TariffVersion, contract_demand=None, history_billing_demand=()) -> float:
+    """The billing demand the month already owes whatever the recorded demand: max(contract floor, history floor)."""
+    D, cd = tv.demand, contract_demand
+    if D is None:
+        return 0.0
+    cands = [0.0]
+    if cd and D.contract_floor_pct:
+        cands.append(D.contract_floor_pct / 100.0 * cd)
+    hist = [h for h in list(history_billing_demand)[-D.history_months:] if h is not None]
+    if D.history_floor_pct and hist:
+        h = max(hist)
+        if D.history_cap_contract and cd:
+            h = min(h, cd)
+        cands.append(D.history_floor_pct / 100.0 * h)
+    return float(max(cands))
+
+
+def billing_demand(tv: TariffVersion, window_md: float, contract_demand=None, history_billing_demand=()) -> float:
+    """Billing demand under the order's rule: max(actual % x MD in the billing window, contract floor, history floor).
+    The optimiser uses the same function (suryasetu/product/planner.py), so plan and bill cannot disagree."""
+    D = tv.demand
+    if D is None:
+        return 0.0
+    return float(max(D.actual_md_pct / 100.0 * window_md, demand_floor(tv, contract_demand, history_billing_demand)))
+
+
+def in_window(hours, a, b):
+    """Public form of the window test used for ToD and the demand window (hours in [a, b), wrapping midnight)."""
+    return _in_window(np.asarray(hours, float), a, b)
+
+
 def _intervals(iv, interval_min=None, days=None) -> _Iv:
     if isinstance(iv, pd.DataFrame):
         cols = {c: iv[c].to_numpy() for c in iv.columns}
@@ -338,10 +378,7 @@ def bill(intervals, tv: TariffVersion, contract_demand: float | None = None, con
                                   float(units.sum()), unit, tv.energy.wheeling_inr, prov, ref + tv.energy.ref))
     # ---- demand
     D = tv.demand
-    cd = contract_demand
-    if cd is not None and D is not None and contract_unit and contract_unit != D.unit:
-        pfc = tv.contract.kw_to_kva_pf if tv.contract else 0.8
-        cd = cd / pfc if (contract_unit == "kW" and D.unit == "kVA") else cd * pfc
+    cd = contract_in_unit(tv, contract_demand, contract_unit)
     out.contract_demand = cd
     factor = 1.0
     if D is not None:
@@ -355,16 +392,7 @@ def bill(intervals, tv: TariffVersion, contract_demand: float | None = None, con
         win = None if D.window is None else _in_window(x.hours, *D.window)
         out.recorded_md = max_demand(dunits, x.interval_min, D.integration_min, D.alignment, None, x.start_minute)
         out.window_md = out.recorded_md if win is None else max_demand(dunits, x.interval_min, D.integration_min, D.alignment, win, x.start_minute)
-        cands = [D.actual_md_pct / 100.0 * out.window_md]
-        if cd and D.contract_floor_pct:
-            cands.append(D.contract_floor_pct / 100.0 * cd)
-        hist = [h for h in list(history_billing_demand)[-D.history_months:] if h is not None]
-        if D.history_floor_pct and hist:
-            h = max(hist)
-            if D.history_cap_contract and cd:
-                h = min(h, cd)
-            cands.append(D.history_floor_pct / 100.0 * h)
-        out.billing_demand = float(max(cands))
+        out.billing_demand = billing_demand(tv, out.window_md, cd, history_billing_demand)
         if D.proration == "days_over_30":
             factor = x.days / 30.0
         else:
@@ -459,6 +487,50 @@ def bill_months(intervals: pd.DataFrame, versions, contract_demand=None, contrac
         bills.append(b)
         hist.append(b.billing_demand)
     return bills
+
+
+# ---------------------------------------------------------------------------------------------- month state, day cost
+@dataclass
+class MonthState:
+    """What the month has already recorded before the day being planned (tariff demand unit, e.g. kVA)."""
+    md_window: float = 0.0                 # highest demand so far inside the billing-demand window
+    md_recorded: float = 0.0               # highest demand so far at any hour (compared with contract demand)
+    history_billing_demand: tuple = ()     # billing demand of the preceding months, oldest first
+    days: int = 0                          # days of the month already recorded
+    provenance: str = "SYNTHETIC"
+    note: str = ""
+
+    def after(self, b: "Bill") -> "MonthState":
+        return MonthState(max(self.md_window, b.window_md or 0.0), max(self.md_recorded, b.recorded_md or 0.0),
+                          tuple(self.history_billing_demand), self.days + int(round(b.days)), self.provenance, self.note)
+
+
+def day_cost(intervals, tv: TariffVersion, contract_demand=None, contract_unit=None, state: MonthState | None = None,
+             options: dict | None = None) -> dict:
+    """What one day adds to the month's bill: its energy-type charges (energy, ToD, wheeling, export credit, FAC if
+    supplied, PF adjustment) plus the increase in the month's demand charge and contract-excess penalty over the
+    month-to-date state. Demand amounts are whole-month amounts (not pro-rated): a new peak costs its full increase.
+    Fixed charges and the load-factor incentive are month-level and not part of a day's decision cost."""
+    st = state or MonthState()
+    b = bill(intervals, tv, contract_demand, contract_unit, st.history_billing_demand, options)
+    energy = float(sum(b.amount(c) for c in ("energy", "tod", "wheeling", "export_credit", "variable_adj", "power_factor")))
+    D, C, cd = tv.demand, tv.contract, b.contract_demand
+    hist = st.history_billing_demand
+    rate = D.rate_inr_month if D is not None else 0.0
+    bd0 = billing_demand(tv, st.md_window, cd, hist) if D is not None else 0.0
+    bd1 = billing_demand(tv, max(st.md_window, b.window_md or 0.0), cd, hist) if D is not None else 0.0
+    ex0 = ex1 = 0.0
+    mult = C.excess_multiplier if (C is not None and cd) else 0.0
+    if mult:
+        allh = C.excess_window == "all"
+        m0 = st.md_recorded if allh else st.md_window
+        m1 = max(m0, (b.recorded_md if allh else b.window_md) or 0.0)
+        ex0, ex1 = max(m0 - cd, 0.0), max(m1 - cd, 0.0)
+    dem, exc = rate * (bd1 - bd0), rate * mult * (ex1 - ex0)
+    return dict(tariff_id=tv.id, energy_inr=energy, demand_increase_inr=dem, excess_increase_inr=exc,
+                total_inr=energy + dem + exc, window_md=b.window_md, recorded_md=b.recorded_md,
+                billing_demand_before=bd0, billing_demand_after=bd1, excess_before=ex0, excess_after=ex1,
+                kwh=b.kwh, kvah=b.kvah, demand_unit=b.demand_unit, contract_demand=cd, bill=b)
 
 
 # ---------------------------------------------------------------------------------------------- optimiser view
