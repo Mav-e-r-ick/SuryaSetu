@@ -70,3 +70,6 @@ var/
 
 # --- local pointer to the Surya300 data package (user-specific path) ---
 surya300_path.txt
+
+# --- Official tariff order PDFs (public; fetched and checksum-verified by tools/fetch_tariff_orders.py) ---
+data/tariffs/orders/*.pdf

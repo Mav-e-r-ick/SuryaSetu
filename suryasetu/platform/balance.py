@@ -32,6 +32,8 @@ from pathlib import Path
 
 import numpy as np
 
+from ..tariff import engine as TE
+
 BLOCKS = 96
 DT_H = 0.25
 CFG = Path(__file__).resolve().parent / "config" / "tariffs.json"
@@ -153,27 +155,17 @@ def settle_day(import_kw, export_kw, t: dict, monthly_kwh: float = 200.0, connec
     fixed = t.get("fixed_rs_per_kw_month", 0.0) * connected_kw / 30.0
     md = float(max_demand_kva if max_demand_kva is not None else imp.max() / 0.9)
     demand = t.get("demand_charge_rs_per_kva_month", 0.0) * md / 30.0
-    zone = tod_zone(t)
-    if mode == "net_metering":
-        energy, credit = 0.0, 0.0
-        for z in ("solar", "normal", "peak"):
-            m = zone == z
-            if not m.any():
-                continue
-            ei, ee = imp[m].sum() * DT_H, exp_[m].sum() * DT_H
-            net = ei - ee
-            rate = float(price[m].mean())
-            energy += max(net, 0.0) * rate
-            credit += max(-net, 0.0) * xr          # surplus in a zone credited at the export rate
-        energy_cost = energy - credit
-    elif mode == "net_billing":
-        energy_cost = float((imp * price).sum() * DT_H - (exp_ * xr).sum() * DT_H)
-    elif mode == "gross_metering":
-        if pv_kw is None or load_kw is None:
-            raise ValueError("gross metering needs pv_kw and load_kw")
-        energy_cost = float((np.asarray(load_kw) * price).sum() * DT_H - (np.asarray(pv_kw) * xr).sum() * DT_H)
-    else:
+    scheme = {"net_metering": "net_metering", "net_billing": "net_billing", "gross_metering": "gross"}.get(mode)
+    if scheme is None:
         raise ValueError(mode)
+    if scheme == "gross" and (pv_kw is None or load_kw is None):
+        raise ValueError("gross metering needs pv_kw and load_kw")
+    # energy settlement by the one bill engine (suryasetu/tariff/engine.py); net metering nets per ToD zone
+    energy, credit = TE.settle_energy(imp * DT_H, exp_ * DT_H, price, scheme, xr, zones=tod_zone(t),
+                                      zone_order=("solar", "normal", "peak"),
+                                      load=None if load_kw is None else np.asarray(load_kw, float) * DT_H,
+                                      pv=None if pv_kw is None else np.asarray(pv_kw, float) * DT_H)
+    energy_cost = energy - credit
     return dict(mode=mode, energy_rs=float(energy_cost), fixed_rs=float(fixed), demand_rs=float(demand),
                 total_rs=float(energy_cost + fixed + demand), max_demand_kva=md, label=t.get("label", "ASSUMED"),
                 basis="day-equivalent (fixed and demand charges pro-rated 1/30)")
@@ -186,16 +178,7 @@ def monthly_bill(t: dict, import_kwh: float, export_kwh: float = 0.0, connected_
     billed = import_kwh - export_kwh if s["mode"] == "net_metering" else import_kwh
     surplus = max(-billed, 0.0)
     billed = max(billed, 0.0)
-    energy, lo, rows = 0.0, 0.0, []
-    for upto, rate in t["energy_slabs"]:
-        top = billed if upto is None else min(billed, upto)
-        q = max(top - lo, 0.0)
-        if q > 0:
-            energy += q * rate
-            rows.append(dict(kwh=q, rate=rate))
-        if upto is None or billed <= upto:
-            break
-        lo = upto
+    energy, rows = TE.slab_breakdown(billed, t["energy_slabs"])
     credit = (surplus if s["mode"] == "net_metering" else export_kwh) * s["export_rate_rs_kwh"]
     fixed = t.get("fixed_rs_per_kw_month", 0.0) * connected_kw
     demand = t.get("demand_charge_rs_per_kva_month", 0.0) * max_demand_kva

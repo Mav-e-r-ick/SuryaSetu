@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ..tariff import engine as TE
+
 BLOCKS = 96
 DT_H = 0.25
 
@@ -44,7 +46,9 @@ class RetailTariff:
     kind: str = field(default="RETAIL_TARIFF")
 
     def bill(self, kw):
-        return float((np.asarray(kw, float) * self.rate).sum() * DT_H)
+        """Energy bill of a 96-block load (kW) at this tariff, by the one bill engine (suryasetu/tariff/engine.py)."""
+        kw = np.asarray(kw, float)
+        return TE.settle_energy(kw * DT_H, np.zeros_like(kw), self.rate, "none", 0.0)[0]
 
 
 @dataclass(frozen=True)

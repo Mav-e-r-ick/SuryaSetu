@@ -15,6 +15,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from ..tariff import engine as TE
+from ..tariff import model as TM
+
 KINDS = ("flat", "tod", "slab", "custom")
 SCHEMES = ("none", "net_metering", "net_billing", "gross")
 
@@ -97,86 +100,35 @@ def _rng(v, n, lo, hi):
 
 def price_vector(t: dict, n: int = 96) -> np.ndarray:
     """₹/kWh for each 15-minute slot of a day (energy component; slab tariffs return the marginal rate at 0 kWh)."""
-    h = (np.arange(n) * 24 // n)
-    if t["kind"] == "flat":
-        return np.full(n, t["flat_rate"])
-    if t["kind"] in ("tod", "custom"):
-        hr = np.zeros(24)
-        for b in t["blocks"]:
-            hr[b["start"]:b["end"]] = b["rate"]
-        return hr[h]
-    return np.full(n, t["slabs"][0]["rate"])
-
-
-def _slab_charge(kwh_month: float, slabs) -> float:
-    rest, last, c = kwh_month, 0.0, 0.0
-    for s in slabs:
-        cap = (s["upto_kwh"] - last) if s["upto_kwh"] is not None else rest
-        q = max(0.0, min(rest, cap))
-        c += q * s["rate"]
-        rest -= q
-        last = s["upto_kwh"] or last
-        if rest <= 0:
-            break
-    return c
+    return TE.energy_price(TM.from_product(t), n)
 
 
 def bill(t: dict, load_kw: np.ndarray, pv_kw: np.ndarray | None = None, net_kw: np.ndarray | None = None, days: float | None = None) -> dict:
-    """Bill for a period of 15-minute intervals. load and pv in kW. net = load − pv − battery/other if given."""
+    """Bill for a period of 15-minute intervals. load and pv in kW. net = load − pv − battery/other if given.
+
+    The arithmetic is done by the one bill engine (suryasetu/tariff/engine.py) on this tariff converted to a
+    TariffVersion (model.from_product); this function only shapes the result for the product screens."""
     load = np.asarray(load_kw, float)
     pv = np.zeros_like(load) if pv_kw is None else np.asarray(pv_kw, float)
     net = load - pv if net_kw is None else np.asarray(net_kw, float)
     n = len(net)
     days = days or n / 96
     imp, exp = np.maximum(net, 0), np.maximum(-net, 0)
+    d, pf = t["demand"], t["power_factor"]["pf"]
+    iv = dict(import_kwh=imp * 0.25, export_kwh=exp * 0.25, load_kwh=load.clip(0) * 0.25, pv_kwh=pv.clip(0) * 0.25)
+    if d["basis"] == "kVA" and pf:
+        iv["import_kvah"] = imp / pf * 0.25
+    b = TE.bill(iv, TM.from_product(t), contract_demand=d["contract_kw"],
+                options=dict(interval_min=15, days=days, pf_known=pf, zones="price"))
     sch = t["export"]["scheme"]
-    pr = np.tile(price_vector(t), int(np.ceil(n / 96)))[:n]
-    note = ""
-    if sch == "gross":                       # all consumption bought, all PV sold
-        imp_b, exp_c = load.clip(0), pv.clip(0)
-        note = "gross metering: all consumption billed, all solar credited"
-    elif sch == "net_metering":
-        imp_b, exp_c = imp, exp
-        note = "net metering: export offsets import in the same billing period" + (" (per ToD block)" if t["kind"] in ("tod", "custom") else "")
-    else:
-        imp_b, exp_c = imp, exp
+    note = {"gross": "gross metering: all consumption billed, all solar credited",
+            "net_metering": "net metering: export offsets import in the same billing period" + (" (per ToD block)" if t["kind"] in ("tod", "custom") else "")}.get(sch, "")
     if t["kind"] == "slab":
-        q_imp = imp_b.sum() / 4
-        q = q_imp - (exp_c.sum() / 4 if sch == "net_metering" else 0)
-        energy = _slab_charge(max(q, 0) * 30 / days, t["slabs"]) * days / 30
-        credit = 0.0 if sch == "net_metering" else exp_c.sum() / 4 * t["export"]["rate"] * (sch != "none")
-        if sch == "net_metering" and q < 0:
-            credit = -q * t["export"]["rate"]
         note = (note + "; " if note else "") + "slab charge on the monthly-equivalent consumption"
-    elif sch == "net_metering":
-        if t["kind"] in ("tod", "custom"):
-            energy, credit = 0.0, 0.0
-            for rate in np.unique(pr):
-                m = pr == rate
-                q = (imp_b[m].sum() - exp_c[m].sum()) / 4
-                energy += max(q, 0) * rate
-                credit += max(-q, 0) * t["export"]["rate"]
-        else:
-            q = (imp_b.sum() - exp_c.sum()) / 4
-            energy, credit = max(q, 0) * pr[0], max(-q, 0) * t["export"]["rate"]
-    else:
-        energy = float((imp_b * pr).sum() / 4)
-        credit = float(exp_c.sum() / 4 * t["export"]["rate"]) if sch != "none" else 0.0
-    d = t["demand"]
-    pf = t["power_factor"]["pf"]
-    peak_kw = float(imp.max()) if n else 0.0
-    peak = peak_kw / pf if (d["basis"] == "kVA" and pf) else peak_kw
-    billed_peak = max(peak, d["floor_pct"] / 100 * d["contract_kw"]) if (d["contract_kw"] and d.get("floor_pct")) else peak   # floor only if the tariff order has one
-    demand = billed_peak * d["rate_inr_month"] * days / 30 if d["rate_inr_month"] else 0.0
-    fixed = t["fixed_inr_month"] * days / 30
-    pfp = t["power_factor"]
-    pf_adj = 0.0
-    if pf is not None:
-        if pf < pfp["threshold"]:
-            pf_adj = energy * pfp["penalty_pct"] / 100
-        elif pf >= pfp["incentive_threshold"]:
-            pf_adj = -energy * pfp["incentive_pct"] / 100
+    energy, credit = b.amount("energy") + b.amount("tod"), -b.amount("export_credit")
+    demand, fixed, pf_adj = b.amount("demand"), b.amount("fixed"), b.amount("power_factor")
     total = energy - credit + demand + fixed + pf_adj
+    peak_kw = float(imp.max()) if n else 0.0
     return dict(total=round(float(total), 2), energy=round(float(energy), 2), export_credit=round(float(credit), 2), demand=round(float(demand), 2),
                 fixed=round(float(fixed), 2), power_factor=round(float(pf_adj), 2), import_kwh=round(float(imp.sum() / 4), 3), export_kwh=round(float(exp.sum() / 4), 3),
                 peak_kw=round(peak_kw, 3), days=round(float(days), 3), note=note, pf_known=pf is not None)
