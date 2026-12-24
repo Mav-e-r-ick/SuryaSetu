@@ -25,7 +25,7 @@ from .failsafe import Watchdog
 from .modbus_bms import ModbusBMSAdapter
 from .ocpp_cs import CentralSystem, OCPPChargerAdapter
 
-ROUTE = {"chiller": "bms", "ahu": "bms", "lighting_nonessential": "bms", "ev_fleet": "ocpp"}
+ROUTE = {"chiller": "bms", "ahu": "bms", "lighting_nonessential": "bms", "ev_fleet": "ocpp", "ev_ac_charger": "ocpp"}
 
 
 def _addr(s: str, default: str) -> tuple[str, int]:

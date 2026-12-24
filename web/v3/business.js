@@ -1,4 +1,5 @@
-/* SuryaSetu Business — hackathon real-proof screens for the mall workspace (WP6).
+/* SuryaSetu Business — hackathon real-proof screens for the mall workspace (WP6), and since WP11 for the real-proof
+   home SITE-035 (LT I (B) Residential) and the fertiliser plant SITE-300 (HT I Industry) under the same order.
    Bill check · Tomorrow's plan · Approvals · Savings (12-month backtest) · Real vs simulated · Devices.
    Every number comes from /api/product/business/* and carries its provenance label:
    REAL_PUBLIC (official tariff order, NASA POWER, CEA, IEX), SYNTHETIC (Surya300 sites, forecasts),
@@ -11,14 +12,32 @@ const S3 = SS.S3, U = S3.ui, P = S3.prod, ic = S3.ic;
 if (!P || !P.reg) return;
 const BANNER = "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION";
 const MALLS = Array.from({length:10}, (_, i) => `SITE-${281 + i}`);
+const HOME = "SITE-035", PLANT = "SITE-300";
+const SITES = [...MALLS, HOME, PLANT];
+const NAMES = Object.assign(Object.fromEntries(MALLS.map(m => [m, `Mall · Modelled Mall ${m.slice(-3)} (Surya300, synthetic)`])),
+  {[HOME]:"Home · Modelled Home 035, EV, 3-phase (Surya300, synthetic)", [PLANT]:"Industry · Modelled Fertiliser Plant 300 (Surya300, synthetic)"});
+const isRP = sid => SITES.includes(sid);
 const isMall = sid => MALLS.includes(sid);
+const noun = sid => sid === HOME ? "home" : sid === PLANT ? "plant" : "mall";
+/* which real-proof site the screens show: picked here, else the account's own site */
+const SKEY = "ssBizSite";
+const picked = () => { const v = sessionStorage.getItem(SKEY); return isRP(v) ? v : ""; };
+const siteBox = sid => `<label class="who" title="Real-proof sites: ten malls (HT II), one home (LT I (B)), one plant (HT I) — all Surya300, synthetic">Site <select id="bizSite" aria-label="Real-proof site">${[["Malls (HT II Commercial)", MALLS], ["Home (LT I (B) Residential)", [HOME]], ["Industry (HT I)", [PLANT]]].map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(x => `<option value="${x}" ${x === sid ? "selected" : ""}>${esc(x)} · ${esc(NAMES[x].split(" (")[0].replace(/^[^·]*· /, ""))}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+let curSid = "";
 /* WP9 roles in the demo: who is looking. "Demo account" is the product account header (as before WP6); a persona
    signs in through POST /business/login and its bearer token then decides every request (platform/security.py). */
 const PKEY = "ssBizPersona";
 const persona = () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || "null"); } catch(e){ return null; } };
 const api = (p, opt = {}) => { const ps = persona(); return P.api(`/business${p}`, ps && ps.token ? Object.assign({}, opt, {headers:Object.assign({}, opt.headers || {}, {Authorization:`Bearer ${ps.token}`})}) : opt); };
-const PERSONAS = [["", "Demo account (planning views)"], ...MALLS.map(m => [`mall${m.slice(-3)}`, `mall${m.slice(-3)}: ${m} operator`]), ["admin", "admin: platform, read-only"]];
-const whoBox = () => { const ps = persona(); return `<label class="who" title="WP9 roles: an operator sees and acts on its own mall only; admin reads every mall and controls nothing">Viewing as <select id="bizWho" aria-label="Viewing as">${PERSONAS.map(([u, t]) => `<option value="${u}" ${(ps ? ps.user : "") === u ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`; };
+const PERSONAS = [["", "Demo account (planning views)"], ...MALLS.map(m => [`mall${m.slice(-3)}`, `mall${m.slice(-3)}: ${m} operator`]),
+  ["home035", `home035: ${HOME} householder`], ["plant300", `plant300: ${PLANT} energy manager`], ["admin", "admin: platform, read-only"]];
+const whoBox = () => { const ps = persona(); return `${curSid ? siteBox(curSid) : ""} <label class="who" title="WP9 roles: a customer sees and acts on its own site only; admin reads every mall and the plant (never a household) and controls nothing">Viewing as <select id="bizWho" aria-label="Viewing as">${PERSONAS.map(([u, t]) => `<option value="${u}" ${(ps ? ps.user : "") === u ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`; };
+document.addEventListener("change", ev => {
+  if (!ev.target || ev.target.id !== "bizSite") return;
+  sessionStorage.setItem(SKEY, ev.target.value);
+  P.bcMonth = ""; P.tDate = "";
+  const h = location.hash; location.hash = "#"; location.hash = h;
+});
 document.addEventListener("change", async ev => {
   if (!ev.target || ev.target.id !== "bizWho") return;
   const u = ev.target.value;
@@ -32,15 +51,18 @@ document.addEventListener("change", async ev => {
 const post = (p, b, m = "POST") => api(p, {method:m, body:JSON.stringify(b || {})});
 const rs = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : `${v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d})}`;
 const lakh = v => v === null || v === undefined ? "—" : `${v < 0 ? "−" : ""}₹${(Math.abs(v) / 1e5).toLocaleString("en-IN", {maximumFractionDigits:2})} lakh`;
+const money = v => v === null || v === undefined ? "—" : Math.abs(v) < 1e5 ? rs(v) : lakh(v);
 const n0 = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : Number(v).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
 const LABC = {REAL_PUBLIC:"real", SYNTHETIC:"syn", SIMULATED_EXECUTION:"sim", ASSUMED:"ass"};
 const lab = (l, t) => { const k = Object.keys(LABC).find(x => String(l).startsWith(x)) || "ass"; return `<span class="lab ${LABC[k]}" title="Provenance: ${k}">${esc(t || k)}</span>`; };
 const head = (title, sub, labels) => `<div class="ptitle"><div><h1>${esc(title)}</h1><p class="muted">${sub || ""}</p></div><div class="labs">${whoBox()} ${(labels || []).map(x => lab(x)).join(" ")}</div></div>`;
 const runTag = id => id ? `<span class="runid" title="Run id: same inputs, same numbers">run <code>${esc(id)}</code></span>` : "";
 const loading = t => `<div class="pempty"><span class="spinner"></span><p>${esc(t || "Loading…")}</p></div>`;
-const needMall = (body, sid) => { body.innerHTML = `<div class="pempty">${ic("office", "lg")}<h3>This screen uses a mall</h3><p>The real-proof screens run on the Surya300 malls SITE-281 … SITE-290 under the official MERC TPC-D tariff. Choose the mall in the Site menu (this account: SITE-281).</p></div>`; };
+const needMall = (body, sid) => { curSid = MALLS[0]; body.innerHTML = `<div class="ptitle"><div></div><div class="labs">${siteBox("")}</div></div><div class="pempty">${ic("office", "lg")}<h3>Choose a real-proof site</h3><p>${esc(sid)} is not one of the real-proof sites. They run under the official MERC TPC-D FY2025-26 order: the Surya300 malls SITE-281 … SITE-290 (HT II Commercial), the home ${HOME} (LT I (B) Residential) and the fertiliser plant ${PLANT} (HT I Industry). Pick one in the Site menu above.</p></div>`; };
 const cid = x => `${x}-${SS.state.area}-${SS.state.page}`;
-const TOD_BANDS = () => ({bands:SS.windowBands([{from:36, to:68, kind:"solar", label:"ToD rebate"}, {from:68, to:96, kind:"evening", label:"ToD surcharge"}])});
+/* the order's ToD windows: HT II and HT I rebate 09-17 and surcharge 17-24; LT I (B) residential a flat Rs 0.50/kWh
+   rebate 09-17 and no surcharge (p.301) */
+const TOD_BANDS = () => ({bands:SS.windowBands([{from:36, to:68, kind:"solar", label:"ToD rebate"}, ...(curSid === HOME ? [] : [{from:68, to:96, kind:"evening", label:"ToD surcharge"}])])});
 const line = (sets, unit, extra) => U.line(sets, unit, Object.assign({plugins:{legend:{position:"bottom"}, ssBands:TOD_BANDS()}}, extra || {}));
 const C1 = "#257de0", C2 = "#f47230", C3 = "#00a37a", GRAY = "#9c9c9c";
 
@@ -55,7 +77,7 @@ if (SS.NAV.biz && SS.NAV.biz !== BIZ) SS.NAV.biz = BIZ;
 /* ================================================================== BILL CHECK */
 const shortRef = r => String(r || "").replace(/^MERC Tariff Order for TPC-D[^)]*\)\s*/, "").replace(/^-\s*/, "");
 async function billView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   body.innerHTML = loading("recomputing the bill under the official order…");
   const month = P.bcMonth || "";
   const b = await api(`/bill-check?site_id=${sid}${month ? `&month=${month}` : ""}`);
@@ -75,8 +97,9 @@ async function billView(body, acc, site, sid){
     ${m.available ? `<div class="pcard"><h3>${esc(site.name)} — ${esc(m.month)} bill from the meter series ${lab("SYNTHETIC", "SYNTHETIC SITE")} ${lab("SIMULATED_EXECUTION", "MANAGED = SIMULATED")}</h3>
       <div class="prow"><label class="psel">Month <select id="bcM">${m.months.map(x => `<option ${x === m.month ? "selected" : ""}>${x}</option>`).join("")}</select></label>
         <span class="small muted">Baseline = usual operation; managed = SuryaSetu plans executed in simulation (backtest ${runTag(m.run_id)}).</span></div>
-      <div class="pmini wide">${[["Baseline bill", rs(m.baseline.total_inr)], ["Managed bill", rs(m.managed.total_inr)], ["Difference", rs(m.saving_inr)],
-        ["Billing demand", `${n0(m.baseline.billing_demand)} → ${n0(m.managed.billing_demand)} ${esc(m.baseline.demand_unit)}`], ["kVAh", `${n0(m.baseline.kvah)} → ${n0(m.managed.kvah)}`]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+      <div class="pmini wide">${[["Baseline bill", rs(m.baseline.total_inr)], ["Managed bill", rs(m.managed.total_inr)], ["Difference", rs(m.saving_inr, m.baseline.total_inr < 1e5 ? 2 : 0)],
+        m.contract_demand === null || m.contract_demand === undefined ? ["Billing demand", "none (no demand charge)"] : ["Billing demand", `${n0(m.baseline.billing_demand)} → ${n0(m.managed.billing_demand)} ${esc(m.baseline.demand_unit)}`],
+        m.baseline.kvah > 0 ? ["kVAh", `${n0(m.baseline.kvah)} → ${n0(m.managed.kvah)}`] : ["kWh", `${n0(m.baseline.kwh)} → ${n0(m.managed.kwh)}`]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
       <div class="scroll"><table class="ptable"><tr><th>Line (order reference)</th><th class="n">Baseline quantity</th><th class="n">Rate</th><th class="n">Baseline</th><th class="n">Managed</th><th class="n">Difference</th><th>Label</th></tr>${lineRows(m.lines, true)}</table></div>
       <div class="tiny muted">${esc(m.contract_note || "")} · ${esc(m.history_note || "")} · ${esc(b.provenance.not_in_order)}</div></div>` : `<div class="pcard">${esc(m.note)}</div>`}`;
   const sel = $("#bcM", body); if (sel) sel.onchange = e => { P.bcMonth = e.target.value; billView(body, acc, site, sid); };
@@ -84,7 +107,7 @@ async function billView(body, acc, site, sid){
 
 /* ================================================================== TOMORROW'S PLAN */
 async function tomorrowView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   body.innerHTML = loading("planning tomorrow with the site optimiser…");
   const date = P.tDate || "2026-03-20";
   const t = await api(`/tomorrow?site_id=${sid}&date=${date}`);
@@ -94,15 +117,16 @@ async function tomorrowView(body, acc, site, sid){
     <div class="prow"><label class="psel">Day <select id="tD">${(t.days || [date]).map(d => `<option ${d === date ? "selected" : ""}>${d}</option>`).join("")}</select></label>
       <span class="stchip ${t.status.status === "FEASIBLE" ? "ok" : "warn"}">${ic(t.status.status === "FEASIBLE" ? "check" : "shield")}${esc(t.status.status)}</span>
       <a class="pbtn pri-btn" href="#biz/approvals">${ic("check")} Review and approve</a></div>
-    <div class="pmini wide">${[["Expected saving, P10", rs(e.p10)], ["P50", rs(e.p50)], ["P90", rs(e.p90)], ["Demand guard (P90 case)", `${n0(g.guard_level)} ${esc(g.unit)}`],
-      ["Billing-demand floor", `${n0(g.billing_demand_floor)} ${esc(g.unit)}`], ["P90 peak, plan / usual P50", `${n0(g.p90_window_md)} / ${n0(g.usual_p50_window_md)}`]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+    ${t.site_note ? `<div class="tiny muted mb">${lab("SYNTHETIC", "PLANNED: ELIGIBLE JOB ONLY")} ${esc(t.tariff ? t.tariff.id : "")} · ${esc(t.site_note)}</div>` : ""}
+    <div class="pmini wide">${[["Expected saving, P10", rs(e.p10, 2)], ["P50", rs(e.p50, 2)], ["P90", rs(e.p90, 2)], ...(g.unit ? [["Demand guard (P90 case)", `${n0(g.guard_level)} ${esc(g.unit)}`],
+      ["Billing-demand floor", `${n0(g.billing_demand_floor)} ${esc(g.unit)}`], ["P90 peak, plan / usual P50", `${n0(g.p90_window_md)} / ${n0(g.usual_p50_window_md)}`]] : [["Demand guard", "not needed: no demand charge"]])].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
     <div class="tiny muted mb">${lab("SYNTHETIC", "MODELLED ₹")} ${esc(e.note)}</div>
     <div class="pgrid2"><div class="pcard"><h3>Forecast bands ${lab("SYNTHETIC", "FORECAST P10–P90")}</h3><div class="chart"><canvas id="${cid("tF")}"></canvas></div><div class="tiny muted">${esc(f.source || "")}</div></div>
       <div class="pcard"><h3>Site import: usual vs plan, with the demand guard ${lab("SYNTHETIC")}</h3><div class="chart"><canvas id="${cid("tS")}"></canvas></div><div class="tiny muted">${esc(g.note)}</div></div></div>
     ${ch ? `<div class="pcard"><h3>Mall zone temperature: plan vs usual ${lab("ASSUMED", "WP4 MODEL")}</h3><div class="chart"><canvas id="${cid("tZ")}"></canvas></div><div class="tiny muted">Comfort band ${esc((ch.band_c || [23, 25.5]).join("–"))} °C while open (A-MALL-01).</div></div>` : ""}
     <div class="pcard"><h3>Actions and why ${lab("SYNTHETIC")}</h3><div class="scroll"><table class="ptable"><tr><th>When</th><th>Asset</th><th>Action</th><th class="n">Up to</th><th class="n">Energy</th><th class="n">Price</th><th>Reason</th></tr>
       ${t.actions.map(a => `<tr><td>${a.start}–${a.end}</td><td>${esc(a.asset)}</td><td>${a.action === "increase" ? "▲ increase" : "▼ reduce"}</td><td class="n">${n0(a.max_change_kw, 1)} kW</td><td class="n">${n0(a.energy_kwh, 1)} kWh</td><td class="n">₹${n0(a.price_inr_kwh, 2)}/kWh</td><td class="small why">${esc(a.reason)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">No change from usual operation is worth making tomorrow.</td></tr>`}</table></div>
-      <div class="tiny muted">Prices: per kWh at the order's energy + ToD + wheeling rates (pf 0.98, A-OPT-01). Shifted energy is not counted as saved.</div></div>`;
+      <div class="tiny muted">Prices: per kWh at the order's energy + ToD + wheeling rates${isMall(sid) ? " (pf 0.98, A-OPT-01)" : sid === PLANT ? " (kVAh billing at the plant's pf 0.96)" : " (first slab; the slab itself does not change with the hour)"}. Shifted energy is not counted as saved.</div></div>`;
   $("#tD", body).onchange = ev => { P.tDate = ev.target.value; tomorrowView(body, acc, site, sid); };
   SS.chart(cid("tF"), line([{label:"Load q90", data:f.load_q90, borderColor:"transparent", backgroundColor:"rgba(37,125,224,.15)", fill:"+1"}, {label:"Load q10", data:f.load_q10, borderColor:"transparent", fill:false},
     {label:"Load q50", data:f.load_q50, borderColor:C1}, {label:"Solar q50", data:f.pv_q50, borderColor:C2}], "kW"));
@@ -114,19 +138,19 @@ async function tomorrowView(body, acc, site, sid){
 
 /* ================================================================== APPROVALS */
 async function approvalsView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   body.innerHTML = loading("loading tomorrow's recommendations…");
   const date = P.tDate || "2026-03-20";
   const a = await api(`/approvals?site_id=${sid}&date=${date}`);
   const e = a.expected_saving_inr;
-  const STC = {proposed:"warn", approved:"ok", rejected:"mute", expired:"mute", executed:"ok", failed:"warn"};
+  const STC = {proposed:"warn", approved:"ok", rejected:"mute", expired:"mute", executed:"ok", failed:"warn", operator_instruction:"ok", scheduled:"ok"};
   body.innerHTML = `${head("Approvals", `${esc(site.name)} · ${esc(date)} · plan ${runTag(a.run_id)}`, ["SYNTHETIC", "SIMULATED_EXECUTION"])}
     <div class="pmini wide">${[["Expected saving P10 / P50 / P90", `${rs(e.p10)} / ${rs(e.p50)} / ${rs(e.p90)}`], ["To review", a.recommendations.filter(r => r.status === "proposed" && !r.covered_by).length],
       ["Approved or covered", a.recommendations.filter(r => r.status === "approved" || r.covered_by).length], ["Standing permissions", a.rules.filter(r => r.status === "active").length]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
     <div class="pcard"><h3>Recommendations for ${esc(date)} ${lab("SYNTHETIC")}</h3><div class="scroll"><table class="ptable"><tr><th>Asset</th><th>Window</th><th class="n">Up to</th><th class="n">Est. ₹</th><th>Why</th><th>Status</th><th></th></tr>
       ${a.recommendations.filter(r => r.status !== "expired").map(r => `<tr><td><b>${esc(r.asset)}</b><div class="tiny muted">${esc(r.controller)}</div></td><td>${esc(r.window)}</td><td class="n">${n0(r.power_kw, 1)} kW</td><td class="n">${rs(r.est_saving_inr)}</td>
         <td class="small why">${esc((r.actions[0] || {}).reason || "")}${r.note ? `<div class="tiny muted">${esc(r.note)}</div>` : ""}</td>
-        <td><span class="stchip ${STC[r.status] || "mute"}">${esc(r.covered_by && r.status === "proposed" ? "covered by permission" : r.status)}</span></td>
+        <td><span class="stchip ${STC[r.status] || "mute"}">${esc(r.covered_by && r.status === "proposed" ? "covered by permission" : r.status === "scheduled" ? "instruction issued" : r.status)}</span></td>
         <td>${a.can_decide && (r.status === "proposed" || r.status === "approved") ? `<div class="pbtns"><button class="pbtn sm pri-btn" data-ap="${r.id}">Approve</button><button class="pbtn sm" data-mo="${r.id}" data-s="${r.start_block}" data-e="${r.end_block}">Modify</button><button class="pbtn sm" data-rj="${r.id}">Reject</button></div>` : ""}</td></tr>`).join("")}</table></div>
       <form id="moF" class="pform" hidden><b>Modify <span id="moN"></span></b> <label>From <input name="start_h" type="number" step="0.25" min="0" max="24"></label><label>To <input name="end_h" type="number" step="0.25" min="0" max="24"></label>
         <label>Max kW <input name="max_kw" type="number" step="1" min="1" placeholder="no cap"></label><button class="pbtn sm pri-btn">Save and approve</button></form></div>
@@ -135,8 +159,8 @@ async function approvalsView(body, acc, site, sid){
         <label>Max kW <input name="max_kw" type="number" placeholder="no cap"></label><label>Valid (days) <input name="days_valid" type="number" value="30"></label><button class="pbtn sm pri-btn">Grant</button></form>
         <div class="tiny muted">A permission covers future recommendations inside its window and limits; you can revoke it at any time.</div>
         ${a.rules.length ? `<table class="ptable mt">${a.rules.map(r => `<tr><td class="small">${esc(r.json.text)}</td><td>${esc(r.status)}</td><td>${r.status === "active" ? `<button class="pbtn sm" data-rv="${r.id}">Revoke</button>` : ""}</td></tr>`).join("")}</table>` : ""}</div>
-      <div class="pcard"><h3>Send to devices ${lab("SIMULATED_EXECUTION")}</h3><p class="small">Approved and permission-covered actions go through the eight safety steps (approval, prepare, permission, compatibility, execute, verify, fail-safe, audit) and the device protocols of the Devices tab. A command without acknowledgement is released to the device's baseline schedule and the day is re-optimised.</p>
-        <div class="pbtns"><button class="pbtn pri-btn" id="dsp">${ic("play")} Dispatch approved actions</button><button class="pbtn" id="stp">${ic("reset")} Emergency stop</button><button class="pbtn ghost sm" id="stc">Clear stop</button></div>
+      <div class="pcard"><h3>Send to devices ${lab("SIMULATED_EXECUTION")}</h3><p class="small">${sid === PLANT ? "The packing line has no device protocol in this build: an approved run becomes an audited operator instruction (start time and window); SuryaSetu sends no command to it." : "Approved and permission-covered actions go through the eight safety steps (approval, prepare, permission, compatibility, execute, verify, fail-safe, audit) and the device protocols of the Devices tab. A command without acknowledgement is released to the device's baseline schedule and the day is re-optimised."}${sid === HOME ? " The home's EV charger takes an OCPP 1.6J charging profile." : ""}</p>
+        <div class="pbtns"><button class="pbtn pri-btn" id="dsp">${ic("play")} ${sid === PLANT ? "Issue approved instructions" : "Dispatch approved actions"}</button><button class="pbtn" id="stp">${ic("reset")} Emergency stop</button><button class="pbtn ghost sm" id="stc">Clear stop</button></div>
         <div id="dspR" class="mt"></div></div></div>` : `<div class="pcard">${ic("shield")} Signed in as admin: read-only. Only the site's own customer can approve, modify, reject or dispatch.</div>`}
     <div class="pcard"><h3>Recent commands</h3>${cmdTable(a.commands)}</div>`;
   const re = () => approvalsView(body, acc, site, sid);
@@ -161,18 +185,25 @@ const cmdTable = cs => cs && cs.length ? `<div class="scroll"><table class="ptab
 /* ================================================================== SAVINGS (12-month backtest) */
 const chart = (s, name) => (s.charts || []).find(x => x.split("?")[0].endsWith(name)) || "";
 async function backtestView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   body.innerHTML = loading("loading the 12-month backtest…");
   const s = await api(`/savings?site_id=${sid}`);
   if (!s.available){ body.innerHTML = `${head("Savings (12-month backtest)", "", ["SIMULATED_EXECUTION"])}<div class="pcard">${esc(s.note)}</div>`; return; }
-  const h = s.headline, v = h.verified_saving_inr, pct = h.verified_saving_pct_of_baseline_bill, pl = s.placebo, en = s.energy, c = s.co2, cm = s.comfort;
+  const h = s.headline, v = h.verified_saving_inr, pct = h.verified_saving_pct_of_baseline_bill, pl = s.placebo, en = s.energy, c = s.co2, cm = s.comfort, jb = s.job;
+  const lakh = money, MU = s.contract_unit || "kVA", dp = sid === HOME ? 2 : 0;
   body.innerHTML = `${head("Savings (12-month backtest)", `${esc(s.period.reporting_year)} · baseline year ${esc(s.period.baseline_year)} ${runTag(s.run_id)}`, ["SYNTHETIC", "REAL_PUBLIC", "SIMULATED_EXECUTION"])}
     <div class="pmini wide">${[["Verified saving P10", lakh(v.p10)], ["P50", lakh(v.p50)], ["P90", lakh(v.p90)], ["P50 as % of the bill", `${n0(pct.p50, 2)} %`],
       ["Simulated true saving", `${lakh(h.simulated_true_saving_inr)} ${h.true_inside_verified_range ? "✓ inside range" : "outside range"}`], ["Placebo test", pl.passed ? "passed" : "FAILED"]].map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join("")}</div>
     <div class="tiny muted mb">${esc(h.wording)} Estimator: ${esc(h.estimator)}; uncalibrated ${lakh(h.uncalibrated_saving_inr.p50)} (P50).</div>
+    ${(s.mv_warnings || []).length ? `<div class="note warn">${ic("shield")} <b>Whole-meter warnings</b> (raised from data a pilot also has):<ul class="small">${s.mv_warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+    ${s.option_b ? `<div class="pcard"><h3>Device-meter verification (IPMVP Option B) ${lab("SIMULATED_EXECUTION", "DEVICE METER")} ${lab("ASSUMED", "A-BT-19")}</h3>
+      <div class="pmini wide">${[["Device-meter saving P10", money(s.option_b.total_inr.p10)], ["P50", money(s.option_b.total_inr.p50)], ["P90", money(s.option_b.total_inr.p90)],
+        ["Device runs (reporting year)", s.option_b.device.reporting_days_with_run], ["Usual start (baseline-year log)", Object.entries(s.option_b.device.usual_start_h).map(([k, n]) => `${k} h × ${n}`).join(", ")],
+        ["Simulated truth", s.option_b.true_inside ? "✓ inside range" : "outside range"]].map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join("")}</div>
+      <p class="small">${esc(s.option_b.method)}. Assumption: ${esc(s.option_b.assumption)}.</p><p class="tiny muted">${esc(s.option_b.note)}</p></div>` : ""}
     <div class="pcard"><h3>Monthly ₹: simulated truth and the verified range ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Monthly saving with the verified P10–P90 range" src="${chart(s, "monthly_saving.png")}">
-      <div class="scroll"><table class="ptable"><tr><th>Month</th><th class="n">Baseline bill</th><th class="n">True saving</th><th class="n">Verified P10 / P50 / P90</th><th class="n">Peak kVA avoided</th><th class="n">Shifted kWh</th><th class="n">Avoided kWh</th><th class="n">Rebound kWh</th></tr>
-      ${s.monthly.map(r => `<tr><td><b>${esc(r.month)}</b>${r.flags ? `<div class="tiny mflag">${esc(r.flags)}</div>` : ""}</td><td class="n">${rs(r.baseline_bill_inr)}</td><td class="n"><b>${rs(r.true_saving_inr)}</b></td><td class="n">${rs(r.mv_saving_p10_inr)} / ${rs(r.mv_saving_p50_inr)} / ${rs(r.mv_saving_p90_inr)}</td>
+      <div class="scroll"><table class="ptable"><tr><th>Month</th><th class="n">Baseline bill</th><th class="n">True saving</th><th class="n">Verified P10 / P50 / P90</th><th class="n">${s.contract_unit ? `Peak ${esc(MU)} avoided` : "Peak avoided (no demand charge)"}</th><th class="n">Shifted kWh</th><th class="n">Avoided kWh</th><th class="n">Rebound kWh</th></tr>
+      ${s.monthly.map(r => `<tr><td><b>${esc(r.month)}</b>${r.flags ? `<div class="tiny mflag">${esc(r.flags)}</div>` : ""}</td><td class="n">${rs(r.baseline_bill_inr)}</td><td class="n"><b>${rs(r.true_saving_inr, dp)}</b></td><td class="n">${rs(r.mv_saving_p10_inr, dp)} / ${rs(r.mv_saving_p50_inr, dp)} / ${rs(r.mv_saving_p90_inr, dp)}</td>
         <td class="n">${n0(r.md_avoided_true)}</td><td class="n">${n0(r.shifted_kwh)}</td><td class="n">${n0(r.avoided_kwh)}</td><td class="n">${n0(r.rebound_kwh)}</td></tr>`).join("")}</table></div>
       <div class="tiny muted">Bad months are kept in every total. "NOT VERIFIED" means the month's verified range includes zero.</div></div>
     <div class="pgrid2"><div class="pcard"><h3>Peak demand avoided ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Peak demand by month" src="${chart(s, "peak_demand.png")}"></div>
@@ -182,15 +213,17 @@ async function backtestView(body, acc, site, sid){
       <div class="pcard"><h3>Placebo test and uncertainty</h3><img class="pchartimg" alt="Placebo distribution" src="${chart(s, "placebo.png")}">
         <p class="small">${esc(pl.note)} Annual placebo P10 / P50 / P90: ${rs(pl.annual_inr.p10)} / ${rs(pl.annual_inr.p50)} / ${rs(pl.annual_inr.p90)} — <b>${pl.passed ? "passed" : "failed"}</b> (${esc(pl.rule)}).
         Baseline model out-of-sample CV(RMSE) ${n0(s.baseline_model.lomo_daily_cvrmse_pct, 1)} %.</p></div></div>
-    <div class="pgrid2"><div class="pcard"><h3>Comfort</h3><p class="small">Degree-hours above ${cm.band_c[1]} °C while open: usual ${n0(cm.baseline_degree_hours_above)}, managed ${n0(cm.managed_degree_hours_above)}. Mean open-hours zone ${n0(cm.baseline_mean_open_c, 2)} → ${n0(cm.managed_mean_open_c, 2)} °C.</p></div>
+    <div class="pgrid2">${cm ? `<div class="pcard"><h3>Comfort</h3><p class="small">Degree-hours above ${cm.band_c[1]} °C while open: usual ${n0(cm.baseline_degree_hours_above)}, managed ${n0(cm.managed_degree_hours_above)}. Mean open-hours zone ${n0(cm.baseline_mean_open_c, 2)} → ${n0(cm.managed_mean_open_c, 2)} °C.</p></div>` : ""}
+      ${jb ? `<div class="pcard"><h3>The flexible job: ${esc(jb.name)} (${n0(jb.kw, 1)} kW × ${n0(jb.duration_h, 1)} h) ${lab("SYNTHETIC", "PACKAGE JOB")}</h3><p class="small">Usual start ${n0(jb.baseline_start_h, 2)} h; window ${esc(jb.package_window)}. On ${jb.days_with_job} days the package ran it; the plan moved it on ${jb.days_planned} (mean start ${n0(jb.mean_planned_start_h, 2)} h). Moved ${n0(jb.moved_kwh)} kWh — shifted, not saved.</p>
+        ${jb.shift_cost_inr ? `<p class="small">Cost of moving the run (package shift cost ₹${n0(jb.shift_cost_inr_kwh, 2)}/kWh, ${lab("SYNTHETIC")}): ${money(jb.shift_cost_inr)}; simulated true saving net of it <b>${money(jb.saving_net_of_shift_cost_inr)}</b>. The bill saving above is before this cost.</p>` : ""}<p class="tiny muted">${esc(jb.note)}</p></div>` : ""}
       <div class="pcard"><h3>Sensitivity: better-run baseline</h3>${s.sensitivity ? `<p class="small">${esc(s.sensitivity.note)}: verified ${lakh(s.sensitivity.verified_saving_inr.p10)} / ${lakh(s.sensitivity.verified_saving_inr.p50)} / ${lakh(s.sensitivity.verified_saving_inr.p90)}; true ${lakh(s.sensitivity.simulated_true_saving_inr)}; placebo ${s.sensitivity.placebo_passed ? "passed" : "failed"} ${runTag(s.sensitivity.run_id)}.</p>` : "<p class='muted'>Not run.</p>"}</div></div>
-    <div class="pcard"><h3>DISCOM procurement view (separate — not a saving to the mall) ${lab("REAL_PUBLIC", "IEX PRICES")}</h3><p class="small">${s.discom_procurement_view.available ? `${esc(s.discom_procurement_view.label)}: ${rs(s.discom_procurement_view.value_inr)} over ${s.discom_procurement_view.days_with_prices} days with prices. ${esc(s.discom_procurement_view.note)}` : esc(s.discom_procurement_view.note)}</p></div>
+    <div class="pcard"><h3>DISCOM procurement view (separate — not a saving to the ${noun(sid)}) ${lab("REAL_PUBLIC", "IEX PRICES")}</h3><p class="small">${s.discom_procurement_view.available ? `${esc(s.discom_procurement_view.label)}: ${rs(s.discom_procurement_view.value_inr)} over ${s.discom_procurement_view.days_with_prices} days with prices. ${esc(s.discom_procurement_view.note)}` : esc(s.discom_procurement_view.note)}</p></div>
     <div class="pcard"><h3>Limits</h3><ul class="small">${s.limits.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="tiny muted">Reproduce: <code>${esc(s.command)}</code></div></div>`;
 }
 
 /* ================================================================== REAL VS SIMULATED */
 async function provView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   const p = await api(`/provenance?site_id=${sid}`);
   body.innerHTML = `${head("Real vs simulated", `Every input and output with its label ${runTag(p.run_id)}`, p.labels)}
     <div class="pcard"><h3>Inputs</h3><div class="scroll"><table class="ptable"><tr><th>Input</th><th>Label</th><th>Source</th><th>Check</th></tr>
@@ -203,7 +236,7 @@ async function provView(body, acc, site, sid){
 
 /* ================================================================== DEVICES (WP7 protocol log) */
 async function devicesView(body, acc, site, sid){
-  if (!isMall(sid)) return needMall(body, sid);
+  if (!isRP(sid)) return needMall(body, sid);
   const tok = body.dataset.dtok = String((+body.dataset.dtok || 0) + 1);
   const draw = async () => {
     if (body.dataset.dtok !== tok || !document.body.contains(body)) return false;
@@ -226,11 +259,14 @@ async function devicesView(body, acc, site, sid){
 }
 
 /* a refusal (another customer's mall, admin on a control route) keeps the persona switch on screen */
-const guarded = (title, fn) => async (body, ...rest) => {
-  try { await fn(body, ...rest); }
+const guarded = (title, fn) => async (body, acc, site, sid, ...rest) => {
+  const pk = picked();
+  if (pk && pk !== sid) { sid = pk; site = Object.assign({}, site, {site_id:pk, name:NAMES[pk]}); }
+  curSid = isRP(sid) ? sid : "";
+  try { await fn(body, acc, site, sid, ...rest); }
   catch(e){
     const ps = persona();
-    body.innerHTML = `${head(title, "", [])}<div class="note bad"><b>Refused:</b> ${esc(e.message)}${ps ? ` <span class="muted">(viewing as <b>${esc(ps.user)}</b>, role ${esc(ps.role)}; WP9: an operator reaches only its own mall)</span>` : ""}</div>`;
+    body.innerHTML = `${head(title, "", [])}<div class="note bad"><b>Refused:</b> ${esc(e.message)}${ps ? ` <span class="muted">(viewing as <b>${esc(ps.user)}</b>, role ${esc(ps.role)}; WP9: a customer reaches only its own site; admin never reads a household)</span>` : ""}</div>`;
   }
 };
 P.reg("biz", "billcheck", guarded("Bill check", billView));

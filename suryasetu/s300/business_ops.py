@@ -1,5 +1,6 @@
 """
-WP6 — the screens of the Business (mall) workspace, served under /api/product/business/*:
+WP6 — the screens of the Business (mall) workspace, served under /api/product/business/* (WP11: also the real-proof
+home SITE-035 under LT I (B) Residential and the fertiliser plant SITE-300 under HT I Industry):
 
   bill check        a month's bill recomputed line by line under the official order (REAL_PUBLIC tariff), next to the
                     hand-computed reference bill that tests/test_tariff_engine.py reproduces to the paisa
@@ -40,15 +41,32 @@ REFERENCE = dict(
     expected_total_inr=4190508.40,
     description=("HT II mall, July 2025, contract demand 1,400 kVA. Load 00-06 200 kVA, 06-09 400, 09-17 1,000, "
                  "17-22 1,200, 22-24 300; on 15 July 18:00-18:30 1,500 kVA. Preceding billing demands 1,300 and "
-                 "1,600 kVA. Every step computed by hand from the order's clauses (pp. 319-334)."))
+                 "1,600 kVA. Every step computed by hand from the order's clauses (pp. 319-334)."),
+    test="tests/test_tariff_engine.py::test_reference_bill_ht_ii_july_to_the_paisa")
+REFERENCES = {
+    BP.TARIFF_ID: REFERENCE,
+    BP.HOME_TARIFF_ID: dict(
+        month="2025-07", hourly_kw=[0.75] * 24, sanctioned_kw=12.0, expected_total_inr=5938.90,
+        description=("LT I (B) home on a 3-phase connection, 12 kW sanctioned, July 2025: 0.75 kW all day (558 kWh, 186 kWh "
+                     "in 09:00-17:00). Telescopic slabs (p.300, A-TAR-10), solar-hours rebate Rs 0.50/kWh (p.301), "
+                     "wheeling 2.76 Rs/kWh, fixed Rs 160 + Rs 250 for the load above 10 kW (p.301 note a)."),
+        test="tests/test_tariff_home_industry.py::test_reference_bill_home_july_to_the_paisa"),
+    BP.INDUSTRY_TARIFF_ID: dict(
+        month="2025-10", hourly_kva=[10000] * 9 + [8000] * 8 + [12000] * 7, contract_demand=13000.0,
+        history_billing_demand=[], expected_total_inr=54041199.40,
+        description=("HT I industry, October 2025, contract demand 13,000 kVA: 00-09 10,000 kVA, 09-17 8,000, 17-24 12,000 "
+                     "(7,378,000 kVAh). Energy 6.11 and wheeling 0.78 Rs/kVAh (p.316), ToD -10 / 0 / -25 / +20 % (p.317), "
+                     "demand Rs 400/kVA on 12,000 kVA (pp.333-334), bulk-consumption rebate (p.330, A-TAR-13)."),
+        test="tests/test_tariff_home_industry.py::test_reference_bill_industry_october_to_the_paisa"),
+}
 
 
 def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def tariff():
-    return TM.load(BP.TARIFF_ID + ".json")
+def tariff(site_id: str | None = None):
+    return TM.load((BP.tariff_id(site_id) if site_id else BP.TARIFF_ID) + ".json")
 
 
 def tariff_source(tv=None) -> dict:
@@ -63,9 +81,10 @@ def _lines(b: TE.Bill) -> list:
 
 
 def _bill(b: TE.Bill) -> dict:
+    r1 = lambda v: None if v is None else round(v, 1)
     return dict(period=[b.period_start, b.period_end], days=b.days, kwh=round(b.kwh, 1), kvah=round(b.kvah, 1),
-                window_md=round(b.window_md, 1), recorded_md=round(b.recorded_md, 1),
-                billing_demand=round(b.billing_demand, 1), contract_demand=b.contract_demand, demand_unit=b.demand_unit,
+                window_md=r1(b.window_md), recorded_md=r1(b.recorded_md),
+                billing_demand=r1(b.billing_demand), contract_demand=b.contract_demand, demand_unit=b.demand_unit,
                 load_factor_pct=round(getattr(b, "load_factor_pct", 0.0) or 0.0, 2), lines=_lines(b),
                 total_inr=round(b.total_inr, 2))
 
@@ -102,39 +121,44 @@ def _intervals(folder: str):
 def _no_run(site_id):
     return dict(available=False, run_id=None, banner=BANNER, provenance=dict(note="no backtest run on disk"),
                 note=(f"No 12-month backtest for {site_id} yet. Run: python tools/backtest_year.py --site {site_id} "
-                      "--tariff MH_TPC-D_HT-II-Commercial_FY2025-26.json --year 2025"))
+                      f"--tariff {BP.tariff_id(site_id) if site_id in BP.SITES else BP.TARIFF_ID}.json --year 2025"))
 
 
 # ---------------------------------------------------------------------------------------------- bill check
-def reference_bill() -> dict:
-    tv = tariff()
-    R = REFERENCE
-    y, m = map(int, R["month"].split("-"))
+def reference_bill(tv=None) -> dict:
+    """The hand-computed reference bill of a tariff version (each one a test reproduced to the paisa)."""
+    tv = tv or tariff()
+    R = REFERENCES[tv.id]
     ts = pd.date_range(f"{R['month']}-01", periods=pd.Period(R["month"]).days_in_month * 96, freq="15min")
-    kva = np.asarray(R["hourly_kva"], float)[ts.hour]
-    d, hm, val, n = R["spike"]
-    i = int(np.where(ts == pd.Timestamp(f"{R['month']}-{d:02d} {hm}"))[0][0])
-    kva[i:i + n] = val
-    kvah = kva * 0.25
-    b = TE.bill(pd.DataFrame(dict(ts=ts, import_kwh=kvah * 0.98, import_kvah=kvah)), tv, R["contract_demand"], "kVA",
-                R["history_billing_demand"])
+    if "hourly_kw" in R:                                    # kWh tariff: no kVA, no contract
+        kwh = np.asarray(R["hourly_kw"], float)[ts.hour] * 0.25
+        b = TE.bill(pd.DataFrame(dict(ts=ts, import_kwh=kwh)), tv, options=dict(sanctioned_kw=R["sanctioned_kw"]))
+    else:
+        kva = np.asarray(R["hourly_kva"], float)[ts.hour]
+        if R.get("spike"):
+            d, hm, val, n = R["spike"]
+            i = int(np.where(ts == pd.Timestamp(f"{R['month']}-{d:02d} {hm}"))[0][0])
+            kva[i:i + n] = val
+        kvah = kva * 0.25
+        b = TE.bill(pd.DataFrame(dict(ts=ts, import_kwh=kvah * 0.98, import_kvah=kvah)), tv, R["contract_demand"], "kVA",
+                    R["history_billing_demand"])
     out = _bill(b)
     out.update(description=R["description"], expected_total_inr=R["expected_total_inr"],
-               matches_hand_computation=abs(b.total_inr - R["expected_total_inr"]) < 0.005,
-               test="tests/test_tariff_engine.py::test_reference_bill_ht_ii_july_to_the_paisa")
+               matches_hand_computation=abs(b.total_inr - R["expected_total_inr"]) < 0.005, test=R["test"])
     return out
 
 
 def bill_check(site_id: str, month: str | None = None) -> dict:
     """The official order applied line by line: the reference bill, and the mall's own month from the backtest's
     meter series (baseline twin and SuryaSetu-managed twin)."""
-    tv = tariff()
-    ref = reference_bill()
-    run_id = "BILL-" + _sha(json.dumps([tv.id, REFERENCE], sort_keys=True).encode())[:12].upper()
+    tv = tariff(site_id)
+    ref = reference_bill(tv)
+    run_id = "BILL-" + _sha(json.dumps([tv.id, REFERENCES[tv.id]], sort_keys=True).encode())[:12].upper()
     out = dict(run_id=run_id, site_id=site_id, banner=BANNER, tariff=tariff_source(tv), reference=ref,
                provenance=dict(tariff="REAL_PUBLIC: " + (tv.source.order_no if tv.source else tv.id),
                                reference_load="ASSUMED: a stated test profile, not a meter",
                                mall_load="SYNTHETIC (baseline twin) / SIMULATED_EXECUTION (managed twin)",
+                               site_kind=BP.kind(site_id),
                                not_in_order="fuel adjustment charge and electricity duty are published separately "
                                             "(A-BT-11)"))
     folder, st = backtest_run(site_id)
@@ -146,15 +170,19 @@ def bill_check(site_id: str, month: str | None = None) -> dict:
     months = sorted(set(rep.ts.dt.strftime("%Y-%m")))
     month = month if month in months else ("2025-07" if "2025-07" in months else months[0])
     cd, unit = st["site"]["contract_demand"], st["site"]["contract_unit"]
-    pf = st["config"].get("pf", BP.PF)
+    opts = dict(pf=st["config"].get("pf", BP.PF))
+    if site_id not in BP.MALLS:                       # the run's own billing inputs (runner.simulate_flex)
+        fs = BP.flex_site(site_id)
+        opts = dict(pf=fs.pf or opts["pf"], sanctioned_kw=fs.labels["sanctioned_kw"])
+    pf = opts["pf"]
     from ..backtest import runner as BR
     D = len(pre) // 96
     hist = BR.history_billing_demand(tv, [pd.Timestamp(t).date() for t in pre.ts.iloc[::96]],
-                                     pre.baseline_import_kw.to_numpy().reshape(D, 96), cd, pf)
+                                     pre.baseline_import_kw.to_numpy().reshape(D, 96), cd, pf) if tv.demand else []
     bills = {}
     for twin in ("baseline", "managed"):
         fr = pd.DataFrame(dict(ts=rep.ts, import_kwh=np.clip(rep[f"{twin}_import_kw"].to_numpy(), 0, None) * 0.25))
-        bm = TE.bill_months(fr, tv, cd, unit, hist, dict(pf=pf))
+        bm = TE.bill_months(fr, tv, cd, unit, hist, opts)
         bills[twin] = next(b for b in bm if b.period_start[:7] == month)
     lines = []
     for lb, lm in zip(_lines(bills["baseline"]), _lines(bills["managed"])):
@@ -164,8 +192,9 @@ def bill_check(site_id: str, month: str | None = None) -> dict:
     out["mall"] = dict(available=True, run_id=st["run_id"], month=month, months=months,
                        baseline=_bill(bills["baseline"]), managed=_bill(bills["managed"]), lines=lines,
                        saving_inr=round(bills["baseline"].total_inr - bills["managed"].total_inr, 2),
-                       contract_note=st["site"].get("contract_note"),
-                       history_note="11-month history floor from the baseline year under the FY2025-26 rule (A-BT-08)")
+                       contract_demand=cd, contract_unit=unit, contract_note=st["site"].get("contract_note"),
+                       history_note=("11-month history floor from the baseline year under the FY2025-26 rule (A-BT-08)"
+                                     if tv.demand else "no demand charge in this tariff: no billing-demand history"))
     return out
 
 
@@ -189,16 +218,17 @@ def _hm(k):
     return f"{int(h) % 24:02d}:{int(round((h % 1) * 60)):02d}" if k < 96 else "24:00"
 
 
-def tod_label(tv, date):
-    sp = TE.slot_prices(tv, pd.Timestamp(date).date(), pf=BP.PF)
+def tod_label(tv, date, pf: float | None = None):
+    sp = TE.slot_prices(tv, pd.Timestamp(date).date(), pf=pf or BP.PF)
     return np.asarray(sp["price_per_kwh"], float)
 
 
-def actions(plan: dict, tv=None) -> list:
+def actions(plan: dict, tv=None, pf: float | None = None) -> list:
     """The plan's changes as actions: each contiguous stretch where an asset runs above or below its usual schedule,
     with the price it moves from or to and why."""
-    tv = tv or tariff()
-    price = tod_label(tv, plan["date"])
+    tv = tv or tariff(plan.get("site_id") if plan.get("site_id") in BP.SITES else None)
+    price = tod_label(tv, plan["date"], pf)
+    surcharge = any((w.pct or 0) > 0 or (w.inr_per_unit or 0) > 0 for w in tv.tod)   # LT I (B): none (p.301)
     out = []
     for a in plan["assets"]:
         if not a.get("planned"):
@@ -215,14 +245,15 @@ def actions(plan: dict, tv=None) -> list:
                 out.append(dict(asset_id=a["asset_id"], asset=a["name"], type=a["type"], action=sign,
                                 start=_hm(i), end=_hm(j), start_block=i, end_block=j,
                                 max_change_kw=round(float(np.abs(d[i:j]).max()), 1), energy_kwh=round(kwh, 1),
-                                price_inr_kwh=round(pr, 2), reason=_reason(a, sign, i, j, pr, price, plan)))
+                                price_inr_kwh=round(pr, 2), reason=_reason(a, sign, i, j, pr, price, plan, surcharge)))
     return sorted(out, key=lambda x: (x["start_block"], x["asset_id"]))
 
 
-def _reason(a, sign, i, j, pr, price, plan):
+def _reason(a, sign, i, j, pr, price, plan, surcharge: bool = True):
     lo, hi = float(np.min(price)), float(np.max(price))
     when = "a low-price (ToD rebate) period" if pr <= lo + 0.25 * (hi - lo) else \
-        "the evening ToD surcharge" if pr >= hi - 0.25 * (hi - lo) else "a mid-price period"
+        ("the evening ToD surcharge" if surcharge else "the full-rate hours (no ToD rebate)") \
+        if pr >= hi - 0.25 * (hi - lo) else "a mid-price period"
     ex = a.get("extra") or {}
     if a["type"] == "chiller":
         if sign == "increase":
@@ -230,6 +261,14 @@ def _reason(a, sign, i, j, pr, price, plan):
                     f"inside the {ex.get('band', [23, 25.5])} °C comfort band (WP4 model).")
         return (f"Coast on the stored coolth during {when} (₹{pr:.2f}/kWh); comfort band held, demand guard "
                 f"{plan['site'].get('guard_kw', 0):.0f} kW respected.")
+    if a["type"] in ("ev_ac_charger", "ev_smart_charger"):
+        return (f"{'Charge the car' if sign == 'increase' else 'Hold the usual evening charge'} "
+                f"{'during ' + when if sign == 'increase' else 'out of ' + when} (₹{pr:.2f}/kWh incl. wheeling); the "
+                "car still gets the same energy before departure.")
+    if a["type"] == "packing_line":
+        return (f"{'Run' if sign == 'increase' else 'Move'} the 2-hour packing block "
+                f"{'in ' + when if sign == 'increase' else 'out of ' + when} (₹{pr:.2f}/kWh); inside the plant's approved "
+                "window 10:00-16:00, product buffers stay within 388-676 t (A-BT-18).")
     if a["type"] == "ev_fleet":
         return (f"{'Charge' if sign == 'increase' else 'Hold charging'} during {when} (₹{pr:.2f}/kWh); every EV still "
                 "gets its energy by departure (check 4).")
@@ -251,9 +290,10 @@ def _band_saving(plan: dict, site, state, tv) -> dict:
     for name, b, pv in (("high_demand_low_solar", "base_q90", "pv_q10"), ("central", "base_q50", "pv_q50"),
                         ("low_demand_high_solar", "base_q10", "pv_q90")):
         base, sol = np.asarray(s[b], float), np.asarray(s[pv], float)
-        c = {}
+        other = np.maximum(base - uc, 0)                      # base_q* is the whole site demand on the usual schedule;
+        c = {}                                                # the rest of the site never goes below zero (as the planner)
         for k, ctrl in (("usual", uc), ("plan", pc)):
-            net = base - uc + ctrl - sol                      # base_q* is the whole site demand on the usual schedule
+            net = other + ctrl - sol
             fr = dict(ts=ts, import_kwh=np.clip(net, 0, None) * 0.25, export_kwh=np.clip(-net, 0, None) * 0.25)
             c[k] = TE.day_cost(fr, tv, site.contract_demand, site.contract_unit, state, dict(pf=site.pf))["total_inr"]
         res[name] = round(c["usual"] - c["plan"], 2)
@@ -266,28 +306,30 @@ def _band_saving(plan: dict, site, state, tv) -> dict:
 
 
 def tomorrow(site_id: str, date: str = "2026-03-20") -> dict:
-    site = BP.mall_site(site_id)
+    site = BP.site(site_id)
     tv = site.tariff
     plan = BP.plan_day(site_id, date)
     state = BP.month_state(site, date)
-    acts = actions(plan, tv)
+    acts = actions(plan, tv, site.pf)
     s = plan["site"]
     return dict(run_id=plan["run_id"], site_id=site_id, date=date, banner=BANNER, status=plan["plan_status"],
+                kind=BP.kind(site_id), tariff=tariff_source(tv), site_note=site.labels.get("locked_note"),
                 provenance=dict(plan["provenance"], prices="REAL_PUBLIC: " + (tv.source.order_no if tv.source else tv.id),
                                 expected_saving="MODELLED on SYNTHETIC forecast; not a measured saving"),
                 forecast=dict(load_q10=s["base_q10"], load_q50=s["base_q50"], load_q90=s["base_q90"], pv_q10=s["pv_q10"],
                               pv_q50=s["pv_q50"], pv_q90=s["pv_q90"], source=plan["provenance"].get("forecast")),
                 schedule=dict(usual_kw=s["usual_kw"], plan_kw=s["plan_kw"], stressed_plan_kw=s["stressed_plan_kw"],
-                              price_inr_kwh=[round(x, 3) for x in tod_label(tv, date)],
+                              price_inr_kwh=[round(x, 3) for x in tod_label(tv, date, site.pf)],
                               assets=[dict(asset_id=a["asset_id"], name=a["name"], type=a["type"], usual_kw=a["usual_kw"],
                                            plan_kw=a["plan_kw"], planned=a.get("planned", False),
                                            est_saving_inr=a.get("est_saving_inr"),
                                            zone_c=(a.get("extra") or {}).get("temp_c"),
                                            usual_zone_c=(a.get("extra") or {}).get("usual_temp_c"),
                                            band_c=(a.get("extra") or {}).get("band")) for a in plan["assets"]]),
-                demand_guard=dict(plan["demand"], guard_kw=s.get("guard_kw"),
-                                  note=("P90 demand guard: the plan's high-demand, low-solar case stays at or below the "
-                                        "month's billing-demand floor unless raising it pays (WP2)")),
+                demand_guard=(dict(plan["demand"], guard_kw=s.get("guard_kw"),
+                                   note=("P90 demand guard: the plan's high-demand, low-solar case stays at or below the "
+                                         "month's billing-demand floor unless raising it pays (WP2)"))
+                              if "demand" in plan else dict(guard_kw=None, note=f"no demand charge in {tv.category}: no demand guard")),
                 actions=acts, expected_saving_inr=_band_saving(plan, site, state, tv),
                 money=dict(saving_q50=plan["money"]["saving_q50"], saving_guarded=plan["money"]["saving_guarded"],
                            usual_cost_inr=plan["money"]["usual_cost"]["total_inr"],
@@ -309,6 +351,9 @@ def savings(site_id: str) -> dict:
     _, sens = backtest_run(site_id, 1.0)
     charts = sorted(p.name for p in (folder / "charts").glob("*.png"))
     return dict(available=True, run_id=st["run_id"], site_id=site_id, banner=BANNER, labels=st["labels"],
+                kind=st["site"].get("kind", "Mall"), job=st.get("job"), contract_unit=st["site"].get("contract_unit"),
+                option_b=st.get("option_b"), mv_warnings=st["headline"].get("mv_warnings", []),
+                tariff_id=st["tariff"]["id"],
                 provenance=dict(st["labels"], verified="M&V estimate from the meter series only (IPMVP Option C style)",
                                 true="simulation only: the twins' bill difference; a pilot never sees this"),
                 period=st["period"], headline=st["headline"], by_line_item=st["by_line_item"], energy=st["energy"],
@@ -345,7 +390,9 @@ def _assumptions(prefixes=("A-OPT", "A-MALL", "A-BT", "A-TAR", "A-FC")) -> list:
 
 
 def real_vs_simulated(site_id: str) -> dict:
-    tv = tariff()
+    tv = tariff(site_id)
+    k = BP.kind(site_id)
+    noun = {"Mall": "Mall", "Home": "Home", "Fertiliser": "Plant"}[k]
     src = tariff_source(tv)
     folder, st = backtest_run(site_id)
     weather = {}
@@ -360,15 +407,25 @@ def real_vs_simulated(site_id: str) -> dict:
          f"{src.get('commission', '')} {src.get('order_no', '')}, {src.get('page_ref', '')}", src.get("url", ""),
          f"sha256 {src.get('sha256', '')[:16]}…"),
         ("Fuel adjustment charge, electricity duty", "ASSUMED", "not modelled (published separately); A-BT-11", "", ""),
-        ("Mall attributes (area, opening hours, equipment, PV size)", "SYNTHETIC", "Surya300 package (read-only)", "",
+        (f"{noun} attributes (area, opening hours, equipment, PV size)", "SYNTHETIC", "Surya300 package (read-only)", "",
          "checksum-verified package"),
-        ("Mall load and solar, 15-min", "SYNTHETIC", "Surya300 package; WP4 model calibrated to it; A-BT-02 noise", "", ""),
+        ((f"{noun} load and solar, 15-min", "SYNTHETIC", "Surya300 package; WP4 model calibrated to it; A-BT-02 noise", "", "")
+         if k == "Mall" else
+         (f"{noun} load, 15-min", "SYNTHETIC", "Surya300 one-year volume set S300-365-balanced, days drawn by season and "
+          "day type (A-BT-15); the package's flexible job on its own days (A-BT-16)", "", "")),
         ("Weather (temperature, irradiance, humidity)", "REAL_PUBLIC", "NASA POWER hourly, two Mumbai grid cells (A-MALL-15)",
          "https://power.larc.nasa.gov/", "; ".join(f"{k} {str(v)[:12]}…" for k, v in weather.items())),
         ("Day-ahead weather forecast", "ASSUMED", "actual + daily error (A-BT-03); no archived forecast", "", ""),
         ("Load forecast P10/P50/P90", "SYNTHETIC", "WP3 LightGBM quantile service trained on synthetic history", "", ""),
-        ("Building physics (RC zone, plant curve, comfort band)", "ASSUMED", "published benchmarks, A-MALL-01…15", "", ""),
-        ("Contract demand, power factor", "ASSUMED", "A-OPT-02 (110 % of highest unmanaged demand), A-OPT-01 pf 0.98", "", ""),
+        *([("Building physics (RC zone, plant curve, comfort band)", "ASSUMED", "published benchmarks, A-MALL-01…15", "", ""),
+           ("Contract demand, power factor", "ASSUMED", "A-OPT-02 (110 % of highest unmanaged demand), A-OPT-01 pf 0.98", "", "")]
+          if k == "Mall" else
+          [("What is planned", "ASSUMED", "only the package's eligible job; locked devices stay in the base load (A-BT-17)"
+            + ("; packing window and buffers A-BT-18" if k == "Fertiliser" else ""), "", ""),
+           ("Contract demand, power factor", "ASSUMED" if k == "Fertiliser" else "SYNTHETIC",
+            "A-OPT-02 sizing; Surya300 site power factor 0.96" if k == "Fertiliser"
+            else "no contract demand in LT I (B); 3-phase connection and 12 kW sanctioned load (A-TAR-11); smart meter (A-TAR-12)",
+            "", "")]),
         ("Plan execution, device response", "SIMULATED_EXECUTION", "no real equipment controlled; protocol simulators (WP7)",
          "", ""),
         ("Grid emission factor", "REAL_PUBLIC", "CEA CO2 Baseline Database v21, 0.710 tCO2/MWh (P_EF_GRID)", "", ""),

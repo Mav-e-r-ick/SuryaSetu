@@ -179,13 +179,16 @@ class CentralSystem:
             raise Malformed(f"{type(payload).__name__}: {name}: {str(e)[:160]}") from e
 
 
+EV_KINDS = ("ev_fleet", "ev_ac_charger")       # a fleet hub (mall) or one home charger: the same OCPP 1.6J profile
+
+
 class OCPPChargerAdapter(DeviceAdapter):
     protocol = "OCPP 1.6J"
 
     def __init__(self, cs: CentralSystem | None, cp_id: str, mode: str, log, timeout_s: float = 5.0,
                  heartbeat_timeout_s: float = 15.0, name: str = "ocpp"):
         ep = f"ws://{cs.host}:{cs.port}/{cp_id}" if cs else f"ocpp://{cp_id}"
-        super().__init__(name, ep, mode, ("ev_fleet",), log)
+        super().__init__(name, ep, mode, EV_KINDS, log)
         self.cs, self.cp_id, self.timeout_s, self.hb_timeout = cs, cp_id, float(timeout_s), float(heartbeat_timeout_s)
         self.profile_id = PROFILE_BASE + (abs(hash(cp_id)) % 10000)
         self._twin = None
@@ -243,7 +246,7 @@ class OCPPChargerAdapter(DeviceAdapter):
         return kw
 
     def send_schedule(self, kind: str, plan_kw, base_kw, window: tuple, date: str) -> dict:
-        if kind != "ev_fleet":
+        if kind not in EV_KINDS:
             raise Refused(f"{kind}: not an EV charger")
         plan = np.clip(np.asarray(plan_kw, float), 0, None)
         prof = OC.profile(plan, date, self.profile_id, stack_level=1)

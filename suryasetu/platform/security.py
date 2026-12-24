@@ -141,18 +141,19 @@ def site_access(db: DB, user: dict, site_id: str, perm: str = "site:read") -> di
 
 
 ADMIN_BUSINESS_READ = {"site:read", "rec:read", "economics:read"}
+ADMIN_SEGMENTS = ("commercial", "industrial")            # never "residential": the admin does not read households
 
 
 def business_access(db: DB, user: dict, site_id: str, perm: str = "site:read") -> dict:
-    """Business (commercial) workspace: a customer user reaches only its own sites (site_access); the platform admin
-    may READ every commercial site (no decisions, no device control). Household sites never open this way."""
+    """Business workspace: a customer user reaches only its own sites (site_access); the platform admin may READ every
+    commercial or industrial site (no decisions, no device control). Household sites never open this way."""
     if user["role"] == "admin":
         if perm not in ADMIN_BUSINESS_READ:
             db.audit(user["username"], perm, site_id, "denied", role="admin", reason="admin is read-only here")
             raise AccessDenied(f"role admin may only read business sites ({perm} denied)")
         site = db.get("sites", site_id)
         cust = db.get("customers", site["customer_id"]) if site else None
-        if not site or not cust or cust["segment"] != "commercial":
+        if not site or not cust or cust["segment"] not in ADMIN_SEGMENTS:
             raise AccessDenied("no such business site")
         db.audit(user["username"], perm, site_id, "ok", role="admin")
         return site

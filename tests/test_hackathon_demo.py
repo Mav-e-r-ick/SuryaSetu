@@ -40,7 +40,8 @@ def test_assumptions_page_lists_every_register_row():
 
 
 def test_hackathon_documents_exist_and_their_links_resolve():
-    need = ["README.md", "DEMO_SCRIPT.md", "REAL_VS_SIMULATED.md", "BACKTEST_RESULTS.md", "ASSUMPTIONS.md", "LIMITATIONS.md"]
+    need = ["README.md", "DEMO_SCRIPT.md", "REAL_VS_SIMULATED.md", "BACKTEST_RESULTS.md", "ASSUMPTIONS.md", "LIMITATIONS.md",
+            "WP11_HOME_INDUSTRY.md", "BACKTEST_HOME.md", "BACKTEST_INDUSTRY.md"]
     for n in need:
         assert (DOCS / n).is_file(), n
     for f in [DOCS / n for n in need] + [ROOT / "README.md"]:

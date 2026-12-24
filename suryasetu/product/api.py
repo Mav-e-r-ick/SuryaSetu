@@ -97,8 +97,9 @@ def _biz(request: Request, site_id: str, perm: str = "site:read", own: bool = Tr
     original reach: planning views (own=False) on any mall, everything else only on the account's own sites."""
     from ..platform import security as SEC
     from ..s300 import business_actions as BA, business_plan as BP
-    if site_id not in BP.MALLS:
-        raise HTTPException(404, f"{site_id} is not a Business mall site ({BP.MALLS[0]}..{BP.MALLS[-1]})")
+    if site_id not in BP.SITES:
+        raise HTTPException(404, f"{site_id} is not a real-proof site (malls {BP.MALLS[0]}..{BP.MALLS[-1]}, "
+                                 f"home {BP.HOME_SITE}, plant {BP.INDUSTRY_SITE})")
     tok = _token(request)
     if tok:
         d = BA.db()
@@ -108,6 +109,9 @@ def _biz(request: Request, site_id: str, perm: str = "site:read", own: bool = Tr
         except SEC.AccessDenied as e:
             raise HTTPException(401 if "signed in" in str(e) or "expired" in str(e) else 403, str(e))
         return u
+    if site_id == BP.HOME_SITE:                           # a household opens only for its own householder (WP9)
+        raise HTTPException(403, f"{site_id} is a household: it opens only for its own householder (sign in as "
+                                 f"{BA.user_name(site_id)}), never through a business account or the admin")
     acc = _business(request)
     if own:
         _site(acc, site_id)                               # 403 unless the account owns the site
@@ -128,13 +132,14 @@ def _visible(request: Request) -> tuple[dict, list]:
         except SEC.AccessDenied as e:
             raise HTTPException(401, str(e))
         if u["role"] == "admin":
-            return u, list(BP.MALLS)
+            return u, [s for s in BP.SITES if s != BP.HOME_SITE]      # never a household (security.ADMIN_SEGMENTS)
         if u["role"] not in SEC.CUSTOMER_ROLES:
             raise HTTPException(403, f"role {u['role']} has no Business workspace")
         return u, [s["id"] for s in d.query("SELECT id FROM sites WHERE customer_id = ?", (u["customer_id"],))]
     acc = _business(request)
     own = {s["site_id"] for s in acc.get("sites", [])}
-    return dict(username=f"account:{acc['account_id']}", role="commercial", owned=[s for s in BP.MALLS if s in own]), list(BP.MALLS)
+    rp = [s for s in BP.SITES if s != BP.HOME_SITE]
+    return dict(username=f"account:{acc['account_id']}", role="commercial", owned=[s for s in rp if s in own]), rp
 
 
 def _ret(out: dict, **extra) -> dict:
@@ -172,7 +177,9 @@ def business_malls(request: Request):
     from ..s300 import business_plan as BP
     u, sites = _visible(request)
     return _ret(dict(sites=sites, owned=u.get("owned", sites), all_malls=list(BP.MALLS), tariff_id=BP.TARIFF_ID, banner=BP.BANNER, role=u["role"],
-                     note="Surya300 mall sites (SYNTHETIC) billed under MERC TPC-D HT II Commercial FY2025-26 (REAL_PUBLIC)"),
+                     kinds={s: BP.kind(s) for s in sites}, tariffs={s: BP.tariff_id(s) for s in sites},
+                     note=("Surya300 sites (SYNTHETIC) billed under the MERC TPC-D FY2025-26 order (REAL_PUBLIC): malls HT II "
+                           "Commercial, home SITE-035 LT I (B) Residential, plant SITE-300 HT I Industry")),
                 provenance=dict(sites="SYNTHETIC", tariff="REAL_PUBLIC"))
 
 

@@ -7,10 +7,14 @@ The mall sites, their customers, demo users, controllable assets, connectors and
 platform database of their own (SURYASETU_BUSINESS_DB, default <product root>/business.db), seeded on first use:
 
   users      mall281 … mall290  role 'commercial', one customer per mall (sees and decides only its own site)
-             admin              role 'admin' (reads every business site; never approves or controls)
+             home035            role 'residential', the real-proof home SITE-035 (WP11)
+             plant300           role 'industrial', the fertiliser plant SITE-300 (WP11)
+             admin              role 'admin' (reads every commercial and industrial site, never a household;
+                                never approves or controls)
   assets     the planned assets of each mall, with the controller their commands travel on:
              chiller plant / AHU -> 'bms' (Modbus TCP building controller), EV chargers -> 'ocpp_charger' (OCPP 1.6J),
-             decorative lighting -> 'relay'
+             decorative lighting -> 'relay'; the home's EV charger -> 'ocpp_charger'; the plant's packing line ->
+             'operator' (no PLC protocol in this build: an approved run becomes an operator instruction, not a command)
 Tomorrow's plan (business_plan.plan_day) becomes one recommendation per asset and day. A recommendation can be
 approved, modified (narrower window or lower power cap: a new recommendation replaces it, its rupee estimate is scaled
 by the share of the change kept and flagged as not re-optimised), rejected, or covered by a standing permission.
@@ -34,8 +38,13 @@ from ..platform import security as SEC
 from ..platform.db import DB, new_id
 from . import business_plan as BP
 
-CONTROLLER = {"chiller": "bms", "ahu": "bms", "ev_fleet": "ocpp_charger", "lighting_nonessential": "relay"}
-MODEL = {"chiller": "thermal", "ahu": "thermal", "ev_fleet": "ev", "lighting_nonessential": "curtail"}
+CONTROLLER = {"chiller": "bms", "ahu": "bms", "ev_fleet": "ocpp_charger", "lighting_nonessential": "relay",
+              "ev_ac_charger": "ocpp_charger", "packing_line": "operator"}
+MODEL = {"chiller": "thermal", "ahu": "thermal", "ev_fleet": "ev", "lighting_nonessential": "curtail",
+         "ev_ac_charger": "ev", "packing_line": "run"}
+# the real-proof home and plant next to the malls: (user, role / segment, category, display name, subtype)
+OTHERS = {BP.HOME_SITE: ("home035", "residential", "LT I (B)", "Modelled Home 035 (synthetic)", "home"),
+          BP.INDUSTRY_SITE: ("plant300", "industrial", "HT I", "Modelled Fertiliser Plant 300 (synthetic)", "fertiliser")}
 ADMIN = "admin"
 _LOCK = threading.RLock()
 _DB: dict = {}
@@ -60,25 +69,26 @@ def db() -> DB:
 
 
 def user_name(sid: str) -> str:
-    return f"mall{sid[-3:]}"
+    return OTHERS[sid][0] if sid in OTHERS else f"mall{sid[-3:]}"
 
 
 def seed(d: DB):
     """Idempotent: organisation, one customer + demo user per mall, the admin user, consent for automation."""
     if d.get("organisations", "org_platform") is None:
         d.insert("organisations", dict(id="org_platform", name="SuryaSetu platform (demo)", kind="platform"))
-    for sid in BP.MALLS:
+    for sid in BP.SITES:
         cid = f"CUS-{sid}"
+        _, seg, cat, name, sub = OTHERS.get(sid, (None, "commercial", "HT II", f"Modelled Mall {sid[-3:]} (synthetic)", "mall"))
         if d.get("customers", cid) is None:
-            d.insert("customers", dict(id=cid, org_id=None, discom_id=None, segment="commercial",
-                                       display_name=f"Modelled Mall {sid[-3:]} (synthetic)", consumer_category="HT II",
-                                       tariff_id=None, created_at=time.time(), demo=1))
-            d.insert("sites", dict(id=sid, customer_id=cid, name=f"Modelled Mall {sid[-3:]} (Surya300, synthetic)",
-                                   subtype="mall", state="Maharashtra", discom_area="TPC-D", smart_meter=1,
-                                   solar_status="existing", json=dict(banner=BP.BANNER, provenance="SYNTHETIC")))
+            d.insert("customers", dict(id=cid, org_id=None, discom_id=None, segment=seg, display_name=name,
+                                       consumer_category=cat, tariff_id=None, created_at=time.time(), demo=1))
+            d.insert("sites", dict(id=sid, customer_id=cid, name=name.replace("(synthetic)", "(Surya300, synthetic)"),
+                                   subtype=sub, state="Maharashtra", discom_area="TPC-D", smart_meter=1,
+                                   solar_status="none" if sid == BP.HOME_SITE else "existing",
+                                   json=dict(banner=BP.BANNER, provenance="SYNTHETIC")))
             SEC.set_consent(d, cid, "automation", True, "demo-seed")
         if d.one("SELECT id FROM users WHERE username = ?", (user_name(sid),)) is None:
-            SEC.create_user(d, user_name(sid), secrets.token_hex(16), "commercial", customer_id=cid, demo=True)
+            SEC.create_user(d, user_name(sid), secrets.token_hex(16), seg, customer_id=cid, demo=True)
     if d.one("SELECT id FROM users WHERE username = ?", (ADMIN,)) is None:
         SEC.create_user(d, ADMIN, secrets.token_hex(16), "admin", org_id="org_platform", demo=True)
 
@@ -91,7 +101,7 @@ def ensure_assets(d: DB, sid: str, plan: dict):
         d.insert("assets", dict(id=a["asset_id"], site_id=sid, kind=a["type"], name=a["name"],
                                 params=dict(flex_class=a.get("flex_class")), critical=0, controllable=1, controller=ctl,
                                 data_class="SIMULATED"))
-    for ctl in set(CONTROLLER.values()):
+    for ctl in sorted({CONTROLLER[a["type"]] for a in plan["assets"] if a["type"] in CONTROLLER} - {"operator"}):
         cid = f"conn-{sid}-{ctl}"
         if d.get("connectors", cid) is None:
             d.insert("connectors", dict(id=cid, kind=ctl, site_id=sid, mode="mock", status="online", last_seen=time.time(),
@@ -108,7 +118,7 @@ def _rec_json(a: dict, plan: dict, date: str) -> dict | None:
         return None
     s, e = int(ch[0]), int(ch[-1]) + 1
     from .business_ops import actions
-    acts = [x for x in actions(dict(plan, assets=[a])) if x["asset_id"] == a["asset_id"]]
+    acts = [x for x in actions(dict(plan, assets=[a]), pf=(plan.get("tariff") or {}).get("pf")) if x["asset_id"] == a["asset_id"]]
     return dict(model=MODEL[a["type"]], asset_type=a["type"], date=date, plan_run_id=plan["run_id"], start_block=s,
                 end_block=e, runtime_min=(e - s) * 15, power_kw=round(float(np.abs(d).max()), 2),
                 profile_kw=[round(float(x), 3) if abs(x) > tol else 0.0 for x in d], plan_kw=[round(float(x), 3) for x in p],
@@ -306,6 +316,9 @@ def dispatch(user: dict, sid: str, date: str) -> dict:
                          "('approved','proposed')", (sid, date)):
             if r["status"] == "proposed" and A.covering_rule(r) is None:
                 continue
+            if CONTROLLER.get(r["json"].get("asset_type")) == "operator":
+                out.append(_operator_instruction(d, user, r))
+                continue
             if hasattr(dev, "prepare"):
                 dev.prepare(r)
             c = A.execute(r, approver=user["username"])
@@ -322,11 +335,31 @@ def dispatch(user: dict, sid: str, date: str) -> dict:
                                 approvals="platform/automation.py (one approval service)"))
 
 
+def _operator_instruction(d: DB, user: dict, r: dict) -> dict:
+    """An approved run of an asset with no device protocol (the packing line): SuryaSetu sends nothing; the plant's
+    operator gets the start time. Audited like a command, never counted as an executed one."""
+    j = r["json"]
+    hm = lambda k: f"{k // 4:02d}:{k % 4 * 15:02d}"
+    up = [i for i, (p, u) in enumerate(zip(j["plan_kw"], j["usual_kw"])) if p > u + 1e-6]
+    was = [i for i, (p, u) in enumerate(zip(j["plan_kw"], j["usual_kw"])) if u > p + 1e-6]
+    start = up[0] if up else j["start_block"]
+    text = (f"Start the packing run at {hm(start)} on {j['date']}"
+            + (f" instead of the usual {hm(was[0])}" if was else "")
+            + "; keep product buffers inside 388-676 t (A-BT-18).")
+    d.audit(user["username"], "operator_instruction", r["id"], "ok", asset=r["asset_id"], text=text)
+    d.update("recommendations", "id", r["id"], status="scheduled")      # issued once; the operator runs it
+    return dict(id=None, recommendation_id=r["id"], asset_id=r["asset_id"], status="operator_instruction", attempts=0,
+                steps=[("approval", f"approved recommendation {r['id']}"), ("instruction", text),
+                       ("execute", "not by SuryaSetu: no PLC protocol in this build; the operator starts the run "
+                                   "(the backtest simulates it: SIMULATED_EXECUTION)")],
+                device=None)
+
+
 def reoptimise(sid: str, date: str, hold: list) -> dict:
     """Fail-safe re-plan: the assets in `hold` stay on their usual schedule; the others are re-optimised around them."""
     from ..core import site_optimiser as SO
     from dataclasses import replace
-    site = BP.mall_site(sid)
+    site = BP.site(sid)
     site = replace(site, assets=[dict(a, flex_enabled=False) if a["asset_id"] in hold else a for a in site.assets])
     res = SO.optimise(site, date, BP.forecast(sid, date), BP.month_state(site, date))
     return dict(run_id=res["run_id"], status=res["plan_status"]["status"], held_on_usual=hold,

@@ -96,7 +96,7 @@ def test_admin_reads_every_business_site_and_controls_nothing(C):
     from suryasetu.s300 import business_actions as BA
     h = tok(C, "admin")
     s = C.get(f"{API}/session", headers=h).json()
-    assert s["user"]["role"] == "admin" and s["sites"] == MALLS
+    assert s["user"]["role"] == "admin" and s["sites"] == MALLS + ["SITE-300"]        # WP11: the plant, never the home
     for path in READS:
         r = C.get(f"{API}/{path}", params=p("SITE-283"), headers=h)
         assert r.status_code == 200, (path, r.status_code, r.text)

@@ -30,7 +30,8 @@ py -3 tools/hackathon_demo.py --check   # end-to-end smoke test, incl. a live fa
 Start at [`docs/hackathon/README.md`](docs/hackathon/README.md). The other entry points:
 - [5-minute demo script](docs/hackathon/DEMO_SCRIPT.md);
 - [real vs simulated](docs/hackathon/REAL_VS_SIMULATED.md);
-- [backtest results](docs/hackathon/BACKTEST_RESULTS.md);
+- [backtest results](docs/hackathon/BACKTEST_RESULTS.md) (mall), [home](docs/hackathon/BACKTEST_HOME.md) and [plant](docs/hackathon/BACKTEST_INDUSTRY.md);
+- [home and plant (WP11)](docs/hackathon/WP11_HOME_INDUSTRY.md);
 - [assumptions](docs/hackathon/ASSUMPTIONS.md);
 - [limitations](docs/hackathon/LIMITATIONS.md).
 

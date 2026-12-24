@@ -2,7 +2,7 @@
 
 **SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION.**
 
-The Business (mall) workspace now runs on official tariff rules, public data, a 12-month backtest with placebo-calibrated savings, and two real device protocols driven against local simulators. There are no real customers and no real equipment.
+The Business workspace (ten malls and, since WP11, one home and one fertiliser plant) now runs on official tariff rules, public data, a 12-month backtest with placebo-calibrated savings, and two real device protocols driven against local simulators. There are no real customers and no real equipment.
 
 ## Run it
 
@@ -35,6 +35,7 @@ The 5-minute walkthrough is [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 | WP8 | Physical demo with real hardware: **not done**. It was optional, and real hardware needs the owner's go-ahead. | — | — |
 | WP9 | Platform roles on every Business route: the operator sees only its own mall, admin is read-only | `suryasetu/product/api.py`, `platform/security.py` | [WP9_SECURITY.md](WP9_SECURITY.md) |
 | WP10 | One-command demo, `run_hackathon.bat`, these documents | `tools/hackathon_demo.py`, `tools/hackathon_docs.py` | `tests/test_hackathon_demo.py` |
+| WP11 | The same standard for a home (SITE-035, LT I (B) Residential) and a plant (SITE-300, HT I Industry): both tariffs from the same order with reference bills to the paisa, the eligible job planned, 12-month backtests with whole-meter and device-meter (IPMVP Option B) verification, the screens and roles | `data/tariffs/`, `suryasetu/backtest/`, `s300/business_*.py` | [WP11_HOME_INDUSTRY.md](WP11_HOME_INDUSTRY.md), [BACKTEST_HOME.md](BACKTEST_HOME.md), [BACKTEST_INDUSTRY.md](BACKTEST_INDUSTRY.md) |
 
 ## The headline, and how to read it
 
@@ -43,6 +44,11 @@ Backtest `BT-BF08EAB8BEB8`, SITE-281, April 2025 to March 2026:
 - **Simulated true saving:** ₹6.93 lakh, 1.18 % of a ₹5.89 crore bill. It falls inside the verified range.
 - **Placebo test:** passed. The estimator finds no saving in the baseline year, when nothing was done.
 - **Better-run baseline:** with the controller starting 1 h before opening, the true saving drops to ₹3.57 lakh. Part of the saving is pre-cooling a baseline that starts cold.
+
+Home and plant (WP11), April 2025 to March 2026:
+- **Home SITE-035:** simulated true saving ₹924 a year, 1.19 % of a ₹77,862 bill, all from the solar-hours rebate. The whole-meter M&V cannot verify an effect this small and says so; the device-meter estimate is ₹916–931.
+- **Plant SITE-300:** simulated true saving ₹26.83 lakh, 0.38 % of a ₹70.31 crore bill (₹23.91 lakh after the package's cost of moving the packing run). The whole-meter range of ₹19.68–24.79 lakh is flagged as too narrow; the device-meter estimate is ₹26.59–27.03 lakh.
+- In the simulation the device-meter route recovers the truth by construction: it shows the pilot's method, not independent evidence.
 
 Rules for the numbers:
 - **Energy:** 417,564 kWh were **shifted**, and shifted energy is never called saved. Net import avoided was 14,111 kWh.
@@ -54,11 +60,12 @@ Rules for the numbers:
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): the 5-minute walkthrough.
 - [REAL_VS_SIMULATED.md](REAL_VS_SIMULATED.md): which input is real, which is synthetic or simulated, and the licence of each.
 - [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md): the full M&V report (generated).
+- [BACKTEST_HOME.md](BACKTEST_HOME.md) and [BACKTEST_INDUSTRY.md](BACKTEST_INDUSTRY.md): the home's and the plant's M&V reports (generated).
 - [ASSUMPTIONS.md](ASSUMPTIONS.md): every row of the assumptions register (generated).
 - [LIMITATIONS.md](LIMITATIONS.md): what this build does not show.
 - [BASELINE.md](BASELINE.md): the audit made before any change.
 
-Regenerate the two generated files with `py -3 tools/hackathon_docs.py`. A test fails if they are out of date.
+Regenerate the generated files with `py -3 tools/hackathon_docs.py`. A test fails if they are out of date.
 
 ## Rules this build kept
 

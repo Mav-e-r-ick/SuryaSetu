@@ -19,6 +19,18 @@ What this build does **not** show, in the order a reviewer is likely to ask.
 - **No diesel and no outages are simulated,** so there is no diesel saving and no diesel CO₂ line.
 - **IEX prices end in September 2025,** so the DISCOM procurement view covers 184 days. Its licence is recorded as proof-of-concept use only.
 
+## The home and the plant (WP11)
+
+- **Both are synthetic.** SITE-035 (home) and SITE-300 (fertiliser plant) are Surya300 sites. Their load is the package's one-year volume set, with days drawn by season and day type (A-BT-15). That load was generated on the package's own synthetic weather, so it does not respond to the real NASA POWER weather used by the M&V model.
+- **Only one job is planned at each site.** The home's EV charge and the plant's 2-hour packing run are the package's only eligible flexible loads. Every device the package locks stays in the base load (A-BT-17). SITE-035 has no solar and no battery. That choice avoids the export rule (A-TAR-04) and the package's unmodelled battery baseline.
+- **The home's saving is small.** It comes only from the ₹0.50/kWh solar-hours rebate on about 6.6 kWh of charging per job day, about 1 % of the bill. The usual charge falls in the order's unsurcharged 17:00–24:00 window, so there is no peak penalty to avoid.
+- **Whole-meter M&V cannot verify the home.** The home's daily meter-model error (CV(RMSE) about 20 %) is far larger than the effect. The whole-meter range comes out below zero and excludes the simulated truth. The Savings screen raises this warning from data a pilot also has, and shows the device-meter route next to it.
+- **The plant's whole-meter ranges are too narrow.** Only 4 of 12 monthly placebo ranges contain zero, where honest 80 % ranges give about 10. The simulated truth falls outside the verified range. The warning is shown, not hidden.
+- **The device-meter verification (IPMVP Option B) is not independent evidence here.** In the simulation the rest of the load is identical in both twins, so Option B recovers the simulated truth by construction. It shows the method a pilot would use on the charger's own meter or the packing line's sub-meter (A-BT-19). A pilot must test its key assumption: that nothing else at the site changes when the job moves.
+- **The packing line has no device protocol.** An approved run becomes an audited operator instruction. SuryaSetu sends no command to it.
+- **The plant's shift cost is reported, not netted.** The package's ₹1.0/kWh cost of moving the packing run is shown next to the bill saving, not inside it.
+- **Bulk-consumption rebate is applied conservatively.** The first lakh kVAh earns none, and the basis includes ToD (A-TAR-13). Digital-payment and e-bill discounts are not claimed (A-TAR-14).
+
 ## Devices
 
 - **Simulators, not equipment.** "Verified" on a command means the device holds and reports the schedule it was sent (read-back). It does not mean a meter saw the load change.
@@ -39,4 +51,4 @@ What this build does **not** show, in the order a reviewer is likely to ask.
 - **No national, state or DISCOM-wide scale-up.**
 - **No "saved" for shifted energy.**
 - **No CO₂ on shifted kWh.**
-- **No statement that a real mall would save this amount.**
+- **No statement that a real mall, home or plant would save this amount.**
