@@ -5,15 +5,16 @@ The one bill engine. Optimiser, backtest, UI and the older product / platform bi
 
 Line items (each carries amount, quantity, rate, provenance and the order reference it was computed from):
     energy            billed units (kWh or kVAh) x base energy charge (or slab / customer ToD rates)
-    tod               ToD rebate / surcharge: pct x base energy charge per window (order ToD table)
+    tod               ToD rebate / surcharge: pct x base energy charge per window, or a flat Rs per unit (order ToD table)
     wheeling          billed units x wheeling charge
     demand            billing demand x demand (fixed) charge; billing demand = max(actual MD in the billing window,
                       contract floor, history floor); MD integrated over the order's period (TPC-D: 30 min)
     contract_excess   excess of recorded MD over contract demand x multiplier x demand charge
     power_factor      PF penalty / incentive, only where the order has one (none under kVAh billing)
     load_factor       load-factor rebate on energy charges, where the order has one and its conditions hold
+    bulk_rebate       rebate on bulk monthly consumption (reverse telescopic tiers), where the order has one
     export_credit     export credit under the configured scheme
-    fixed             monthly per-connection charge
+    fixed             monthly per-connection charge (+ an additional charge per block of sanctioned load, where given)
     variable_adj      FAC / ZPPCA per unit: published monthly by the licensee, supplied as an option (else 0, flagged)
     prompt_payment    discount on the bill excluding taxes and duties, only if the option says the bill is paid in time
     tax:<code>        electricity duty / tax on sale: NOT_IN_ORDER (levied by the State Government), amount 0, flagged
@@ -290,6 +291,8 @@ def _prices(tv: TariffVersion, x: _Iv):
             m &= np.isin(x.months, w.months)
         if w.rate_inr is not None:
             base[m] = w.rate_inr
+        elif w.inr_per_unit is not None:
+            adj[m] = w.inr_per_unit
         else:
             adj[m] = base[m] * w.pct / 100.0
         zone[m] = i
@@ -307,6 +310,7 @@ DEFAULT_OPTIONS = dict(
     days=None,                       # period length override (customer tariffs: days the bill covers)
     zones="price",                   # net-metering zones: price (one per distinct price) or tod (one per ToD window)
     demand_from="import",            # import (default) or billed (gross metering: consumption) energy for MD
+    sanctioned_kw=None,              # sanctioned (connected) load, for a fixed charge that grows with load (LT I note a)
 )
 
 
@@ -352,13 +356,18 @@ def bill(intervals, tv: TariffVersion, contract_demand: float | None = None, con
         q = billed - (exp_c if scheme == "net_metering" else 0.0)
         if tv.energy.slab_basis == "monthly_equivalent":
             energy = slab_charge(max(q, 0.0) * 30 / x.days, tv.energy.slabs) * x.days / 30
+        elif tv.energy.slab_basis == "calendar_month":       # the month's units; a part month pro-rates the slab bounds
+            sf = _month_factor(x)
+            energy = slab_charge(max(q, 0.0) / sf, tv.energy.slabs) * sf
         else:
             energy = slab_charge(max(q, 0.0), tv.energy.slabs)
         if scheme == "net_metering":
             credit = -q * xr if q < 0 else 0.0
         else:
             credit = exp_c * xr if scheme != "none" else 0.0
-        tod_amt = 0.0
+        if scheme == "net_metering" and adj.any():
+            raise BillError("ToD with net metering is not modelled")
+        tod_amt = float(((load if scheme == "gross" else units) * adj).sum())
         energy_rate = None
     else:
         zones = zone if o["zones"] == "tod" else None
@@ -443,13 +452,39 @@ def bill(intervals, tv: TariffVersion, contract_demand: float | None = None, con
         else:
             why = "no contract demand: load factor not computed"
         out.lines.append(BillLine("load_factor", "Load factor incentive", rebate, lf, "%", None, prov, ref + L.ref, note=why))
+    # ---- bulk consumption rebate (month-level, reverse telescopic; a part month pro-rates the tier bounds)
+    R = tv.bulk_rebate
+    if R is not None:
+        sf = _month_factor(x)
+        tot = float(units.sum())
+        pct_units = slab_charge(tot / sf, R.tiers) * sf            # sum over tiers of units x pct
+        charge = energy + (tod_amt if R.basis == "energy_and_tod" else 0.0)
+        va = o["variable_adjustment_inr"]
+        charge += 0.0 if va is None else tot * float(va)
+        avg_pct = pct_units / tot if tot > 0 else 0.0
+        out.lines.append(BillLine("bulk_rebate", "Rebate on bulk consumption", -charge * avg_pct / 100.0, tot, unit, avg_pct, prov,
+                                  ref + R.ref, note=R.note or f"{avg_pct:.3f} % of the energy charge ({'energy + ToD' if R.basis == 'energy_and_tod' else 'energy'}{' + FAC' if va is not None else ''})"))
     # ---- export, fixed, variable adjustment
     if scheme != "none":
         out.lines.append(BillLine("export_credit", f"Export credit ({scheme})", -credit, out.export_kwh, "kWh", xr, prov, ref + tv.export.ref,
                                   note=tv.export.note))
     if tv.fixed.inr_month:
-        famt = tv.fixed.inr_month * x.days / 30 if (D is None or D.proration == "days_over_30") else tv.fixed.inr_month * factor
-        out.lines.append(BillLine("fixed", "Fixed charge", famt, None, "month", tv.fixed.inr_month, prov, ref + tv.fixed.ref))
+        F = tv.fixed
+        month = F.inr_month
+        fnote = ""
+        if F.extra_inr_per_block:
+            sk = o["sanctioned_kw"]
+            if sk is None:
+                fnote = f"additional Rs {F.extra_inr_per_block:g} per {F.extra_block_kw:g} kW above {F.extra_above_kw:g} kW not applied: sanctioned load not supplied"
+            else:
+                blocks = int(np.ceil(max(float(sk) - F.extra_above_kw, 0.0) / F.extra_block_kw - 1e-9))
+                month += blocks * F.extra_inr_per_block
+                fnote = f"sanctioned load {float(sk):g} kW: {blocks} x Rs {F.extra_inr_per_block:g} additional"
+        if D is None and tv.energy.slab_basis == "calendar_month" and tv.energy.slabs:   # a monthly bill, not days / 30
+            famt = month * _month_factor(x)
+        else:
+            famt = month * x.days / 30 if (D is None or D.proration == "days_over_30") else month * factor
+        out.lines.append(BillLine("fixed", "Fixed charge", famt, None, "month", month, prov, ref + F.ref, note=fnote))
     if tv.variable_adjustments:
         va = o["variable_adjustment_inr"]
         out.lines.append(BillLine("variable_adj", "FAC / ZPPCA (variable adjustment)", 0.0 if va is None else float(units.sum() * va),
@@ -534,6 +569,14 @@ def day_cost(intervals, tv: TariffVersion, contract_demand=None, contract_unit=N
 
 
 # ---------------------------------------------------------------------------------------------- optimiser view
+def _month_factor(x) -> float:
+    """Share of a calendar month the intervals cover (1 for a whole month; days / 30 without timestamps)."""
+    if x.dates is None:
+        return x.days / 30.0
+    dim = calendar.monthrange(x.dates[0].year, x.dates[0].month)[1]
+    return min(x.days / dim, 1.0)
+
+
 def energy_price(tv: TariffVersion, n: int = 96, months=None) -> np.ndarray:
     """Energy charge per billed unit for each of n equal slots of a day (base + ToD; slab tariffs: the first slab's
     rate, i.e. the marginal rate at zero consumption). Month-dependent windows need `months` (one value or per slot)."""
@@ -541,9 +584,9 @@ def energy_price(tv: TariffVersion, n: int = 96, months=None) -> np.ndarray:
     mo = None if months is None else np.broadcast_to(np.asarray(months), (n,))
     x = _Iv(hours=hours, months=mo, dates=None, interval_min=1440.0 / n, days=1.0, imp_kwh=np.zeros(n), imp_kvah=None,
             exp_kwh=np.zeros(n), load_kwh=None, pv_kwh=None, start=None, end=None, start_minute=0.0)
-    if tv.energy.slabs:
-        return np.full(n, float(tv.energy.slabs[0][1]))
     base, adj, _ = _prices(tv, x)
+    if tv.energy.slabs:
+        return np.full(n, float(tv.energy.slabs[0][1])) + adj
     return base + adj
 
 
@@ -554,6 +597,8 @@ def slot_prices(tv: TariffVersion, day: dt.date, interval_min: float = 15, pf: f
     ts = pd.date_range(pd.Timestamp(day), periods=n, freq=f"{int(interval_min)}min")
     x = _intervals(dict(ts=ts, import_kwh=np.zeros(n)), interval_min)
     base, adj, _ = _prices(tv, x)
+    if tv.energy.slabs:                  # slab tariffs: the first slab's rate (the bill engine prices the month's slabs)
+        base = np.full(n, float(tv.energy.slabs[0][1]))
     unit_price = base + adj * (1.0) + tv.energy.wheeling_inr
     if tv.tod_applies_to == "energy_and_wheeling" and tv.energy.wheeling_inr:
         unit_price = unit_price + adj / np.where(base > 0, base, 1) * tv.energy.wheeling_inr

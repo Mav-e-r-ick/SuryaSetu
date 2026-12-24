@@ -46,7 +46,8 @@ class EnergyRate:
     rate_inr: float = 0.0                      # base energy charge per unit (ignored when slabs are given)
     wheeling_inr: float = 0.0                  # wheeling charge per unit (no ToD adjustment)
     slabs: tuple = ()                          # ((upto_units | None, rate), ...) telescopic monthly slabs
-    slab_basis: str = "monthly_equivalent"     # slab charge on units scaled to 30 days, then scaled back
+    slab_basis: str = "monthly_equivalent"     # monthly_equivalent: units scaled to 30 days, then scaled back;
+                                               # calendar_month: the month's own units (a part month pro-rates the bounds)
     ref: str = ""
 
 
@@ -56,6 +57,7 @@ class TodWindow:
     end_h: float
     pct: float = 0.0                           # % of the base energy charge (rebate negative, surcharge positive)
     rate_inr: float | None = None              # absolute energy rate in this window (customer ToD blocks)
+    inr_per_unit: float | None = None          # flat adjustment per billed unit (rebate negative), e.g. TPC-D LT I solar hours
     months: tuple = ()                         # calendar months it applies in; empty = every month
     label: str = ""
     ref: str = ""
@@ -107,7 +109,19 @@ class ExportRule:
 @dataclass(frozen=True)
 class FixedCharge:
     inr_month: float = 0.0                     # per connection per month (demand-independent)
+    extra_inr_per_block: float = 0.0           # additional charge per block of load above extra_above_kw (or part of one)
+    extra_block_kw: float = 0.0
+    extra_above_kw: float = 0.0
     ref: str = ""
+
+
+@dataclass(frozen=True)
+class BulkRebate:
+    """Rebate on monthly consumption, reverse telescopic: each tier's units earn the tier's percentage."""
+    tiers: tuple = ()                          # ((upto_units | None, pct), ...) monthly, oldest tier first
+    basis: str = "energy_and_tod"              # energy | energy_and_tod : the charge the percentage applies to (+ FAC)
+    ref: str = ""
+    note: str = ""
 
 
 @dataclass(frozen=True)
@@ -151,6 +165,7 @@ class TariffVersion:
     export: ExportRule = field(default_factory=ExportRule)
     fixed: FixedCharge = field(default_factory=FixedCharge)
     load_factor: LoadFactorIncentive | None = None
+    bulk_rebate: BulkRebate | None = None
     prompt_payment_pct: float | None = None    # % of the bill (excluding taxes and duties)
     variable_adjustments: tuple = ()           # e.g. FAC / ZPPCA: published monthly, supplied as an option
     taxes: tuple = ()
@@ -170,6 +185,11 @@ class TariffVersion:
             raise TariffModelError("a REAL_PUBLIC tariff needs source.url and source.order_no")
         if self.demand is not None and self.demand.proration not in ("calendar_month", "days_over_30"):
             raise TariffModelError("demand proration must be calendar_month or days_over_30")
+        if self.bulk_rebate is not None and self.bulk_rebate.basis not in ("energy", "energy_and_tod"):
+            raise TariffModelError("bulk rebate basis must be energy or energy_and_tod")
+        for w in self.tod:
+            if sum(x is not None for x in (w.rate_inr, w.inr_per_unit)) + bool(w.pct) > 1:
+                raise TariffModelError(f"ToD window {w.label or (w.start_h, w.end_h)} sets more than one of pct, rate_inr, inr_per_unit")
         if dt.date.fromisoformat(self.valid_to) < dt.date.fromisoformat(self.valid_from):
             raise TariffModelError("valid_to is before valid_from")
 
@@ -183,7 +203,8 @@ class TariffVersion:
     def from_dict(d: dict) -> "TariffVersion":
         d = dict(d)
         sub = dict(energy=EnergyRate, demand=DemandCharge, contract=ContractDemandRule, power_factor=PowerFactorRule,
-                   export=ExportRule, fixed=FixedCharge, load_factor=LoadFactorIncentive, source=SourceRef)
+                   export=ExportRule, fixed=FixedCharge, load_factor=LoadFactorIncentive, bulk_rebate=BulkRebate,
+                   source=SourceRef)
         for k, cls in sub.items():
             if d.get(k) is not None:
                 d[k] = _build(cls, d[k])
@@ -202,7 +223,7 @@ def _build(cls, v):
     if isinstance(v, cls):
         return v
     v = dict(v)
-    for k in ("slabs", "months", "window"):
+    for k in ("slabs", "months", "window", "tiers"):
         if k in v and isinstance(v[k], list):
             v[k] = tuple(tuple(x) if isinstance(x, list) else x for x in v[k])
     known = {f.name for f in fields(cls)}

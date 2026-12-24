@@ -1,0 +1,182 @@
+{
+  "$schema_note": "suryasetu/tariff/model.py TariffVersion. Every value is transcribed from the order page cited in its ref field; interpretations are listed in assumptions (data/catalogue/ASSUMPTIONS_REGISTER.csv).",
+  "id": "MH_TPC-D_HT-I-Industry_FY2025-26",
+  "state": "MH",
+  "discom": "TPC-D",
+  "category": "EHT I and HT I: HT Industry (HT supply)",
+  "voltage": "HT (33 kV / 22 kV / 11 kV)",
+  "fy": "FY2025-26",
+  "valid_from": "2025-04-01",
+  "valid_to": "2026-03-31",
+  "provenance": "REAL_PUBLIC",
+  "energy": {
+    "unit": "kVAh",
+    "rate_inr": 6.11,
+    "wheeling_inr": 0.78,
+    "ref": "p.316 'Tariff w.e.f. 1 April, 2025 to 31 March, 2026', row HT: Fixed Charge Rs. 400 per kVA, Energy Charge 6.11 Rs/kVAh, Wheeling Charge 0.78 Rs/kVAh"
+  },
+  "tod": [
+    {
+      "start_h": 0,
+      "end_h": 6,
+      "pct": -10.0,
+      "label": "00:00-06:00",
+      "ref": "p.317 ToD table, FY 2025-26 column"
+    },
+    {
+      "start_h": 6,
+      "end_h": 9,
+      "pct": 0.0,
+      "label": "06:00-09:00",
+      "ref": "p.317 ToD table, FY 2025-26 column"
+    },
+    {
+      "start_h": 9,
+      "end_h": 17,
+      "pct": -15.0,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "label": "Solar hours 09:00-17:00 (April to September)",
+      "ref": "p.317 ToD table, FY 2025-26 column"
+    },
+    {
+      "start_h": 9,
+      "end_h": 17,
+      "pct": -25.0,
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "label": "Solar hours 09:00-17:00 (October to March)",
+      "ref": "p.317 ToD table, FY 2025-26 column"
+    },
+    {
+      "start_h": 17,
+      "end_h": 24,
+      "pct": 20.0,
+      "label": "Peak hours 17:00-24:00",
+      "ref": "p.317 ToD table, FY 2025-26 column"
+    }
+  ],
+  "tod_applies_to": "energy",
+  "demand": {
+    "unit": "kVA",
+    "rate_inr_month": 400.0,
+    "integration_min": 30,
+    "alignment": "clock",
+    "window": [
+      6.0,
+      22.0
+    ],
+    "actual_md_pct": 100.0,
+    "contract_floor_pct": 75.0,
+    "history_floor_pct": 75.0,
+    "history_months": 11,
+    "history_cap_contract": true,
+    "proration": "calendar_month",
+    "ref": "p.316 row HT: Fixed Charge Rs. 400 per kVA per month; p.333 'Maximum Demand' (twice the highest kVAh in any consecutive thirty-minute block); pp.333-334 'Billing Demand - HT Tariff categories' (higher of actual MD 06:00-22:00, 75 % of the highest billing demand of the preceding eleven months limited to contract demand, 75 % of contract demand)"
+  },
+  "contract": {
+    "excess_multiplier": 1.5,
+    "excess_window": "all",
+    "kw_to_kva_pf": 0.8,
+    "ref": "p.332 'Penalty for exceeding Contract Demand' (additional 150 % of the applicable Demand Charge on the demand in excess of contract demand); p.333 'Contract Demand' (kW to kVA at power factor 0.80)"
+  },
+  "power_factor": {
+    "applicable": false,
+    "note": "Annexure 6 has no power-factor incentive or penalty clause; energy is billed in kVAh (average PF = kWh / kVAh, p.329).",
+    "ref": "p.329 'Power Factor Computation'"
+  },
+  "export": {
+    "scheme": "none",
+    "rate_inr": 0.0,
+    "note": "Rooftop export settlement is not part of this tariff schedule; exports earn no credit in this version (A-TAR-04, conservative).",
+    "ref": ""
+  },
+  "load_factor": {
+    "lower_pct": 75.0,
+    "upper_pct": 85.0,
+    "rate_lower": 0.75,
+    "rate_upper": 1.0,
+    "cap_pct": 15.0,
+    "requires_prompt_payment": true,
+    "void_if_contract_exceeded": true,
+    "ref": "pp.331-332 'Load Factor Incentive' (applicable to EHT I and HT I: Industry; payment within seven days; not payable in a month the contract demand is exceeded)"
+  },
+  "bulk_rebate": {
+    "tiers": [
+      [
+        100000,
+        0.0
+      ],
+      [
+        1000000,
+        2.0
+      ],
+      [
+        5000000,
+        1.5
+      ],
+      [
+        null,
+        1.0
+      ]
+    ],
+    "basis": "energy_and_tod",
+    "ref": "p.330 'Rebate on Bulk Consumption' (HT-Industrial consumers above 1 lakh kVAh a month; reverse telescopic: >1 lakh-1 MU 2 %, >1-5 MU 1.5 %, >5 MU 1 %; on the Energy Charge component including FAC, excluding taxes and duty; Illustration)",
+    "note": ""
+  },
+  "prompt_payment_pct": 1.0,
+  "variable_adjustments": [
+    "p.329 'Fuel Adjustment Charge (FAC) / Power Purchase Cost Adjustment (PPCA) Component of Z-factor Charge': determined monthly and published by the licensee, charged over and above the base tariff (General note 9, p.296)"
+  ],
+  "taxes": [
+    {
+      "code": "ED",
+      "label": "Electricity Duty",
+      "status": "NOT_IN_ORDER",
+      "note": "Levied in addition to the tariff per Government of Maharashtra stipulations (General note 3, p.296; p.329). Not computed."
+    },
+    {
+      "code": "TOSE",
+      "label": "Tax on Sale of Electricity",
+      "status": "NOT_IN_ORDER",
+      "note": "Levied in addition to the tariff per Government of Maharashtra stipulations (p.329). Not computed."
+    }
+  ],
+  "source": {
+    "commission": "Maharashtra Electricity Regulatory Commission (MERC)",
+    "order_no": "Case No. 210 of 2024",
+    "order_date": "2025-03-28",
+    "document": "MERC Tariff Order for TPC-D, 5th Control Period, Annexure 6 Tariff Schedule (w.e.f. 1 April 2025)",
+    "url": "https://www.tatapower.com/regulatory/licence-area-mumbai/regulatory-filings/distribution-business-schedule-of-electricity-tariff/Final-MYT-Order-TPC-D-Case-No.-210-of-2024.pdf",
+    "sha256": "e75602128f503e65cb71c97debb22775149f33bcf335e83baec1e5077d67b918",
+    "retrieved": "2026-12-23",
+    "page_ref": "Annexure 6, pages 315-317 (EHT I and HT I) and 329-334 (conditions); PDF pages 19-21 and 33-38"
+  },
+  "assumptions": [
+    "A-TAR-01",
+    "A-TAR-02",
+    "A-TAR-03",
+    "A-TAR-04",
+    "A-TAR-05",
+    "A-TAR-06",
+    "A-TAR-07",
+    "A-TAR-09",
+    "A-TAR-13"
+  ],
+  "notes": [
+    "Applicability includes industrial use at High Voltage for manufacturing and processing (p.315).",
+    "The EHV row (wheeling 0.04 Rs/kVAh, levied NIL on EHT consumers while subjudice, note c p.317) is a different supply voltage and is not this version."
+  ]
+}

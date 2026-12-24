@@ -1,0 +1,132 @@
+{
+  "$schema_note": "suryasetu/tariff/model.py TariffVersion. Every value is transcribed from the order page cited in its ref field; interpretations are listed in assumptions (data/catalogue/ASSUMPTIONS_REGISTER.csv).",
+  "id": "MH_TPC-D_LT-I-B-Residential_FY2025-26",
+  "state": "MH",
+  "discom": "TPC-D",
+  "category": "LT I (B): LT Residential (3-phase supply)",
+  "voltage": "LT",
+  "fy": "FY2025-26",
+  "valid_from": "2025-04-01",
+  "valid_to": "2026-03-31",
+  "provenance": "REAL_PUBLIC",
+  "energy": {
+    "unit": "kWh",
+    "rate_inr": 0.0,
+    "wheeling_inr": 2.76,
+    "slabs": [
+      [
+        100,
+        2.0
+      ],
+      [
+        300,
+        5.2
+      ],
+      [
+        500,
+        10.79
+      ],
+      [
+        null,
+        11.79
+      ]
+    ],
+    "slab_basis": "calendar_month",
+    "ref": "p.300 'Tariff w.e.f. 1 April, 2025 to 31 March, 2026': 0-100 units 2.00, 100-300 units 5.20, 301-500 units 10.79, Above 500 units 11.79 Rs/kWh; Wheeling Charge 2.76 Rs/kWh in every slab"
+  },
+  "tod": [
+    {
+      "start_h": 0,
+      "end_h": 6,
+      "pct": 0.0,
+      "label": "00:00-06:00",
+      "ref": "p.301 ToD for Residential Consumers, FY 2025-26 column"
+    },
+    {
+      "start_h": 6,
+      "end_h": 9,
+      "pct": 0.0,
+      "label": "06:00-09:00",
+      "ref": "p.301 ToD for Residential Consumers, FY 2025-26 column"
+    },
+    {
+      "start_h": 9,
+      "end_h": 17,
+      "inr_per_unit": -0.5,
+      "label": "Solar hours 09:00-17:00 (rebate Rs 0.50/kWh)",
+      "ref": "p.301 ToD for Residential Consumers, FY 2025-26 column ('- Rs. 0.50/kWh (Rebate)'); note c: subject to installation of Smart Meters"
+    },
+    {
+      "start_h": 17,
+      "end_h": 24,
+      "pct": 0.0,
+      "label": "Peak hours 17:00-24:00",
+      "ref": "p.301 ToD for Residential Consumers, FY 2025-26 column"
+    }
+  ],
+  "tod_applies_to": "energy",
+  "demand": null,
+  "contract": null,
+  "power_factor": {
+    "applicable": false,
+    "note": "LT I is billed in kWh; Annexure 6 has no power-factor clause for it.",
+    "ref": ""
+  },
+  "export": {
+    "scheme": "none",
+    "rate_inr": 0.0,
+    "note": "Rooftop export settlement is not part of this tariff schedule (A-TAR-04).",
+    "ref": ""
+  },
+  "fixed": {
+    "inr_month": 160.0,
+    "extra_inr_per_block": 250.0,
+    "extra_block_kw": 10.0,
+    "extra_above_kw": 10.0,
+    "ref": "p.301 note a: 'A Fixed Charge of Rs. 160 per month will be levied on Residential consumers availing 3-phase supply. An Additional Fixed Charge of Rs.250 per 10 kW load or part thereof above 10 kW load.'"
+  },
+  "load_factor": null,
+  "prompt_payment_pct": 1.0,
+  "variable_adjustments": [
+    "p.329 'Fuel Adjustment Charge (FAC) / Power Purchase Cost Adjustment (PPCA) Component of Z-factor Charge': determined monthly and published by the licensee, charged over and above the base tariff (General note 9, p.296)"
+  ],
+  "taxes": [
+    {
+      "code": "ED",
+      "label": "Electricity Duty",
+      "status": "NOT_IN_ORDER",
+      "note": "Levied in addition to the tariff per Government of Maharashtra stipulations (General note 3, p.296; p.329). Not computed."
+    },
+    {
+      "code": "TOSE",
+      "label": "Tax on Sale of Electricity",
+      "status": "NOT_IN_ORDER",
+      "note": "Levied in addition to the tariff per Government of Maharashtra stipulations (p.329). Not computed."
+    }
+  ],
+  "source": {
+    "commission": "Maharashtra Electricity Regulatory Commission (MERC)",
+    "order_no": "Case No. 210 of 2024",
+    "order_date": "2025-03-28",
+    "document": "MERC Tariff Order for TPC-D, 5th Control Period, Annexure 6 Tariff Schedule (w.e.f. 1 April 2025)",
+    "url": "https://www.tatapower.com/regulatory/licence-area-mumbai/regulatory-filings/distribution-business-schedule-of-electricity-tariff/Final-MYT-Order-TPC-D-Case-No.-210-of-2024.pdf",
+    "sha256": "e75602128f503e65cb71c97debb22775149f33bcf335e83baec1e5077d67b918",
+    "retrieved": "2026-12-23",
+    "page_ref": "Annexure 6, pages 298-301 (LT I (B)) and 330 (discounts); PDF pages 3-6 and 35"
+  },
+  "assumptions": [
+    "A-TAR-04",
+    "A-TAR-06",
+    "A-TAR-07",
+    "A-TAR-09",
+    "A-TAR-10",
+    "A-TAR-11",
+    "A-TAR-12",
+    "A-TAR-14"
+  ],
+  "notes": [
+    "Applicability: LT I (B) LT Residential (p.298).",
+    "The slab fixed charges 90 / 135 / 135 / 160 Rs per month (p.300) are for single-phase connections (note a, p.301); this version is the 3-phase connection.",
+    "Discounts not claimed: digital payment 0.25 % capped at Rs 500 (LT, p.330) and e-bill Rs 10 per bill (p.331) (A-TAR-14)."
+  ]
+}
