@@ -1,0 +1,633 @@
+{
+ "run_id": "BT-598CF68BEAAF",
+ "banner": "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION",
+ "labels": {
+  "site": "SYNTHETIC: Surya300 plant attributes and equipment; load = Surya300 one-year volume set (S300-365-balanced), package days drawn by season and day type (A-BT-15)",
+  "weather": "REAL_PUBLIC: NASA POWER hourly, Mumbai (equal mix of two grid cells, A-MALL-15): solar output, forecaster and M&V",
+  "tariff": "REAL: official tariff order (reference in tariff.source)",
+  "execution": "SIMULATED_EXECUTION: no real equipment was controlled",
+  "job": "SYNTHETIC: the package's flexible job runs at its baseline hour on the days the package scheduled it (A-BT-16)"
+ },
+ "version": "backtest/1",
+ "command": "python tools/backtest_year.py --site SITE-300 --tariff MH_TPC-D_HT-I-Industry_FY2025-26.json --year 2025 --n-boot 400",
+ "folder": "results/hackathon/backtest/BT-598CF68BEAAF",
+ "config": {
+  "site_id": "SITE-300",
+  "tariff": "MH_TPC-D_HT-I-Industry_FY2025-26.json",
+  "start": "2025-04-01",
+  "end": "2026-03-31",
+  "pre_start": "2024-04-01",
+  "replan_at": [
+   "12:00",
+   "17:00"
+  ],
+  "refit_every_days": 7,
+  "seed": 20250401,
+  "temp_fc_sd_c": 1.0,
+  "ghi_fc_sd": 0.1,
+  "qv_fc_sd": 0.05,
+  "inland_share": 0.5,
+  "pf": 0.98,
+  "baseline_early_start_h": 0.0,
+  "n_boot": 400
+ },
+ "tariff": {
+  "id": "MH_TPC-D_HT-I-Industry_FY2025-26",
+  "provenance": "REAL_PUBLIC",
+  "source": {
+   "commission": "Maharashtra Electricity Regulatory Commission (MERC)",
+   "order_no": "Case No. 210 of 2024",
+   "order_date": "2025-03-28",
+   "document": "MERC Tariff Order for TPC-D, 5th Control Period, Annexure 6 Tariff Schedule (w.e.f. 1 April 2025)",
+   "url": "https://www.tatapower.com/regulatory/licence-area-mumbai/regulatory-filings/distribution-business-schedule-of-electricity-tariff/Final-MYT-Order-TPC-D-Case-No.-210-of-2024.pdf",
+   "sha256": "e75602128f503e65cb71c97debb22775149f33bcf335e83baec1e5077d67b918",
+   "retrieved": "2026-12-23",
+   "page_ref": "Annexure 6, pages 315-317 (EHT I and HT I) and 329-334 (conditions); PDF pages 19-21 and 33-38"
+  }
+ },
+ "site": {
+  "site_id": "SITE-300",
+  "name": "Modelled Fertiliser 300 (Surya300, synthetic)",
+  "contract_demand": 13800.0,
+  "contract_unit": "kVA",
+  "contract_note": "ASSUMED (A-OPT-02): 110 % of the highest unmanaged 30-min demand of the baseline year (12534 kVA, 2024-04-01..2025-03-31), rounded up to 50",
+  "kind": "Fertiliser",
+  "locked_note": "locked by the package (no dispatch), kept in the metered base load: Feed preparation, Reforming, Shift and CO2 removal, Methanation, Syngas compression auxiliaries, Synthesis circulation, NH3 refrigeration, Separation and storage, CO2 compression, Carbamate and synthesis pumps, Stripping and recycle, Evaporation, Granulation, Cooling water, Tower fans, Boiler feed and steam, Instrument air, Water and demineralisation, Effluent, Controls and safety, Auxiliary refrigeration, Continuous packing",
+  "model": {
+   "site_id": "SITE-300",
+   "category": "Fertiliser",
+   "dc_kwp": 7500.0,
+   "ac_kw": 6250.0,
+   "sanctioned_kw": 18000.0,
+   "pf": 0.96,
+   "job": {
+    "asset_id": "EQ-1691",
+    "name": "Packing",
+    "kw": 400.0,
+    "duration_h": 2.0,
+    "baseline_start_h": 18.0,
+    "candidate_starts": "10:00-14:00 (whole hours)",
+    "shift_cost_inr_kwh": 1.0,
+    "window": "start 10:00-14:00 (package)"
+   }
+  }
+ },
+ "period": {
+  "baseline_year": "2024-04-01..2025-03-31",
+  "reporting_year": "2025-04-01..2026-03-31",
+  "reporting_days": 365
+ },
+ "headline": {
+  "verified_saving_inr": {
+   "p10": 1967627.6682,
+   "p50": 2222152.416,
+   "p90": 2478676.6459
+  },
+  "verified_saving_pct_of_baseline_bill": {
+   "p10": 0.2799,
+   "p50": 0.3161,
+   "p90": 0.3526
+  },
+  "simulated_true_saving_inr": 2682636.8521,
+  "simulated_true_saving_pct": 0.3816,
+  "true_inside_verified_range": false,
+  "estimator": "placebo-calibrated",
+  "uncalibrated_saving_inr": {
+   "p10": 2198633.4538,
+   "p50": 2388574.929,
+   "p90": 2582828.8096
+  },
+  "baseline_bill_inr": 703055519.2193,
+  "managed_bill_inr": 700372882.3672,
+  "wording": "Verified saving (IPMVP Option C style, P10-P50-P90) on a SYNTHETIC plant with the REAL tariff and SIMULATED execution. It is not a measured saving of a real plant.",
+  "mv_warnings": [
+   "whole-meter ranges too narrow: only 4 of 12 monthly placebo ranges contain zero (about 10 expected for honest 80 % ranges); do not read the whole-meter range as a guarantee"
+  ],
+  "device_meter_saving_inr": {
+   "p10": 2659323.5385,
+   "p50": 2683561.7488,
+   "p90": 2703390.8342
+  }
+ },
+ "option_b": {
+  "method": "IPMVP Option B (retrofit isolation): the device's own meter, usual start from the baseline-year device log",
+  "total_inr": {
+   "p10": 2659323.5385,
+   "p50": 2683561.7488,
+   "p90": 2703390.8342
+  },
+  "by_line_inr": {
+   "tod": {
+    "p10": 736789.839,
+    "p50": 743380.2303,
+    "p90": 748771.7765
+   },
+   "demand": {
+    "p10": 1932490.0764,
+    "p50": 1950226.9525,
+    "p90": 1964737.3486
+   },
+   "bulk_rebate": {
+    "p10": -10118.2909,
+    "p50": -10045.434,
+    "p90": -9956.3768
+   }
+  },
+  "monthly_p50_inr": [
+   219472.5986,
+   221243.3113,
+   219481.8991,
+   221249.4268,
+   195219.2538,
+   195064.0527,
+   236819.8242,
+   234549.1259,
+   236818.1847,
+   236821.3677,
+   230011.4849,
+   236811.2192
+  ],
+  "device": {
+   "asset_id": "SITE-300-EQ23",
+   "name": "Packing",
+   "kw": 400.0,
+   "baseline_days_with_run": 365,
+   "reporting_days_with_run": 365,
+   "usual_start_h": {
+    "18.00": 365
+   },
+   "reporting_device_kwh": 292000.0
+  },
+  "meter_accuracy": 0.01,
+  "replicates": 200,
+  "seed": 11,
+  "true_inside": true,
+  "assumption": "nothing else at the site changes because the device moved (no interactive effect); true by construction in this simulation, to be checked in a pilot",
+  "note": "In the simulation Option B recovers the simulated truth by construction: the two twins share the rest of the load, so the range shows only the spread of the device's usual start and its meter error. It shows the verification a pilot would run on the charger's or line's own meter; it is not independent evidence."
+ },
+ "by_line_item": {
+  "simulated_true_inr": {
+   "tod": 743128.75,
+   "demand": 1949550.1378,
+   "bulk_rebate": -10042.0357
+  },
+  "verified_inr": {
+   "energy": {
+    "p10": -839470.5501,
+    "p50": -562796.7303,
+    "p90": -292562.1806
+   },
+   "tod": {
+    "p10": 858366.3831,
+    "p50": 916016.6165,
+    "p90": 980750.9066
+   },
+   "wheeling": {
+    "p10": -107166.4532,
+    "p50": -71846.3911,
+    "p90": -37348.3635
+   },
+   "demand": {
+    "p10": 1891498.8095,
+    "p50": 1946151.5893,
+    "p90": 2000859.6491
+   },
+   "bulk_rebate": {
+    "p10": -8794.0275,
+    "p50": -6794.085,
+    "p90": -4670.858
+   }
+  },
+  "uncalibrated_inr": {
+   "energy": {
+    "p10": -809336.7308,
+    "p50": -605423.3337,
+    "p90": -391599.6864
+   },
+   "tod": {
+    "p10": 847576.6954,
+    "p50": 894692.4891,
+    "p90": 941945.2052
+   },
+   "wheeling": {
+    "p10": -103319.5826,
+    "p50": -77288.0851,
+    "p90": -49991.4493
+   },
+   "demand": {
+    "p10": 2141214.8773,
+    "p50": 2175230.2732,
+    "p90": 2216377.0381
+   },
+   "bulk_rebate": {
+    "p10": -7567.0851,
+    "p50": -6009.5661,
+    "p90": -4506.2563
+   }
+  },
+  "placebo_bias_p50_inr": {
+   "energy": -48918.1588,
+   "tod": -23676.3997,
+   "wheeling": -6244.8713,
+   "demand": 230711.9002,
+   "bulk_rebate": 742.1429
+  }
+ },
+ "energy": {
+  "baseline_import_kwh": 92032378.9764,
+  "managed_import_kwh": 92032378.9764,
+  "net_import_avoided_kwh": 0.0,
+  "verified_kwh": {
+   "p10": -131897.1732,
+   "p50": -88426.3275,
+   "p90": -45967.2166
+  },
+  "shifted_kwh": 292000.0,
+  "avoided_kwh": 0.0,
+  "rebound_kwh": 0.0,
+  "definitions": {
+   "shifted": "energy moved in time, per day min(added, removed): never called saved",
+   "avoided": "per day, energy removed beyond energy added (managed vs baseline twin)",
+   "rebound": "per day, energy added beyond energy removed",
+   "net_import_avoided": "baseline minus managed grid import over the year (avoided - rebound, at the meter)"
+  }
+ },
+ "demand": [
+  {
+   "month": "2025-04",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 412.6128,
+    "p50": 416.6657,
+    "p90": 416.667
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-05",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 416.6657,
+    "p50": 416.6662,
+    "p90": 416.6668
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-06",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 416.6659,
+    "p50": 416.6664,
+    "p90": 416.6668
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-07",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 399.8818,
+    "p50": 416.6658,
+    "p90": 425.6528
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-08",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12182.7824,
+   "avoided_true": 351.5926,
+   "verified": {
+    "p10": 314.5083,
+    "p50": 369.6613,
+    "p90": 404.7652
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12182.7824
+  },
+  {
+   "month": "2025-09",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12178.7589,
+   "avoided_true": 355.6161,
+   "verified": {
+    "p10": 336.7837,
+    "p50": 387.7397,
+    "p90": 443.6273
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12178.7589
+  },
+  {
+   "month": "2025-10",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 423.5704,
+    "p50": 455.4219,
+    "p90": 503.2893
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-11",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 361.3043,
+    "p50": 409.932,
+    "p90": 454.5268
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2025-12",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 301.8047,
+    "p50": 382.384,
+    "p90": 449.713
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2026-01",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 316.7366,
+    "p50": 370.422,
+    "p90": 420.1541
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2026-02",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 399.2456,
+    "p50": 408.8214,
+    "p90": 419.6651
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  },
+  {
+   "month": "2026-03",
+   "baseline_window_md": 12534.375,
+   "managed_window_md": 12117.7083,
+   "avoided_true": 416.6667,
+   "verified": {
+    "p10": 406.3023,
+    "p50": 417.1851,
+    "p90": 427.734
+   },
+   "baseline_billing_demand": 12534.375,
+   "managed_billing_demand": 12117.7083
+  }
+ ],
+ "co2": {
+  "net_import_avoided_kwh": 0.0,
+  "grid_tco2": {
+   "low": 0.0,
+   "base": 0.0,
+   "high": 0.0
+  },
+  "grid_factor_tco2_mwh": {
+   "low": 0.512,
+   "base": 0.71,
+   "high": 0.961
+  },
+  "method": {
+   "low": "CEA v21 build margin (BM)",
+   "base": "CEA v21 weighted average (attributional)",
+   "high": "CEA v21 operating margin (OM, marginal upper bound)"
+  },
+  "diesel_litres_avoided": 0.0,
+  "diesel_tco2": 0.0,
+  "diesel_factor_kg_l": 2.65,
+  "shifted_kwh_not_counted": 292000.0,
+  "note": "CO2 is counted only on energy not drawn from the grid over the year (avoided minus rebound), at the CEA v21 weighted-average factor (BM / OM as low / high). Shifted energy carries no CO2 claim. No diesel: the backtest simulates no outages."
+ },
+ "comfort": null,
+ "job": {
+  "asset_id": "SITE-300-EQ23",
+  "name": "Packing",
+  "kw": 400.0,
+  "duration_h": 2.0,
+  "baseline_start_h": 18.0,
+  "days_with_job": 365,
+  "days_planned": 365,
+  "mean_planned_start_h": 13.8945,
+  "start_hours": [
+   10.0,
+   10.25,
+   11.25,
+   14.0
+  ],
+  "moved_kwh": 292000.0,
+  "package_window": "start 10:00-14:00 (package)",
+  "shift_cost_inr_kwh": 1.0,
+  "shift_cost_inr": 292000.0,
+  "saving_net_of_shift_cost_inr": 2390636.8521,
+  "note": "the job runs at its baseline hour on the days the package scheduled it; the plan may move it within its window"
+ },
+ "placebo": {
+  "rule": "passes when the annual placebo P10-P90 range contains zero",
+  "passed": true,
+  "annual_inr": {
+   "p10": -31358.229,
+   "p50": 162299.161,
+   "p90": 328426.7193
+  },
+  "annual_kwh": {
+   "p10": -36279.1752,
+   "p50": -7685.9955,
+   "p90": 20859.6301
+  },
+  "months_with_zero_inside": 4,
+  "months": 12,
+  "days": 365,
+  "note": "Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. With P10-P90 (80 %) ranges, about 10 of 12 monthly ranges should contain zero if the intervals are honest.",
+  "tariff_dates_shifted_years": 1,
+  "by_line_p50_inr": {
+   "energy": -48918.1588,
+   "tod": -23676.3997,
+   "wheeling": -6244.8713,
+   "demand": 230711.9002,
+   "bulk_rebate": 742.1429
+  },
+  "md_avoided_p50": {
+   "202404": 0.0023,
+   "202405": 0.0015,
+   "202406": 0.001,
+   "202407": 4.0391,
+   "202408": 10.2558,
+   "202409": 68.9537,
+   "202410": 14.3218,
+   "202411": 138.6758,
+   "202412": 181.7462,
+   "202501": 104.3539,
+   "202502": 31.3469,
+   "202503": 6.8059
+  }
+ },
+ "baseline_model": {
+  "features": [
+   "1",
+   "Tmax",
+   "Tmin",
+   "mean specific humidity",
+   "daily irradiation",
+   "weekend"
+  ],
+  "fitted_on": "2024-04-01..2025-03-31",
+  "lomo_residual_rmse_kw": 188.5227,
+  "lomo_daily_cvrmse_pct": 0.515,
+  "lomo_daily_nmbe_pct": 0.0194
+ },
+ "estimator_check": {
+  "true_inside_verified_range": false,
+  "simulated_true_saving_inr": 2682636.8521,
+  "verified_p50_inr": 2222152.416,
+  "note": "simulation only: a pilot has no twin"
+ },
+ "plans": {
+  "days": 365,
+  "feasible_days": 365,
+  "fallback_days": 0,
+  "no_job_days": 0,
+  "replans_ok": 730,
+  "replans_failed": 0
+ },
+ "forecast": {
+  "mae_kw": 0.0002,
+  "p10_p90_coverage": 0.9167,
+  "note": "day-ahead service (WP3) against the baseline twin's load"
+ },
+ "bad_months": [
+  {
+   "month": "2025-10",
+   "true_saving_inr": 236739.7098,
+   "verified_p10_inr": -65422.9767,
+   "verified_p90_inr": 50032.8064,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2026-02",
+   "true_saving_inr": 229933.6736,
+   "verified_p10_inr": -44016.6528,
+   "verified_p90_inr": 81776.9526,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  }
+ ],
+ "ledger": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "1 transfer conservation (sum over parties of transfers = 0)",
+    "value": 0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": "one-sided: []"
+   },
+   {
+    "check": "customer ledger = minus the bill saving",
+    "value": 0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "DISCOM ledger = the bill saving (revenue not collected)",
+    "value": -0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "flows": 36,
+  "customer_net_cost_inr": -2682636.8521,
+  "discom_net_cost_inr": 2682636.8521
+ },
+ "discom_procurement_view": {
+  "available": true,
+  "label": "DISCOM procurement view (IEX DAM prices, REAL_PUBLIC) - not a saving to the plant",
+  "days_with_prices": 184,
+  "days": 365,
+  "first": "2025-04-01",
+  "last": "2025-10-01",
+  "by_month": {
+   "2025-04": {
+    "days": 30,
+    "import_change_kwh": 0.0,
+    "value_inr": -136808.743
+   },
+   "2025-05": {
+    "days": 31,
+    "import_change_kwh": 0.0,
+    "value_inr": -80923.264
+   },
+   "2025-06": {
+    "days": 30,
+    "import_change_kwh": -0.0,
+    "value_inr": -71166.953
+   },
+   "2025-07": {
+    "days": 31,
+    "import_change_kwh": 0.0,
+    "value_inr": -90143.965
+   },
+   "2025-08": {
+    "days": 31,
+    "import_change_kwh": -0.0,
+    "value_inr": -126388.764
+   },
+   "2025-09": {
+    "days": 30,
+    "import_change_kwh": -0.0,
+    "value_inr": -145445.423
+   },
+   "2025-10": {
+    "days": 1,
+    "import_change_kwh": -0.0,
+    "value_inr": -5353.48
+   }
+  },
+  "value_inr": -656230.592,
+  "note": "Values the change in the plant's grid import at the day-ahead market price of the same block, on days the IEX dataset covers (it ends in September 2025). A DISCOM buys mostly under long-term contracts, so this is an indicator of the timing value, not its procurement saving; losses are not included. Negative = the DISCOM would buy less or cheaper. Never added to the plant's saving."
+ },
+ "limits": [
+  "The plant is SYNTHETIC: Surya300 attributes and equipment, and a load drawn from the package's one-year volume set (package days of the same season and day type, A-BT-15). No real site was measured; the saving does not predict any real plant's saving.",
+  "Execution is SIMULATED: the job runs exactly where the plan puts it. Only the job is planned; every device the package locks stays in the base load (A-BT-17).",
+  "Weather is REAL_PUBLIC (NASA POWER grid cells); it drives solar output, the forecaster and the M&V model, but the package load itself was generated on the package's own synthetic weather.",
+  "The forecaster learns from the baseline twin's load; in the field this baseline must be reconstructed from the meter and the asset logs.",
+  "Bills exclude the fuel adjustment charge and electricity duty (published separately; not in the order).",
+  "Contract demand is sized on the baseline year (A-OPT-02). The packing block is re-timed only within the package's approved window (A-BT-18); the plant's process loads never move.",
+  "No outages are simulated, so no diesel is avoided. IEX prices cover only part of the year and appear only in the separate DISCOM procurement view."
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "flows": [
+  {
+   "id": "BILL-2025-04-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -72.6,
+    "base": -72.6,
+    "high": -72.6
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-04-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -85.8,
+    "base": -85.8,
+    "high": -85.8
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-05-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -85.8,
+    "base": -85.8,
+    "high": -85.8
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-06-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -79.2,
+    "base": -79.2,
+    "high": -79.2
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-07-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -72.6,
+    "base": -72.6,
+    "high": -72.6
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-08-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -75.9,
+    "base": -75.9,
+    "high": -75.9
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-09-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -79.2,
+    "base": -79.2,
+    "high": -79.2
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-10-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -62.7,
+    "base": -62.7,
+    "high": -62.7
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-11-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -72.6,
+    "base": -72.6,
+    "high": -72.6
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2025-12-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -75.9,
+    "base": -75.9,
+    "high": -75.9
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2026-01-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -82.5,
+    "base": -82.5,
+    "high": -82.5
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2026-02-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-tod",
+   "scenario": "WP5 backtest SITE-035 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -79.2,
+    "base": -79.2,
+    "high": -79.2
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-36436E429477/monthly.csv",
+    "key": "2026-03-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_LT-I-B-Residential_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the home pays less)",
+   "labels": []
+  }
+ ],
+ "checks": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": "one-sided: []"
+  },
+  {
+   "check": "customer ledger = minus the bill saving",
+   "value": -0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "DISCOM ledger = the bill saving (revenue not collected)",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "discom_procurement_view": [
+  {
+   "id": "PROC-2025-04",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -912.2021,
+    "base": -912.2021,
+    "high": -912.2021
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-04"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-05",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -626.5184,
+    "base": -626.5184,
+    "high": -626.5184
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-05"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-06",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -549.9748,
+    "base": -549.9748,
+    "high": -549.9748
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-06"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-07",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -600.0984,
+    "base": -600.0984,
+    "high": -600.0984
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-07"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-08",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -749.4615,
+    "base": -749.4615,
+    "high": -749.4615
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-08"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-09",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -990.2586,
+    "base": -990.2586,
+    "high": -990.2586
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-09"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-10",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -46.8216,
+    "base": -46.8216,
+    "high": -46.8216
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-10"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the home's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  }
+ ]
+}

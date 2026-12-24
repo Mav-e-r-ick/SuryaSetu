@@ -2,10 +2,13 @@
 WP5 — 12-month backtest of one Business mall with M&V, in one command:
 
     python tools/backtest_year.py --site SITE-281 --tariff MH_TPC-D_HT-II-Commercial_FY2025-26.json --year 2025
+    python tools/backtest_year.py --site SITE-035 --year 2025      (a Surya300 home, LT I (B) Residential)
+    python tools/backtest_year.py --site SITE-300 --year 2025      (the fertiliser plant, HT I Industry)
 
 --year 2025 is the financial year April 2025 - March 2026; the year before it is the baseline (M&V) year.
 Writes results/hackathon/backtest/<run_id>/ (see suryasetu/backtest/report.py) and prints the headline.
---sensitivity also runs a better-run baseline (cooling starts 1 h before opening) and adds it to the report.
+--tariff defaults to the site's category (mall HT II, home LT I (B), plant HT I).
+--sensitivity (malls only) also runs a better-run baseline (cooling starts 1 h before opening) and adds it to the report.
 Needs the Surya300 package (SURYASETU_DATA_ROOT or surya300_path.txt) and the NASA POWER Mumbai files
 (tools/fetch_nasa_power.py, or bash data/fetch_data.sh).
 """
@@ -27,7 +30,7 @@ os.environ.setdefault("SURYASETU_PRODUCT_ROOT", tempfile.mkdtemp(prefix="ss_prod
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default="SITE-281")
-    ap.add_argument("--tariff", default="MH_TPC-D_HT-II-Commercial_FY2025-26.json")
+    ap.add_argument("--tariff", default=None, help="tariff file (default: the site category's TPC-D FY2025-26 version)")
     ap.add_argument("--year", type=int, default=2025)
     ap.add_argument("--n-boot", type=int, default=400, help="M&V bootstrap replicates")
     ap.add_argument("--baseline-early-start", type=float, default=0.0, help="hours the usual controller starts before opening")
@@ -36,6 +39,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from suryasetu.backtest import report as RP
     from suryasetu.backtest import runner as BR
+    a.tariff = a.tariff or BR.tariff_for(a.site)
+    if a.sensitivity and BR.site_kind(a.site) != "Mall":
+        ap.error("--sensitivity (early-start cooling) applies to malls only")
     cfg = BR.Config.for_year(a.site, a.tariff, a.year, baseline_early_start_h=a.baseline_early_start, n_boot=a.n_boot)
     cmd = (f"python tools/backtest_year.py --site {a.site} --tariff {a.tariff} --year {a.year} --n-boot {a.n_boot}"
            + (f" --baseline-early-start {a.baseline_early_start:g}" if a.baseline_early_start else "")

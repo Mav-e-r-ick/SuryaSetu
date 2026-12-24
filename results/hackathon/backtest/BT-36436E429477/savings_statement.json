@@ -1,0 +1,664 @@
+{
+ "run_id": "BT-36436E429477",
+ "banner": "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION",
+ "labels": {
+  "site": "SYNTHETIC: Surya300 home attributes and equipment; load = Surya300 one-year volume set (S300-365-balanced), package days drawn by season and day type (A-BT-15)",
+  "weather": "REAL_PUBLIC: NASA POWER hourly, Mumbai (equal mix of two grid cells, A-MALL-15): solar output, forecaster and M&V",
+  "tariff": "REAL: official tariff order (reference in tariff.source)",
+  "execution": "SIMULATED_EXECUTION: no real equipment was controlled",
+  "job": "SYNTHETIC: the package's flexible job runs at its baseline hour on the days the package scheduled it (A-BT-16)"
+ },
+ "version": "backtest/1",
+ "command": "python tools/backtest_year.py --site SITE-035 --tariff MH_TPC-D_LT-I-B-Residential_FY2025-26.json --year 2025 --n-boot 400",
+ "folder": "results/hackathon/backtest/BT-36436E429477",
+ "config": {
+  "site_id": "SITE-035",
+  "tariff": "MH_TPC-D_LT-I-B-Residential_FY2025-26.json",
+  "start": "2025-04-01",
+  "end": "2026-03-31",
+  "pre_start": "2024-04-01",
+  "replan_at": [
+   "12:00",
+   "17:00"
+  ],
+  "refit_every_days": 7,
+  "seed": 20250401,
+  "temp_fc_sd_c": 1.0,
+  "ghi_fc_sd": 0.1,
+  "qv_fc_sd": 0.05,
+  "inland_share": 0.5,
+  "pf": 0.98,
+  "baseline_early_start_h": 0.0,
+  "n_boot": 400
+ },
+ "tariff": {
+  "id": "MH_TPC-D_LT-I-B-Residential_FY2025-26",
+  "provenance": "REAL_PUBLIC",
+  "source": {
+   "commission": "Maharashtra Electricity Regulatory Commission (MERC)",
+   "order_no": "Case No. 210 of 2024",
+   "order_date": "2025-03-28",
+   "document": "MERC Tariff Order for TPC-D, 5th Control Period, Annexure 6 Tariff Schedule (w.e.f. 1 April 2025)",
+   "url": "https://www.tatapower.com/regulatory/licence-area-mumbai/regulatory-filings/distribution-business-schedule-of-electricity-tariff/Final-MYT-Order-TPC-D-Case-No.-210-of-2024.pdf",
+   "sha256": "e75602128f503e65cb71c97debb22775149f33bcf335e83baec1e5077d67b918",
+   "retrieved": "2026-12-23",
+   "page_ref": "Annexure 6, pages 298-301 (LT I (B)) and 330 (discounts); PDF pages 3-6 and 35"
+  }
+ },
+ "site": {
+  "site_id": "SITE-035",
+  "name": "Modelled Home 35 (Surya300, synthetic)",
+  "contract_demand": null,
+  "contract_unit": "kW",
+  "contract_note": "no contract demand in LT I (B): LT Residential (3-phase supply); sanctioned load 12 kW (SYNTHETIC) sets the fixed charge",
+  "kind": "Home",
+  "locked_note": "locked by the package (no dispatch), kept in the metered base load: AC, Refrigerator, Geyser, Lighting and sockets, Washer, Water pump",
+  "model": {
+   "site_id": "SITE-035",
+   "category": "Home",
+   "dc_kwp": 0.0,
+   "ac_kw": null,
+   "sanctioned_kw": 12.0,
+   "pf": 0.948,
+   "job": {
+    "asset_id": "EQ-183",
+    "name": "EV charger",
+    "kw": 3.3,
+    "duration_h": 2.0,
+    "baseline_start_h": 18.0,
+    "candidate_starts": "10:00-14:00 (whole hours)",
+    "shift_cost_inr_kwh": 0.15,
+    "window": "start 10:00-14:00 (package)"
+   }
+  }
+ },
+ "period": {
+  "baseline_year": "2024-04-01..2025-03-31",
+  "reporting_year": "2025-04-01..2026-03-31",
+  "reporting_days": 365
+ },
+ "headline": {
+  "verified_saving_inr": {
+   "p10": -4667.6375,
+   "p50": -2487.4846,
+   "p90": -223.1158
+  },
+  "verified_saving_pct_of_baseline_bill": {
+   "p10": -5.9947,
+   "p50": -3.1947,
+   "p90": -0.2866
+  },
+  "simulated_true_saving_inr": 924.0,
+  "simulated_true_saving_pct": 1.1867,
+  "true_inside_verified_range": false,
+  "estimator": "placebo-calibrated",
+  "uncalibrated_saving_inr": {
+   "p10": -4391.7218,
+   "p50": -2527.511,
+   "p90": -963.5838
+  },
+  "baseline_bill_inr": 77862.4604,
+  "managed_bill_inr": 76938.4604,
+  "wording": "Verified saving (IPMVP Option C style, P10-P50-P90) on a SYNTHETIC home with the REAL tariff and SIMULATED execution. It is not a measured saving of a real home.",
+  "mv_warnings": [
+   "measure below whole-meter resolution: the device-meter estimate (924 Rs) is smaller than half the annual placebo range (1,393 Rs); whole-meter M&V cannot verify it here"
+  ],
+  "device_meter_saving_inr": {
+   "p10": 916.1183,
+   "p50": 924.3127,
+   "p90": 931.0165
+  }
+ },
+ "option_b": {
+  "method": "IPMVP Option B (retrofit isolation): the device's own meter, usual start from the baseline-year device log",
+  "total_inr": {
+   "p10": 916.1183,
+   "p50": 924.3127,
+   "p90": 931.0165
+  },
+  "by_line_inr": {
+   "tod": {
+    "p10": 916.1183,
+    "p50": 924.3127,
+    "p90": 931.0165
+   }
+  },
+  "monthly_p50_inr": [
+   72.6246,
+   85.829,
+   85.829,
+   79.2268,
+   72.6246,
+   75.9257,
+   79.2268,
+   62.7212,
+   72.6246,
+   75.9257,
+   82.5279,
+   79.2268
+  ],
+  "device": {
+   "asset_id": "SITE-035-EQ07",
+   "name": "EV charger",
+   "kw": 3.3,
+   "baseline_days_with_run": 262,
+   "reporting_days_with_run": 280,
+   "usual_start_h": {
+    "18.00": 262
+   },
+   "reporting_device_kwh": 1848.0
+  },
+  "meter_accuracy": 0.01,
+  "replicates": 200,
+  "seed": 11,
+  "true_inside": true,
+  "assumption": "nothing else at the site changes because the device moved (no interactive effect); true by construction in this simulation, to be checked in a pilot",
+  "note": "In the simulation Option B recovers the simulated truth by construction: the two twins share the rest of the load, so the range shows only the spread of the device's usual start and its meter error. It shows the verification a pilot would run on the charger's or line's own meter; it is not independent evidence."
+ },
+ "by_line_item": {
+  "simulated_true_inr": {
+   "tod": 924.0
+  },
+  "verified_inr": {
+   "energy": {
+    "p10": -4522.0417,
+    "p50": -2777.7434,
+    "p90": -944.5391
+   },
+   "tod": {
+    "p10": 927.782,
+    "p50": 937.2785,
+    "p90": 947.8174
+   },
+   "wheeling": {
+    "p10": -1075.1415,
+    "p50": -646.216,
+    "p90": -217.6516
+   }
+  },
+  "uncalibrated_inr": {
+   "energy": {
+    "p10": -4302.3542,
+    "p50": -2788.1504,
+    "p90": -1529.9083
+   },
+   "tod": {
+    "p10": 930.4896,
+    "p50": 937.8037,
+    "p90": 945.5514
+   },
+   "wheeling": {
+    "p10": -1044.3609,
+    "p50": -676.3277,
+    "p90": -370.3716
+   }
+  },
+  "placebo_bias_p50_inr": {
+   "energy": -71.1,
+   "tod": 0.9599,
+   "wheeling": -26.9242
+  }
+ },
+ "energy": {
+  "baseline_import_kwh": 7118.4305,
+  "managed_import_kwh": 7118.4305,
+  "net_import_avoided_kwh": -0.0,
+  "verified_kwh": {
+   "p10": -389.544,
+   "p50": -234.1362,
+   "p90": -78.8593
+  },
+  "shifted_kwh": 1848.0,
+  "avoided_kwh": 0.0,
+  "rebound_kwh": 0.0,
+  "definitions": {
+   "shifted": "energy moved in time, per day min(added, removed): never called saved",
+   "avoided": "per day, energy removed beyond energy added (managed vs baseline twin)",
+   "rebound": "per day, energy added beyond energy removed",
+   "net_import_avoided": "baseline minus managed grid import over the year (avoided - rebound, at the meter)"
+  }
+ },
+ "demand": [
+  {
+   "month": "2025-04",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-05",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-06",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-07",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-08",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-09",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-10",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-11",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2025-12",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2026-01",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2026-02",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  },
+  {
+   "month": "2026-03",
+   "baseline_window_md": 0.0,
+   "managed_window_md": 0.0,
+   "avoided_true": 0.0,
+   "verified": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "baseline_billing_demand": 0.0,
+   "managed_billing_demand": 0.0
+  }
+ ],
+ "co2": {
+  "net_import_avoided_kwh": -0.0,
+  "grid_tco2": {
+   "low": -0.0,
+   "base": -0.0,
+   "high": -0.0
+  },
+  "grid_factor_tco2_mwh": {
+   "low": 0.512,
+   "base": 0.71,
+   "high": 0.961
+  },
+  "method": {
+   "low": "CEA v21 build margin (BM)",
+   "base": "CEA v21 weighted average (attributional)",
+   "high": "CEA v21 operating margin (OM, marginal upper bound)"
+  },
+  "diesel_litres_avoided": 0.0,
+  "diesel_tco2": 0.0,
+  "diesel_factor_kg_l": 2.65,
+  "shifted_kwh_not_counted": 1848.0,
+  "note": "CO2 is counted only on energy not drawn from the grid over the year (avoided minus rebound), at the CEA v21 weighted-average factor (BM / OM as low / high). Shifted energy carries no CO2 claim. No diesel: the backtest simulates no outages. The managed year drew MORE energy than the baseline: this is extra CO2, not a saving."
+ },
+ "comfort": null,
+ "job": {
+  "asset_id": "SITE-035-EQ07",
+  "name": "EV charger",
+  "kw": 3.3,
+  "duration_h": 2.0,
+  "baseline_start_h": 18.0,
+  "days_with_job": 280,
+  "days_planned": 280,
+  "mean_planned_start_h": 10.0,
+  "start_hours": [
+   10.0
+  ],
+  "moved_kwh": 1848.0,
+  "package_window": "start 10:00-14:00 (package)",
+  "shift_cost_inr_kwh": 0.15,
+  "shift_cost_inr": 277.2,
+  "saving_net_of_shift_cost_inr": 646.8,
+  "note": "the job runs at its baseline hour on the days the package scheduled it; the plan may move it within its window"
+ },
+ "placebo": {
+  "rule": "passes when the annual placebo P10-P90 range contains zero",
+  "passed": true,
+  "annual_inr": {
+   "p10": -1557.4291,
+   "p50": -102.3025,
+   "p90": 1228.8566
+  },
+  "annual_kwh": {
+   "p10": -111.9526,
+   "p50": -9.7551,
+   "p90": 82.8873
+  },
+  "months_with_zero_inside": 8,
+  "months": 12,
+  "days": 365,
+  "note": "Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. With P10-P90 (80 %) ranges, about 10 of 12 monthly ranges should contain zero if the intervals are honest.",
+  "tariff_dates_shifted_years": 1,
+  "by_line_p50_inr": {
+   "energy": -71.1,
+   "tod": 0.9599,
+   "wheeling": -26.9242
+  },
+  "md_avoided_p50": {
+   "202404": 0.0,
+   "202405": 0.0,
+   "202406": 0.0,
+   "202407": 0.0,
+   "202408": 0.0,
+   "202409": 0.0,
+   "202410": 0.0,
+   "202411": 0.0,
+   "202412": 0.0,
+   "202501": 0.0,
+   "202502": 0.0,
+   "202503": 0.0
+  }
+ },
+ "baseline_model": {
+  "features": [
+   "1",
+   "Tmax",
+   "Tmin",
+   "mean specific humidity",
+   "daily irradiation",
+   "weekend"
+  ],
+  "fitted_on": "2024-04-01..2025-03-31",
+  "lomo_residual_rmse_kw": 0.4544,
+  "lomo_daily_cvrmse_pct": 20.4299,
+  "lomo_daily_nmbe_pct": 0.4336
+ },
+ "estimator_check": {
+  "true_inside_verified_range": false,
+  "simulated_true_saving_inr": 924.0,
+  "verified_p50_inr": -2487.4846,
+  "note": "simulation only: a pilot has no twin"
+ },
+ "plans": {
+  "days": 365,
+  "feasible_days": 280,
+  "fallback_days": 0,
+  "no_job_days": 85,
+  "replans_ok": 560,
+  "replans_failed": 0
+ },
+ "forecast": {
+  "mae_kw": 0.1444,
+  "p10_p90_coverage": 0.8124,
+  "note": "day-ahead service (WP3) against the baseline twin's load"
+ },
+ "bad_months": [
+  {
+   "month": "2025-04",
+   "true_saving_inr": 72.6,
+   "verified_p10_inr": -1280.7919,
+   "verified_p90_inr": -211.7071,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-05",
+   "true_saving_inr": 85.8,
+   "verified_p10_inr": -778.7891,
+   "verified_p90_inr": 519.1509,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-06",
+   "true_saving_inr": 85.8,
+   "verified_p10_inr": -356.1901,
+   "verified_p90_inr": 607.2111,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-07",
+   "true_saving_inr": 79.2,
+   "verified_p10_inr": -48.5291,
+   "verified_p90_inr": 1066.9221,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-08",
+   "true_saving_inr": 72.6,
+   "verified_p10_inr": -493.7928,
+   "verified_p90_inr": 615.1958,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-09",
+   "true_saving_inr": 75.9,
+   "verified_p10_inr": -775.795,
+   "verified_p90_inr": 428.6925,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-10",
+   "true_saving_inr": 79.2,
+   "verified_p10_inr": -2017.1245,
+   "verified_p90_inr": -955.2163,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-11",
+   "true_saving_inr": 62.7,
+   "verified_p10_inr": -247.0807,
+   "verified_p90_inr": 911.0802,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2025-12",
+   "true_saving_inr": 72.6,
+   "verified_p10_inr": -1371.4641,
+   "verified_p90_inr": -330.2851,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2026-01",
+   "true_saving_inr": 75.9,
+   "verified_p10_inr": -605.7823,
+   "verified_p90_inr": 546.0268,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2026-02",
+   "true_saving_inr": 82.5,
+   "verified_p10_inr": -583.6923,
+   "verified_p90_inr": 492.3275,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  },
+  {
+   "month": "2026-03",
+   "true_saving_inr": 79.2,
+   "verified_p10_inr": -675.5239,
+   "verified_p90_inr": 652.8547,
+   "flags": "NOT VERIFIED: the M&V range includes zero"
+  }
+ ],
+ "ledger": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "1 transfer conservation (sum over parties of transfers = 0)",
+    "value": 0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": "one-sided: []"
+   },
+   {
+    "check": "customer ledger = minus the bill saving",
+    "value": -0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "DISCOM ledger = the bill saving (revenue not collected)",
+    "value": 0.0,
+    "tolerance": 0.0,
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "flows": 12,
+  "customer_net_cost_inr": -924.0,
+  "discom_net_cost_inr": 924.0
+ },
+ "discom_procurement_view": {
+  "available": true,
+  "label": "DISCOM procurement view (IEX DAM prices, REAL_PUBLIC) - not a saving to the home",
+  "days_with_prices": 184,
+  "days": 365,
+  "first": "2025-04-01",
+  "last": "2025-10-01",
+  "by_month": {
+   "2025-04": {
+    "days": 30,
+    "import_change_kwh": -0.0,
+    "value_inr": -912.2021
+   },
+   "2025-05": {
+    "days": 31,
+    "import_change_kwh": 0.0,
+    "value_inr": -626.5184
+   },
+   "2025-06": {
+    "days": 30,
+    "import_change_kwh": 0.0,
+    "value_inr": -549.9748
+   },
+   "2025-07": {
+    "days": 31,
+    "import_change_kwh": 0.0,
+    "value_inr": -600.0984
+   },
+   "2025-08": {
+    "days": 31,
+    "import_change_kwh": 0.0,
+    "value_inr": -749.4615
+   },
+   "2025-09": {
+    "days": 30,
+    "import_change_kwh": 0.0,
+    "value_inr": -990.2586
+   },
+   "2025-10": {
+    "days": 1,
+    "import_change_kwh": 0.0,
+    "value_inr": -46.8216
+   }
+  },
+  "value_inr": -4475.3354,
+  "note": "Values the change in the home's grid import at the day-ahead market price of the same block, on days the IEX dataset covers (it ends in September 2025). A DISCOM buys mostly under long-term contracts, so this is an indicator of the timing value, not its procurement saving; losses are not included. Negative = the DISCOM would buy less or cheaper. Never added to the home's saving."
+ },
+ "limits": [
+  "The home is SYNTHETIC: Surya300 attributes and equipment, and a load drawn from the package's one-year volume set (package days of the same season and day type, A-BT-15). No real site was measured; the saving does not predict any real home's saving.",
+  "Execution is SIMULATED: the job runs exactly where the plan puts it. Only the job is planned; every device the package locks stays in the base load (A-BT-17).",
+  "Weather is REAL_PUBLIC (NASA POWER grid cells); it drives solar output, the forecaster and the M&V model, but the package load itself was generated on the package's own synthetic weather.",
+  "The forecaster learns from the baseline twin's load; in the field this baseline must be reconstructed from the meter and the asset logs.",
+  "Bills exclude the fuel adjustment charge and electricity duty (published separately; not in the order).",
+  "The home's only lever is the solar-hours rebate (Rs 0.50/kWh, p.301): LT I (B) has no peak surcharge and no demand charge, and the rebate needs a smart meter (A-TAR-12). Homes with rooftop solar are not backtested because export settlement is outside the tariff schedule (A-TAR-04).",
+  "No outages are simulated, so no diesel is avoided. IEX prices cover only part of the year and appear only in the separate DISCOM procurement view."
+ ]
+}

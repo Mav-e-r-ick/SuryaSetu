@@ -148,7 +148,10 @@ TYPES = {
     # ---------------- industrial (SITE-300 model; not generalised)
     "process_critical": T(cat="Process", segment="industry", cls="F", label="Critical process equipment", rated_kw=1000.0, icon="factory", iface="plc", params={}, rule="Synthesis, compressors, steam, utilities, safety: locked."),
     "packing_line": T(cat="Process", segment="industry", cls="E", label="Downstream packing block", rated_kw=400.0, icon="pkg", iface="plc",
-                      params=dict(run_h=2.0, buffer_t=500.0, buffer_min_t=0.0, buffer_max_t=1000.0), rule="Re-timed only within the plant's product-buffer model (0–1000 t)."),
+                      params=dict(run_h=2.0, buffer_t=500.0, buffer_min_t=0.0, buffer_max_t=1000.0, usual_start=18.0, earliest=10, latest_end=16,
+                                  block_plan=False),
+                      rule="Re-timed only within the plant's product-buffer model (0–1000 t). block_plan: planned as one block in the site MILP "
+                           "(Business real-proof backtest, window earliest..latest_end); otherwise re-timed by the Surya300 process engine."),
 }
 
 PLANNED = {"split_ac", "window_ac", "water_pump", "borewell_pump", "geyser", "ev_ac_charger", "ev_smart_charger", "washing_machine", "dishwasher", "dryer",

@@ -51,13 +51,35 @@ def statement(sim: dict, a: dict, co2: dict, led: dict, dv: dict, folder: str, c
                 verified_p90_inr=r.mv_saving_p90_inr, flags=r.flags) for r in mon.itertuples() if r.flags]
     true_lines = {c: float(mon[f"true_saving_{c}_inr"].sum()) for c in MV.LINES if abs(mon[f"true_saving_{c}_inr"].sum()) > 0.5}
     src = tv.source
+    noun = sim.get("noun", "mall")
+    fp = sim["truth"].fingerprint
+    model = {"mall": fp["mall"]} if "mall" in fp else {"model": fp["site"]}
+    comfort = None if sim.get("mall") is None else dict(
+        band_c=list(sim["mall"].comfort_c),
+        baseline_degree_hours_above=float(d.baseline_above_band_ch.sum()), managed_degree_hours_above=float(d.managed_above_band_ch.sum()),
+        baseline_degree_hours_below=float(d.baseline_below_band_ch.sum()), managed_degree_hours_below=float(d.managed_below_band_ch.sum()),
+        baseline_mean_open_c=float(d.baseline_mean_open_c.mean()), managed_mean_open_c=float(d.managed_mean_open_c.mean()),
+        days_managed_hotter_max=int((d.managed_max_open_c > d.baseline_max_open_c + 0.05).sum()))
+    job = None
+    if sim.get("job") is not None:
+        j, on = sim["job"], d[d.job_on]
+        job = dict(asset_id=j["asset_id"], name=j["name"], kw=float(j["kw"]), duration_h=float(j["duration_h"]),
+                   baseline_start_h=float(j["baseline_start_h"]), days_with_job=int(len(on)),
+                   days_planned=int((on.plan_status == "FEASIBLE").sum()),
+                   mean_planned_start_h=None if on.job_start_h.dropna().empty else float(on.job_start_h.dropna().mean()),
+                   start_hours=sorted({float(x) for x in on.job_start_h.dropna()}),
+                   moved_kwh=float(d.shifted_kwh.sum()), package_window=j.get("window"),
+                   shift_cost_inr_kwh=float(j.get("shift_cost_inr_kwh", 0.0)),
+                   shift_cost_inr=float(d.shifted_kwh.sum()) * float(j.get("shift_cost_inr_kwh", 0.0)),
+                   saving_net_of_shift_cost_inr=a["true_total_inr"] - float(d.shifted_kwh.sum()) * float(j.get("shift_cost_inr_kwh", 0.0)),
+                   note="the job runs at its baseline hour on the days the package scheduled it; the plan may move it within its window")
     return dict(
         run_id=sim["run_id"], banner=sim["banner"], labels=sim["labels"], version=BR.VERSION, command=command,
         folder=folder, config=cfg.__dict__ if hasattr(cfg, "__dict__") else dict(cfg),
         tariff=dict(id=tv.id, provenance=tv.provenance, source=None if src is None else src.__dict__),
         site=dict(site_id=cfg.site_id, name=sim["site"].labels.get("site_name"), contract_demand=sim["contract_demand"],
                   contract_unit=sim["contract_unit"], contract_note=sim["site"].labels.get("contract_note"),
-                  mall=sim["truth"].fingerprint["mall"]),
+                  kind=sim.get("kind", "Mall"), locked_note=sim["site"].labels.get("locked_note"), **model),
         period=dict(baseline_year=f"{cfg.pre_start}..{sim['truth'].dates[sim['truth'].idx(cfg.start) - 1]}",
                     reporting_year=f"{cfg.start}..{cfg.end}", reporting_days=int(len(d))),
         headline=dict(
@@ -69,8 +91,11 @@ def statement(sim: dict, a: dict, co2: dict, led: dict, dv: dict, folder: str, c
             estimator=a["verified"]["method"],
             uncalibrated_saving_inr=a["verified"]["uncalibrated"]["total_inr"],
             baseline_bill_inr=base_bill, managed_bill_inr=float(mon.managed_bill_inr.sum()),
-            wording=("Verified saving (IPMVP Option C style, P10-P50-P90) on a SYNTHETIC mall with the REAL tariff and "
-                     "SIMULATED execution. It is not a measured saving of a real mall.")),
+            wording=(f"Verified saving (IPMVP Option C style, P10-P50-P90) on a SYNTHETIC {noun} with the REAL tariff and "
+                     f"SIMULATED execution. It is not a measured saving of a real {noun}."),
+            mv_warnings=MV.warnings(a),
+            device_meter_saving_inr=None if a.get("option_b") is None else a["option_b"]["total_inr"]),
+        option_b=a.get("option_b"),
         by_line_item=dict(simulated_true_inr=true_lines, verified_inr=a["verified"]["by_line_inr"],
                           uncalibrated_inr=a["verified"]["uncalibrated"]["by_line_inr"],
                           placebo_bias_p50_inr=a["placebo"].get("by_line_p50_inr", {})),
@@ -88,17 +113,13 @@ def statement(sim: dict, a: dict, co2: dict, led: dict, dv: dict, folder: str, c
                                                                    p90=r.mv_md_avoided_p90),
                      baseline_billing_demand=r.baseline_billing_demand, managed_billing_demand=r.managed_billing_demand)
                 for r in mon.itertuples()],
-        co2=co2, comfort=dict(
-            band_c=list(sim["mall"].comfort_c),
-            baseline_degree_hours_above=float(d.baseline_above_band_ch.sum()), managed_degree_hours_above=float(d.managed_above_band_ch.sum()),
-            baseline_degree_hours_below=float(d.baseline_below_band_ch.sum()), managed_degree_hours_below=float(d.managed_below_band_ch.sum()),
-            baseline_mean_open_c=float(d.baseline_mean_open_c.mean()), managed_mean_open_c=float(d.managed_mean_open_c.mean()),
-            days_managed_hotter_max=int((d.managed_max_open_c > d.baseline_max_open_c + 0.05).sum())),
+        co2=co2, comfort=comfort, job=job,
         placebo=a["placebo"], baseline_model=a["baseline_model"],
         estimator_check=dict(true_inside_verified_range=a["true_inside"], simulated_true_saving_inr=a["true_total_inr"],
                              verified_p50_inr=ver["p50"], note="simulation only: a pilot has no twin"),
         plans=dict(days=int(len(d)), feasible_days=int((d.plan_status == "FEASIBLE").sum()),
-                   fallback_days=int((d.plan_status != "FEASIBLE").sum()), replans_ok=int(d.replans_ok.sum()),
+                   fallback_days=int(d.plan_status.str.startswith("NO FEASIBLE").sum()),
+                   no_job_days=int((d.plan_status == "NO JOB TODAY").sum()), replans_ok=int(d.replans_ok.sum()),
                    replans_failed=int(d.replans_failed.sum())),
         forecast=dict(mae_kw=float(d.forecast_mae_kw.mean()), p10_p90_coverage=float(d.forecast_coverage.mean()),
                       note="day-ahead service (WP3) against the baseline twin's load"),
@@ -106,7 +127,35 @@ def statement(sim: dict, a: dict, co2: dict, led: dict, dv: dict, folder: str, c
         ledger=dict(ok=led["ok"], checks=led["checks"], flows=len(led["flows"]),
                     customer_net_cost_inr=led["customer_net_cost_inr"], discom_net_cost_inr=led["discom_net_cost_inr"]),
         discom_procurement_view={k: v for k, v in dv.items() if k != "flows"},
-        limits=LIMITS)
+        limits=limits(sim))
+
+
+def limits(sim: dict) -> list:
+    if sim.get("mall") is not None:
+        return LIMITS
+    noun = sim["noun"]
+    out = [
+        f"The {noun} is SYNTHETIC: Surya300 attributes and equipment, and a load drawn from the package's one-year volume set "
+        "(package days of the same season and day type, A-BT-15). No real site was measured; the saving does not predict any "
+        f"real {noun}'s saving.",
+        "Execution is SIMULATED: the job runs exactly where the plan puts it. Only the job is planned; every device the "
+        "package locks stays in the base load (A-BT-17).",
+        "Weather is REAL_PUBLIC (NASA POWER grid cells); it drives solar output, the forecaster and the M&V model, but the "
+        "package load itself was generated on the package's own synthetic weather.",
+        "The forecaster learns from the baseline twin's load; in the field this baseline must be reconstructed from the meter "
+        "and the asset logs.",
+        "Bills exclude the fuel adjustment charge and electricity duty (published separately; not in the order).",
+    ]
+    if sim["kind"] == "Home":
+        out.append("The home's only lever is the solar-hours rebate (Rs 0.50/kWh, p.301): LT I (B) has no peak surcharge and no "
+                   "demand charge, and the rebate needs a smart meter (A-TAR-12). Homes with rooftop solar are not backtested "
+                   "because export settlement is outside the tariff schedule (A-TAR-04).")
+    else:
+        out.append("Contract demand is sized on the baseline year (A-OPT-02). The packing block is re-timed only within the "
+                   "package's approved window (A-BT-18); the plant's process loads never move.")
+    out.append("No outages are simulated, so no diesel is avoided. IEX prices cover only part of the year and appear only in the "
+               "separate DISCOM procurement view.")
+    return out
 
 
 LIMITS = [
@@ -187,11 +236,16 @@ def charts(sim: dict, a: dict, folder: Path) -> list:
     ax.plot(x, mon.baseline_window_md, "-o", color=S1, linewidth=2, markersize=5, markeredgecolor="white", label="baseline")
     ax.plot(x, mon.managed_window_md, "-o", color=S2, linewidth=2, markersize=5, markeredgecolor="white", label="managed")
     cd = sim["contract_demand"]
-    ax.axhline(cd, color=GRAY, linewidth=1, linestyle=(0, (4, 3)))
-    ax.text(len(mon) - 0.6, cd, f"contract demand {cd:.0f} {sim['contract_unit']}", color=INK2, fontsize=7, va="bottom", ha="right")
+    if cd:
+        ax.axhline(cd, color=GRAY, linewidth=1, linestyle=(0, (4, 3)))
+        ax.text(len(mon) - 0.6, cd, f"contract demand {cd:.0f} {sim['contract_unit']}", color=INK2, fontsize=7, va="bottom", ha="right")
     ax.set_xticks(x, lab)
-    ax.set_ylabel(f"maximum demand, {sim['contract_unit']} (30 min, 06-22 h)")
-    ax.set_title("Maximum demand in the billing window")
+    if sim["tariff"].demand is not None:
+        ax.set_ylabel(f"maximum demand, {sim['contract_unit']} (30 min, 06-22 h)")
+        ax.set_title("Maximum demand in the billing window")
+    else:
+        ax.set_ylabel("highest 30-min import, kW")
+        ax.set_title("Highest 30-min import (not billed: the tariff has no demand charge)")
     ax.legend(frameon=False, fontsize=8, loc="lower left", ncols=2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "peak_demand.png")
@@ -233,6 +287,21 @@ def charts(sim: dict, a: dict, folder: Path) -> list:
     first = pd.Timestamp(d.date.iloc[max(wk - 6, 0)])
     iv = sim["intervals"]
     w = iv[(iv.ts >= first) & (iv.ts < first + pd.Timedelta(days=7))]
+    if sim.get("mall") is None:
+        fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5), sharex=True, gridspec_kw=dict(height_ratios=(3, 2)))
+        _style(a1)
+        _style(a2)
+        a1.plot(w.ts, w.baseline_import_kw, color=S1, linewidth=1.2, label="baseline")
+        a1.plot(w.ts, w.managed_import_kw, color=S2, linewidth=1.2, label="managed")
+        a1.set_ylabel("grid import, kW")
+        a1.set_title(f"Sample week from {first:%d %b %Y}: grid import and the {sim['job']['name'].lower()}")
+        a1.legend(frameon=False, fontsize=8, loc="upper left", ncols=2)
+        a2.plot(w.ts, w.baseline_job_kw, color=S1, linewidth=1.2)
+        a2.plot(w.ts, w.managed_job_kw, color=S2, linewidth=1.2)
+        a2.set_ylabel(f"{sim['job']['name']}, kW")
+        fig.tight_layout(rect=(0, 0.04, 1, 1))
+        save(fig, "sample_week.png")
+        return files
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5), sharex=True, gridspec_kw=dict(height_ratios=(3, 2)))
     _style(a1)
     _style(a2)
@@ -258,6 +327,8 @@ def _inr(v):
 
 def markdown(st: dict, mon: pd.DataFrame, charts_: list, sens: dict | None = None) -> str:
     h, pl, e, c = st["headline"], st["placebo"], st["energy"], st["co2"]
+    noun = {"Mall": "mall", "Home": "home", "Fertiliser": "plant"}.get(st["site"].get("kind", "Mall"), "site")
+    mdu = "kVA" if st["site"]["contract_unit"] == "kVA" else "kW"
     v = h["verified_saving_inr"]
     L = [f"# Backtest {st['run_id']}: {st['site']['site_id']}, {st['period']['reporting_year']}", "",
          f"**{st['banner']}**", ""]
@@ -278,8 +349,23 @@ def markdown(st: dict, mon: pd.DataFrame, charts_: list, sens: dict | None = Non
           "billed with the tariff engine; the same estimator run on the baseline year itself (the placebo, where nothing "
           "was done) gives its own error, and each reporting replicate subtracts a placebo replicate of the same calendar "
           f"month. Without that calibration the estimate would be {_inr(h['uncalibrated_saving_inr']['p10'])} / "
-          f"{_inr(h['uncalibrated_saving_inr']['p50'])} / {_inr(h['uncalibrated_saving_inr']['p90'])}: too high, mainly in "
-          "the demand charge.", ""]
+          f"{_inr(h['uncalibrated_saving_inr']['p50'])} / {_inr(h['uncalibrated_saving_inr']['p90'])}"
+          + (": too high, mainly in the demand charge." if noun == "mall" else "."), ""]
+    if h.get("mv_warnings"):
+        L += ["**Whole-meter warnings** (raised from data a pilot also has):", ""] + [f"- {w}" for w in h["mv_warnings"]] + [""]
+    ob = st.get("option_b")
+    if ob:
+        q, dv = ob["total_inr"], ob["device"]
+        L += ["## Device-meter verification (IPMVP Option B)", "",
+              f"| | P10 | P50 | P90 |", "|---|---|---|---|",
+              f"| Bill saving, year, on the device's own meter | {_inr(q['p10'])} | {_inr(q['p50'])} | {_inr(q['p90'])} |", "",
+              f"- Method: {ob['method']}. {dv['name']} ({dv['kw']:g} kW) ran on {dv['reporting_days_with_run']} reporting days "
+              f"({dv['reporting_device_kwh']:,.0f} kWh on its meter); usual start from {dv['baseline_days_with_run']} baseline-year "
+              f"days: {', '.join(f'{k} h x {n}' for k, n in dv['usual_start_h'].items())}; meter accuracy +-{ob['meter_accuracy'] * 100:g} % "
+              f"(A-BT-19); {ob['replicates']} replicates.",
+              f"- Simulated truth {'inside' if ob['true_inside'] else 'OUTSIDE'} this range.",
+              f"- Assumption: {ob['assumption']}.",
+              f"- {ob['note']}", ""]
     bl = st["by_line_item"]
     L += ["## Saving by bill line", "", "| Line | Simulated true | Verified P10 / P50 / P90 | Placebo bias (P50, removed) |",
           "|---|---|---|---|"]
@@ -289,11 +375,11 @@ def markdown(st: dict, mon: pd.DataFrame, charts_: list, sens: dict | None = Non
             continue
         L.append(f"| {k} | {_inr(t)} | {_inr(q['p10'])} / {_inr(q['p50'])} / {_inr(q['p90'])} | {_inr(pb)} |")
     L += ["", "The energy and wheeling lines scale with kWh. The kWh effect here is a fraction of a per cent of the "
-              "mall's consumption, below what a whole-meter model can resolve from one baseline year (the model's error "
+              f"{noun}'s consumption, below what a whole-meter model can resolve from one baseline year (the model's error "
               "from one year to the next is of the same size), so those lines carry most of the width of the range. The "
               "ToD and demand lines come from the load shape and are verified much more tightly."]
     L += ["", "## Month by month", "",
-          "| Month | Baseline bill | True saving | Verified P10 / P50 / P90 | MD avoided (kVA, true) | Avoided kWh | Rebound kWh | Shifted kWh | Flags |",
+          f"| Month | Baseline bill | True saving | Verified P10 / P50 / P90 | MD avoided ({mdu}, true) | Avoided kWh | Rebound kWh | Shifted kWh | Flags |",
           "|---|---|---|---|---|---|---|---|---|"]
     for r in mon.itertuples():
         L.append(f"| {r.month} | {_inr(r.baseline_bill_inr)} | {_inr(r.true_saving_inr)} | {_inr(r.mv_saving_p10_inr)} / "
@@ -320,22 +406,37 @@ def markdown(st: dict, mon: pd.DataFrame, charts_: list, sens: dict | None = Non
           f"out-of-sample daily CV(RMSE) {st['baseline_model']['lomo_daily_cvrmse_pct']:.1f} %, "
           f"NMBE {st['baseline_model']['lomo_daily_nmbe_pct']:+.2f} %.", ""]
     cm = st["comfort"]
-    L += ["## Comfort", "",
-          f"- Band {cm['band_c'][0]}-{cm['band_c'][1]} °C while open. Degree-hours above the band: baseline "
-          f"{cm['baseline_degree_hours_above']:,.0f}, managed {cm['managed_degree_hours_above']:,.0f}; below: "
-          f"{cm['baseline_degree_hours_below']:,.0f} / {cm['managed_degree_hours_below']:,.0f}.",
-          f"- Mean open-hours temperature: baseline {cm['baseline_mean_open_c']:.2f} °C, managed {cm['managed_mean_open_c']:.2f} °C; "
-          f"days with a hotter managed maximum: {cm['days_managed_hotter_max']}.", ""]
+    if cm is not None:
+        L += ["## Comfort", "",
+              f"- Band {cm['band_c'][0]}-{cm['band_c'][1]} °C while open. Degree-hours above the band: baseline "
+              f"{cm['baseline_degree_hours_above']:,.0f}, managed {cm['managed_degree_hours_above']:,.0f}; below: "
+              f"{cm['baseline_degree_hours_below']:,.0f} / {cm['managed_degree_hours_below']:,.0f}.",
+              f"- Mean open-hours temperature: baseline {cm['baseline_mean_open_c']:.2f} °C, managed {cm['managed_mean_open_c']:.2f} °C; "
+              f"days with a hotter managed maximum: {cm['days_managed_hotter_max']}.", ""]
+    jb = st.get("job")
+    if jb is not None:
+        hrs = ", ".join(f"{int(x):02d}:{int(round(x % 1 * 60)):02d}" for x in jb["start_hours"]) or "-"
+        L += ["## The flexible job", "",
+              f"- {jb['name']} ({jb['kw']:g} kW for {jb['duration_h']:g} h, usual start {int(jb['baseline_start_h']):02d}:00): "
+              f"scheduled by the package on {jb['days_with_job']} of {st['period']['reporting_days']} days; planned on "
+              f"{jb['days_planned']} of them.",
+              f"- Planned start times: {hrs}; energy moved {jb['moved_kwh']:,.0f} kWh (shifted, not saved).",
+              f"- Operating cost of moving it (the package's shift cost, {jb['shift_cost_inr_kwh']:g} Rs/kWh, ASSUMED by the package): "
+              f"{_inr(jb['shift_cost_inr'])}; simulated true bill saving net of it: {_inr(jb['saving_net_of_shift_cost_inr'])}. "
+              "The bill saving above is before this cost.",
+              f"- Locked devices: {st['site'].get('locked_note') or '-'}.", ""]
     p = st["plans"]
     L += ["## Plans and forecast", "",
           f"- {p['feasible_days']} of {p['days']} days planned (FEASIBLE), {p['fallback_days']} on usual control "
-          f"(no feasible plan); re-plans {p['replans_ok']} succeeded, {p['replans_failed']} kept the previous plan.",
-          f"- Day-ahead load forecast: MAE {st['forecast']['mae_kw']:.0f} kW, P10-P90 coverage {st['forecast']['p10_p90_coverage'] * 100:.1f} %.", "",
+          f"(no feasible plan)" + (f", {p['no_job_days']} with no job to plan" if p.get("no_job_days") else "") +
+          f"; re-plans {p['replans_ok']} succeeded, {p['replans_failed']} kept the previous plan.",
+          f"- Day-ahead load forecast: MAE {st['forecast']['mae_kw']:.{0 if st['forecast']['mae_kw'] >= 10 else 2}f} kW, "
+          f"P10-P90 coverage {st['forecast']['p10_p90_coverage'] * 100:.1f} %.", "",
           "## Ledger", "",
           f"- {st['ledger']['flows']} transfer flows customer → DISCOM (suryasetu/econ/flows.py). "
           + "; ".join(f"{x['check']}: {'ok' if x['ok'] else 'FAILED'}" for x in st["ledger"]["checks"]) + ".", ""]
     dv = st["discom_procurement_view"]
-    L += ["## DISCOM procurement view (separate; not a saving to the mall)", ""]
+    L += [f"## DISCOM procurement view (separate; not a saving to the {noun})", ""]
     if dv.get("available"):
         L += [f"- {dv['label']}: {dv['days_with_prices']} of {dv['days']} days ({dv['first']}..{dv['last']}), "
               f"value {_inr(dv['value_inr'])}.", f"- {dv['note']}", ""]

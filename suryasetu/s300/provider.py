@@ -297,6 +297,23 @@ class Surya300Provider:
         return dict(comparison=pd.read_csv(d / "comparison.csv"), nodes=pd.read_csv(d / "nodes.csv"),
                     financial=pd.read_csv(d / "financial.csv"))
 
+    def annual_site(self, site_id: str) -> pd.DataFrame:
+        """One site's 15-minute meter series from the one-year volume set (ts, load_kw, pv_kw; SYNTHETIC, read-only).
+        The set resets weather residuals, storage and forecast history every fortnight: use it as a pool of synthetic
+        days, never as one continuous year."""
+        def f():
+            d = self.root / ANNUAL
+            if not list(d.glob("part_*.parquet")):
+                raise DataUnavailable("annual volume set S300-365-balanced not present")
+            import duckdb
+            con = duckdb.connect()
+            try:
+                return con.execute(f"select ts, load_kw, pv_kw from read_parquet('{(d / 'part_*.parquet').as_posix()}') "
+                                   "where site_id = ? order by ts", [site_id]).df()
+            finally:
+                con.close()
+        return self.cached(("annual_site", site_id), f)
+
     def annual_scan(self) -> dict:
         """Optional performance check on the one-year volume set (27 Parquet parts); never the operational dataset."""
         d = self.root / ANNUAL

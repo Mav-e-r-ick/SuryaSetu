@@ -264,7 +264,8 @@ def test_full_year_result():
         assert bad <= {b["month"] for b in st["bad_months"]}
         c = st["co2"]
         assert c["grid_tco2"]["base"] == pytest.approx(c["net_import_avoided_kwh"] / 1000 * 0.710, rel=1e-4)  # JSON keeps 4 decimals
-        assert "not a saving to the mall" in st["discom_procurement_view"]["label"]
+        noun = {"Mall": "mall", "Home": "home", "Fertiliser": "plant"}[st["site"].get("kind", "Mall")]
+        assert f"not a saving to the {noun}" in st["discom_procurement_view"]["label"]
         md = (p / "mv_report.md").read_text(encoding="utf-8")
         assert "Shifted" in md and "not a saving" in md
 

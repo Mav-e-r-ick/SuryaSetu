@@ -1,5 +1,6 @@
 """
-WP5 — 12-month backtest of one Business mall under the official tariff.
+WP5 — 12-month backtest of one Business mall under the official tariff (WP11: also a Surya300 home and the plant,
+simulate_flex below, on the same forecaster, optimiser, bill engine and M&V).
 
     python tools/backtest_year.py --site SITE-281 --tariff MH_TPC-D_HT-II-Commercial_FY2025-26.json --year 2025
 
@@ -241,7 +242,9 @@ def simulate(cfg: Config, progress=None) -> dict:
     """Run the year. Returns the truth, both twins' interval series, daily records and monthly bills."""
     from ..s300 import business_plan as BP
     if cfg.site_id not in BP.MALLS:
-        raise ValueError(f"{cfg.site_id} is not a Surya300 mall ({BP.MALLS[0]}..{BP.MALLS[-1]})")
+        if site_kind(cfg.site_id) in ("Home", "Fertiliser"):
+            return simulate_flex(cfg, progress)
+        raise ValueError(f"{cfg.site_id} is not a Surya300 mall ({BP.MALLS[0]}..{BP.MALLS[-1]}), home or the fertiliser plant")
     tv = TM.load(tariff_path(cfg.tariff))
     start, end = pd.Timestamp(cfg.start).date(), pd.Timestamp(cfg.end).date()
     if not (tv.valid_on(start) and tv.valid_on(end)):
@@ -401,6 +404,268 @@ def simulate(cfg: Config, progress=None) -> dict:
         managed_kw=np.r_[np.full(j0 * N, np.nan), gm.ravel()],
         managed_import_kw=np.r_[np.full(j0 * N, np.nan), im_all.ravel()],
         managed_zone_c=np.r_[np.full(j0 * N, np.nan), np.array(temp_m_all)[:, 1:].ravel()]))
-    return dict(run_id=rid, cfg=cfg, mall=m, truth=truth, site=site, tariff=tv, contract_demand=cd, contract_unit=unit,
+    return dict(run_id=rid, cfg=cfg, mall=m, kind="Mall", noun="mall", truth=truth, site=site, tariff=tv, contract_demand=cd, contract_unit=unit,
                 pre_history_billing_demand=pre_hist, intervals=intervals, daily=pd.DataFrame(daily), plans=plans,
                 bills_baseline=bills_b, bills_managed=bills_m, labels=LABELS, banner=BANNER)
+
+
+# ---------------------------------------------------------------------------------------------- home and industry (WP11)
+FLEX_VERSION = "backtest-flex/1"
+DRAW_WINDOW_DAYS = 15          # A-BT-15: package days drawn within +-15 days of the same day of year, same day type
+JOB_DETECT_SHARE = 0.5         # A-BT-16: a package day has its job if the block lifts the load by half the job's power
+KIND_NOUN = {"Mall": "mall", "Home": "home", "Fertiliser": "plant"}
+FLEX_LABELS = dict(
+    site="SYNTHETIC: Surya300 site attributes and equipment; load = Surya300 one-year volume set (S300-365-balanced), "
+         "package days drawn by season and day type (A-BT-15)",
+    weather="REAL_PUBLIC: NASA POWER hourly, Mumbai (equal mix of two grid cells, A-MALL-15): solar output, forecaster and M&V",
+    tariff="REAL: official tariff order (reference in tariff.source)",
+    execution="SIMULATED_EXECUTION: no real equipment was controlled",
+    job="SYNTHETIC: the package's flexible job runs at its baseline hour on the days the package scheduled it (A-BT-16)")
+
+
+def site_kind(sid: str) -> str:
+    from ..s300 import service as SV
+    return str(SV.site_detail(SV.compute({}), sid)["site"]["category"])
+
+
+def tariff_for(sid: str) -> str:
+    from ..s300 import business_plan as BP
+    return BP.TARIFFS[site_kind(sid)] + ".json"
+
+
+@dataclass
+class FlexTruth:
+    dates: list
+    temp: np.ndarray
+    ghi: np.ndarray
+    qv: np.ndarray
+    temp_fc: np.ndarray
+    ghi_fc: np.ndarray
+    qv_fc: np.ndarray
+    gross_b: np.ndarray         # (D, 96) site load without SuryaSetu, SYNTHETIC
+    job_kw: np.ndarray          # (D, 96) the job's baseline block inside gross_b (zero on days without the job)
+    job_on: np.ndarray          # (D,) the package scheduled the job that day
+    pv: np.ndarray
+    pv_fc: np.ndarray
+    package_day: np.ndarray     # (D,) index of the package day drawn
+    fingerprint: dict
+
+    def idx(self, day) -> int:
+        return self.dates.index(pd.Timestamp(day).date())
+
+
+def package_pool(sid: str, job: dict):
+    """The site's package days: load (P, 96), the job block (96,), which days carry it, and each day's date."""
+    from ..s300 import provider as PR
+    x = PR.get().annual_site(sid)
+    L = x.load_kw.to_numpy(float).reshape(-1, N)
+    days = pd.to_datetime(x.ts.iloc[::N]).dt.date.tolist()
+    s0, k = int(round(float(job["baseline_start_h"]) * 4)), int(round(float(job["duration_h"]) * 4))
+    block = np.zeros(N)
+    block[s0:s0 + k] = float(job["kw"])
+    pre = L[:, max(s0 - k, 0):s0].mean(1)
+    on = (L[:, s0:s0 + k].mean(1) - pre) > JOB_DETECT_SHARE * float(job["kw"])
+    return L, block, on, days
+
+
+def build_flex_truth(cfg: Config, sid: str, m: dict, job: dict) -> FlexTruth:
+    from ..platform.solar import pv_ac_kw
+    days = pd.date_range(cfg.pre_start, cfg.end, freq="D")
+    D = len(days)
+    W = RD.mumbai_weather(cfg.pre_start, cfg.end, cfg.inland_share)
+    mat = lambda c: W[c].to_numpy(float).reshape(D, N)
+    temp, ghi, qv = mat("temp_air"), np.clip(mat("ghi"), 0, None), np.clip(mat("qv_g_kg"), 0, None)
+    L, block, on, pdays = package_pool(sid, job)
+    nonjob = np.clip(L - block[None, :] * on[:, None], 0, None)
+    pdoy = np.array([pd.Timestamp(d).dayofyear for d in pdays])
+    pwe = np.array([pd.Timestamp(d).weekday() >= 5 for d in pdays])
+    pick, e_t, e_g, e_q = (np.empty(D, int), np.empty(D), np.empty(D), np.empty(D))
+    for j, d in enumerate(days):
+        rng = np.random.default_rng([cfg.seed, d.toordinal()])
+        dist = np.abs(pdoy - d.dayofyear)
+        dist = np.minimum(dist, 365 - dist)
+        pool = np.where((dist <= DRAW_WINDOW_DAYS) & (pwe == (d.weekday() >= 5)))[0]
+        pick[j] = int(rng.choice(pool))
+        e_t[j] = rng.normal(0.0, cfg.temp_fc_sd_c)
+        e_g[j] = np.clip(rng.normal(1.0, cfg.ghi_fc_sd), 0.5, 1.5)
+        e_q[j] = np.clip(rng.normal(1.0, cfg.qv_fc_sd), 0.5, 1.5)
+    job_on = on[pick]
+    job_kw = block[None, :] * job_on[:, None]
+    gross = nonjob[pick] + job_kw
+    temp_fc, ghi_fc, qv_fc = temp + e_t[:, None], ghi * e_g[:, None], qv * e_q[:, None]
+    kwp, inv = float(m.get("dc_kwp") or 0), float(m.get("ac_kw") or 0) or np.inf
+    doy = days.dayofyear
+    pv = np.array([np.minimum(pv_ac_kw(ghi[j], temp[j], int(doy[j]), kwp, *ML.MUMBAI), inv) for j in range(D)])
+    pv_fc = np.array([np.minimum(pv_ac_kw(ghi_fc[j], temp_fc[j], int(doy[j]), kwp, *ML.MUMBAI), inv) for j in range(D)])
+    fp = dict(weather_sha256=_sha(np.round(W.to_numpy(float), 6).tobytes()),
+              package_days=f"{pdays[0]}..{pdays[-1]} ({len(pdays)} days, S300-365-balanced)",
+              package_load_sha256=_sha(np.round(L, 6).tobytes()), job_days_in_package=int(on.sum()),
+              site=dict(site_id=sid, category=m["category"], dc_kwp=kwp, ac_kw=None if inv == np.inf else inv,
+                        sanctioned_kw=float(m["limit_kw"]), pf=float(m["pf"]), job=dict(job)))
+    return FlexTruth([d.date() for d in days], temp, ghi, qv, temp_fc, ghi_fc, qv_fc, gross, job_kw, job_on, pv, pv_fc,
+                     pick, fp)
+
+
+def _flex_md(import_kw, tv, pf):
+    if tv.demand is not None:
+        return kva_md(import_kw, tv, pf)
+    x = np.clip(np.asarray(import_kw, float), 0, None).reshape(-1, 2).mean(1).max()
+    return float(x), float(x)
+
+
+def simulate_flex(cfg: Config, progress=None) -> dict:
+    """The year for a Surya300 home or the fertiliser plant: the package's flexible job is the only planned asset; the
+    baseline twin runs it at its baseline hour on the package's job days, the managed twin where the plan puts it."""
+    from ..s300 import business_plan as BP
+    from ..s300 import service as SV
+    sd = SV.site_detail(SV.compute({}), cfg.site_id)
+    m, job = sd["site"], sd["flexible_job"]
+    tv = TM.load(tariff_path(cfg.tariff))
+    start, end = pd.Timestamp(cfg.start).date(), pd.Timestamp(cfg.end).date()
+    if not (tv.valid_on(start) and tv.valid_on(end)):
+        raise ValueError(f"tariff {tv.id} is valid {tv.valid_from}..{tv.valid_to}, not {start}..{end}")
+    base_site = BP.flex_site(cfg.site_id)
+    if any(a["type"] in ("home_battery", "commercial_bess") for a in base_site.assets):
+        raise NotImplementedError("the backtest does not model how a battery runs without SuryaSetu: pick a site without one")
+    jobs = [a for a in base_site.assets if a["flex_enabled"] and not a["essential"]]
+    if len(jobs) != 1:
+        raise NotImplementedError(f"{cfg.site_id}: the backtest executes exactly one flexible job ({len(jobs)} found)")
+    jid = jobs[0]["asset_id"]
+    erow = next((e for e in sd["equipment"] if e.get("eligible")), {})
+    job = dict(job, shift_cost_inr_kwh=float(erow.get("shift_cost_inr_kwh") or 0.0),
+               window=f"start {int(erow.get('earliest_hour') or 0):02d}:00-{int(erow.get('last_start_hour') or 0):02d}:00 (package)")
+    truth = build_flex_truth(cfg, cfg.site_id, m, job)
+    j0 = truth.idx(start)
+    pre = slice(0, j0)
+    imp_b, exp_b = net(truth.gross_b, truth.pv)
+    pf = base_site.pf or cfg.pf
+    if tv.demand is not None:
+        cd, cd_peak = size_contract(tv, imp_b[pre], pf)
+        unit = tv.demand.unit
+        pre_hist = history_billing_demand(tv, truth.dates[pre], imp_b[pre], cd, pf)
+        cnote = (f"ASSUMED (A-OPT-02): 110 % of the highest unmanaged 30-min demand of the baseline year "
+                 f"({cd_peak:.0f} {unit}, {cfg.pre_start}..{truth.dates[j0 - 1]}), rounded up to 50")
+    else:
+        cd, unit, pre_hist = None, "kW", []
+        cnote = f"no contract demand in {tv.category}; sanctioned load {float(m['limit_kw']):g} kW (SYNTHETIC) sets the fixed charge"
+    site = replace(base_site, contract_demand=cd, contract_unit=unit, pf=pf,
+                   labels=dict(base_site.labels, contract_note=cnote))
+    payload = dict(v=FLEX_VERSION, cfg=asdict(cfg), tariff_sha256=_sha(tariff_path(cfg.tariff).read_bytes()),
+                   truth=truth.fingerprint, contract=[cd, unit], draw=[DRAW_WINDOW_DAYS, JOB_DETECT_SHARE],
+                   code=dict(forecaster=FC.VERSION, optimiser=SO.VERSION, mv=_mv_version()))
+    rid = "BT-" + _sha(json.dumps(payload, sort_keys=True, default=str).encode())[:12].upper()
+    sites = {cfg.site_id: FC.SiteDays(cfg.site_id, truth.dates, truth.gross_b, truth.pv, truth.temp, truth.temp_fc,
+                                      truth.pv_fc, float(m.get("ac_kw") or 0) or None)}
+    ks = [_hhmm(t) for t in cfg.replan_at]
+    segs = [0] + ks + [N]
+    opts = dict(pf=pf, consumption_provenance="SIMULATED_EXECUTION", sanctioned_kw=float(m["limit_kw"]))
+    hist_m, hist_b = list(pre_hist), list(pre_hist)
+    st_m = st_b = None
+    month = None
+    model, model_day = None, None
+    gross_m_all, daily, plans = [], [], []
+    for j in range(j0, len(truth.dates)):
+        d = truth.dates[j]
+        if (d.year, d.month) != month:
+            if month is not None and tv.demand is not None:
+                hist_m.append(TE.billing_demand(tv, st_m.md_window, cd, hist_m))
+                hist_b.append(TE.billing_demand(tv, st_b.md_window, cd, hist_b))
+            month = (d.year, d.month)
+            st_m = TE.MonthState(history_billing_demand=tuple(hist_m), provenance="SIMULATED_EXECUTION")
+            st_b = TE.MonthState(history_billing_demand=tuple(hist_b), provenance="SIMULATED (baseline twin)")
+        if model is None or (d - model_day).days >= cfg.refit_every_days:
+            model, model_day = FC.LoadForecaster().fit(sites, d), d
+        f = FC.forecast_day(sites, cfg.site_id, d, model)
+        f.update(ghi_wm2=truth.ghi_fc[j], qv_g_kg=truth.qv_fc[j],
+                 provenance=f"{FC.VERSION} on the baseline twin's history (SYNTHETIC); weather forecast = NASA POWER "
+                            "actual + error (A-BT-03)")
+        u_truth = truth.job_kw[j]
+        exe = u_truth.copy()
+        rids, replans_ok, replans_failed, status, start_h = [], 0, 0, "NO JOB TODAY", None
+        if truth.job_on[j]:
+            res = SO.optimise(site, d, f, st_m)
+            rids.append(res["run_id"])
+            ok = res["plan_status"]["status"] == PS.FEASIBLE
+            status = "FEASIBLE" if ok else "NO FEASIBLE PLAN: usual control"
+            if ok:
+                row0 = next(r for r in res["assets"] if r["asset_id"] == jid)
+                if not np.allclose(np.asarray(row0["usual_kw"], float), u_truth, atol=1e-6):
+                    raise AssertionError(f"{d}: the planner's usual {jid} schedule differs from the package's baseline block")
+                cur = res
+                exe = np.zeros(N)
+                for s in range(len(segs) - 1):
+                    ka, kb = segs[s], segs[s + 1]
+                    if s > 0:
+                        g = truth.gross_b[j][:ka] - u_truth[:ka] + exe[:ka]
+                        f2 = dict(f)
+                        for key, act in (("temp_c", truth.temp[j]), ("ghi_wm2", truth.ghi[j]), ("qv_g_kg", truth.qv[j])):
+                            v = np.array(f[key], float)
+                            v[:ka] = act[:ka]
+                            f2[key] = v
+                        r2 = SO.replan(site, f"{d} {cfg.replan_at[s - 1]}", dict(load_kw=g, pv_kw=truth.pv[j][:ka],
+                                                                                    asset_kw={jid: exe[:ka]}),
+                                       forecast=f2, previous=cur, state=st_m)
+                        rids.append(r2["run_id"])
+                        if r2["plan_status"]["status"] == PS.FEASIBLE:
+                            cur, replans_ok = r2, replans_ok + 1
+                        else:
+                            replans_failed += 1
+                    row = next(r for r in cur["assets"] if r["asset_id"] == jid)
+                    exe[ka:kb] = np.asarray(row["plan_kw"], float)[ka:kb]
+                on = np.where(exe > 1e-6)[0]
+                start_h = float(on[0] / 4) if len(on) else None
+            plans.append(dict(date=str(d), run_ids=rids, status=res["plan_status"]["status"],
+                              diagnostic=None if ok else res["plan_status"].get("diagnostic")))
+        gross_m = truth.gross_b[j] - u_truth + exe
+        im, em = net(gross_m, truth.pv[j])
+        ib, eb = imp_b[j], exp_b[j]
+        cm = TE.day_cost(day_intervals(d, im, em), tv, cd, unit, st_m, opts)
+        cb = TE.day_cost(day_intervals(d, ib, eb), tv, cd, unit, st_b, opts)
+        st_m = st_m.after(cm["bill"])
+        st_b = st_b.after(cb["bill"])
+        gross_m_all.append(gross_m)
+        dlt = (gross_m - truth.gross_b[j]) * DT
+        added, removed = float(np.clip(dlt, 0, None).sum()), float(np.clip(-dlt, 0, None).sum())
+        y = truth.gross_b[j]
+        p10, p50, p90 = (np.asarray(f[k], float) for k in ("base_q10", "base_q50", "base_q90"))
+        bmd, mmd = _flex_md(ib, tv, pf)[0], _flex_md(im, tv, pf)[0]
+        daily.append(dict(
+            date=str(d), month=f"{d.year}-{d.month:02d}", weekday=d.weekday(), plan_status=status, job_on=bool(truth.job_on[j]),
+            job_start_h=start_h, replans_ok=replans_ok, replans_failed=replans_failed, plan_run_ids=",".join(rids),
+            forecast_mae_kw=float(np.abs(y - p50).mean()), forecast_coverage=float(((y >= p10) & (y <= p90)).mean()),
+            tmax_c=float(truth.temp[j].max()), tmin_c=float(truth.temp[j].min()), qv_mean_g_kg=float(truth.qv[j].mean()),
+            ghi_kwh_m2=float(truth.ghi[j].sum() * DT / 1000),
+            baseline_kwh=float(y.sum() * DT), managed_kwh=float(gross_m.sum() * DT), pv_kwh=float(truth.pv[j].sum() * DT),
+            baseline_import_kwh=float(ib.sum() * DT), managed_import_kwh=float(im.sum() * DT),
+            added_kwh=added, removed_kwh=removed, shifted_kwh=min(added, removed),
+            avoided_kwh=max(removed - added, 0.0), rebound_kwh=max(added - removed, 0.0),
+            baseline_plant_kwh=float(u_truth.sum() * DT), managed_plant_kwh=float(exe.sum() * DT),
+            baseline_md=bmd, managed_md=mmd,
+            baseline_energy_inr=float(cb["energy_inr"]), managed_energy_inr=float(cm["energy_inr"]),
+            baseline_demand_increase_inr=float(cb["demand_increase_inr"] + cb["excess_increase_inr"]),
+            managed_demand_increase_inr=float(cm["demand_increase_inr"] + cm["excess_increase_inr"]),
+            baseline_mean_open_c=np.nan, managed_mean_open_c=np.nan, baseline_max_open_c=np.nan, managed_max_open_c=np.nan,
+            baseline_above_band_ch=0.0, managed_above_band_ch=0.0, baseline_below_band_ch=0.0, managed_below_band_ch=0.0))
+        if progress:
+            progress(j - j0 + 1, len(truth.dates) - j0, daily[-1])
+    rep = slice(j0, len(truth.dates))
+    gm = np.array(gross_m_all)
+    im_all, em_all = net(gm, truth.pv[rep])
+    ts = pd.date_range(cfg.start, periods=gm.size, freq="15min")
+    frame = lambda i, e: pd.DataFrame(dict(ts=ts, import_kwh=i.ravel() * DT, export_kwh=e.ravel() * DT))
+    bills_b = TE.bill_months(frame(imp_b[rep], exp_b[rep]), tv, cd, unit, pre_hist, dict(opts, consumption_provenance="SIMULATED (baseline twin)"))
+    bills_m = TE.bill_months(frame(im_all, em_all), tv, cd, unit, pre_hist, opts)
+    intervals = pd.DataFrame(dict(
+        ts=pd.date_range(cfg.pre_start, periods=truth.gross_b.size, freq="15min"),
+        period=np.repeat(np.where(np.arange(len(truth.dates)) < j0, "pre", "report"), N),
+        temp_c=truth.temp.ravel(), ghi_wm2=truth.ghi.ravel(), qv_g_kg=truth.qv.ravel(), pv_kw=truth.pv.ravel(),
+        baseline_kw=truth.gross_b.ravel(), baseline_import_kw=imp_b.ravel(), baseline_job_kw=truth.job_kw.ravel(),
+        managed_kw=np.r_[np.full(j0 * N, np.nan), gm.ravel()],
+        managed_import_kw=np.r_[np.full(j0 * N, np.nan), im_all.ravel()],
+        managed_job_kw=np.r_[np.full(j0 * N, np.nan), (gm - (truth.gross_b[rep] - truth.job_kw[rep])).ravel()]))
+    kind = m["category"]
+    labels = dict(FLEX_LABELS, site=FLEX_LABELS["site"].replace("site attributes", f"{KIND_NOUN[kind]} attributes"))
+    return dict(run_id=rid, cfg=cfg, mall=None, kind=kind, noun=KIND_NOUN[kind], job=dict(job, asset_id=jid, name=jobs[0]["name"]),
+                truth=truth, site=site, tariff=tv, contract_demand=cd, contract_unit=unit, bill_options=opts,
+                pre_history_billing_demand=pre_hist, intervals=intervals, daily=pd.DataFrame(daily), plans=plans,
+                bills_baseline=bills_b, bills_managed=bills_m, labels=labels, banner=BANNER)

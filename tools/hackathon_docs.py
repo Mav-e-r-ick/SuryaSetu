@@ -1,4 +1,5 @@
-"""Generate docs/hackathon/BACKTEST_RESULTS.md and docs/hackathon/ASSUMPTIONS.md.
+"""Generate docs/hackathon/BACKTEST_RESULTS.md (the mall), BACKTEST_HOME.md (SITE-035), BACKTEST_INDUSTRY.md
+(SITE-300) and docs/hackathon/ASSUMPTIONS.md.
 
     py -3 tools/hackathon_docs.py          # write both
     py -3 tools/hackathon_docs.py --check  # exit 1 if either file is out of date (tests/test_hackathon_docs.py)
@@ -39,11 +40,14 @@ def _inr(v: float) -> str:
     return f"₹{v / 1e5:.2f} lakh"
 
 
-def backtest_md() -> str:
-    runs = [(p, st) for p, st in _runs() if st["site"]["site_id"] == SITE]
+PAGES = {"BACKTEST_RESULTS.md": (SITE, "--sensitivity"), "BACKTEST_HOME.md": ("SITE-035", ""), "BACKTEST_INDUSTRY.md": ("SITE-300", "")}
+
+
+def backtest_md(site: str = SITE, extra: str = "--sensitivity") -> str:
+    runs = [(p, st) for p, st in _runs() if st["site"]["site_id"] == site and st["period"]["reporting_days"] >= 365]
     main = [(p, st) for p, st in runs if float(st["config"].get("baseline_early_start_h", 0.0)) == 0.0]
     if not main:
-        raise SystemExit(f"no backtest run for {SITE}: run  py -3 tools/backtest_year.py --site {SITE} --sensitivity")
+        raise SystemExit(f"no backtest run for {site}: run  py -3 tools/backtest_year.py --site {site} {extra}".rstrip())
     # run ids are content hashes of the inputs, so there is one run per configuration; with several (an older engine
     # version left on disk) the Business workspace shows the newest folder, and this page must say which one it is
     if len(main) > 1:
@@ -53,7 +57,7 @@ def backtest_md() -> str:
     body = (p / "mv_report.md").read_text(encoding="utf-8")
     body = re.sub(r"!\[charts[\\/]([a-z_]+\.png)\]\(charts[\\/]([a-z_]+\.png)\)", rf"![\1]({rel}/charts/\2)", body)
     body = body.replace("](plans.json)", f"]({rel}/plans.json)")
-    lines = [HEAD, f"# Backtest results ({SITE}, the run the Business workspace shows)\n",
+    lines = [HEAD, f"# Backtest results ({site}, the run the Business workspace shows)\n",
              f"Run folder: [`results/hackathon/backtest/{p.name}/`]({rel}/). Reproduce: `{st['command']}`. "
              "The same inputs give the same run id and the same numbers.\n"]
     sens = [(q, s) for q, s in runs if float(s["config"].get("baseline_early_start_h", 0.0)) > 0]
@@ -108,7 +112,7 @@ def assumptions_md() -> str:
 
 
 def targets() -> dict:
-    return {OUT / "BACKTEST_RESULTS.md": backtest_md(), OUT / "ASSUMPTIONS.md": assumptions_md()}
+    return {**{OUT / name: backtest_md(site, extra) for name, (site, extra) in PAGES.items()}, OUT / "ASSUMPTIONS.md": assumptions_md()}
 
 
 def main(argv=None) -> int:

@@ -40,7 +40,7 @@ from ..tariff import engine as TE
 VERSION = "mv/1 placebo-calibrated"
 N, DT = 96, 0.25
 WINDOW_DAYS = 45
-LINES = ("energy", "tod", "wheeling", "demand", "contract_excess", "power_factor", "load_factor", "variable_adj",
+LINES = ("energy", "tod", "wheeling", "demand", "contract_excess", "power_factor", "load_factor", "bulk_rebate", "variable_adj",
          "export_credit", "fixed", "prompt_payment")
 PLACEBO_RULE = "passes when the annual placebo P10-P90 range contains zero"
 
@@ -131,7 +131,7 @@ def _q(x, axis=0):
 def analyse(sim: dict, n_boot: int = 400, seed: int = 7) -> dict:
     cfg, tv, cd, unit = sim["cfg"], sim["tariff"], sim["contract_demand"], sim["contract_unit"]
     iv, daily = sim["intervals"], sim["daily"]
-    opts = dict(pf=cfg.pf, consumption_provenance="SIMULATED_EXECUTION")
+    opts = dict(sim.get("bill_options") or dict(pf=cfg.pf), consumption_provenance="SIMULATED_EXECUTION")
     pre_iv, rep_iv = iv[iv.period == "pre"], iv[iv.period == "report"]
     W = weather_days(iv)
     D = len(W)
@@ -287,10 +287,105 @@ def analyse(sim: dict, n_boot: int = 400, seed: int = 7) -> dict:
                                     lomo_daily_cvrmse_pct=float(np.sqrt(np.nanmean((resid.sum(1) * DT) ** 2)) /
                                                                  (meter[pre_idx].sum(1).mean() * DT) * 100),
                                     lomo_daily_nmbe_pct=float((resid.sum(1) * DT).mean() / (meter[pre_idx].sum(1).mean() * DT) * 100)),
-                annual_placebo_inr=ann_plac, annual_verified_inr=ann[:, -1])
+                annual_placebo_inr=ann_plac, annual_verified_inr=ann[:, -1], option_b=option_b(sim))
 
 
 # ---------------------------------------------------------------------------------------------- CO2, ledger, DISCOM view
+SUBMETER_ACCURACY = 0.01        # A-BT-19: the device's own meter, accuracy class 1 (IEC 62053-21): +-1 %
+COVERAGE_MIN = 7                 # monthly placebo ranges that must contain zero (of 12) before the ranges are trusted
+
+
+def option_b(sim: dict, n_boot: int = 200, seed: int = 11) -> dict | None:
+    """IPMVP Option B (retrofit isolation) for a site whose only measure is one shifted device (the home's EV charge,
+    the plant's packing run). The device's own meter gives what it drew in the reporting year; its counterfactual is the
+    same energy each day at the device's usual start, learned from the baseline year's device log (each replicate draws
+    a start from that log and one meter error within SUBMETER_ACCURACY). The adjusted baseline is the site meter with
+    the device's actual profile replaced by the counterfactual one; both are billed with the tariff engine.
+
+    Key assumption (stated, not tested here): nothing else at the site changes because the device moved. In the
+    simulation it holds by construction (both twins share the rest of the load), so Option B recovers the simulated
+    truth up to the start spread and meter error; a pilot must check it."""
+    job = sim.get("job")
+    if job is None:
+        return None
+    cfg, tv, cd, unit = sim["cfg"], sim["tariff"], sim["contract_demand"], sim["contract_unit"]
+    opts = dict(sim.get("bill_options") or dict(pf=cfg.pf), consumption_provenance="SIMULATED_EXECUTION")
+    iv = sim["intervals"]
+    pre, rep = iv[iv.period == "pre"], iv[iv.period == "report"]
+    Dp, Dr = len(pre) // N, len(rep) // N
+    kw = float(job["kw"])
+    bj = np.nan_to_num(pre["baseline_job_kw"].to_numpy().reshape(Dp, N))
+    on = bj.max(axis=1) > 0.5 * kw
+    starts = np.argmax(bj[on] > 0.5 * kw, axis=1) if on.any() else np.array([int(round(float(job["baseline_start_h"]) * 4))])
+    mj = np.nan_to_num(rep["managed_job_kw"].to_numpy().reshape(Dr, N))
+    gross = rep["managed_kw"].to_numpy().reshape(Dr, N)
+    pv = rep["pv_kw"].to_numpy().reshape(Dr, N)
+    meter = rep["managed_import_kw"].to_numpy().reshape(Dr, N)
+    e_day = mj.sum(axis=1) * DT
+    ran = e_day > 0.5 * kw * DT
+    ts = rep["ts"].to_numpy()
+    hist = sim["pre_history_billing_demand"]
+    bm = _bills(ts, meter, tv, cd, unit, hist, opts)
+    rng = np.random.default_rng(seed)
+
+    def counterfactual(start_idx):
+        cf = np.zeros_like(mj)
+        for d in np.where(ran)[0]:
+            left, k = e_day[d], int(start_idx[d])
+            while left > 1e-9 and k < N:
+                take = min(kw * DT, left)
+                cf[d, k] = take / DT
+                left -= take
+                k += 1
+        return cf
+
+    sav = np.empty((n_boot, len(bm), len(LINES) + 1))
+    for r in range(n_boot):
+        eps = rng.uniform(-SUBMETER_ACCURACY, SUBMETER_ACCURACY)
+        cf = counterfactual(rng.choice(starts, size=Dr))
+        adj = np.clip(gross - mj * (1 + eps) + cf * (1 + eps) - pv, 0, None)
+        for k, (b0, b1) in enumerate(zip(_bills(ts, adj, tv, cd, unit, hist, opts), bm)):
+            l0, l1 = _lines(b0), _lines(b1)
+            sav[r, k] = [l0[c] - l1[c] for c in (*LINES, "total")]
+    ann = sav.sum(axis=1)
+    q = {k: float(v) for k, v in _q(ann[:, -1]).items()}
+    true_total = float(sum(b0.total_inr - b1.total_inr for b0, b1 in zip(sim["bills_baseline"], sim["bills_managed"])))
+    sh = np.bincount(starts, minlength=N)
+    return dict(
+        method="IPMVP Option B (retrofit isolation): the device's own meter, usual start from the baseline-year device log",
+        total_inr=q,
+        by_line_inr={c: {k: float(v) for k, v in _q(ann[:, i]).items()} for i, c in enumerate(LINES) if np.abs(ann[:, i]).max() > 0.5},
+        monthly_p50_inr=[float(x) for x in np.median(sav[:, :, -1], axis=0)],
+        device=dict(asset_id=job.get("asset_id"), name=job.get("name"), kw=kw,
+                    baseline_days_with_run=int(on.sum()), reporting_days_with_run=int(ran.sum()),
+                    usual_start_h={f"{i / 4:.2f}": int(n) for i, n in enumerate(sh) if n},
+                    reporting_device_kwh=float(e_day.sum())),
+        meter_accuracy=SUBMETER_ACCURACY, replicates=n_boot, seed=seed,
+        true_inside=bool(q["p10"] - 0.5 <= true_total <= q["p90"] + 0.5),
+        assumption=("nothing else at the site changes because the device moved (no interactive effect); true by "
+                    "construction in this simulation, to be checked in a pilot"),
+        note=("In the simulation Option B recovers the simulated truth by construction: the two twins share the rest of "
+              "the load, so the range shows only the spread of the device's usual start and its meter error. It shows "
+              "the verification a pilot would run on the charger's or line's own meter; it is not independent evidence."))
+
+
+def warnings(a: dict) -> list:
+    """Warnings a pilot could raise from its own data: placebo coverage, and a measure smaller than the whole-meter
+    model's year-to-year error (judged against the device-meter estimate where there is one)."""
+    out, pl = [], a["placebo"]
+    if pl["months_with_zero_inside"] < COVERAGE_MIN:
+        out.append(f"whole-meter ranges too narrow: only {pl['months_with_zero_inside']} of {pl['months']} monthly placebo "
+                   f"ranges contain zero (about 10 expected for honest 80 % ranges); do not read the whole-meter range as "
+                   "a guarantee")
+    ob = a.get("option_b")
+    if ob is not None:
+        half = (pl["annual_inr"]["p90"] - pl["annual_inr"]["p10"]) / 2
+        if abs(ob["total_inr"]["p50"]) < half:
+            out.append(f"measure below whole-meter resolution: the device-meter estimate ({ob['total_inr']['p50']:,.0f} Rs) is "
+                       f"smaller than half the annual placebo range ({half:,.0f} Rs); whole-meter M&V cannot verify it here")
+    return out
+
+
 def co2(monthly: pd.DataFrame, P: EP.ParamSet | None = None) -> dict:
     """Grid CO2 on the net import avoided over the year (avoided minus rebound; never on shifted energy); diesel CO2 on
     litres avoided (none: the backtest has no outages)."""
@@ -324,7 +419,7 @@ def ledger(sim: dict, monthly: pd.DataFrame, run_folder: str) -> dict:
                           dict(quantity=float(r.managed_import_kwh - r.baseline_import_kwh), unit="kWh import change",
                                source=f"{run_folder}/monthly.csv", key=f"{r.month}-{c}"),
                           [sim["tariff"].id], "MODELLED", "REPRESENTATIVE_YEAR",
-                          notes=f"bill line '{c}': managed minus baseline (negative = the mall pays less)")
+                          notes=f"bill line '{c}': managed minus baseline (negative = the {sim.get('noun', 'mall')} pays less)")
     checks = [RC.transfer_conservation(book.flows)]
     cust = sum(FL.party_ledger(book.flows, "CUSTOMER_SITES").values())
     disc = sum(FL.party_ledger(book.flows, "DISCOM").values())
@@ -339,6 +434,7 @@ def discom_view(sim: dict) -> dict:
     """DISCOM procurement view (separate, labelled; never added to the mall's saving): the change in the mall's import
     valued at the IEX day-ahead market clearing price of the same 15-min block (REAL_PUBLIC), on days with prices."""
     from .. import realdata as RD
+    noun = sim.get("noun", "mall")
     iv = sim["intervals"]
     r = iv[iv.period == "report"]
     try:
@@ -362,12 +458,12 @@ def discom_view(sim: dict) -> dict:
         book.resource(f"PROC-{k}", "DISCOM", "energy_procurement", FL.amt(a["value_inr"]),
                       dict(quantity=a["import_change_kwh"], unit="kWh", source="IEX DAM MCP (data/external/iexinsider)", key=k),
                       ["IEX DAM MCP"], "CONDITIONAL", "REPRESENTATIVE_YEAR",
-                      notes="change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost")
-    return dict(available=bool(have), label="DISCOM procurement view (IEX DAM prices, REAL_PUBLIC) - not a saving to the mall",
+                      notes=f"change in the {noun}'s import x IEX DAM price; not the DISCOM's portfolio cost")
+    return dict(available=bool(have), label=f"DISCOM procurement view (IEX DAM prices, REAL_PUBLIC) - not a saving to the {noun}",
                 days_with_prices=len(have), days=len(days), first=str(have[0]) if have else None,
                 last=str(have[-1]) if have else None, by_month=months,
                 value_inr=float(sum(a["value_inr"] for a in months.values())), flows=book.to_json(),
-                note=("Values the change in the mall's grid import at the day-ahead market price of the same block, on days "
+                note=(f"Values the change in the {noun}'s grid import at the day-ahead market price of the same block, on days "
                       "the IEX dataset covers (it ends in September 2025). A DISCOM buys mostly under long-term contracts, "
                       "so this is an indicator of the timing value, not its procurement saving; losses are not included. "
-                      "Negative = the DISCOM would buy less or cheaper. Never added to the mall's saving."))
+                      f"Negative = the DISCOM would buy less or cheaper. Never added to the {noun}'s saving."))

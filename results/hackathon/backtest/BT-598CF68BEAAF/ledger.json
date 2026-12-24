@@ -1,0 +1,1190 @@
+{
+ "flows": [
+  {
+   "id": "BILL-2025-04-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -53462.5,
+    "base": -53462.5,
+    "high": -53462.5
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-04-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-04-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-04-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-04-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 730.8141,
+    "base": 730.8141,
+    "high": 730.8141
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-04-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -55244.5833,
+    "base": -55244.5833,
+    "high": -55244.5833
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-05-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-05-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 742.7837,
+    "base": 742.7837,
+    "high": 742.7837
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-05-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -53462.5,
+    "base": -53462.5,
+    "high": -53462.5
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-06-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-06-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 721.5167,
+    "base": 721.5167,
+    "high": 721.5167
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-06-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -55244.5833,
+    "base": -55244.5833,
+    "high": -55244.5833
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-07-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-07-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 736.6703,
+    "base": 736.6703,
+    "high": 736.6703
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-07-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -55244.5833,
+    "base": -55244.5833,
+    "high": -55244.5833
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-08-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -140637.0298,
+    "base": -140637.0298,
+    "high": -140637.0298
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-08-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 737.2063,
+    "base": 737.2063,
+    "high": 737.2063
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-08-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -53462.5,
+    "base": -53462.5,
+    "high": -53462.5
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-09-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -142246.4413,
+    "base": -142246.4413,
+    "high": -142246.4413
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-09-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 719.1386,
+    "base": 719.1386,
+    "high": 719.1386
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-09-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -71028.75,
+    "base": -71028.75,
+    "high": -71028.75
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-10-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-10-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 955.7069,
+    "base": 955.7069,
+    "high": 955.7069
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-10-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -68737.5,
+    "base": -68737.5,
+    "high": -68737.5
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-11-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-11-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 934.387,
+    "base": 934.387,
+    "high": 934.387
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-11-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -71028.75,
+    "base": -71028.75,
+    "high": -71028.75
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-12-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-12-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 957.3459,
+    "base": 957.3459,
+    "high": 957.3459
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2025-12-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -71028.75,
+    "base": -71028.75,
+    "high": -71028.75
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-01-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-01-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 954.1639,
+    "base": 954.1639,
+    "high": 954.1639
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-01-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -64155.0,
+    "base": -64155.0,
+    "high": -64155.0
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-02-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-02-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 887.9931,
+    "base": 887.9931,
+    "high": 887.9931
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-02-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-tod",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -71028.75,
+    "base": -71028.75,
+    "high": -71028.75
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-03-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-demand",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -166666.6667,
+    "base": -166666.6667,
+    "high": -166666.6667
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-03-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-bulk_rebate",
+   "scenario": "WP5 backtest SITE-300 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 964.3091,
+    "base": 964.3091,
+    "high": 964.3091
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-598CF68BEAAF/monthly.csv",
+    "key": "2026-03-bulk_rebate"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-I-Industry_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'bulk_rebate': managed minus baseline (negative = the plant pays less)",
+   "labels": []
+  }
+ ],
+ "checks": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": "one-sided: []"
+  },
+  {
+   "check": "customer ledger = minus the bill saving",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "DISCOM ledger = the bill saving (revenue not collected)",
+   "value": -0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "discom_procurement_view": [
+  {
+   "id": "PROC-2025-04",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -136808.743,
+    "base": -136808.743,
+    "high": -136808.743
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-04"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-05",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -80923.264,
+    "base": -80923.264,
+    "high": -80923.264
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-05"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-06",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -71166.953,
+    "base": -71166.953,
+    "high": -71166.953
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-06"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-07",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -90143.965,
+    "base": -90143.965,
+    "high": -90143.965
+   },
+   "physical_basis": {
+    "quantity": 0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-07"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-08",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -126388.764,
+    "base": -126388.764,
+    "high": -126388.764
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-08"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-09",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -145445.423,
+    "base": -145445.423,
+    "high": -145445.423
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-09"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-10",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -5353.48,
+    "base": -5353.48,
+    "high": -5353.48
+   },
+   "physical_basis": {
+    "quantity": -0.0,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-10"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the plant's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  }
+ ]
+}

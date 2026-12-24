@@ -108,6 +108,11 @@ class P:
 
 
 # ------------------------------------------------------------------ usual (baseline) operation of each planned asset
+def block_job(a: dict) -> bool:
+    """A process block planned as one fixed-power run in the MILP (the plant's packing block with block_plan set)."""
+    return a["type"] == "packing_line" and bool(a["params"].get("block_plan"))
+
+
 def usual(a: dict, ctx: dict) -> np.ndarray:
     p, t, kw = a["params"], a["type"], a["rated_kw"]
     out = np.zeros(N)
@@ -149,7 +154,7 @@ def usual(a: dict, ctx: dict) -> np.ndarray:
         for j in range(k):
             out[(s + j) % N] = min(kw, (e - j * kw * DT) / DT)
         return out
-    if t in ("water_treatment",):
+    if t in ("water_treatment",) or block_job(a):
         k = int(round(p["run_h"] * 4))
         s = slot(p["usual_start"])
         out[s:s + k] = kw
@@ -256,9 +261,9 @@ def precheck(a, ctx):
     if t == "geyser":
         if geyser_kwh(p) > a["rated_kw"] * 3:
             return "the heater cannot heat the tank within three hours"
-    if t == "water_treatment":
+    if t == "water_treatment" or block_job(a):
         if int(round(p["run_h"] * 4)) > in_window(p["earliest"], p["latest_end"]).sum():
-            return "the treatment run does not fit the approved window"
+            return "the run does not fit the approved window"
     if t == "home_battery" or t == "commercial_bess":
         if p["soc_pct"] < max(p["min_reserve_pct"], p["backup_reserve_pct"]) - 1e-9:
             return "battery is already below its reserve; it will only charge"
@@ -371,7 +376,7 @@ def plan(ctx: dict, assets: list[dict]) -> dict:
         raise ValueError("outage intervals need a backup supply: ctx['diesel'] = dict(cost_inr_kwh, capacity_kw)")
     planned, fixed, notes = [], [], []
     for a in assets:
-        if a["type"] not in USUAL_TYPES:
+        if a["type"] not in USUAL_TYPES and not block_job(a):
             continue
         a_usual = usual(a, ctx)
         if not a["flex_enabled"] or a["essential"]:
@@ -791,8 +796,8 @@ def _asset(m: P, a, u, ctx, price, load):
             m.c[on[i]] += 0.01                                                     # avoid needless starts
         res["power"] = lambda s: np.round(s[on]) * kw
         res["extra"] = lambda s: dict(tank_l=_r(s[lvl]), min_level_l=p["min_level_l"], tank_capacity_l=p["tank_l"])
-    elif t in ("washing_machine", "dishwasher", "dryer", "water_treatment"):
-        if t == "water_treatment":
+    elif t in ("washing_machine", "dishwasher", "dryer", "water_treatment") or block_job(a):
+        if t == "water_treatment" or block_job(a):
             k, pw = int(round(p["run_h"] * 4)), kw
             ok = np.zeros(N, bool)
             for s0 in range(N - k + 1):
