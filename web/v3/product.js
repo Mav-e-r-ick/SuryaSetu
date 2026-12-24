@@ -54,6 +54,7 @@ async function shell(el, page, fn){
   $$("section.page").forEach(s => { if (s !== el && /^(home|biz)-/.test(s.id) && s.innerHTML) s.innerHTML = ""; });   // one product shell in the DOM: ids stay unique
   document.body.classList.add("product-mode", `pm-${k}`); document.body.classList.remove(`pm-${k === "home" ? "biz" : "home"}`);
   el.innerHTML = `<div class="pshell ${k}"><header class="phead"><div class="pbrand">${ic("solar", "lg")}<div><b>SuryaSetu ${k === "home" ? "Home" : "Business"}</b><span id="pAcc">…</span></div></div>
+      ${k === "biz" ? `<div class="pbanner" role="status">${ic("shield")}SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION</div>` : ""}
       <div class="pctl" id="pCtl"></div><a class="pback" href="#start/welcome" title="Back to the SuryaSetu platform">Platform ›</a></header>
     <nav class="pnav" id="pNav">${nav.filter(n => n[0] !== "onboard" || page === "onboard").map(([p, l]) => `<a href="#${k}/${p}" class="${p === page ? "on" : ""}">${ic(ICON[p] || "gear")}<span>${l}</span></a>`).join("")}</nav>
     <div class="pbody" id="pBody">${loading()}</div>
@@ -77,6 +78,7 @@ async function shell(el, page, fn){
   catch(e){ if (!stale()) body.innerHTML = errBox(e); }
 }
 const reg = (k, p, fn) => { sec(`${k}-${p}`); SS.pages[`${k}-${p}`] = el => U.on() ? shell(el, p, fn) : (el.innerHTML = `<div class="note">SuryaSetu ${k === "home" ? "Home" : "Business"} demonstration accounts use the Surya Nagar 300 dataset. Select it in the Network menu.</div>`); };
+P.reg = reg; P.api = api; P.post = post;                  // used by business.js (WP6 real-proof screens)
 const r0 = SS.route; SS.route = () => { r0(); if (!["home", "biz"].includes(SS.state.area)) document.body.classList.remove("product-mode", "pm-home", "pm-biz"); };
 
 /* ------------------------------------------------------------------ charts */

@@ -33,7 +33,7 @@ SUPPORTED = {          # controller type -> command types it can carry
     "bms": {"setpoint_schedule", "switch_window"}, "plc_gateway": {"switch_window", "setpoint_schedule"},
 }
 COMMAND_FOR = {"run": "start_at", "store": "switch_window", "ev": "charging_profile", "battery": "battery_schedule",
-               "thermal": "setpoint_schedule"}
+               "thermal": "setpoint_schedule", "curtail": "switch_window"}
 MAX_RETRIES = 2
 TIMEOUT_S = 30
 

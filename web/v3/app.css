@@ -737,3 +737,27 @@ body.product-mode main{max-width:none;padding:0}
 @media print{.pnav,.phead,.pask,.pdrawer,.pactbar,.practs,.pdl{display:none!important}.pshell{display:block}.pcard{box-shadow:none;break-inside:avoid}}
 
 .prodcta{text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* ---------------------------------------------------------------- WP6 hackathon real-proof build */
+.pbanner{display:flex;gap:8px;align-items:center;justify-content:center;background:#fff4e5;border:1px solid #f4b26a;color:#7a3d00;font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:10px;padding:6px 12px;margin:0 auto;white-space:nowrap}
+.pbanner svg{width:15px;height:15px}
+.lab{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:2px 7px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.lab.real{background:#e8f4ee;border-color:#7cc4a2;color:#0f5c41}.lab.syn{background:#eef3fb;border-color:#9dbbe6;color:#1d4f91}
+.lab.sim{background:#fff1e8;border-color:#f2a77c;color:#8a3a0c}.lab.ass{background:#f3f1f8;border-color:#b9acd6;color:#4b3a78}
+.labs{display:flex;gap:6px;flex-wrap:wrap}.runid{font-size:11.5px;color:var(--muted)}.runid code{font-size:11px}
+.pchartimg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 10px;background:#fff}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap}.pform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}.pform label{display:flex;flex-direction:column;font-size:12px;gap:3px}
+.pform input,.pform select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;min-width:90px}
+.plog{max-height:420px;overflow-y:auto}.mb{margin-bottom:12px}.mt{margin-top:10px}
+.futbanner{background:#f3f1f8;border:1px solid #b9acd6;color:#4b3a78;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13px}
+#areas .bizbtn{font-weight:700}
+body.hackathon .prodcta[href="#home/today"],body.hackathon .pcardx.home{display:none}
+body.hackathon .pshell.biz .ptable td{white-space:normal}body.hackathon .pshell.biz .ptable td.n{white-space:nowrap}
+body.hackathon .pshell.biz .ptable td:first-child{min-width:240px;max-width:520px}
+body.hackathon .pshell.biz .ptable td.why{min-width:300px}body.hackathon .pshell.biz .ptable td:first-child{min-width:170px}
+body.hackathon .pform{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;align-items:end}
+body.hackathon .pform label{display:flex;flex-direction:column;align-items:stretch;text-align:left}
+body.hackathon .pform label.wide,body.hackathon .pform>b{grid-column:1/-1}body.hackathon .pform input,body.hackathon .pform select{min-width:0;width:100%}
+body.hackathon .pshell.biz .ptable td.why{min-width:240px}
+.mflag{color:#8a3a0c;margin-top:3px;max-width:260px}
+.areas button.fut{font-style:italic}

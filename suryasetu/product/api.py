@@ -68,6 +68,10 @@ def _clean(x):
 
 
 # ------------------------------------------------------------------ Business (mall) workspace: the one site optimiser
+# WP6 screens and WP9 roles. A caller is either a signed-in platform user (Authorization: Bearer <token> or
+# X-SuryaSetu-Token; demo personas from POST /business/login: mall281 ... mall290 'commercial', 'admin') or a product
+# business account (X-SuryaSetu-Account), which reaches only the malls it owns. Consumers see and decide only their own
+# site; admin reads every business site and never approves or controls (platform/security.py::business_access).
 def _business(request: Request):
     acc = _acc(request)
     if acc.get("kind") != "business":
@@ -75,19 +79,104 @@ def _business(request: Request):
     return acc
 
 
+def _token(request: Request):
+    h = request.headers.get("Authorization", "")
+    return h[7:].strip() if h.lower().startswith("bearer ") else request.headers.get("X-SuryaSetu-Token")
+
+
+_CUSTOMER_PERMS = {"site:read", "rec:read", "rec:decide", "automation:configure", "automation:simulate",
+                   "automation:override", "economics:read"}
+
+
+def _biz(request: Request, site_id: str, perm: str = "site:read", own: bool = True) -> dict:
+    """The caller, allowed `perm` on `site_id` (a Surya300 mall), or 401 / 403.
+
+    A signed-in user (Bearer token) goes through platform/security.py roles: a commercial customer reaches only its own
+    site, admin reads every mall and acts on none. The older demonstration header (X-SuryaSetu-Account) keeps its
+    original reach: planning views (own=False) on any mall, everything else only on the account's own sites."""
+    from ..platform import security as SEC
+    from ..s300 import business_actions as BA, business_plan as BP
+    if site_id not in BP.MALLS:
+        raise HTTPException(404, f"{site_id} is not a Business mall site ({BP.MALLS[0]}..{BP.MALLS[-1]})")
+    tok = _token(request)
+    if tok:
+        d = BA.db()
+        try:
+            u = SEC.user_for_token(d, tok)
+            SEC.business_access(d, u, site_id, perm)
+        except SEC.AccessDenied as e:
+            raise HTTPException(401 if "signed in" in str(e) or "expired" in str(e) else 403, str(e))
+        return u
+    acc = _business(request)
+    if own:
+        _site(acc, site_id)                               # 403 unless the account owns the site
+    if perm not in _CUSTOMER_PERMS:
+        raise HTTPException(403, f"{perm} is not available to a customer account")
+    return dict(id=acc["account_id"], username=f"account:{acc['account_id']}", role="commercial",
+                customer_id=f"CUS-{site_id}", demo=acc.get("demo", False))
+
+
+def _visible(request: Request) -> tuple[dict, list]:
+    from ..platform import security as SEC
+    from ..s300 import business_actions as BA, business_plan as BP
+    tok = _token(request)
+    if tok:
+        d = BA.db()
+        try:
+            u = SEC.user_for_token(d, tok)
+        except SEC.AccessDenied as e:
+            raise HTTPException(401, str(e))
+        if u["role"] == "admin":
+            return u, list(BP.MALLS)
+        if u["role"] not in SEC.CUSTOMER_ROLES:
+            raise HTTPException(403, f"role {u['role']} has no Business workspace")
+        return u, [s["id"] for s in d.query("SELECT id FROM sites WHERE customer_id = ?", (u["customer_id"],))]
+    acc = _business(request)
+    own = {s["site_id"] for s in acc.get("sites", [])}
+    return dict(username=f"account:{acc['account_id']}", role="commercial", owned=[s for s in BP.MALLS if s in own]), list(BP.MALLS)
+
+
+def _ret(out: dict, **extra) -> dict:
+    out = dict(out, **extra)
+    out.setdefault("run_id", None)
+    out.setdefault("provenance", {})
+    return _clean(out)
+
+
+@router.post("/business/login")
+def business_login(body: dict = Body(...)):
+    """Demo personas only (users flagged demo): mall281 ... mall290 and admin. No password in the demo."""
+    from ..platform import security as SEC
+    from ..s300 import business_actions as BA
+    try:
+        tok = SEC.demo_login(BA.db(), str(body.get("username", "")))
+    except SEC.AccessDenied as e:
+        raise HTTPException(403, str(e))
+    u = SEC.user_for_token(BA.db(), tok)
+    return dict(token=tok, user=u, run_id=None, provenance=dict(note="demo session (8 h); not production authentication"))
+
+
+@router.get("/business/session")
+def business_session(request: Request):
+    u, sites = _visible(request)
+    return _ret(dict(user={k: u.get(k) for k in ("username", "role", "customer_id")}, sites=sites,
+                     provenance=dict(note="roles from suryasetu/platform/security.py")))
+
+
 @router.get("/business/malls")
 def business_malls(request: Request):
     from ..s300 import business_plan as BP
-    _business(request)
-    return dict(sites=list(BP.MALLS), tariff_id=BP.TARIFF_ID, banner=BP.BANNER,
-                note="Surya300 mall sites (SYNTHETIC) billed under MERC TPC-D HT II Commercial FY2025-26 (REAL_PUBLIC)")
+    u, sites = _visible(request)
+    return _ret(dict(sites=sites, owned=u.get("owned", sites), all_malls=list(BP.MALLS), tariff_id=BP.TARIFF_ID, banner=BP.BANNER, role=u["role"],
+                     note="Surya300 mall sites (SYNTHETIC) billed under MERC TPC-D HT II Commercial FY2025-26 (REAL_PUBLIC)"),
+                provenance=dict(sites="SYNTHETIC", tariff="REAL_PUBLIC"))
 
 
 @router.get("/business/plan")
 def business_plan(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20", contract: str = "sized",
                   objective: str = "full", md_target: float | None = None):
     from ..s300 import business_plan as BP
-    _business(request)
+    _biz(request, site_id, own=False)
     with _LOCK:
         return _do(lambda: BP.plan_day(site_id, date, contract, objective, md_target))
 
@@ -95,17 +184,157 @@ def business_plan(request: Request, site_id: str = "SITE-281", date: str = "2026
 @router.get("/business/compare")
 def business_compare(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20", contract: str = "sized"):
     from ..s300 import business_plan as BP
-    _business(request)
+    _biz(request, site_id, own=False)
     with _LOCK:
-        return _do(lambda: BP.compare_day(site_id, date, contract))
+        out = _do(lambda: BP.compare_day(site_id, date, contract))
+    out.setdefault("run_id", None)
+    out.setdefault("provenance", dict(site="SYNTHETIC", tariff="REAL_PUBLIC"))
+    return out
 
 
 @router.post("/business/replan")
 def business_replan(request: Request, site_id: str = "SITE-281", from_ts: str = "2026-03-20T13:00", contract: str = "sized"):
     from ..s300 import business_plan as BP
-    _business(request)
+    _biz(request, site_id, "site:read", own=False)                    # computes a plan; changes nothing
     with _LOCK:
         return _do(lambda: BP.replan_day(site_id, from_ts, BP.plan_day(site_id, from_ts[:10], contract), contract))
+
+
+@router.get("/business/bill-check")
+def business_bill_check(request: Request, site_id: str = "SITE-281", month: str | None = None):
+    from ..s300 import business_ops as BO
+    _biz(request, site_id)
+    with _LOCK:
+        return _ret(_do(lambda: BO.bill_check(site_id, month)))
+
+
+@router.get("/business/tomorrow")
+def business_tomorrow(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20"):
+    from ..s300 import business_ops as BO
+    _biz(request, site_id)
+    with _LOCK:
+        return _ret(_do(lambda: BO.tomorrow(site_id, date)))
+
+
+@router.get("/business/approvals")
+def business_approvals(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20"):
+    from ..s300 import business_actions as BA, business_ops as BO
+    u = _biz(request, site_id, "rec:read" if _token(request) else "site:read")
+    with _LOCK:
+        t = _do(lambda: BO.tomorrow(site_id, date))
+        recs = _do(lambda: BA.sync(site_id, date))
+        return _ret(dict(site_id=site_id, date=date, recommendations=recs, rules=_clean(BA.rules(site_id)),
+                         commands=_clean(BA.commands(site_id, 20)), can_decide=u["role"] != "admin",
+                         expected_saving_inr=t["expected_saving_inr"], banner=t["banner"]),
+                    run_id=t["run_id"], provenance=dict(approvals="platform/automation.py (one approval service)",
+                                                        plan=t["provenance"]))
+
+
+@router.post("/business/approvals/{rid}/decision")
+def business_decide(request: Request, rid: str, site_id: str = "SITE-281", body: dict = Body(default={})):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id, "rec:decide")
+    with _LOCK:
+        out = _do(lambda: BA.decide(u, site_id, rid, str(body.get("decision", "")), str(body.get("note", ""))[:200]))
+    return _ret(out, run_id=rid, provenance=dict(decision=f"by {u['username']} ({u['role']})"))
+
+
+@router.post("/business/approvals/{rid}/modify")
+def business_modify(request: Request, rid: str, site_id: str = "SITE-281", body: dict = Body(default={})):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id, "rec:decide")
+    f = lambda k: None if body.get(k) in (None, "") else float(body[k])  # noqa: E731
+    with _LOCK:
+        out = _do(lambda: BA.modify(u, site_id, rid, f("start_h"), f("end_h"), f("max_kw")))
+    return _ret(out, run_id=out.get("id"), provenance=dict(note=out.get("note")))
+
+
+@router.post("/business/permissions")
+def business_permission(request: Request, site_id: str = "SITE-281", body: dict = Body(default={})):
+    from ..s300 import business_actions as BA
+    from ..platform import automation as AU
+    u = _biz(request, site_id, "automation:configure")
+    try:
+        with _LOCK:
+            r = BA.standing(u, site_id, str(body.get("asset_id", "")), float(body.get("start_h", 0)), float(body.get("end_h", 24)),
+                            float(body.get("max_runtime_min", 240)), None if body.get("max_kw") in (None, "") else float(body["max_kw"]),
+                            int(body.get("days_valid", 30)))
+    except AU.Gate as g:
+        raise HTTPException(422, str(g))
+    except (TypeError, ValueError) as e:
+        raise HTTPException(422, str(e))
+    return _ret(dict(rule=_clean(r)), run_id=r["id"], provenance=dict(rule=r["json"]["text"]))
+
+
+@router.delete("/business/permissions/{rule_id}")
+def business_revoke(request: Request, rule_id: str, site_id: str = "SITE-281"):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id, "automation:configure")
+    with _LOCK:
+        return _ret(_do(lambda: BA.revoke(u, site_id, rule_id)), run_id=rule_id)
+
+
+@router.post("/business/dispatch")
+def business_dispatch(request: Request, site_id: str = "SITE-281", date: str = "2026-03-20"):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id, "automation:simulate")
+    with _LOCK:
+        return _ret(_do(lambda: BA.dispatch(u, site_id, date)))
+
+
+@router.post("/business/stop")
+def business_stop(request: Request, site_id: str = "SITE-281", clear: bool = False):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id, "automation:override")
+    with _LOCK:
+        return _ret(_do(lambda: BA.emergency_stop(u, site_id, clear)), provenance=dict(execution="SIMULATED_EXECUTION"))
+
+
+@router.get("/business/savings")
+def business_savings(request: Request, site_id: str = "SITE-281"):
+    from ..s300 import business_ops as BO
+    _biz(request, site_id, "economics:read")
+    return _ret(_do(lambda: BO.savings(site_id)))
+
+
+@router.get("/business/backtest/{run_id}/charts/{name}")
+def business_chart(run_id: str, name: str):
+    from fastapi.responses import FileResponse
+    from ..s300 import business_ops as BO
+    try:
+        return FileResponse(BO.chart_file(run_id, name), media_type="image/png")
+    except FileNotFoundError:
+        raise HTTPException(404, "not found")
+
+
+@router.get("/business/provenance")
+def business_provenance(request: Request, site_id: str = "SITE-281"):
+    from ..s300 import business_ops as BO
+    _biz(request, site_id)
+    return _ret(_do(lambda: BO.real_vs_simulated(site_id)))
+
+
+@router.get("/business/devices")
+def business_devices(request: Request, site_id: str = "SITE-281", limit: int = 80):
+    from ..s300 import business_actions as BA
+    _biz(request, site_id)
+    try:
+        from ..integrations import bridge
+        dev = bridge.default()
+        status = dev.status()
+        log = dev.log_tail(limit)
+    except ImportError:
+        status, log = dict(mode="SIMULATED", adapters=[]), []
+    return _ret(dict(site_id=site_id, devices=status, log=log, commands=_clean(BA.commands(site_id, 20))),
+                run_id=status.get("run_id"), provenance=dict(execution="SIMULATED_EXECUTION",
+                                                             protocols="Modbus TCP and OCPP 1.6J against local simulators"))
+
+
+@router.get("/business/audit")
+def business_audit(request: Request, site_id: str = "SITE-281"):
+    from ..s300 import business_actions as BA
+    u = _biz(request, site_id)
+    return _ret(dict(site_id=site_id, entries=_clean(BA.audit(site_id))), provenance=dict(viewer=u["role"]))
 
 
 @router.get("/catalogue")

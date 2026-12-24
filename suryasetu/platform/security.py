@@ -140,6 +140,25 @@ def site_access(db: DB, user: dict, site_id: str, perm: str = "site:read") -> di
     return site
 
 
+ADMIN_BUSINESS_READ = {"site:read", "rec:read", "economics:read"}
+
+
+def business_access(db: DB, user: dict, site_id: str, perm: str = "site:read") -> dict:
+    """Business (commercial) workspace: a customer user reaches only its own sites (site_access); the platform admin
+    may READ every commercial site (no decisions, no device control). Household sites never open this way."""
+    if user["role"] == "admin":
+        if perm not in ADMIN_BUSINESS_READ:
+            db.audit(user["username"], perm, site_id, "denied", role="admin", reason="admin is read-only here")
+            raise AccessDenied(f"role admin may only read business sites ({perm} denied)")
+        site = db.get("sites", site_id)
+        cust = db.get("customers", site["customer_id"]) if site else None
+        if not site or not cust or cust["segment"] != "commercial":
+            raise AccessDenied("no such business site")
+        db.audit(user["username"], perm, site_id, "ok", role="admin")
+        return site
+    return site_access(db, user, site_id, perm)
+
+
 def discom_scope(db: DB, user: dict, transformer_id: str) -> dict:
     """A DISCOM operator reaches only transformers of its own DISCOM (organisation isolation)."""
     require(user, "network:read" if user["role"] != "sldc" else "aggregate:read", db, transformer_id)
