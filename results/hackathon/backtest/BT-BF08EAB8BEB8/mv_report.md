@@ -66,7 +66,7 @@ Bad months are shown as they came out: a month whose managed bill is higher, or 
 
 ## Placebo test (non-event days)
 
-- Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. About 8 of 12 monthly ranges should contain zero if the intervals are honest.
+- Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. With P10-P90 (80 %) ranges, about 10 of 12 monthly ranges should contain zero if the intervals are honest.
 - Annual placebo "saving": P10 ₹-143,985, P50 ₹201,024, P90 ₹530,536; rule: passes when the annual placebo P10-P90 range contains zero. **PASSED.**
 - Monthly placebo ranges containing zero: 11 of 12.
 - Baseline model: 1, Tmax, Tmin, mean specific humidity, daily irradiation, weekend, fitted on 2024-04-01..2025-03-31; out-of-sample daily CV(RMSE) 7.1 %, NMBE +0.03 %.

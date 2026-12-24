@@ -410,7 +410,7 @@
   "months_with_zero_inside": 10,
   "months": 12,
   "days": 365,
-  "note": "Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. About 8 of 12 monthly ranges should contain zero if the intervals are honest.",
+  "note": "Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model fitted without it and billed exactly as the reporting year is. With P10-P90 (80 %) ranges, about 10 of 12 monthly ranges should contain zero if the intervals are honest.",
   "tariff_dates_shifted_years": 1,
   "by_line_p50_inr": {
    "energy": 55839.6404,

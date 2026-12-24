@@ -213,7 +213,7 @@ def analyse(sim: dict, n_boot: int = 400, seed: int = 7) -> dict:
                                         for k in range(plac.shape[1]))),
         months=int(plac.shape[1]), days=int(len(pre_idx)),
         note=("Non-event days: the baseline year, when SuryaSetu took no action; each month is predicted by a model "
-              "fitted without it and billed exactly as the reporting year is. About 8 of 12 monthly ranges should "
+              "fitted without it and billed exactly as the reporting year is. With P10-P90 (80 %) ranges, about 10 of 12 monthly ranges should "
               "contain zero if the intervals are honest."),
         tariff_dates_shifted_years=shift,
         by_line_p50_inr={c: float(np.median(plac_lines.sum(axis=1)[:, i])) for i, c in enumerate(LINES)
