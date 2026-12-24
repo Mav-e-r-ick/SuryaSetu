@@ -186,14 +186,19 @@ def drive(m: Mall, temp_c, ghi_wm2=None, qv_g_kg=None) -> dict:
                 humidity="NASA POWER specific humidity" if qv_g_kg is not None else "not given: outdoor-air latent load not modelled")
 
 
-def usual(m: Mall, drv: dict, t0: float) -> dict:
-    """Usual control: from opening to closing hold the setpoint (capacity permitting); off while closed."""
+def usual(m: Mall, drv: dict, t0: float, early_start_h: float = 0.0) -> dict:
+    """Usual control: from opening to closing hold the setpoint (capacity permitting); off while closed.
+    early_start_h > 0: the thermostat is switched on that many hours before opening (a better-run baseline, used as a
+    sensitivity; the Surya300 package load has no early start)."""
     T = np.empty(N + 1)
     T[0] = t0
     qs = np.zeros(N)
     qc = np.zeros(N)
+    on = np.asarray(drv["open"], bool)
+    if early_start_h > 0:
+        on = on | ((H - (m.open_h - early_start_h)) % 24 < early_start_h)
     for i in range(N):
-        if drv["open"][i]:
+        if on[i]:
             need = (drv["a"][i] * T[i] + drv["c"][i] - m.setpoint_c) / drv["d"][i]
             qs[i] = float(np.clip(need, 0.0, m.qc_rated_kw - drv["latent_served"][i]))
             qc[i] = qs[i] + drv["latent_served"][i]
@@ -201,11 +206,11 @@ def usual(m: Mall, drv: dict, t0: float) -> dict:
     return dict(temp_c=T, qs=qs, qc=qc, plant_kw=plant_kw(m, qc))
 
 
-def periodic_t0(m: Mall, drv: dict, t0: float | None = None, cycles: int = 4) -> float:
+def periodic_t0(m: Mall, drv: dict, t0: float | None = None, cycles: int = 4, early_start_h: float = 0.0) -> float:
     """Start-of-day zone temperature that repeats itself under usual control (a warm-up over the same day)."""
     t = m.setpoint_c if t0 is None else t0
     for _ in range(cycles):
-        t = float(usual(m, drv, t)["temp_c"][-1])
+        t = float(usual(m, drv, t, early_start_h)["temp_c"][-1])
     return t
 
 

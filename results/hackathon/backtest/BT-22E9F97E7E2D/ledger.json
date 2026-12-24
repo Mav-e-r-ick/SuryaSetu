@@ -1,0 +1,1460 @@
+{
+ "flows": [
+  {
+   "id": "BILL-2025-04-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -19122.5556,
+    "base": -19122.5556,
+    "high": -19122.5556
+   },
+   "physical_basis": {
+    "quantity": -3008.0425,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-04-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-04-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -16766.7173,
+    "base": -16766.7173,
+    "high": -16766.7173
+   },
+   "physical_basis": {
+    "quantity": -3008.0425,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-04-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-04-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -2394.1562,
+    "base": -2394.1562,
+    "high": -2394.1562
+   },
+   "physical_basis": {
+    "quantity": -3008.0425,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-04-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-04-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 37610.4916,
+    "base": 37610.4916,
+    "high": 37610.4916
+   },
+   "physical_basis": {
+    "quantity": -3008.0425,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-04-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -25673.7179,
+    "base": -25673.7179,
+    "high": -25673.7179
+   },
+   "physical_basis": {
+    "quantity": -4038.5624,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-05-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -15768.9635,
+    "base": -15768.9635,
+    "high": -15768.9635
+   },
+   "physical_basis": {
+    "quantity": -4038.5624,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-05-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -3214.366,
+    "base": -3214.366,
+    "high": -3214.366
+   },
+   "physical_basis": {
+    "quantity": -4038.5624,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-05-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-05-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -21857.6914,
+    "base": -21857.6914,
+    "high": -21857.6914
+   },
+   "physical_basis": {
+    "quantity": -4038.5624,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-05-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -36721.327,
+    "base": -36721.327,
+    "high": -36721.327
+   },
+   "physical_basis": {
+    "quantity": -5776.3885,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-06-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -15565.5149,
+    "base": -15565.5149,
+    "high": -15565.5149
+   },
+   "physical_basis": {
+    "quantity": -5776.3885,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-06-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -4597.5337,
+    "base": -4597.5337,
+    "high": -4597.5337
+   },
+   "physical_basis": {
+    "quantity": -5776.3885,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-06-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-06-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -106276.3272,
+    "base": -106276.3272,
+    "high": -106276.3272
+   },
+   "physical_basis": {
+    "quantity": -5776.3885,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-06-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -24042.6786,
+    "base": -24042.6786,
+    "high": -24042.6786
+   },
+   "physical_basis": {
+    "quantity": -3781.9944,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-07-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -14933.6783,
+    "base": -14933.6783,
+    "high": -14933.6783
+   },
+   "physical_basis": {
+    "quantity": -3781.9944,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-07-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -3010.1588,
+    "base": -3010.1588,
+    "high": -3010.1588
+   },
+   "physical_basis": {
+    "quantity": -3781.9944,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-07-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-07-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -24804.7804,
+    "base": -24804.7804,
+    "high": -24804.7804
+   },
+   "physical_basis": {
+    "quantity": -3781.9944,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-07-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -17486.9508,
+    "base": -17486.9508,
+    "high": -17486.9508
+   },
+   "physical_basis": {
+    "quantity": -2750.7563,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-08-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -15670.0839,
+    "base": -15670.0839,
+    "high": -15670.0839
+   },
+   "physical_basis": {
+    "quantity": -2750.7563,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-08-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -2189.3775,
+    "base": -2189.3775,
+    "high": -2189.3775
+   },
+   "physical_basis": {
+    "quantity": -2750.7563,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-08-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-08-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 36169.1358,
+    "base": 36169.1358,
+    "high": 36169.1358
+   },
+   "physical_basis": {
+    "quantity": -2750.7563,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-08-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -17809.2898,
+    "base": -17809.2898,
+    "high": -17809.2898
+   },
+   "physical_basis": {
+    "quantity": -2801.4613,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-09-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -15836.0014,
+    "base": -15836.0014,
+    "high": -15836.0014
+   },
+   "physical_basis": {
+    "quantity": -2801.4613,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-09-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -2229.7345,
+    "base": -2229.7345,
+    "high": -2229.7345
+   },
+   "physical_basis": {
+    "quantity": -2801.4613,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-09-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-09-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 26007.5752,
+    "base": 26007.5752,
+    "high": 26007.5752
+   },
+   "physical_basis": {
+    "quantity": -2801.4613,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-09-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -13764.53,
+    "base": -13764.53,
+    "high": -13764.53
+   },
+   "physical_basis": {
+    "quantity": -2165.207,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-10-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -21035.3835,
+    "base": -21035.3835,
+    "high": -21035.3835
+   },
+   "physical_basis": {
+    "quantity": -2165.207,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-10-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -1723.328,
+    "base": -1723.328,
+    "high": -1723.328
+   },
+   "physical_basis": {
+    "quantity": -2165.207,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-10-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-10-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 17999.3329,
+    "base": 17999.3329,
+    "high": 17999.3329
+   },
+   "physical_basis": {
+    "quantity": -2165.207,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-10-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 6983.5087,
+    "base": 6983.5087,
+    "high": 6983.5087
+   },
+   "physical_basis": {
+    "quantity": 1098.5295,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-11-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -24818.7304,
+    "base": -24818.7304,
+    "high": -24818.7304
+   },
+   "physical_basis": {
+    "quantity": 1098.5295,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-11-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 874.3398,
+    "base": 874.3398,
+    "high": 874.3398
+   },
+   "physical_basis": {
+    "quantity": 1098.5295,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-11-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-11-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 36786.1106,
+    "base": 36786.1106,
+    "high": 36786.1106
+   },
+   "physical_basis": {
+    "quantity": 1098.5295,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-11-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 14626.0053,
+    "base": 14626.0053,
+    "high": 14626.0053
+   },
+   "physical_basis": {
+    "quantity": 2300.7199,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-12-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -27844.9443,
+    "base": -27844.9443,
+    "high": -27844.9443
+   },
+   "physical_basis": {
+    "quantity": 2300.7199,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-12-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2025-12-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 1831.1853,
+    "base": 1831.1853,
+    "high": 1831.1853
+   },
+   "physical_basis": {
+    "quantity": 2300.7199,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2025-12-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 4852.5214,
+    "base": 4852.5214,
+    "high": 4852.5214
+   },
+   "physical_basis": {
+    "quantity": 763.318,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-01-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -26032.5308,
+    "base": -26032.5308,
+    "high": -26032.5308
+   },
+   "physical_basis": {
+    "quantity": 763.318,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-01-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-01-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 607.5388,
+    "base": 607.5388,
+    "high": 607.5388
+   },
+   "physical_basis": {
+    "quantity": 763.318,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-01-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 6337.0892,
+    "base": 6337.0892,
+    "high": 6337.0892
+   },
+   "physical_basis": {
+    "quantity": 996.8455,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-02-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -20859.5753,
+    "base": -20859.5753,
+    "high": -20859.5753
+   },
+   "physical_basis": {
+    "quantity": 996.8455,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-02-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 793.4076,
+    "base": 793.4076,
+    "high": 793.4076
+   },
+   "physical_basis": {
+    "quantity": 996.8455,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-02-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-02-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 9753.6242,
+    "base": 9753.6242,
+    "high": 9753.6242
+   },
+   "physical_basis": {
+    "quantity": 996.8455,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-02-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-energy",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -7993.9274,
+    "base": -7993.9274,
+    "high": -7993.9274
+   },
+   "physical_basis": {
+    "quantity": -1257.4717,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-03-energy"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'energy': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-tod",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -21764.5895,
+    "base": -21764.5895,
+    "high": -21764.5895
+   },
+   "physical_basis": {
+    "quantity": -1257.4717,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-03-tod"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'tod': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-wheeling",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": -1000.8448,
+    "base": -1000.8448,
+    "high": -1000.8448
+   },
+   "physical_basis": {
+    "quantity": -1257.4717,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-03-wheeling"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'wheeling': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  },
+  {
+   "id": "BILL-2026-03-demand",
+   "scenario": "WP5 backtest SITE-281 2025-04-01..2026-03-31",
+   "counterfactual": "baseline twin (usual control, no SuryaSetu)",
+   "payer": "CUSTOMER_SITES",
+   "payee": "DISCOM",
+   "category": "retail_bill",
+   "kind": "TRANSFER",
+   "amount_rs": {
+    "low": 14362.2133,
+    "base": 14362.2133,
+    "high": 14362.2133
+   },
+   "physical_basis": {
+    "quantity": -1257.4717,
+    "unit": "kWh import change",
+    "source": "results/hackathon/backtest/BT-22E9F97E7E2D/monthly.csv",
+    "key": "2026-03-demand"
+   },
+   "parameters": [
+    "MH_TPC-D_HT-II-Commercial_FY2025-26"
+   ],
+   "evidence": "MODELLED",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "bill line 'demand': managed minus baseline (negative = the mall pays less)",
+   "labels": []
+  }
+ ],
+ "checks": [
+  {
+   "check": "1 transfer conservation (sum over parties of transfers = 0)",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": "one-sided: []"
+  },
+  {
+   "check": "customer ledger = minus the bill saving",
+   "value": 0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "DISCOM ledger = the bill saving (revenue not collected)",
+   "value": -0.0,
+   "tolerance": 0.0,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "discom_procurement_view": [
+  {
+   "id": "PROC-2025-04",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -21316.1391,
+    "base": -21316.1391,
+    "high": -21316.1391
+   },
+   "physical_basis": {
+    "quantity": -3008.0425,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-04"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-05",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -8078.0298,
+    "base": -8078.0298,
+    "high": -8078.0298
+   },
+   "physical_basis": {
+    "quantity": -4038.5624,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-05"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-06",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -11348.9651,
+    "base": -11348.9651,
+    "high": -11348.9651
+   },
+   "physical_basis": {
+    "quantity": -5776.3885,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-06"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-07",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -10286.1951,
+    "base": -10286.1951,
+    "high": -10286.1951
+   },
+   "physical_basis": {
+    "quantity": -3781.9944,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-07"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-08",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -6140.114,
+    "base": -6140.114,
+    "high": -6140.114
+   },
+   "physical_basis": {
+    "quantity": -2750.7563,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-08"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-09",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -12244.2737,
+    "base": -12244.2737,
+    "high": -12244.2737
+   },
+   "physical_basis": {
+    "quantity": -2801.4613,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-09"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  },
+  {
+   "id": "PROC-2025-10",
+   "scenario": "WP5 DISCOM procurement view",
+   "counterfactual": "baseline twin import",
+   "payer": "DISCOM",
+   "payee": "EXTERNAL",
+   "category": "energy_procurement",
+   "kind": "RESOURCE",
+   "amount_rs": {
+    "low": -945.202,
+    "base": -945.202,
+    "high": -945.202
+   },
+   "physical_basis": {
+    "quantity": -152.814,
+    "unit": "kWh",
+    "source": "IEX DAM MCP (data/external/iexinsider)",
+    "key": "2025-10"
+   },
+   "parameters": [
+    "IEX DAM MCP"
+   ],
+   "evidence": "CONDITIONAL",
+   "temporal_basis": "REPRESENTATIVE_YEAR",
+   "notes": "change in the mall's import x IEX DAM price; not the DISCOM's portfolio cost",
+   "labels": []
+  }
+ ]
+}

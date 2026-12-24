@@ -1,0 +1,3652 @@
+[
+{
+"date": "2025-04-01",
+"run_ids": [
+"PLAN-E1750D0413F98F56",
+"PLAN-17E93B8F3C42F93B",
+"PLAN-35748FC0C54B4A2C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-02",
+"run_ids": [
+"PLAN-C2AE189BFFD19580",
+"PLAN-5B9B9662BAFA4E6B",
+"PLAN-183E7F8D6C115811"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-03",
+"run_ids": [
+"PLAN-929E7630494F98B3",
+"PLAN-DF49FDE3525CE390",
+"PLAN-329A4F05FCD21A3C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-04",
+"run_ids": [
+"PLAN-BEB9F3ECB1D8D756",
+"PLAN-3006D73F38CDFD94",
+"PLAN-7F18A2EC390C40D2"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-05",
+"run_ids": [
+"PLAN-B93559E618A7706B",
+"PLAN-A48BD5E57C9F4A50",
+"PLAN-A8CBBD11D5DBB15D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-06",
+"run_ids": [
+"PLAN-5DFE5C793D5E47B9",
+"PLAN-1092C54A63AC2F66",
+"PLAN-D4E1C2AF7AC54B1F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-07",
+"run_ids": [
+"PLAN-DF30AE28A2527745",
+"PLAN-3D77C650B5219E41",
+"PLAN-8135961E21BAA2CA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-08",
+"run_ids": [
+"PLAN-33A55346D7EA4C24",
+"PLAN-947CC1F37E5D1076",
+"PLAN-4E843ADC3550640E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-09",
+"run_ids": [
+"PLAN-904D5941DA647916",
+"PLAN-6CA8D71AA5F891F3",
+"PLAN-407803A400E01E68"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-10",
+"run_ids": [
+"PLAN-BEC4FE1BC75975B5",
+"PLAN-071EE0F1653240D6",
+"PLAN-655F950A7CDBB7B7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-11",
+"run_ids": [
+"PLAN-B87805BA36B756CB",
+"PLAN-C9316B92F1446C5C",
+"PLAN-FAD9E4049ED5614D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-12",
+"run_ids": [
+"PLAN-555C0F63ED445CF7",
+"PLAN-E775AEBA4B6E666B",
+"PLAN-AEC1648F1F429D66"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-13",
+"run_ids": [
+"PLAN-97F48926D91E4F51",
+"PLAN-8443F6D2F0F04214",
+"PLAN-731D605B23FDC57F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-14",
+"run_ids": [
+"PLAN-B27E711AF007AA70",
+"PLAN-33DB8FE6C4EA3286",
+"PLAN-3D985C930833D117"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-15",
+"run_ids": [
+"PLAN-9112A4EB83B22640",
+"PLAN-7F73BB9AA91D3356",
+"PLAN-34C30A936AB39009"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-16",
+"run_ids": [
+"PLAN-C90898174BE51F1D",
+"PLAN-583FD7B3C5F95B7D",
+"PLAN-493D4D6269D279CA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-17",
+"run_ids": [
+"PLAN-C5B5C8F3E4F6DA4D",
+"PLAN-593D6B2DB5D3BF51",
+"PLAN-6D8B202971DE71A7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-18",
+"run_ids": [
+"PLAN-932C217111903EB1",
+"PLAN-89CC6979F8F43FE5",
+"PLAN-B3C4C0193A92D47C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-19",
+"run_ids": [
+"PLAN-16DAA8D2F198B64A",
+"PLAN-2098CE0FFCE3CB97",
+"PLAN-CE9F0536E8CCEA79"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-20",
+"run_ids": [
+"PLAN-49091DE6D60051A0",
+"PLAN-682FF7EB52F33554",
+"PLAN-7773468DEB4B36A1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-21",
+"run_ids": [
+"PLAN-8B525733BD6E5817",
+"PLAN-E753DE37EF9DC1F0",
+"PLAN-800DB1F949576F15"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-22",
+"run_ids": [
+"PLAN-3B3AB4EF884500A2",
+"PLAN-39F1AFE9681E39AF",
+"PLAN-4114DBE37059644C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-23",
+"run_ids": [
+"PLAN-9E1A2BD4B2D5A809",
+"PLAN-C5A125026A0E56C4",
+"PLAN-24BD8F7915E4CF49"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-24",
+"run_ids": [
+"PLAN-FD227D5754843AA4",
+"PLAN-5080E403A7325EDD",
+"PLAN-9621BB43FC3AFB8C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-25",
+"run_ids": [
+"PLAN-3CEB26D87DB4C218",
+"PLAN-784E26D9134462BF",
+"PLAN-0995ED82FD70E6C2"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-26",
+"run_ids": [
+"PLAN-D5B6144E44782764",
+"PLAN-F2C87DBA39205FF8",
+"PLAN-E01F64DD5A0640C5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-27",
+"run_ids": [
+"PLAN-A6169AA7E76D8761",
+"PLAN-A725FB3E604821B5",
+"PLAN-DE293BE28CE37BF5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-28",
+"run_ids": [
+"PLAN-ACC2D5589992B40E",
+"PLAN-79D8D4390372B896",
+"PLAN-786B057A2D6D1C18"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-29",
+"run_ids": [
+"PLAN-0B82F4A796FAEFAD",
+"PLAN-4567AEE111FC7894",
+"PLAN-1021BC4390A7C2B3"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-04-30",
+"run_ids": [
+"PLAN-BEDD9F45DB24DF33",
+"PLAN-3082DFF83B0EAD6A",
+"PLAN-49CABB2813DBFC8F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-01",
+"run_ids": [
+"PLAN-361EC64F91C28A1D",
+"PLAN-953F7BE7B9ECC3FF",
+"PLAN-74B65256E0EA6844"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-02",
+"run_ids": [
+"PLAN-547D9A35FC8575FB",
+"PLAN-6F5604FA29CE0F6B",
+"PLAN-1DBDD326019059E1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-03",
+"run_ids": [
+"PLAN-139976FE4C8E3B57",
+"PLAN-3B3CF0FCFE58742C",
+"PLAN-66D9DAA1ABA4694B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-04",
+"run_ids": [
+"PLAN-53995A4604603F06",
+"PLAN-0E15E9D5A0FD0406",
+"PLAN-B20F339419ABECB7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-05",
+"run_ids": [
+"PLAN-88A0F9A9FD274310",
+"PLAN-393C91CFB0C3FC4A",
+"PLAN-C61B3A5F8A837B83"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-06",
+"run_ids": [
+"PLAN-588FB061781DD651",
+"PLAN-657A46BA5B9A42F9",
+"PLAN-52490442DFC90B26"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-07",
+"run_ids": [
+"PLAN-411271DD173A6B41",
+"PLAN-BE158871EBFCDD6D",
+"PLAN-E92364F7B7CE75EF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-08",
+"run_ids": [
+"PLAN-0ACBD3970E0426FB",
+"PLAN-AE206EBB29DDFA9C",
+"PLAN-AEB6D9513A42D99E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-09",
+"run_ids": [
+"PLAN-F514DF1B8CE9814B",
+"PLAN-146711E4E71B5429",
+"PLAN-FF4596C71A8E5D9A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-10",
+"run_ids": [
+"PLAN-38DA7777F61FB1D4",
+"PLAN-BE9E7224FFB95673",
+"PLAN-AE8B011C0585E60E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-11",
+"run_ids": [
+"PLAN-E0B767AEB2F61CBA",
+"PLAN-1B5FA270E0531D40",
+"PLAN-64357EE1D09A7280"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-12",
+"run_ids": [
+"PLAN-6EDF6C8513EC0D1D",
+"PLAN-BB71C669B10D3147",
+"PLAN-2EED17B5D6C36879"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-13",
+"run_ids": [
+"PLAN-A85D245A594E5A8D",
+"PLAN-AD17224D3250299D",
+"PLAN-8353BD7A590D5F41"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-14",
+"run_ids": [
+"PLAN-C6A747B2242812DC",
+"PLAN-31229F8DE9259FDC",
+"PLAN-AC984114E384DCF3"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-15",
+"run_ids": [
+"PLAN-2D690F22739D3122",
+"PLAN-9AB16388038C569F",
+"PLAN-691367823E8AB802"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-16",
+"run_ids": [
+"PLAN-625955A0D14DFBAA",
+"PLAN-04A15A032F7F3817",
+"PLAN-AE1615EC961236D6"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-17",
+"run_ids": [
+"PLAN-6E5378A5DF17F08F",
+"PLAN-4D6657C733C23597",
+"PLAN-48EC202B50F6E40C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-18",
+"run_ids": [
+"PLAN-3AAFFEC0DEE7C0CA",
+"PLAN-078F035B5CDA76E0",
+"PLAN-3B4F730300880F9D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-19",
+"run_ids": [
+"PLAN-A4CF9866BE1E284D",
+"PLAN-B4F7FFDD6E298F4D",
+"PLAN-AB744DFA8203B358"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-20",
+"run_ids": [
+"PLAN-2DA9E9C3774B093B",
+"PLAN-EE004585D83271A2",
+"PLAN-90A83E8B1EB6B119"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-21",
+"run_ids": [
+"PLAN-AD79D2D92204E6B9",
+"PLAN-6D06820158A368A1",
+"PLAN-598FF8EF6EB0BBAF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-22",
+"run_ids": [
+"PLAN-8A27EA94C13B3E3A",
+"PLAN-B7CF6855EF554742",
+"PLAN-6C3FE82B8A87BF2F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-23",
+"run_ids": [
+"PLAN-9F3DF2DF0A87CE01",
+"PLAN-764E07B2F4B1DE3C",
+"PLAN-D41AC6247C8982B6"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-24",
+"run_ids": [
+"PLAN-263D1637DA605477",
+"PLAN-4633BB5EEBD23474",
+"PLAN-851A26A58405FD4F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-25",
+"run_ids": [
+"PLAN-7115114D18F1C5DA",
+"PLAN-66CE3DC8FF285F4B",
+"PLAN-C653520767D076BD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-26",
+"run_ids": [
+"PLAN-EC4D52B426FDB21A",
+"PLAN-FDC1F1A47758401B",
+"PLAN-A58F83859359C1AB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-27",
+"run_ids": [
+"PLAN-391CDD2B5362E4E8",
+"PLAN-495C941A991DE367",
+"PLAN-1412CDBA95936AE6"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-28",
+"run_ids": [
+"PLAN-A9A4F9AB0BB89C54",
+"PLAN-598ED812E4C00378",
+"PLAN-26256981604BC1FF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-29",
+"run_ids": [
+"PLAN-69EA846262F7F189",
+"PLAN-4D027BFE8665D350",
+"PLAN-18036E861DE239EC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-30",
+"run_ids": [
+"PLAN-0EABFF57DEC8D5E9",
+"PLAN-75FCD0610A042DED",
+"PLAN-B28FFFE5CF412ECE"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-05-31",
+"run_ids": [
+"PLAN-25DA15CEDC00D579",
+"PLAN-EF94908580610346",
+"PLAN-E9EBB3F1267BE2B6"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-01",
+"run_ids": [
+"PLAN-11EB128774802980",
+"PLAN-91DF416DF92D1218",
+"PLAN-29678DDD46A321BA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-02",
+"run_ids": [
+"PLAN-9EB3551B530DF177",
+"PLAN-8C0152D5C4BA42BC",
+"PLAN-044B58A1A6B1235D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-03",
+"run_ids": [
+"PLAN-C966D4D256F5987D",
+"PLAN-6CEC3210534A3B1D",
+"PLAN-C2106BDE277EB25B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-04",
+"run_ids": [
+"PLAN-30582FDD6DF42164",
+"PLAN-8B404F3EC5E6C2BA",
+"PLAN-14DFE58270A5FD82"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-05",
+"run_ids": [
+"PLAN-5319271DA6CF8190",
+"PLAN-9644071571318FD1",
+"PLAN-E0AAD883221F1DCB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-06",
+"run_ids": [
+"PLAN-0A232468D633F8E1",
+"PLAN-1C2AF04BF7CC5D60",
+"PLAN-662B6F43F3D42B67"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-07",
+"run_ids": [
+"PLAN-8B99F24C661318A4",
+"PLAN-E70639AE44C5B2A7",
+"PLAN-3D0B125FE74F694A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-08",
+"run_ids": [
+"PLAN-DC8512A2401ABA07",
+"PLAN-D831630FA8C37CC9",
+"PLAN-B83FD975999D6B3B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-09",
+"run_ids": [
+"PLAN-F3D835D1E8441DB0",
+"PLAN-A972E10E28CCCBBE",
+"PLAN-47650B731A01BBD2"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-10",
+"run_ids": [
+"PLAN-D6347F6D335C0B9A",
+"PLAN-E0B4DFA33C1CA375",
+"PLAN-C9CFA2F154889A12"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-11",
+"run_ids": [
+"PLAN-1FDE7D43D9DEDD38",
+"PLAN-E13C4A9B9CB9F412",
+"PLAN-58F9AD118A27DD7B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-12",
+"run_ids": [
+"PLAN-56760E3AD20E7B70",
+"PLAN-0EA5008EE1DD8905",
+"PLAN-A5AF94BA00FFD47D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-13",
+"run_ids": [
+"PLAN-E9644E8F7A5C4FC6",
+"PLAN-E091556DF5A43DAD",
+"PLAN-7A12D2AE6DEFB300"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-14",
+"run_ids": [
+"PLAN-08298BB0FC01A056",
+"PLAN-9FC7655D54E7493B",
+"PLAN-D93FEE2F006917AC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-15",
+"run_ids": [
+"PLAN-DD52059549CB1618",
+"PLAN-A21157FBB644D744",
+"PLAN-8B499CF3CCA9B2EB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-16",
+"run_ids": [
+"PLAN-EF5FFC6386A8CAE5",
+"PLAN-C5361013D02FADAB",
+"PLAN-FC5626E284B94AAC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-17",
+"run_ids": [
+"PLAN-C03F2E4DD44CCCDA",
+"PLAN-4908ACE4871DF736",
+"PLAN-EB713F5B122A3144"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-18",
+"run_ids": [
+"PLAN-E2317DB406BA4F90",
+"PLAN-0F8490490EBAFC0F",
+"PLAN-D78C1D404AA15878"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-19",
+"run_ids": [
+"PLAN-36D287E54CB633D2",
+"PLAN-7043A401FE09DB41",
+"PLAN-CAEF6DDAE96792E1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-20",
+"run_ids": [
+"PLAN-E8860FDC89A93428",
+"PLAN-7D3DF0C0B5F21840",
+"PLAN-E3BD8BD999379D5F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-21",
+"run_ids": [
+"PLAN-CE345F22F8389859",
+"PLAN-0BF994E1B7F23B18",
+"PLAN-110C932E9894EF70"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-22",
+"run_ids": [
+"PLAN-5D6D4E70F8125CBE",
+"PLAN-F55B449F02651C2D",
+"PLAN-B7C0D356D512622D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-23",
+"run_ids": [
+"PLAN-B77608516E2A91C1",
+"PLAN-BD0D4FFFEB74E4D8",
+"PLAN-F96D3D5A5EE0347B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-24",
+"run_ids": [
+"PLAN-607C404932B4B081",
+"PLAN-C6CA940462234B7E",
+"PLAN-1068C1A19E5C2CC3"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-25",
+"run_ids": [
+"PLAN-7DD0A6D01899DD20",
+"PLAN-0EB07C49018E9621",
+"PLAN-A4BDD16B320DEBB0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-26",
+"run_ids": [
+"PLAN-08E14D20CAEAA0C2",
+"PLAN-C4AA9EAB1DD49C3E",
+"PLAN-1F65D69924FC5BE9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-27",
+"run_ids": [
+"PLAN-F964352B48BD5263",
+"PLAN-644C55972F803106",
+"PLAN-6F38E8835886D0CD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-28",
+"run_ids": [
+"PLAN-02A27FF7B66FBCC6",
+"PLAN-3A58DD1B522788AF",
+"PLAN-6C0E6B7AF7038200"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-29",
+"run_ids": [
+"PLAN-295D9AB5D1BC76FD",
+"PLAN-FF9799EAAC92FC73",
+"PLAN-47BCED4B4738F0AA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-06-30",
+"run_ids": [
+"PLAN-F02DDDC56756B428",
+"PLAN-FEC07AEA7CAF8F31",
+"PLAN-7957E49ADE508AD9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-01",
+"run_ids": [
+"PLAN-3CA7A91333162ED4",
+"PLAN-4EC24C8207BCAF7B",
+"PLAN-A05359694072D23C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-02",
+"run_ids": [
+"PLAN-109984D754018119",
+"PLAN-92026C83EF7E43D2",
+"PLAN-6AC7BD8178B4A40B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-03",
+"run_ids": [
+"PLAN-7D9699DE42403DF6",
+"PLAN-4A7D0388AE53D478",
+"PLAN-D37CBF004C8B9B06"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-04",
+"run_ids": [
+"PLAN-99C7A60B3DB3BD2F",
+"PLAN-62960CB7A7E00B4D",
+"PLAN-3241C033B54C2590"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-05",
+"run_ids": [
+"PLAN-63D65AE724F37FBD",
+"PLAN-9561119162540148",
+"PLAN-37D689DF9DAA75D7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-06",
+"run_ids": [
+"PLAN-EA8B12252244119D",
+"PLAN-EB4DBBDC3D1483DB",
+"PLAN-858782AC36B41650"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-07",
+"run_ids": [
+"PLAN-7F0D7E04A5238DBB",
+"PLAN-E06C5190A7107F01",
+"PLAN-19C22A552431AFAE"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-08",
+"run_ids": [
+"PLAN-39B2DCD4F2D08EAA",
+"PLAN-F82B91F9F37C2409",
+"PLAN-365F97BD85EFA3D1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-09",
+"run_ids": [
+"PLAN-861749BE0B1A3C50",
+"PLAN-4E42878D6B5D3EA6",
+"PLAN-60090A1585736D11"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-10",
+"run_ids": [
+"PLAN-242611D0AB5862F2",
+"PLAN-6E8672823F1ADCD1",
+"PLAN-43FF0A407A331F12"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-11",
+"run_ids": [
+"PLAN-ACE10385E0EEB734",
+"PLAN-20D3831C597F603B",
+"PLAN-65E7C733F591F389"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-12",
+"run_ids": [
+"PLAN-583F7D102EF7D637",
+"PLAN-042F4D83C054259B",
+"PLAN-3A3965DECD3F3C93"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-13",
+"run_ids": [
+"PLAN-58F9967D3F59B976",
+"PLAN-F4FEF38A9ADD0125",
+"PLAN-506D7EA663D627EC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-14",
+"run_ids": [
+"PLAN-FD07B5548BA11D1A",
+"PLAN-1B1EDFD2E59950A9",
+"PLAN-9B39279A59F71D1F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-15",
+"run_ids": [
+"PLAN-F94088533E4A4A31",
+"PLAN-8C7F21DC313A285B",
+"PLAN-E01C9057B17D0C88"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-16",
+"run_ids": [
+"PLAN-41574732B5687321",
+"PLAN-375CD45DED677DD2",
+"PLAN-5003BB721FCBAA1B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-17",
+"run_ids": [
+"PLAN-CB6994AB5348E77F",
+"PLAN-6A94D66B60E99A34",
+"PLAN-145DA1428C899560"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-18",
+"run_ids": [
+"PLAN-7D798BE13F68346D",
+"PLAN-4C84915465479AAB",
+"PLAN-9570BB3121929826"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-19",
+"run_ids": [
+"PLAN-BFD5B91DA3F3528F",
+"PLAN-033EE4069A52F162",
+"PLAN-765194AA02F7D1F2"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-20",
+"run_ids": [
+"PLAN-7C5F54BCAD373B1D",
+"PLAN-E5F618852400AEB7",
+"PLAN-2CC8584A7336D85A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-21",
+"run_ids": [
+"PLAN-CE388C2C3EA55434",
+"PLAN-05BC62C8ABA14C46",
+"PLAN-96524EE15DAD5ADA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-22",
+"run_ids": [
+"PLAN-6E3A3D730740E8C7",
+"PLAN-2F5940A5242D636C",
+"PLAN-EB61463DF86B9C02"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-23",
+"run_ids": [
+"PLAN-E0EEC74F523DFF74",
+"PLAN-0E99A0CCF38A0266",
+"PLAN-C23C8F032EEFD0E8"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-24",
+"run_ids": [
+"PLAN-D2FEDF202E4CFA94",
+"PLAN-46E97CF2671C3D21",
+"PLAN-FBB874DF9DF8F571"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-25",
+"run_ids": [
+"PLAN-3E88B226EE59CCB7",
+"PLAN-531321DAB83090C1",
+"PLAN-4A8A435BC5E10538"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-26",
+"run_ids": [
+"PLAN-C3CC5D8B86664AC5",
+"PLAN-49BAD615FF27B4B9",
+"PLAN-95ED1B5BB01B41A7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-27",
+"run_ids": [
+"PLAN-FA1D0950A7722C94",
+"PLAN-C3D4629F01320D42",
+"PLAN-E98A1EFD39D6294A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-28",
+"run_ids": [
+"PLAN-1162AA610833A043",
+"PLAN-3BB891D2BE181556",
+"PLAN-55956079A4BC358D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-29",
+"run_ids": [
+"PLAN-5B33641C937BC798",
+"PLAN-3810BD97070C8737",
+"PLAN-BEF5A778182E1BCF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-30",
+"run_ids": [
+"PLAN-C6BB6F41C0A50961",
+"PLAN-B6BCD2AAB0B5CE74",
+"PLAN-BCE0728E0E37D7E7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-07-31",
+"run_ids": [
+"PLAN-9B94A163E96897C3",
+"PLAN-6DA09418A44B3D49",
+"PLAN-9E0A742A2F7DE89E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-01",
+"run_ids": [
+"PLAN-FD338F3C50F1995C",
+"PLAN-558EF3E5992E9CDA",
+"PLAN-9E789184BD0264C8"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-02",
+"run_ids": [
+"PLAN-512595BF1D903025",
+"PLAN-4C7002502D589BD8",
+"PLAN-2EE67B3925529E37"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-03",
+"run_ids": [
+"PLAN-8665C848B0AA84D1",
+"PLAN-FA91A414D8CC2148",
+"PLAN-5E94E2B0AB560F68"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-04",
+"run_ids": [
+"PLAN-6572CD31D9C5118E",
+"PLAN-677DB63D38A14DA0",
+"PLAN-70CB4AE0A1EA6A56"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-05",
+"run_ids": [
+"PLAN-D7341350E7854144",
+"PLAN-9663E985B9F4096F",
+"PLAN-03CA58FA2F66FEC4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-06",
+"run_ids": [
+"PLAN-F013C50B2198063E",
+"PLAN-D703FFD4EF02F130",
+"PLAN-5828AFF85CB54AF1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-07",
+"run_ids": [
+"PLAN-8CDAA09D64E21714",
+"PLAN-480188FC782D25F0",
+"PLAN-00C3F1036D0BF38B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-08",
+"run_ids": [
+"PLAN-9E641AEA705414FE",
+"PLAN-694AFCC9232762B4",
+"PLAN-3331B40D11703F56"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-09",
+"run_ids": [
+"PLAN-A031C73414E70BD5",
+"PLAN-9268C924A476BFB8",
+"PLAN-73EEEAF82D124062"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-10",
+"run_ids": [
+"PLAN-4BA3AF880C549CE2",
+"PLAN-5820D017FA03AB3B",
+"PLAN-F9C829E376B17459"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-11",
+"run_ids": [
+"PLAN-6CDD52A0C30EC740",
+"PLAN-E4C79C5492CA2EDA",
+"PLAN-EB4886ABCD255F92"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-12",
+"run_ids": [
+"PLAN-471CC79C2E4A30C2",
+"PLAN-280316BC1BA44DF4",
+"PLAN-A6C98AEE43B81BAC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-13",
+"run_ids": [
+"PLAN-216C4D2E1167A476",
+"PLAN-34F3B0EF5EF8F673",
+"PLAN-74CDD0BD465FB22D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-14",
+"run_ids": [
+"PLAN-0D11358ED1751E05",
+"PLAN-DC55A1D919B3906F",
+"PLAN-E531F0BB595C139D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-15",
+"run_ids": [
+"PLAN-EC2E5FFB889A746C",
+"PLAN-F25102347BD504AC",
+"PLAN-22D87078849CF1E0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-16",
+"run_ids": [
+"PLAN-D3EF34520DC1C19B",
+"PLAN-520B801E1FED2E04",
+"PLAN-64C346EE75288870"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-17",
+"run_ids": [
+"PLAN-3CA3ECFFDC49DACD",
+"PLAN-CE34D44719F2EA26",
+"PLAN-D38522A001DE9E81"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-18",
+"run_ids": [
+"PLAN-A5B033DAB1BFEA27",
+"PLAN-EC5A92E1442104EA",
+"PLAN-E38246345D429385"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-19",
+"run_ids": [
+"PLAN-FA784B1F454D68FF",
+"PLAN-D4CAC31649C53889",
+"PLAN-878FB0AC09082267"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-20",
+"run_ids": [
+"PLAN-DAD391E1B547FC5B",
+"PLAN-0EC3A28E3D2B3575",
+"PLAN-CE49613B0FC091E1"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-21",
+"run_ids": [
+"PLAN-CB443DB56E18084C",
+"PLAN-ACDD365547C06C2E",
+"PLAN-45F636548077EDFE"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-22",
+"run_ids": [
+"PLAN-BB8DDB6A9D9AB6BC",
+"PLAN-E77ABC359B3DF695",
+"PLAN-CACD404C6130C594"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-23",
+"run_ids": [
+"PLAN-489EB6BB6F51D3D3",
+"PLAN-3B05E04C81021F31",
+"PLAN-69B9C06B0EFB97ED"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-24",
+"run_ids": [
+"PLAN-55343B51617C6CE2",
+"PLAN-A2A9900122DCE86D",
+"PLAN-92CB602A0CFEEFD3"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-25",
+"run_ids": [
+"PLAN-A98E14A85F107398",
+"PLAN-D909463BA2260705",
+"PLAN-D4BF88763C8C82C9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-26",
+"run_ids": [
+"PLAN-29AD2D0B6D30F90A",
+"PLAN-1FFF6C5799027A4C",
+"PLAN-55800DDAE560AE0E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-27",
+"run_ids": [
+"PLAN-24E412A89EBB8F23",
+"PLAN-9925306368128C59",
+"PLAN-0BA865D96185729B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-28",
+"run_ids": [
+"PLAN-8A434A435E529F3F",
+"PLAN-F62A5925974BCB28",
+"PLAN-57417A5D67F42A12"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-29",
+"run_ids": [
+"PLAN-ADB7BBAB254C8650",
+"PLAN-6F89849E09359844",
+"PLAN-0EBF217FAD18708F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-30",
+"run_ids": [
+"PLAN-A1B008DB89F4A11A",
+"PLAN-533CB2A27DCC5550",
+"PLAN-2CC64E3C735C7FCD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-08-31",
+"run_ids": [
+"PLAN-231EA6869C8251D8",
+"PLAN-3BB121637A240288",
+"PLAN-2C7F44877BFF2C3D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-01",
+"run_ids": [
+"PLAN-22C9137834CAF7E8",
+"PLAN-B712183527BFDE11",
+"PLAN-65C7265849998971"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-02",
+"run_ids": [
+"PLAN-08CC29FAE205DD14",
+"PLAN-C7E1A8D8FDBE7A67",
+"PLAN-DF7C549701773135"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-03",
+"run_ids": [
+"PLAN-F416E38908A93F42",
+"PLAN-7C98B77275F06A93",
+"PLAN-8C4CDA6532D06ADB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-04",
+"run_ids": [
+"PLAN-BCBEF900A04E7632",
+"PLAN-B4A73F9A83FB69FC",
+"PLAN-A43584BB4F434377"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-05",
+"run_ids": [
+"PLAN-860EBD6E994B83B5",
+"PLAN-97445D666B29DE52",
+"PLAN-52673A3E403FDD1B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-06",
+"run_ids": [
+"PLAN-73117CCDAD1220D5",
+"PLAN-D36DE447010301B2",
+"PLAN-B307FDF0FB4468A3"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-07",
+"run_ids": [
+"PLAN-86CD233122F6670A",
+"PLAN-E8315822A22CF2DB",
+"PLAN-E6B91523B4BF2A33"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-08",
+"run_ids": [
+"PLAN-48685BE3D20B5604",
+"PLAN-379636D296A80BB0",
+"PLAN-8DBB896D1741017A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-09",
+"run_ids": [
+"PLAN-196C9BBAEE58360E",
+"PLAN-4E0DFAFF58FAB3DF",
+"PLAN-6041E9DC3047D427"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-10",
+"run_ids": [
+"PLAN-B7747DE79B9065DE",
+"PLAN-101165505DCF08F1",
+"PLAN-ACA03BFCEE8D677C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-11",
+"run_ids": [
+"PLAN-72278395141653BE",
+"PLAN-64A2DB236286F2D9",
+"PLAN-38A967D874387946"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-12",
+"run_ids": [
+"PLAN-8F8ECDE2AE5C47D7",
+"PLAN-616784FEA99F720C",
+"PLAN-4EBCB1E95FEF1911"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-13",
+"run_ids": [
+"PLAN-D76DD97ED8BF62C0",
+"PLAN-5FC4ACE6B581F566",
+"PLAN-8241975EEF336744"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-14",
+"run_ids": [
+"PLAN-A1960BD323524FA8",
+"PLAN-75669EC4236B8B56",
+"PLAN-C863D5C0234D7E07"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-15",
+"run_ids": [
+"PLAN-8AAE81314B86FB73",
+"PLAN-F5B5D7C1324DB80D",
+"PLAN-5EDB42DFDB39E6B0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-16",
+"run_ids": [
+"PLAN-B31966661432391A",
+"PLAN-C3E00812EE91877A",
+"PLAN-7E654B94D79DBC6F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-17",
+"run_ids": [
+"PLAN-DDDABEA167B182C1",
+"PLAN-D72F7CCF2E277676",
+"PLAN-0796D3AA30A1ADCF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-18",
+"run_ids": [
+"PLAN-E2B2DFE2ADD4DB5C",
+"PLAN-0D636A8265B193CB",
+"PLAN-4EEFB29F7610E14E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-19",
+"run_ids": [
+"PLAN-47336EE40ED86E11",
+"PLAN-0BA6A53FF175749B",
+"PLAN-8879962B126823AA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-20",
+"run_ids": [
+"PLAN-94213D04230ACF99",
+"PLAN-E18DB2567E607C3B",
+"PLAN-299D9A28B47B6B2F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-21",
+"run_ids": [
+"PLAN-8901E07B0658E19B",
+"PLAN-6DCADAE9D36D70D6",
+"PLAN-CC75492AB5D19D62"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-22",
+"run_ids": [
+"PLAN-067F90A3F2CA7038",
+"PLAN-FDD5AB54B6C7F400",
+"PLAN-64441A14A0C5820F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-23",
+"run_ids": [
+"PLAN-F3779D312F3E4D17",
+"PLAN-739B322844A58320",
+"PLAN-DA9449E222156A46"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-24",
+"run_ids": [
+"PLAN-574D90206E3E5172",
+"PLAN-AE6DCDE7C059F7CC",
+"PLAN-A8AD81D7D762023A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-25",
+"run_ids": [
+"PLAN-42E76FE7CF1FAA47",
+"PLAN-FAD50EA933D53069",
+"PLAN-5D7DE37D353B2F11"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-26",
+"run_ids": [
+"PLAN-1B93AD515F424865",
+"PLAN-DA06CB20AB82E731",
+"PLAN-6D40610A83ADC9A2"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-27",
+"run_ids": [
+"PLAN-508172187152FE1B",
+"PLAN-3BFDE3FBE92D0F72",
+"PLAN-F17166B876ACF818"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-28",
+"run_ids": [
+"PLAN-F2FDBC19601B8D12",
+"PLAN-D6CEF3C78C941AA9",
+"PLAN-A4230AB0A132D4F4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-29",
+"run_ids": [
+"PLAN-00D4BA370416D04C",
+"PLAN-57ADBA814BFE8032",
+"PLAN-E3A1EF1DDC0B92A4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-09-30",
+"run_ids": [
+"PLAN-76132A240620A536",
+"PLAN-A03C0A95B3F7FC29",
+"PLAN-27445FE80037C25A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-01",
+"run_ids": [
+"PLAN-84D7841635582967",
+"PLAN-CA044A87C7BE37C1",
+"PLAN-45F33D637F383E4D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-02",
+"run_ids": [
+"PLAN-D6D8D9F6963730E9",
+"PLAN-CAC047170A95945E",
+"PLAN-D285301B0B27D133"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-03",
+"run_ids": [
+"PLAN-39E5DE9A2090DFB8",
+"PLAN-D49247F856EAA7D8",
+"PLAN-E68F62620511A319"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-04",
+"run_ids": [
+"PLAN-F89296EB4F3AAE90",
+"PLAN-93766323FEB2615A",
+"PLAN-42C2C44BBB8385BF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-05",
+"run_ids": [
+"PLAN-D685306035171A19",
+"PLAN-6B2713853442D2F5",
+"PLAN-1D7FA5C7B3872B5B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-06",
+"run_ids": [
+"PLAN-B610FB7A7550E6C6",
+"PLAN-577460DB57BD2340",
+"PLAN-ABF265E14BEF40FA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-07",
+"run_ids": [
+"PLAN-B3EB7885826A2A9E",
+"PLAN-171A15159FB42C97",
+"PLAN-4BE3564BEB94E3B7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-08",
+"run_ids": [
+"PLAN-163EE5A606E74A03",
+"PLAN-6E30934F43107FAD",
+"PLAN-4D6CC1B1FEA9F6FC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-09",
+"run_ids": [
+"PLAN-FE1C27B6AC5164CF",
+"PLAN-1FFCD40F0D9D34FA",
+"PLAN-B0CB2C75840541D0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-10",
+"run_ids": [
+"PLAN-D453528562889A16",
+"PLAN-712DCEB2546953BB",
+"PLAN-80184565A618D373"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-11",
+"run_ids": [
+"PLAN-8812A50C89F80104",
+"PLAN-C9102DBB51CCE0D6",
+"PLAN-747DBC36A4AD89F7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-12",
+"run_ids": [
+"PLAN-C2C1E0DB34D97226",
+"PLAN-B27179461FBA9E28",
+"PLAN-ED20E3C79387C3D7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-13",
+"run_ids": [
+"PLAN-0B9BAEF843638425",
+"PLAN-F0DBB170D85B1AF8",
+"PLAN-15386F29B7D9AFF7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-14",
+"run_ids": [
+"PLAN-48871DAA58AD3111",
+"PLAN-343C7FACAB5C803A",
+"PLAN-D02307692ED30B76"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-15",
+"run_ids": [
+"PLAN-6223B798776720CA",
+"PLAN-524DD62D38F9AB87",
+"PLAN-53527A28B2BFE6F0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-16",
+"run_ids": [
+"PLAN-2AB03C06127D569F",
+"PLAN-CAD562BE22770088",
+"PLAN-BC2F8BA40E529711"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-17",
+"run_ids": [
+"PLAN-1A3DC2555755A65F",
+"PLAN-DBA0F7897884246D",
+"PLAN-0B40D61E08EF5EB5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-18",
+"run_ids": [
+"PLAN-5BF3800D0E468D90",
+"PLAN-65207B7BE6EA298A",
+"PLAN-470C83221611FE29"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-19",
+"run_ids": [
+"PLAN-ABD07A03D22060EB",
+"PLAN-DC6ECC31B8045041",
+"PLAN-3A03A5849EF2325C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-20",
+"run_ids": [
+"PLAN-7D6EE0E967376582",
+"PLAN-972F3625EBF116F5",
+"PLAN-2DC7595B4C674CC7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-21",
+"run_ids": [
+"PLAN-CC0FAF02E368DD3F",
+"PLAN-6A226DD08F31AB65",
+"PLAN-AF2F0362A18750FC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-22",
+"run_ids": [
+"PLAN-CE09CB738F484995",
+"PLAN-F90F0AF434DE2CCC",
+"PLAN-131C6A83959CC0B8"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-23",
+"run_ids": [
+"PLAN-2ADCDA2A7B275A73",
+"PLAN-AC66736B59647BA2",
+"PLAN-C6301C17CCC9BCC0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-24",
+"run_ids": [
+"PLAN-DA949C73F54DE636",
+"PLAN-1D87B046A870CDFD",
+"PLAN-37D9C127537B1B2C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-25",
+"run_ids": [
+"PLAN-CE6225F0E08C5C33",
+"PLAN-448301ABDD9415B6",
+"PLAN-8419D1A174B9558B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-26",
+"run_ids": [
+"PLAN-EFF8EB059BD36F82",
+"PLAN-0879F449E416257F",
+"PLAN-3F3B5C8B279A7CDE"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-27",
+"run_ids": [
+"PLAN-0812B98DDB1E13FE",
+"PLAN-AB4A36847CFC7405",
+"PLAN-C79AC2BE1478BE0F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-28",
+"run_ids": [
+"PLAN-B981A7BE5EAF18FD",
+"PLAN-8D3F6F611D506D09",
+"PLAN-74A37F60CEFA3D69"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-29",
+"run_ids": [
+"PLAN-DBBE7F40AB8A7605",
+"PLAN-5E0824C8551D3F4C",
+"PLAN-97D457DB3972E107"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-30",
+"run_ids": [
+"PLAN-4FB5A1C3C4F21D08",
+"PLAN-33AE2985C3DEC354",
+"PLAN-CFE342FF0BF3E374"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-10-31",
+"run_ids": [
+"PLAN-5A581773EAE1F803",
+"PLAN-2245AC5E6E437303",
+"PLAN-1236A64E87A7CCD7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-01",
+"run_ids": [
+"PLAN-30F77546D386A6CC",
+"PLAN-6F2D0C68F69EB857",
+"PLAN-FBFE74B9AB820902"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-02",
+"run_ids": [
+"PLAN-7991382B98BB65F6",
+"PLAN-B66D902E421D79C8",
+"PLAN-143ED7682FF6F20A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-03",
+"run_ids": [
+"PLAN-AC1CB9D617AE87D7",
+"PLAN-F14A50FEE2E66F6F",
+"PLAN-9C54CDA23E1273F5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-04",
+"run_ids": [
+"PLAN-5AE92255C102234C",
+"PLAN-7A82BD02D11D94CE",
+"PLAN-35D4876974AF39B5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-05",
+"run_ids": [
+"PLAN-CE69FA08CCEEF788",
+"PLAN-42DFCCA6B9ACEADD",
+"PLAN-5BE40932D68E55F5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-06",
+"run_ids": [
+"PLAN-DB0E949F70C9D1CA",
+"PLAN-DDEEA533DE9AB74B",
+"PLAN-D62191C5DA11B32E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-07",
+"run_ids": [
+"PLAN-46E8C58BC562636C",
+"PLAN-79F8BBE879C4EA46",
+"PLAN-CBE82FBBF7D697A9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-08",
+"run_ids": [
+"PLAN-266C264CB8B0EDD1",
+"PLAN-0C7AC9BF629E2A81",
+"PLAN-56D4A701963A05B0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-09",
+"run_ids": [
+"PLAN-30AA45F5C099A915",
+"PLAN-B70667DE2645D8EE",
+"PLAN-1024A575E582F6A9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-10",
+"run_ids": [
+"PLAN-DF640D987DC5C387",
+"PLAN-646C6DC9F591E04F",
+"PLAN-DE6EE2C8E10C4A40"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-11",
+"run_ids": [
+"PLAN-29575ED82ED42015",
+"PLAN-5E1746F4CA3051D7",
+"PLAN-C5AEE2ABEAC7FC5D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-12",
+"run_ids": [
+"PLAN-A7C78B51F0556937",
+"PLAN-7603E33771B2C7E8",
+"PLAN-9E891CBD9D8663D0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-13",
+"run_ids": [
+"PLAN-F0AFF920156A730D",
+"PLAN-F9493CAAF1898F5E",
+"PLAN-02CDCCAF5E6DFB61"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-14",
+"run_ids": [
+"PLAN-AD4C1B90BAFF6BB6",
+"PLAN-F3D9F617EF432EC6",
+"PLAN-7FEE4EEB4A31C275"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-15",
+"run_ids": [
+"PLAN-5FC957A14C3FF3A2",
+"PLAN-B58B08158FA4D857",
+"PLAN-22B015D2B9CFCAAB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-16",
+"run_ids": [
+"PLAN-ACCC0C15EB00ACA6",
+"PLAN-4058EE0A68B3B854",
+"PLAN-57A7216D39EB57CC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-17",
+"run_ids": [
+"PLAN-16BA47C3107F01ED",
+"PLAN-7D85F80A82A39DC7",
+"PLAN-85FDBFDA077B6ACF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-18",
+"run_ids": [
+"PLAN-20259A1D186062A7",
+"PLAN-7E154183C3460BA2",
+"PLAN-15DA2E258539AABB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-19",
+"run_ids": [
+"PLAN-8FB85610AA5DE11A",
+"PLAN-3AF26C69B8611178",
+"PLAN-87F151CC60D44718"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-20",
+"run_ids": [
+"PLAN-2EB6F0BA41C1D751",
+"PLAN-424708DF8A065F92",
+"PLAN-BF7CCDCE74306B0F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-21",
+"run_ids": [
+"PLAN-CDA7A926E139A758",
+"PLAN-3FC19AF4AD0648F5",
+"PLAN-96BE3B2E3347C109"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-22",
+"run_ids": [
+"PLAN-EE3C2195C3B8CFE9",
+"PLAN-395E5879C4BF1E77",
+"PLAN-DF2A197F09221FA4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-23",
+"run_ids": [
+"PLAN-1C2235FC1F10F802",
+"PLAN-20EBEDE5B4C08B45",
+"PLAN-B33E1FE2D4A23424"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-24",
+"run_ids": [
+"PLAN-AAB7FB6BF3E6AA4D",
+"PLAN-946C51F83FB4A4A5",
+"PLAN-A8BEB2B2B6F4683E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-25",
+"run_ids": [
+"PLAN-E71AD996B224C0DA",
+"PLAN-0AB191EA86F9FEFC",
+"PLAN-A8597C45DF915386"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-26",
+"run_ids": [
+"PLAN-0F862CECB827942D",
+"PLAN-0968EB8D59615167",
+"PLAN-802A4B875C8DF300"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-27",
+"run_ids": [
+"PLAN-5D77D742A9D786DB",
+"PLAN-6F6D7B0F401D8162",
+"PLAN-A0947CE5850FA059"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-28",
+"run_ids": [
+"PLAN-D1E43CEA228D3BB7",
+"PLAN-4602D3AD2F7F0BA3",
+"PLAN-0802085282D45D21"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-29",
+"run_ids": [
+"PLAN-2F98AE6E240D3C4C",
+"PLAN-BC4A78FE0495D9D7",
+"PLAN-63A88D02B8F0646A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-11-30",
+"run_ids": [
+"PLAN-62A4D7825D4CBF2E",
+"PLAN-C1EA6059D2DFA1A4",
+"PLAN-BD4ED255FBECF77A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-01",
+"run_ids": [
+"PLAN-3C1FB0A7FDBBAD84",
+"PLAN-078536DBC3ACEED8",
+"PLAN-C34D4CBB4A5066CD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-02",
+"run_ids": [
+"PLAN-D66A6B86B4B8B6D3",
+"PLAN-64DC07BE10732F05",
+"PLAN-8BB2D40792966E11"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-03",
+"run_ids": [
+"PLAN-CFC6404299A2A81C",
+"PLAN-68ABDF0C088570C3",
+"PLAN-07B0647EA9CED7BD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-04",
+"run_ids": [
+"PLAN-1D9EE7842A33E01D",
+"PLAN-76AD40B274D9F9E3",
+"PLAN-262ABF3DE8CF8DBB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-05",
+"run_ids": [
+"PLAN-EE2A6631B672A47E",
+"PLAN-F59EDA09E9EC5389",
+"PLAN-93FC13908B77E77A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-06",
+"run_ids": [
+"PLAN-FA3CD310DA29CCF6",
+"PLAN-125733A63E5FDEDE",
+"PLAN-4A695F45A291A634"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-07",
+"run_ids": [
+"PLAN-76326B2B399482C5",
+"PLAN-0DBC61D34FE3C4A3",
+"PLAN-D2C2ACE7B4AE528A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-08",
+"run_ids": [
+"PLAN-F6043E5D0E5DDFAB",
+"PLAN-EB380FEA65AD5F2E",
+"PLAN-D90E39BB4273AEBF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-09",
+"run_ids": [
+"PLAN-2824496ABE0869F3",
+"PLAN-58F5A4D493E888F5",
+"PLAN-F6D9330E72D577D9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-10",
+"run_ids": [
+"PLAN-5F81078229588EA9",
+"PLAN-2B81C05F69835D6A",
+"PLAN-8D94A0F4062804D4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-11",
+"run_ids": [
+"PLAN-92F6FD897FB63A54",
+"PLAN-1A599C0AC7E55D25",
+"PLAN-0F007711E31EA173"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-12",
+"run_ids": [
+"PLAN-21288B200D019995",
+"PLAN-CDF6450EB4821906",
+"PLAN-BBFBDF567135ED22"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-13",
+"run_ids": [
+"PLAN-E0A595422E4C8970",
+"PLAN-B445F00061C303AD",
+"PLAN-41F7EDBDA558413E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-14",
+"run_ids": [
+"PLAN-9574E3E083E74BE4",
+"PLAN-DA9307A33E79E8A7",
+"PLAN-53FDE88AF69041A4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-15",
+"run_ids": [
+"PLAN-4A755920E796E481",
+"PLAN-D5C2731E04B7B66D",
+"PLAN-535661ED7343CCA0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-16",
+"run_ids": [
+"PLAN-B9CEAE759C1BCD41",
+"PLAN-716191DD419FFC5F",
+"PLAN-47B11F0E632B3311"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-17",
+"run_ids": [
+"PLAN-3E77B1B930684718",
+"PLAN-949BE263E29D66E2",
+"PLAN-204A98CDE19F308C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-18",
+"run_ids": [
+"PLAN-E927E6D1E50DFEA4",
+"PLAN-52AD496745204AD9",
+"PLAN-8741ED426A861D3D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-19",
+"run_ids": [
+"PLAN-100305363ACCC44B",
+"PLAN-0A5347679DBA3D2A",
+"PLAN-A8F65ADE55787B3C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-20",
+"run_ids": [
+"PLAN-B45F3E8225CB9E0E",
+"PLAN-0AD7815F2DC3AD0E",
+"PLAN-6AF31A0ACBCF4D23"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-21",
+"run_ids": [
+"PLAN-DB48971F1B862348",
+"PLAN-1E1568C1DD5CDAA8",
+"PLAN-DF790BA3CB201C22"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-22",
+"run_ids": [
+"PLAN-14E92FA29D11DCF6",
+"PLAN-3FF12104E2A6D028",
+"PLAN-2377D385CA74CA20"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-23",
+"run_ids": [
+"PLAN-686BFA2A0E0D4E0F",
+"PLAN-62804B740B8A9E25",
+"PLAN-277A7BB37EB5A3A5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-24",
+"run_ids": [
+"PLAN-271144D7930CCC2C",
+"PLAN-BE7D2F066787CF52",
+"PLAN-426E9DF0D3EA0437"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-25",
+"run_ids": [
+"PLAN-1859A29669919019",
+"PLAN-D3B096D84D805CDC",
+"PLAN-87049F3AE6ED2C37"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-26",
+"run_ids": [
+"PLAN-5761BF561CD3A06F",
+"PLAN-61F66BCC91455057",
+"PLAN-C96D3E31758984E9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-27",
+"run_ids": [
+"PLAN-6E9211427800A45D",
+"PLAN-156FB69E00F7452F",
+"PLAN-2DDF2F1FEDFC4ABB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-28",
+"run_ids": [
+"PLAN-B3F6D1B0C61AC3AE",
+"PLAN-2ED1BF62C6BBB542",
+"PLAN-21E70C4BC9C2FF50"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-29",
+"run_ids": [
+"PLAN-E1553BFF967C24E5",
+"PLAN-0C397C67AA7B9F9B",
+"PLAN-8A4E425AE40B6694"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-30",
+"run_ids": [
+"PLAN-D62DD4300DADAB01",
+"PLAN-D8D98B56C84CFD49",
+"PLAN-B3E78DE733EC7AA4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2025-12-31",
+"run_ids": [
+"PLAN-D541591E91D9C9B9",
+"PLAN-181F6C224E619ACF",
+"PLAN-0CF64A67EF00F3DD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-01",
+"run_ids": [
+"PLAN-89E459680A3E9B6A",
+"PLAN-A009D8C640AF5B44",
+"PLAN-99C60B066ADC4EDF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-02",
+"run_ids": [
+"PLAN-CE820CBBEFF3C4A2",
+"PLAN-89EFC6A8535D31C5",
+"PLAN-64C01AF1CF6D4AC8"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-03",
+"run_ids": [
+"PLAN-E3D348F4C1D965C7",
+"PLAN-34BFF7051805AD0A",
+"PLAN-7D1D176D04840D5D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-04",
+"run_ids": [
+"PLAN-425812FC2202365B",
+"PLAN-7C54FA6DEF101959",
+"PLAN-3747304348C19F53"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-05",
+"run_ids": [
+"PLAN-48FD6FECC5B639D4",
+"PLAN-329A4D7829670427",
+"PLAN-3465279A0E817439"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-06",
+"run_ids": [
+"PLAN-B01B46993DD84F05",
+"PLAN-3E957347FE29B61F",
+"PLAN-95B2744C5F35FD43"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-07",
+"run_ids": [
+"PLAN-710E5F140A6EC799",
+"PLAN-FAE5D8708AD3C1B9",
+"PLAN-EA0C45890D2A1742"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-08",
+"run_ids": [
+"PLAN-3F25094499044FAC",
+"PLAN-27E5E6F199D5D370",
+"PLAN-0B564383E7E10965"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-09",
+"run_ids": [
+"PLAN-A7D8DF9DD9E54746",
+"PLAN-BC9EA275D0655A29",
+"PLAN-5B5606F4843C3835"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-10",
+"run_ids": [
+"PLAN-F0403D661CB15B7D",
+"PLAN-0488395A70D19F94",
+"PLAN-D320DE9DF04BC133"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-11",
+"run_ids": [
+"PLAN-378FF1951936B87C",
+"PLAN-C18F572261A92205",
+"PLAN-591E3B269A62A2CF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-12",
+"run_ids": [
+"PLAN-BB0D096FB8831AB5",
+"PLAN-A5CA123C056F9E82",
+"PLAN-666AAD37D80D7BE7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-13",
+"run_ids": [
+"PLAN-5A5F88CFBF9C7655",
+"PLAN-7E4FAD05CC5A0A0C",
+"PLAN-DDC8DFFA710046E0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-14",
+"run_ids": [
+"PLAN-E1DC71C95AF866DB",
+"PLAN-1F5202BA74D6D160",
+"PLAN-C17F35B939F0FBBB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-15",
+"run_ids": [
+"PLAN-53D3EA916B987DCA",
+"PLAN-686162B8C3FC290E",
+"PLAN-162BA97CECCBEB67"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-16",
+"run_ids": [
+"PLAN-AA942329BE87D9B1",
+"PLAN-A3611F00DD8FBA33",
+"PLAN-A2E51EFBC7EC549C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-17",
+"run_ids": [
+"PLAN-D5AEA50D26F8540D",
+"PLAN-D41C428280E7F693",
+"PLAN-178E5F0F7997042E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-18",
+"run_ids": [
+"PLAN-754FA588E43E2774",
+"PLAN-D2110041F61E17DC",
+"PLAN-F6B7CE2DCD04386C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-19",
+"run_ids": [
+"PLAN-22EA2480A8A7004B",
+"PLAN-FE1A6922448179CE",
+"PLAN-15195F9BAFDB1784"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-20",
+"run_ids": [
+"PLAN-B4863F9166AD80CF",
+"PLAN-382746B6DF0BBA97",
+"PLAN-BD0D182C3411DE11"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-21",
+"run_ids": [
+"PLAN-D17C5622EFA5C963",
+"PLAN-DE7B586BB5C3A230",
+"PLAN-EDD1FCAECCCC6DB5"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-22",
+"run_ids": [
+"PLAN-D5E4DD38775A60A7",
+"PLAN-BB7C777CB1D4B621",
+"PLAN-53B01EA871AFF9DC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-23",
+"run_ids": [
+"PLAN-8350C468CBADF721",
+"PLAN-65D586CB0E62130A",
+"PLAN-3FE26340E3BC699A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-24",
+"run_ids": [
+"PLAN-6636CB3D1BC319EA",
+"PLAN-3DAB57D4D7F0516B",
+"PLAN-BD254E43AB94CBAA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-25",
+"run_ids": [
+"PLAN-39B8828A2AD38FE7",
+"PLAN-FADEFD388AF21A66",
+"PLAN-274B26562E1F38AB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-26",
+"run_ids": [
+"PLAN-DEA4CB3B663F2FBD",
+"PLAN-9265CD6D17AC100A",
+"PLAN-33162FDE35072CCA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-27",
+"run_ids": [
+"PLAN-A3EE96E497475B25",
+"PLAN-9F496A23D2E7900C",
+"PLAN-2E3657B911AF7CBC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-28",
+"run_ids": [
+"PLAN-35845558984BD1CA",
+"PLAN-0D6D1348ED075E62",
+"PLAN-8910962DA56D5B3B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-29",
+"run_ids": [
+"PLAN-842DC448827FEE0D",
+"PLAN-21374EFA05D5A529",
+"PLAN-46A9E55C4633378C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-30",
+"run_ids": [
+"PLAN-2488E8805D8E04A0",
+"PLAN-75A5D9C9898EC74E",
+"PLAN-DB8EC4CCC9B028FE"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-01-31",
+"run_ids": [
+"PLAN-0F090B90CC777577",
+"PLAN-D8995662DE9A38D9",
+"PLAN-FDDC43D1DB81FE1F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-01",
+"run_ids": [
+"PLAN-4E9A9269915EF275",
+"PLAN-8C85650CAB54F3EF",
+"PLAN-CA65B6ED3F219A20"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-02",
+"run_ids": [
+"PLAN-46701425A2BBEE5D",
+"PLAN-5B66643944D483D5",
+"PLAN-174471E5BECD144A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-03",
+"run_ids": [
+"PLAN-2B644F071DDBC4B3",
+"PLAN-D6991EFA8B4EBB83",
+"PLAN-84037E4D133A03BD"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-04",
+"run_ids": [
+"PLAN-FFCA125AA77B7594",
+"PLAN-9498817A7A567723",
+"PLAN-EAB532B12177E887"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-05",
+"run_ids": [
+"PLAN-26F8EB0E5B7849D8",
+"PLAN-3E3BF4B92ED09DDC",
+"PLAN-D1E373658954A0C7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-06",
+"run_ids": [
+"PLAN-88C2A096E17BD43B",
+"PLAN-E50354F7CB7B6C02",
+"PLAN-39B0D640098DD317"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-07",
+"run_ids": [
+"PLAN-B2231797A24E19B8",
+"PLAN-C14FB0DC29C8A2AF",
+"PLAN-B48E914F623588D0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-08",
+"run_ids": [
+"PLAN-3012CC8F1EA2F707",
+"PLAN-68F4B77C07F02D6A",
+"PLAN-41CD4DA4428ACBC8"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-09",
+"run_ids": [
+"PLAN-AE9F8B3B9C566B32",
+"PLAN-BC5CCF0F0C199C5D",
+"PLAN-2CB19887E9EE8F14"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-10",
+"run_ids": [
+"PLAN-6137CE174CB59D3F",
+"PLAN-30E6737AE3805B9F",
+"PLAN-4B27B66E3A2CA96E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-11",
+"run_ids": [
+"PLAN-A5604E18B4F57C29",
+"PLAN-F03213E779B051DF",
+"PLAN-168DBA88ACD9A0C7"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-12",
+"run_ids": [
+"PLAN-1C8C877F0A565253",
+"PLAN-832C19978F6E0F6E",
+"PLAN-E650DFE463D3A3DF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-13",
+"run_ids": [
+"PLAN-E41BF1CDB75DEE4D",
+"PLAN-71E0B13E75A583D2",
+"PLAN-A5AFAA7F0D6524FC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-14",
+"run_ids": [
+"PLAN-57ED9156A5EE6952",
+"PLAN-4A62FABB9D982405",
+"PLAN-4416E52F35473A70"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-15",
+"run_ids": [
+"PLAN-4311BB4D71B75DAD",
+"PLAN-305C3D85268FE42B",
+"PLAN-CFA93485032B8EFA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-16",
+"run_ids": [
+"PLAN-D58874F704BA5F11",
+"PLAN-179A178E894EDCDC",
+"PLAN-E3EC1853D2092C39"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-17",
+"run_ids": [
+"PLAN-8B4D250F5A6B5E21",
+"PLAN-2AF9F057FEC47410",
+"PLAN-9F27D9C94F39F708"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-18",
+"run_ids": [
+"PLAN-7AB280647986F880",
+"PLAN-B61055BEFADA86D8",
+"PLAN-B094C483F98F1D66"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-19",
+"run_ids": [
+"PLAN-5A327CEC4204004A",
+"PLAN-A973FA29613C22BA",
+"PLAN-EAA4665E35729265"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-20",
+"run_ids": [
+"PLAN-1221A1220B453824",
+"PLAN-1524A0E3F5C1724A",
+"PLAN-AE8B03DBCD891E15"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-21",
+"run_ids": [
+"PLAN-A6BB6447A522DD85",
+"PLAN-2119C4AE36331C8A",
+"PLAN-22EC38747A77B635"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-22",
+"run_ids": [
+"PLAN-ADBE9BAD676B816C",
+"PLAN-DD1DD45067E7EC78",
+"PLAN-84DF2BC2562B70BB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-23",
+"run_ids": [
+"PLAN-1D3F781640E9A6ED",
+"PLAN-BAACBB24CFADAEDA",
+"PLAN-96C6823073F36DEB"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-24",
+"run_ids": [
+"PLAN-4FA9B5182BC2D9B5",
+"PLAN-552B089491093E25",
+"PLAN-C09574EDACBA4ABA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-25",
+"run_ids": [
+"PLAN-498B39DB623E59FD",
+"PLAN-399E8AD0B6AF3450",
+"PLAN-833A3BA52A38DB2C"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-26",
+"run_ids": [
+"PLAN-AD0B582C5D194E9B",
+"PLAN-F62E067CF33D3EDB",
+"PLAN-B4A312345E73A257"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-27",
+"run_ids": [
+"PLAN-4CC3E5F65E4EC5B1",
+"PLAN-8CFC41F1E5D4B222",
+"PLAN-7D330E95AF82B908"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-02-28",
+"run_ids": [
+"PLAN-74E4D6C2DF56B931",
+"PLAN-FBC8E26DE28F3B94",
+"PLAN-F679F7E175504C5E"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-01",
+"run_ids": [
+"PLAN-3C8C40DFEBACC85E",
+"PLAN-B4D03460003670B5",
+"PLAN-695343AC4C587658"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-02",
+"run_ids": [
+"PLAN-544EFE9E4CE4C81A",
+"PLAN-24026A8393F5A095",
+"PLAN-64C8D5170FC9F44B"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-03",
+"run_ids": [
+"PLAN-7E4F4F361137AE85",
+"PLAN-9F10E6061F2C97EB",
+"PLAN-87654A776C880257"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-04",
+"run_ids": [
+"PLAN-3E4C958B9AC2F43F",
+"PLAN-58D3716AEB924DB5",
+"PLAN-505AD4175F3EB94F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-05",
+"run_ids": [
+"PLAN-0B5BB7B19878BE57",
+"PLAN-D0E5EF5923F39507",
+"PLAN-485E07A97FF785F4"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-06",
+"run_ids": [
+"PLAN-3934B89C1B53D250",
+"PLAN-90583C79AFE4F67B",
+"PLAN-6654DC275A693E5F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-07",
+"run_ids": [
+"PLAN-A561379A3ED4B706",
+"PLAN-6C57433B9A56BD34",
+"PLAN-B6B32DBFDEBE2E16"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-08",
+"run_ids": [
+"PLAN-419C7DFAF6E4A836",
+"PLAN-7B2D0D8453414803",
+"PLAN-CFFCEF47CE18C2A0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-09",
+"run_ids": [
+"PLAN-0385C9D0563C24E1",
+"PLAN-43B5387E56A83F26",
+"PLAN-C8FF3CBF0344BD9D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-10",
+"run_ids": [
+"PLAN-66B1EB2E0CF6B5CC",
+"PLAN-859C7FCDC2B91B9E",
+"PLAN-4257C779D7DCB3DA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-11",
+"run_ids": [
+"PLAN-AB98D305C8E295E0",
+"PLAN-7EFC14514A618EB8",
+"PLAN-626CB3761EBE707F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-12",
+"run_ids": [
+"PLAN-8F9EB0DC20ECEC5F",
+"PLAN-BCD50A87A98288EF",
+"PLAN-B19F8C0D942EE89F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-13",
+"run_ids": [
+"PLAN-74F14CA44263F954",
+"PLAN-52C673DE3BC816AE",
+"PLAN-8579E838F990E636"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-14",
+"run_ids": [
+"PLAN-83C21B0031329FC4",
+"PLAN-8927E1740107836F",
+"PLAN-96BEFFCEEBF862DF"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-15",
+"run_ids": [
+"PLAN-8E280C37642491C9",
+"PLAN-CC996E842D7AA688",
+"PLAN-260D47AD5AA64B98"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-16",
+"run_ids": [
+"PLAN-47DA6443F1591BDF",
+"PLAN-69FD6A20EB7BA440",
+"PLAN-B122ACCD83F6FC3F"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-17",
+"run_ids": [
+"PLAN-A2891EEB629E71F8",
+"PLAN-0F650987564900F3",
+"PLAN-C21505219F7A1BA9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-18",
+"run_ids": [
+"PLAN-04F589B21C6C588C",
+"PLAN-ABCA5D6B8C952886",
+"PLAN-9A75A67DEC414FF9"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-19",
+"run_ids": [
+"PLAN-2700E34700F33A61",
+"PLAN-1383A4AE8FB7B39B",
+"PLAN-1BFB319B9C3BE111"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-20",
+"run_ids": [
+"PLAN-12E149A0465B25B5",
+"PLAN-634DB7BA9A87EB4D",
+"PLAN-599EEEF7BDCD38FA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-21",
+"run_ids": [
+"PLAN-5B26F49D3133B4B2",
+"PLAN-6FF0DBF93234FB42",
+"PLAN-818FB8E4FF6C086A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-22",
+"run_ids": [
+"PLAN-AA1FCA2AF359ACAE",
+"PLAN-CBC5721E7698FE57",
+"PLAN-47921D56CD1441CA"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-23",
+"run_ids": [
+"PLAN-EECA24E72A45CB58",
+"PLAN-C4C081D857CDC3B6",
+"PLAN-94B35BB21C8F9A77"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-24",
+"run_ids": [
+"PLAN-22BDC04AD675B7BA",
+"PLAN-6F233F23428EDFAF",
+"PLAN-B2FA2DFEC7F80160"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-25",
+"run_ids": [
+"PLAN-B3750C879F748630",
+"PLAN-E39D369FBC70B502",
+"PLAN-2C423F3D5B14D427"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-26",
+"run_ids": [
+"PLAN-65F72F130FF5C552",
+"PLAN-BCE1F69324D24D76",
+"PLAN-0980747FA2BA4F3A"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-27",
+"run_ids": [
+"PLAN-1A78B03BE5A66221",
+"PLAN-686587D7FB5F4FCE",
+"PLAN-D76D50A5A6AA5F48"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-28",
+"run_ids": [
+"PLAN-E0F1E055E15CE395",
+"PLAN-26C82AF40762CA2E",
+"PLAN-5BFE1F6FED66F2BC"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-29",
+"run_ids": [
+"PLAN-8C416654531CD3E8",
+"PLAN-274A99B9A040E8E8",
+"PLAN-1DBE7F967F9847F0"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-30",
+"run_ids": [
+"PLAN-DD0A041389A5CADB",
+"PLAN-46E702791C60CE32",
+"PLAN-37BF9EDD52C9BB48"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+},
+{
+"date": "2026-03-31",
+"run_ids": [
+"PLAN-C02980A58CF47704",
+"PLAN-F79106E093FE8B5A",
+"PLAN-368341C5BD65D52D"
+],
+"status": "FEASIBLE",
+"diagnostic": null
+}
+]

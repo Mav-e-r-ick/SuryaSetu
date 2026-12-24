@@ -113,7 +113,8 @@ def replan(site: Site, from_ts, actuals: dict, *, forecast: dict, previous: dict
     """Rolling re-plan of the rest of the day from `from_ts` (IST, 15-minute boundary).
 
     actuals: load_kw and pv_kw for the intervals before from_ts (measured, or SIMULATED in the backtest), optionally
-    asset_kw {asset_id: kW} for what each asset actually drew. Assets without a measurement are taken to have followed
+    asset_kw {asset_id: kW} for what each asset actually drew and zone_c {asset_id: deg C}, the measured zone temperature
+    of a mall chiller plant at from_ts. Assets without a measurement are taken to have followed
     `previous` (the plan being revised), else their usual schedule. Executed intervals are fixed; the month's demand
     variable sees them as facts, and hard caps apply only to blocks that end after from_ts."""
     ts = str(from_ts)
@@ -133,6 +134,8 @@ def replan(site: Site, from_ts, actuals: dict, *, forecast: dict, previous: dict
     if len(load) < k or len(pv) < k:
         raise ValueError(f"actuals must cover the {k} intervals before {from_ts}")
     act = dict(until=k, load_kw=load[:k], pv_kw=pv[:k], asset_kw={a: np.asarray(v, float)[:k] for a, v in akw.items()})
+    if actuals.get("zone_c"):
+        act["zone_c"] = {a: float(v) for a, v in actuals["zone_c"].items()}
     res = optimise(site, day, forecast, state, objective, act, outage)
     res["replan"] = dict(from_ts=ts, fixed_intervals=k, previous_run_id=None if previous is None else previous.get("run_id"))
     return res

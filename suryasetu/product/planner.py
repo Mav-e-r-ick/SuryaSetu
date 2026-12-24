@@ -212,12 +212,13 @@ def mall_drive(a, ctx):
     mm = ML.from_params(a["params"])
     drv = ML.drive(mm, ctx["temp_c"], ctx.get("ghi_wm2"), ctx.get("qv_g_kg"))
     t0 = a["params"].get("t0_c")
-    return mm, drv, float(ML.periodic_t0(mm, drv) if t0 is None else t0)
+    early = float(a["params"].get("usual_early_start_h", 0.0))
+    return mm, drv, float(ML.periodic_t0(mm, drv, early_start_h=early) if t0 is None else t0)
 
 
 def mall_usual(a, ctx):
     mm, drv, t0 = mall_drive(a, ctx)
-    return ML.usual(mm, drv, t0)
+    return ML.usual(mm, drv, t0, float(a["params"].get("usual_early_start_h", 0.0)))
 
 
 def usual_tank_end(a, ctx):
@@ -346,8 +347,8 @@ def plan(ctx: dict, assets: list[dict]) -> dict:
                                               demand unit) with optional month_state (engine.MonthState), md_target
                                               (hard demand level, tariff unit), contract_hard (default True),
                                               objective ('full' | 'energy_only').
-       Optional for both: actual = dict(until=k, load_kw, pv_kw, asset_kw={asset_id: kW}) fixes intervals < k to what
-       was executed (rolling re-plan); outage (bool per slot) with diesel = dict(cost_inr_kwh, capacity_kw)."""
+       Optional for both: actual = dict(until=k, load_kw, pv_kw, asset_kw={asset_id: kW}[, zone_c={asset_id: deg C}])
+       fixes intervals < k to what was executed (rolling re-plan; zone_c: measured zone temperature at k, mall plant); outage (bool per slot) with diesel = dict(cost_inr_kwh, capacity_kw)."""
     off = _official(ctx) if ctx.get("tariff_version") is not None else None
     if off is not None:
         price, exp_rate, tar = off["price"], off["export_rate"], None
@@ -684,7 +685,7 @@ def _mall_plant(m: P, a, ctx, load) -> dict:
     store end the day no worse than usual)."""
     p = a["params"]
     mm, drv, t0 = mall_drive(a, ctx)
-    ub_ = ML.usual(mm, drv, t0)
+    ub_ = mall_usual(a, ctx)
     Tb = ub_["temp_c"]
     occ = drv["open"]
     pre = in_window((mm.open_h - p.get("precool_h", ML.PRECOOL_H)) % 24, mm.open_h)
@@ -709,6 +710,7 @@ def _mall_plant(m: P, a, ctx, load) -> dict:
     lo = np.where(occ, np.minimum(lo_c, Tb[1:] - 1e-6), -60.0)
     hi = np.where(occ, np.maximum(hi_c, Tb[1:] + 1e-6), 60.0)
     k0 = int((ctx.get("actual") or {}).get("until", 0))       # re-plan: temperatures before k0 are facts, not limits
+    zm = ((ctx.get("actual") or {}).get("zone_c") or {}).get(a["asset_id"]) if k0 else None
     for i in range(N):
         a_, c_, d_ = float(drv["a"][i]), float(drv["c"][i]), float(drv["d"][i])
         ix, cf = [T[i + 1], T[i], qc[i]], [1.0, -a_, d_]      # T[i+1] = a T[i] + c - d (qc - latent - charge + discharge)
@@ -716,10 +718,13 @@ def _mall_plant(m: P, a, ctx, load) -> dict:
             ix += [ch[i], dis[i]]
             cf += [-d_, d_]
             m.row([qc[i], ch[i], dis[i]], [1, -1, 1], lat[i], np.inf)      # no negative sensible cooling
-        m.row(ix, cf, c_ + d_ * lat[i], c_ + d_ * lat[i])
+        if zm is None or i >= k0:                             # with a measured zone temperature the past is a fact
+            m.row(ix, cf, c_ + d_ * lat[i], c_ + d_ * lat[i])
         if i + 1 > k0:
             m.row([T[i + 1]], [1], lo[i], hi[i])
         load[i].append((P_[i], 1))
+    if zm is not None:
+        m.row([T[k0]], [1], float(zm), float(zm))            # re-plan from the measured zone temperature
     m.row([T[N]], [1], -60, float(Tb[N]) + 1e-6)              # no warmer than usual at midnight: nothing borrowed
     policy = p.get("policy", "comfort_neutral")
     if policy == "comfort_neutral":                          # on average no warmer than usual while open: flexibility, not a setpoint change
