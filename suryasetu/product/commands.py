@@ -27,6 +27,13 @@ ADAPTERS = {
     "bacnet": ("BACnet/IP write-property via BMS", "DESIGN ONLY"),
     "plc": ("Plant PLC / DCS (operator approval required)", "NOT PERMITTED"),
 }
+# WP7: the protocol adapters that carry these interfaces over a real protocol to local simulators
+# (suryasetu/integrations; the Business workspace dispatches through them via platform/automation.py).
+PROTOCOL_ADAPTERS = {
+    "ocpp": "suryasetu/integrations/ocpp_cs.py: OCPP 1.6J central system, SetChargingProfile + GetCompositeSchedule",
+    "modbus": "suryasetu/integrations/modbus_bms.py: Modbus TCP schedule write, acknowledgement and read-back",
+    "bacnet": "suryasetu/integrations/modbus_bms.py: the building controller is reached over Modbus TCP in this build",
+}
 POLICY = dict(timeout_s=30, retries=2, expiry="the start of the scheduled slot", fallback="the customer's usual operation continues",
               override="the customer can override at the device or in the app at any time", emergency_stop="cancels every pending command for the site")
 
@@ -63,6 +70,8 @@ def dispatch(acc: dict, site: dict, asset: dict, rec: dict, mode: str = "simulat
         cmd["steps"]["compatibility"] = "no compatible adapter" if not ad else ad[1].lower()
         return _fail(acc, site, cmd, "Failed safely", f"{asset['control_interface']}: {ad[1] if ad else 'no adapter'} — usual operation retained")
     cmd["steps"]["compatibility"] = f"{ad[0]} ({ad[1]})"
+    if asset["control_interface"] in PROTOCOL_ADAPTERS:
+        cmd["protocol_adapter"] = PROTOCOL_ADAPTERS[asset["control_interface"]]
     cmd["payload"] = _payload(asset, rec)
     _log(cmd, f"prepared {ad[0]} payload ({ad[1]})")
     if mode == "comm_failure":

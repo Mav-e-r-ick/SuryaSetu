@@ -154,7 +154,7 @@ def recommendations(sid: str, date: str) -> list:
         ap = _decision(d, r["id"])
         rule = AU.Automation(d).covering_rule(r) if r["status"] == "proposed" else None
         j = r["json"]
-        out.append(dict(id=r["id"], asset_id=r["asset_id"], asset=a.get("name"), controller=a.get("controller"),
+        out.append(dict(id=r["id"], asset_id=r["asset_id"], asset=a.get("name"), asset_type=j.get("asset_type"), controller=a.get("controller"),
                         status=r["status"], decision=ap["decision"] if ap else None, decided_by=ap["user_id"] if ap else None,
                         covered_by=rule["id"] if rule else None, window=j["window"], start_block=j["start_block"],
                         end_block=j["end_block"], power_kw=j["power_kw"], est_saving_inr=j.get("est_saving_inr"),
@@ -265,11 +265,33 @@ def emergency_stop(user: dict, sid: str, clear: bool = False) -> dict:
 
 # ---------------------------------------------------------------------------------------------- dispatch
 def _device():
-    try:
-        from ..integrations import bridge
-    except ImportError:                                   # before WP7: the platform's simulation adapter
-        return AU.SimulatedDevice()
-    return bridge.default()
+    """The device bridge (suryasetu/integrations): in-process twins by default, Modbus TCP and OCPP 1.6J to the local
+    simulators when SURYASETU_DEVICE_MODE=CONTROLLED. Its watchdog calls failsafe_replan when a device goes silent."""
+    from ..integrations import bridge
+    dev = bridge.default()
+    if dev.on_lost is None:
+        dev.on_lost = failsafe_replan
+    return dev
+
+
+def failsafe_replan(ev: dict) -> dict | None:
+    """Watchdog callback: the devices in `ev` lost their heartbeat or acknowledgement and reverted to their baseline
+    schedule. Mark their commands released, audit it, and re-optimise each affected site-day without them."""
+    d = db()
+    out = None
+    with _LOCK:
+        for aid in ev["assets"]:
+            c = d.one("SELECT * FROM control_commands WHERE asset_id = ? AND status = 'executed' ORDER BY created_at DESC LIMIT 1", (aid,))
+            if c:
+                d.update("control_commands", "id", c["id"], status="failsafe_released")
+            d.audit("watchdog", "failsafe_release", aid, "ok", reason=ev["reason"], asset=aid)
+    for sid in ev.get("sites") or sorted({a.rsplit("-EQ", 1)[0] for a in ev["assets"]}):
+        for date in ev.get("dates") or []:
+            hold = [a for a in ev["assets"] if a.startswith(sid)]
+            out = reoptimise(sid, date, hold)
+            with _LOCK:
+                d.audit("watchdog", "failsafe_replan", sid, "ok", run_id=out["run_id"], held=hold, date=date)
+    return out
 
 
 def dispatch(user: dict, sid: str, date: str) -> dict:

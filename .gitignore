@@ -73,3 +73,6 @@ surya300_path.txt
 
 # --- Official tariff order PDFs (public; fetched and checksum-verified by tools/fetch_tariff_orders.py) ---
 data/tariffs/orders/*.pdf
+
+# WP7 command logs from demo runs (tests write to a temp folder); the committed sample is added with -f
+results/hackathon/commands/*.jsonl
