@@ -208,6 +208,40 @@ def test_drop_connection_reverts_to_baseline_and_replans(bms):
         br.close()
 
 
+def test_watchdog_and_status_share_the_link_without_hanging(bms):
+    """Regression (WP10 demo): the watchdog thread and an API request used the one Modbus client at the same time
+    during a drop and the request never returned. Every transaction now holds the adapter's lock."""
+    import threading
+    sim, port = bms
+    lost = []
+    br = BR.Bridge(mode=B.CONTROLLED, bms=("127.0.0.1", port), ocpp=("127.0.0.1", free_port()), timeout_s=0.5,
+                   heartbeat_timeout_s=2.0, watchdog_interval_s=0.1, on_lost=lambda ev: lost.append(ev) or None,
+                   bms_watchdog_s=2)
+    try:
+        br.prepare(rec("SITE-281-EQ01", "chiller", chiller_plan(), BASE["chiller"], (36, 80)))
+        assert br.send("SITE-281-EQ01", {})["ack"]
+        took, stop = [], threading.Event()
+
+        def poll():
+            while not stop.is_set():
+                t0 = time.monotonic()
+                br.status()
+                took.append(time.monotonic() - t0)
+        th = [threading.Thread(target=poll, daemon=True) for _ in range(3)]
+        for x_ in th:
+            x_.start()
+        time.sleep(1.0)
+        sim.drop(30)
+        assert wait(lambda: lost, 20), "the watchdog never declared the device lost"
+        stop.set()
+        for x_ in th:
+            x_.join(15)
+        assert not any(x_.is_alive() for x_ in th), "a status call hung"
+        assert took and max(took) < 12, max(took)
+    finally:
+        br.close()
+
+
 def test_delayed_ack_is_a_timeout_and_nothing_switches(bms):
     sim, port = bms
     br = BR.Bridge(mode=B.CONTROLLED, bms=("127.0.0.1", port), ocpp=("127.0.0.1", free_port()), timeout_s=0.5)

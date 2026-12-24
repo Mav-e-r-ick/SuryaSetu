@@ -12,14 +12,30 @@ if (!P || !P.reg) return;
 const BANNER = "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION";
 const MALLS = Array.from({length:10}, (_, i) => `SITE-${281 + i}`);
 const isMall = sid => MALLS.includes(sid);
-const api = (p, opt) => P.api(`/business${p}`, opt);
+/* WP9 roles in the demo: who is looking. "Demo account" is the product account header (as before WP6); a persona
+   signs in through POST /business/login and its bearer token then decides every request (platform/security.py). */
+const PKEY = "ssBizPersona";
+const persona = () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || "null"); } catch(e){ return null; } };
+const api = (p, opt = {}) => { const ps = persona(); return P.api(`/business${p}`, ps && ps.token ? Object.assign({}, opt, {headers:Object.assign({}, opt.headers || {}, {Authorization:`Bearer ${ps.token}`})}) : opt); };
+const PERSONAS = [["", "Demo account (planning views)"], ...MALLS.map(m => [`mall${m.slice(-3)}`, `mall${m.slice(-3)}: ${m} operator`]), ["admin", "admin: platform, read-only"]];
+const whoBox = () => { const ps = persona(); return `<label class="who" title="WP9 roles: an operator sees and acts on its own mall only; admin reads every mall and controls nothing">Viewing as <select id="bizWho" aria-label="Viewing as">${PERSONAS.map(([u, t]) => `<option value="${u}" ${(ps ? ps.user : "") === u ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`; };
+document.addEventListener("change", async ev => {
+  if (!ev.target || ev.target.id !== "bizWho") return;
+  const u = ev.target.value;
+  if (!u) sessionStorage.removeItem(PKEY);
+  else {
+    const r = await SS.api("/api/product/business/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:u})});
+    sessionStorage.setItem(PKEY, JSON.stringify({user:u, token:r.token, role:r.user.role}));
+  }
+  const h = location.hash; location.hash = "#"; location.hash = h;          // redraw the screen as the new persona
+});
 const post = (p, b, m = "POST") => api(p, {method:m, body:JSON.stringify(b || {})});
 const rs = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : `${v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d})}`;
 const lakh = v => v === null || v === undefined ? "—" : `${v < 0 ? "−" : ""}₹${(Math.abs(v) / 1e5).toLocaleString("en-IN", {maximumFractionDigits:2})} lakh`;
 const n0 = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : Number(v).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
 const LABC = {REAL_PUBLIC:"real", SYNTHETIC:"syn", SIMULATED_EXECUTION:"sim", ASSUMED:"ass"};
 const lab = (l, t) => { const k = Object.keys(LABC).find(x => String(l).startsWith(x)) || "ass"; return `<span class="lab ${LABC[k]}" title="Provenance: ${k}">${esc(t || k)}</span>`; };
-const head = (title, sub, labels) => `<div class="ptitle"><div><h1>${esc(title)}</h1><p class="muted">${sub || ""}</p></div><div class="labs">${(labels || []).map(x => lab(x)).join(" ")}</div></div>`;
+const head = (title, sub, labels) => `<div class="ptitle"><div><h1>${esc(title)}</h1><p class="muted">${sub || ""}</p></div><div class="labs">${whoBox()} ${(labels || []).map(x => lab(x)).join(" ")}</div></div>`;
 const runTag = id => id ? `<span class="runid" title="Run id: same inputs, same numbers">run <code>${esc(id)}</code></span>` : "";
 const loading = t => `<div class="pempty"><span class="spinner"></span><p>${esc(t || "Loading…")}</p></div>`;
 const needMall = (body, sid) => { body.innerHTML = `<div class="pempty">${ic("office", "lg")}<h3>This screen uses a mall</h3><p>The real-proof screens run on the Surya300 malls SITE-281 … SITE-290 under the official MERC TPC-D tariff. Choose the mall in the Site menu (this account: SITE-281).</p></div>`; };
@@ -196,7 +212,9 @@ async function devicesView(body, acc, site, sid){
     body.innerHTML = `${head("Devices", `Protocol adapters and the live command log ${runTag(d.run_id)}`, ["SIMULATED_EXECUTION"])}
       <div class="pcard"><h3>Adapters ${lab("SIMULATED_EXECUTION", "LOCAL SIMULATORS")}</h3><div class="scroll"><table class="ptable"><tr><th>Adapter</th><th>Protocol</th><th>Endpoint</th><th>Mode</th><th>Health</th><th>Assets</th></tr>
         ${(st.adapters || []).map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.protocol)}</td><td><code>${esc(a.endpoint || "—")}</code></td><td>${esc(a.mode)}</td><td><span class="stchip ${a.health && a.health.ok ? "ok" : "warn"}">${esc(a.health ? (a.health.ok ? "online" : a.health.error || "offline") : "—")}</span></td><td class="small">${esc((a.assets || []).join(", "))}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No adapters configured.</td></tr>`}</table></div>
-        <div class="tiny muted">${esc(st.note || "")}</div></div>
+        <div class="tiny muted">Mode <b>${esc(st.mode || "SIMULATED")}</b>${st.log_file ? ` · log <code>${esc(String(st.log_file).split(/[\\/]/).slice(-3).join("/"))}</code>` : ""} · ${esc(st.note || "")}</div></div>
+      <div class="pcard"><h3>Schedules held by devices now</h3>${(st.active || []).length ? `<table class="ptable"><tr><th>Asset</th><th>Adapter</th><th>Kind</th></tr>${st.active.map(a => `<tr><td>${esc(a.asset_id)}</td><td>${esc(a.adapter)}</td><td>${esc(a.kind)}</td></tr>`).join("")}</table>` : `<div class="muted small">None: every device runs its own baseline schedule.</div>`}
+        ${(st.failsafe_events || []).length ? `<h3 style="margin-top:12px">Fail-safe events</h3><table class="ptable"><tr><th>Adapter</th><th>Assets</th><th>Reason</th><th>Action</th></tr>${st.failsafe_events.slice().reverse().map(e => `<tr><td>${esc(e.adapter)} (${esc(e.protocol)})</td><td class="small">${esc((e.assets || []).join(", "))}</td><td class="small">${esc(e.reason)}</td><td class="small">${esc(e.action)}</td></tr>`).join("")}</table>` : ""}</div>
       <div class="pcard"><h3>Live protocol log <span class="tiny muted">(refreshes every 3 s)</span></h3><div class="scroll plog"><table class="ptable"><tr><th>Time</th><th>Adapter</th><th>Direction</th><th>Message</th><th>Result</th></tr>
         ${(d.log || []).map(l => `<tr><td class="tiny">${esc(l.ts)}</td><td>${esc(l.adapter)}</td><td>${esc(l.direction || l.op || "")}</td><td class="tiny"><code>${esc(typeof l.message === "string" ? l.message : JSON.stringify(l.message || l.request || {}))}</code></td><td class="tiny">${esc(l.result || l.status || "")}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No messages yet: dispatch actions from Approvals.</td></tr>`}</table></div></div>
       <div class="pcard"><h3>Commands</h3>${cmdTable(d.commands)}</div>`;
@@ -207,12 +225,20 @@ async function devicesView(body, acc, site, sid){
   loop();
 }
 
-P.reg("biz", "billcheck", billView);
-P.reg("biz", "tomorrow", tomorrowView);
-P.reg("biz", "approvals", approvalsView);
-P.reg("biz", "backtest", backtestView);
-P.reg("biz", "provenance", provView);
-P.reg("biz", "devices", devicesView);
+/* a refusal (another customer's mall, admin on a control route) keeps the persona switch on screen */
+const guarded = (title, fn) => async (body, ...rest) => {
+  try { await fn(body, ...rest); }
+  catch(e){
+    const ps = persona();
+    body.innerHTML = `${head(title, "", [])}<div class="note bad"><b>Refused:</b> ${esc(e.message)}${ps ? ` <span class="muted">(viewing as <b>${esc(ps.user)}</b>, role ${esc(ps.role)}; WP9: an operator reaches only its own mall)</span>` : ""}</div>`;
+  }
+};
+P.reg("biz", "billcheck", guarded("Bill check", billView));
+P.reg("biz", "tomorrow", guarded("Tomorrow's plan", tomorrowView));
+P.reg("biz", "approvals", guarded("Approvals", approvalsView));
+P.reg("biz", "backtest", guarded("Savings (12-month backtest)", backtestView));
+P.reg("biz", "provenance", guarded("Real vs simulated", provView));
+P.reg("biz", "devices", guarded("Devices", devicesView));
 
 /* ------------------------------------------------------------------ Future modules: Home, DISCOM and SLDC kept, moved here
    Same pattern as "Planning & analysis": a toggle that shows the kept area buttons inline. Nothing is deleted. */

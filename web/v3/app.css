@@ -761,3 +761,7 @@ body.hackathon .pform label.wide,body.hackathon .pform>b{grid-column:1/-1}body.h
 body.hackathon .pshell.biz .ptable td.why{min-width:240px}
 .mflag{color:#8a3a0c;margin-top:3px;max-width:260px}
 .areas button.fut{font-style:italic}
+
+/* WP9 persona switch on the real-proof screens */
+.ptitle .labs .who{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted,#666);margin-right:6px}
+.ptitle .labs .who select{font-size:12px;padding:2px 4px;max-width:210px}

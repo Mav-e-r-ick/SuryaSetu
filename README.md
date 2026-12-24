@@ -11,6 +11,33 @@ Yuva Yodha Energy Tech Hackathon 2026 (Schneider Electric) · Challenge 03, Grid
 > network, it has no live connection or physical relay, and it has not been deployed. See
 > [`docs/submission/PROJECT_STATUS_REGISTER.md`](docs/submission/PROJECT_STATUS_REGISTER.md).
 
+## Hackathon real-proof build (Dec 2026)
+
+**SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION.** The Business (mall) workspace, rebuilt so that every number can
+be traced:
+- **Tariff:** the official MERC TPC-D tariff order, cited by page and table. A worked bill is reproduced to the paisa.
+- **Optimiser:** one optimiser with a P90 demand guard.
+- **Forecasts:** P10 / P50 / P90, with coverage reported.
+- **Backtest:** 12 months with placebo-calibrated M&V. Shifted, avoided, demand and ToD effects are kept apart.
+- **Devices:** Modbus TCP and OCPP 1.6J, driven against local simulators, with a tested fail-safe.
+- **Roles:** an operator sees only its own mall; admin is read-only.
+
+```
+run_hackathon.bat                       # Windows; or: py -3 tools/hackathon_demo.py
+py -3 tools/hackathon_demo.py --check   # end-to-end smoke test, incl. a live fail-safe
+```
+
+Start at [`docs/hackathon/README.md`](docs/hackathon/README.md). The other entry points:
+- [5-minute demo script](docs/hackathon/DEMO_SCRIPT.md);
+- [real vs simulated](docs/hackathon/REAL_VS_SIMULATED.md);
+- [backtest results](docs/hackathon/BACKTEST_RESULTS.md);
+- [assumptions](docs/hackathon/ASSUMPTIONS.md);
+- [limitations](docs/hackathon/LIMITATIONS.md).
+
+Headline (one synthetic mall, FY2025-26): verified saving ₹4.92 / ₹10.44 / ₹15.79 lakh (P10 / P50 / P90). The
+simulated true saving is ₹6.93 lakh (1.18 % of the bill), inside that range, and the placebo test passes. These are
+not measured savings of a real mall. Home, DISCOM and SLDC stay available under *Future modules*.
+
 ## Surya Nagar 300 (18 Dec 2026): the default demonstration network
 
 The product now opens on **Surya Nagar 300**, a hypothetical network from the Surya300 data foundation:

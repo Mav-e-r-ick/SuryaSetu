@@ -32,6 +32,7 @@ Values are unsigned 16-bit integers: kW are whole kW, temperatures tenths of a d
 from __future__ import annotations
 
 import logging
+import threading
 import time
 
 import numpy as np
@@ -66,6 +67,10 @@ class ModbusBMSAdapter(DeviceAdapter):
         self.host, self.port, self.timeout_s, self.device_id = local_only(host), int(port), float(timeout_s), int(device_id)
         self.ack_timeout_s = float(ack_timeout_s if ack_timeout_s is not None else timeout_s)
         self._client = None
+        # one Modbus TCP connection, used by the API thread and the watchdog thread: pymodbus' sync client is not
+        # thread-safe (two transactions interleaved on one socket can wait on each other's reply), so every
+        # transaction holds this lock
+        self._io = threading.RLock()
         self._bad, self._req_fc = None, 3
         self._seq = int(time.time()) % 30000
         self._hb = 0
@@ -92,16 +97,21 @@ class ModbusBMSAdapter(DeviceAdapter):
         return data
 
     def close(self):
-        if self._client is not None:
-            try:
-                self._client.close()
-            except Exception:
-                pass
-        self._client = None
+        with self._io:
+            if self._client is not None:
+                try:
+                    self._client.close()
+                except Exception:
+                    pass
+            self._client = None
 
     def _rd(self, addr: int, count: int = 1) -> list:
         if self.mode == SIMULATED:
             return self._twin_read(addr, count)
+        with self._io:
+            return self._rd_locked(addr, count)
+
+    def _rd_locked(self, addr: int, count: int) -> list:
         from pymodbus.exceptions import ConnectionException, ModbusIOException
         t0 = time.perf_counter()
         self._bad, self._req_fc = None, 3
@@ -135,6 +145,10 @@ class ModbusBMSAdapter(DeviceAdapter):
     def _wr(self, addr: int, values: list) -> None:
         if self.mode == SIMULATED:
             return self._twin_write(addr, values)
+        with self._io:
+            return self._wr_locked(addr, values)
+
+    def _wr_locked(self, addr: int, values: list) -> None:
         from pymodbus.exceptions import ConnectionException, ModbusIOException
         t0 = time.perf_counter()
         self._bad, self._req_fc = None, 16
