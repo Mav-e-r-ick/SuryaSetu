@@ -35,9 +35,10 @@ def _site(acc, sid):
 
 
 def _do(fn, save=None):
+    from ..platform.security import AccessDenied
     try:
         out = fn()
-    except ST.Forbidden as e:
+    except (ST.Forbidden, AccessDenied) as e:
         raise HTTPException(403, str(e))
     except ST.NotFound as e:
         raise HTTPException(404, str(e).strip("'"))
@@ -145,15 +146,18 @@ def _ret(out: dict, **extra) -> dict:
 
 @router.post("/business/login")
 def business_login(body: dict = Body(...)):
-    """Demo personas only (users flagged demo): mall281 ... mall290 and admin. No password in the demo."""
+    """With a password: any active platform user (PBKDF2-checked, platform/security.py). Without one: the demo persona
+    switch, which works only for users flagged demo (mall281 ... mall290 and admin)."""
     from ..platform import security as SEC
     from ..s300 import business_actions as BA
+    name, pw = str(body.get("username", "")), body.get("password")
     try:
-        tok = SEC.demo_login(BA.db(), str(body.get("username", "")))
+        tok = SEC.login(BA.db(), name, str(pw)) if pw not in (None, "") else SEC.demo_login(BA.db(), name)
     except SEC.AccessDenied as e:
-        raise HTTPException(403, str(e))
+        raise HTTPException(401 if pw not in (None, "") else 403, str(e))
     u = SEC.user_for_token(BA.db(), tok)
-    return dict(token=tok, user=u, run_id=None, provenance=dict(note="demo session (8 h); not production authentication"))
+    note = "password session (8 h)" if pw not in (None, "") else "demo session (8 h); not production authentication"
+    return dict(token=tok, user=u, run_id=None, provenance=dict(note=note))
 
 
 @router.get("/business/session")
@@ -290,17 +294,32 @@ def business_stop(request: Request, site_id: str = "SITE-281", clear: bool = Fal
         return _ret(_do(lambda: BA.emergency_stop(u, site_id, clear)), provenance=dict(execution="SIMULATED_EXECUTION"))
 
 
+_CHART_KEY = __import__("secrets").token_bytes(32)          # per process: chart links expire with the server
+
+
+def _chart_sig(run_id: str, name: str) -> str:
+    import hashlib
+    import hmac
+    return hmac.new(_CHART_KEY, f"{run_id}/{name}".encode(), hashlib.sha256).hexdigest()[:32]
+
+
 @router.get("/business/savings")
 def business_savings(request: Request, site_id: str = "SITE-281"):
     from ..s300 import business_ops as BO
     _biz(request, site_id, "economics:read")
-    return _ret(_do(lambda: BO.savings(site_id)))
+    out = _do(lambda: BO.savings(site_id))
+    # an <img> cannot send the bearer token: the charts of a run are served only on links signed for this caller
+    out["charts"] = [f"{u}?sig={_chart_sig(out['run_id'], u.rsplit('/', 1)[-1])}" for u in out.get("charts", [])]
+    return _ret(out)
 
 
 @router.get("/business/backtest/{run_id}/charts/{name}")
-def business_chart(run_id: str, name: str):
+def business_chart(run_id: str, name: str, sig: str = ""):
+    import hmac
     from fastapi.responses import FileResponse
     from ..s300 import business_ops as BO
+    if not hmac.compare_digest(sig, _chart_sig(run_id, name)):
+        raise HTTPException(403, "chart links come from /business/savings")
     try:
         return FileResponse(BO.chart_file(run_id, name), media_type="image/png")
     except FileNotFoundError:

@@ -152,7 +152,9 @@ def test_savings_is_the_committed_backtest(C):
     for url in j["charts"]:
         g = C.get(url)
         assert g.status_code == 200 and g.headers["content-type"] == "image/png"
-    assert C.get(f"/api/product/business/backtest/{j['run_id']}/charts/..%2F..%2Fsecret").status_code in (400, 404)
+    assert C.get(f"/api/product/business/backtest/{j['run_id']}/charts/..%2F..%2Fsecret").status_code in (400, 403, 404)
+    bare = j["charts"][0].split("?", 1)[0]
+    assert C.get(bare).status_code == 403                               # unsigned chart links are refused
 
 
 # ------------------------------------------------------------------------------------------------ provenance

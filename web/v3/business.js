@@ -18,7 +18,7 @@ const rs = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : `${
 const lakh = v => v === null || v === undefined ? "—" : `${v < 0 ? "−" : ""}₹${(Math.abs(v) / 1e5).toLocaleString("en-IN", {maximumFractionDigits:2})} lakh`;
 const n0 = (v, d = 0) => v === null || v === undefined || v === "" ? "—" : Number(v).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
 const LABC = {REAL_PUBLIC:"real", SYNTHETIC:"syn", SIMULATED_EXECUTION:"sim", ASSUMED:"ass"};
-const lab = (l, t) => { const k = Object.keys(LABC).find(x => String(l).startsWith(x)) || "ass"; return `<span class="lab ${LABC[k]}" title="Provenance">${esc(t || k)}</span>`; };
+const lab = (l, t) => { const k = Object.keys(LABC).find(x => String(l).startsWith(x)) || "ass"; return `<span class="lab ${LABC[k]}" title="Provenance: ${k}">${esc(t || k)}</span>`; };
 const head = (title, sub, labels) => `<div class="ptitle"><div><h1>${esc(title)}</h1><p class="muted">${sub || ""}</p></div><div class="labs">${(labels || []).map(x => lab(x)).join(" ")}</div></div>`;
 const runTag = id => id ? `<span class="runid" title="Run id: same inputs, same numbers">run <code>${esc(id)}</code></span>` : "";
 const loading = t => `<div class="pempty"><span class="spinner"></span><p>${esc(t || "Loading…")}</p></div>`;
@@ -143,6 +143,7 @@ async function approvalsView(body, acc, site, sid){
 const cmdTable = cs => cs && cs.length ? `<div class="scroll"><table class="ptable"><tr><th>When</th><th>Asset</th><th>Type</th><th>Status</th><th class="n">Attempts</th><th>Mode</th></tr>${cs.map(c => `<tr><td class="small">${new Date(c.created_at * 1000).toLocaleString()}</td><td>${esc(c.asset_id)}</td><td>${esc((c.json || {}).type || "—")}</td><td>${esc(c.status)}</td><td class="n">${c.attempts}</td><td>${esc(c.execution_mode)}</td></tr>`).join("")}</table></div>` : `<p class="muted">No commands yet.</p>`;
 
 /* ================================================================== SAVINGS (12-month backtest) */
+const chart = (s, name) => (s.charts || []).find(x => x.split("?")[0].endsWith(name)) || "";
 async function backtestView(body, acc, site, sid){
   if (!isMall(sid)) return needMall(body, sid);
   body.innerHTML = loading("loading the 12-month backtest…");
@@ -153,16 +154,16 @@ async function backtestView(body, acc, site, sid){
     <div class="pmini wide">${[["Verified saving P10", lakh(v.p10)], ["P50", lakh(v.p50)], ["P90", lakh(v.p90)], ["P50 as % of the bill", `${n0(pct.p50, 2)} %`],
       ["Simulated true saving", `${lakh(h.simulated_true_saving_inr)} ${h.true_inside_verified_range ? "✓ inside range" : "outside range"}`], ["Placebo test", pl.passed ? "passed" : "FAILED"]].map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join("")}</div>
     <div class="tiny muted mb">${esc(h.wording)} Estimator: ${esc(h.estimator)}; uncalibrated ${lakh(h.uncalibrated_saving_inr.p50)} (P50).</div>
-    <div class="pcard"><h3>Monthly ₹: simulated truth and the verified range ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Monthly saving with the verified P10–P90 range" src="${s.charts.find(x => x.endsWith("monthly_saving.png"))}">
+    <div class="pcard"><h3>Monthly ₹: simulated truth and the verified range ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Monthly saving with the verified P10–P90 range" src="${chart(s, "monthly_saving.png")}">
       <div class="scroll"><table class="ptable"><tr><th>Month</th><th class="n">Baseline bill</th><th class="n">True saving</th><th class="n">Verified P10 / P50 / P90</th><th class="n">Peak kVA avoided</th><th class="n">Shifted kWh</th><th class="n">Avoided kWh</th><th class="n">Rebound kWh</th></tr>
       ${s.monthly.map(r => `<tr><td><b>${esc(r.month)}</b>${r.flags ? `<div class="tiny mflag">${esc(r.flags)}</div>` : ""}</td><td class="n">${rs(r.baseline_bill_inr)}</td><td class="n"><b>${rs(r.true_saving_inr)}</b></td><td class="n">${rs(r.mv_saving_p10_inr)} / ${rs(r.mv_saving_p50_inr)} / ${rs(r.mv_saving_p90_inr)}</td>
         <td class="n">${n0(r.md_avoided_true)}</td><td class="n">${n0(r.shifted_kwh)}</td><td class="n">${n0(r.avoided_kwh)}</td><td class="n">${n0(r.rebound_kwh)}</td></tr>`).join("")}</table></div>
       <div class="tiny muted">Bad months are kept in every total. "NOT VERIFIED" means the month's verified range includes zero.</div></div>
-    <div class="pgrid2"><div class="pcard"><h3>Peak demand avoided ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Peak demand by month" src="${s.charts.find(x => x.endsWith("peak_demand.png"))}"></div>
-      <div class="pcard"><h3>Shifted vs avoided energy</h3><img class="pchartimg" alt="Shifted, avoided and rebound energy" src="${s.charts.find(x => x.endsWith("energy_split.png"))}">
+    <div class="pgrid2"><div class="pcard"><h3>Peak demand avoided ${lab("SIMULATED_EXECUTION")}</h3><img class="pchartimg" alt="Peak demand by month" src="${chart(s, "peak_demand.png")}"></div>
+      <div class="pcard"><h3>Shifted vs avoided energy</h3><img class="pchartimg" alt="Shifted, avoided and rebound energy" src="${chart(s, "energy_split.png")}">
         <p class="small">Shifted <b>${n0(en.shifted_kwh)} kWh</b> — moved in time, never called saved, no CO₂ claim. Avoided ${n0(en.avoided_kwh)} kWh, rebound ${n0(en.rebound_kwh)} kWh; net grid import avoided <b>${n0(en.net_import_avoided_kwh)} kWh</b>.</p></div></div>
     <div class="pgrid2"><div class="pcard"><h3>CO₂ (avoided energy only) ${lab("REAL_PUBLIC", "CEA FACTOR")}</h3><p><b>${n0(c.grid_tco2.base, 1)} tCO₂</b> = ${n0(c.net_import_avoided_kwh)} kWh × ${c.grid_factor_tco2_mwh.base} tCO₂/MWh (range ${n0(c.grid_tco2.low, 1)}–${n0(c.grid_tco2.high, 1)}). Diesel: ${n0(c.diesel_tco2, 1)} t.</p><p class="tiny muted">${esc(c.note)}</p></div>
-      <div class="pcard"><h3>Placebo test and uncertainty</h3><img class="pchartimg" alt="Placebo distribution" src="${s.charts.find(x => x.endsWith("placebo.png"))}">
+      <div class="pcard"><h3>Placebo test and uncertainty</h3><img class="pchartimg" alt="Placebo distribution" src="${chart(s, "placebo.png")}">
         <p class="small">${esc(pl.note)} Annual placebo P10 / P50 / P90: ${rs(pl.annual_inr.p10)} / ${rs(pl.annual_inr.p50)} / ${rs(pl.annual_inr.p90)} — <b>${pl.passed ? "passed" : "failed"}</b> (${esc(pl.rule)}).
         Baseline model out-of-sample CV(RMSE) ${n0(s.baseline_model.lomo_daily_cvrmse_pct, 1)} %.</p></div></div>
     <div class="pgrid2"><div class="pcard"><h3>Comfort</h3><p class="small">Degree-hours above ${cm.band_c[1]} °C while open: usual ${n0(cm.baseline_degree_hours_above)}, managed ${n0(cm.managed_degree_hours_above)}. Mean open-hours zone ${n0(cm.baseline_mean_open_c, 2)} → ${n0(cm.managed_mean_open_c, 2)} °C.</p></div>
