@@ -1,7 +1,9 @@
 # WP12 · Grid impact: slide 9 of the deck in the prototype
 
-The Business workspace has a **Grid impact: transformer → national** screen (`#biz/impact`, API
-`GET /api/product/business/impact`). It shows slide 9 of the submitted deck ("₹1.2 lakh per transformer, paid back in
+The console's top-level **Economics** area has a **Transformer → national (slide 9)** page (`#econ/slide9`, API
+`GET /api/impact/slide9`, code `suryasetu/experiments/fullsite/pitch.py` `slide9()`). It is a general view, not part of a
+Business account: it reads aggregated replay results and no customer data, so it needs no sign-in, like the other
+impact pages. The deck's figures come from the pitch module's verified deck table (each quote checked against the deck). It shows slide 9 of the submitted deck ("₹1.2 lakh per transformer, paid back in
 about nine months") next to what the prototype measures. It reads the recorded runs (`results/p_annual.json`,
 `p_pilot.json`, `claims.json`, from `python run_prototype.py && python claims.py`) and re-models nothing.
 

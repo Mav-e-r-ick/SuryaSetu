@@ -209,3 +209,145 @@ def claims(bc, nat, dt, fs, pilot, spread):
     row("1 lakh transformer scale-up in 36 months", "slide 10 roadmap", "not tested", "not tested", "NOT VERIFIED", "Theoretical",
         "A roadmap target, not an experimental result.")
     return R
+
+
+# ------------------------------------------------------------------------------- slide 9: one transformer -> the country
+def _deck() -> dict:
+    """Slide 9 as the deck states it, from the verified BUSINESS / NATIONAL tables above (quotes checked by verify())."""
+    B = {k: v for k, _, v, *_ in BUSINESS}
+    N = {k: v for k, _, v, *_ in NATIONAL}
+    return dict(
+        source="Submitted deck, slide 9 (08 · Impact & feasibility)",
+        per_dt=dict(peak_before_kw=B["peak_before"], peak_after_kw=B["peak_after"], peak_cut_pct=-B["peak_cut_printed"],
+                    into_solar_kwh_day=B["energy_day_printed"], discom_saving_rs_yr=B["savings_printed"],
+                    payback_months=B["payback_printed"], hardware_rs=B["hardware"], software_rs_yr=B["software"]),
+        national=dict(dts=N["transformers"], evening_flex_gw=N["flex_gw"], solar_twh_yr=N["shift_twh"],
+                      discom_saving_cr_yr=N["value_cr"], co2_mt_yr=N["co2_mt"], co2_factor_t_mwh=N["ef"]),
+        pilot=dict(dts=10, homes=1500, hardware_rs=12e5, saving_rs_yr=16.5e5),
+        model=(f"{B['transformer']} kVA transformer, {B['homes']} homes, {B['shiftable_kw_home']} kW shiftable evening load per home, "
+               f"{B['window_h']} h window, {B['days']} days/yr, Rs {B['spread']}/kWh spread (Rs 7.5 observed, June 2025), "
+               f"Rs {B['hardware'] / 1e5:.1f} lakh hardware + Rs {B['software'] / 1e3:.0f}k/yr software"),
+        context=[("4.2 GW evening shortfall on 25 April 2026", "Business Standard (cited on the slide)"),
+                 ("2.3 TWh of solar curtailed in 2025", "Ember (cited on the slide)"),
+                 ("RDSS smart meters: Maharashtra 83.7 lakh, Uttar Pradesh 62.5 lakh, Assam 47.3 lakh", "PIB, RDSS, Dec 2025 (cited on the slide)"),
+                 ("Under 8 % of distribution-transformer meters installed", "the slide; the claims check notes CEA reports 42 % of "
+                  "transformers metered, so restate it as communicating smart DT meters under RDSS")])
+
+
+IMPACT_FILES = ("results/p_annual.json", "results/p_pilot.json", "results/claims.json")
+
+
+def _iex_june_2025() -> dict | None:
+    """The slide's spread check on the IEX DAM data the prototype already holds (REAL_PUBLIC, analysis only)."""
+    try:
+        from ... import realdata as RD
+        P = RD.iex_dam()
+    except (FileNotFoundError, OSError, ImportError):
+        return None
+    j = P[(P.index >= "2025-06-01") & (P.index < "2025-07-01")].to_numpy(float)
+    if not len(j):
+        return None
+    sol, eve = float(j[:, 36:64].mean()), float(j[:, 72:92].mean())
+    return dict(days=int(len(j)), solar_09_16_inr=sol, evening_18_23_inr=eve, mean_spread_inr=eve - sol,
+                mean_daily_max_min_inr=float((j.max(1) - j.min(1)).mean()))
+
+
+def slide9() -> dict:
+    """Slide 9 told by the prototype: one transformer (the DT #4417 twin, WP-era year replay on real CEEW household
+    meters, real weather and IEX prices), the 10-transformer pilot, and the deck's own national scale (per-transformer
+    result x 1 lakh transformers). Read from the recorded runs (run_prototype.py, claims.py); nothing is re-modelled."""
+    import json
+    raw = {}
+    for f in IMPACT_FILES:
+        p = ROOT / f
+        raw[f] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    ann, pilot, claims = (raw[f] for f in IMPACT_FILES)
+    if not ann:
+        return dict(available=False, run_id=None, provenance=dict(note="no year replay"),
+                    note="No transformer year replay recorded. Run: python run_prototype.py && python claims.py")
+    A, E, meta = ann["annual"], ann["economics"], ann["meta"]
+    sc, ek = A["scale_1lakh"], E["ev_only_kit"]
+    run_id = "IMPACT-" + hashlib.sha256(json.dumps([meta, A], sort_keys=True, default=float).encode()).hexdigest()[:12].upper()
+    import numpy as np
+    mon = sorted(ann["monthly"].values(), key=lambda m: -m["base_peak"])[:4]                 # the four heaviest months
+    before, after = float(np.mean([m["base_peak"] for m in mon])), float(np.mean([m["ss_peak"] for m in mon]))
+    co2_dt = A["co2_mt_1lakh_grid_mix"] * 1e6 / 1e5 if A.get("co2_mt_1lakh_grid_mix") is not None else None
+    status = {}
+    for c in (claims or {}).get("claims", []):
+        if "Slide 9" in c.get("where", ""):
+            status[c["claim"]] = c["status"]
+    D = _deck()
+    per_dt = [
+        dict(item="Evening peak cut", deck=f"{D['per_dt']['peak_before_kw']} → {D['per_dt']['peak_after_kw']} kW (−{D['per_dt']['peak_cut_pct']} %)",
+             prototype=f"−{A['peak_cut_kw_mean']:.0f} kW ({A['peak_cut_pct_mean']:.0f} %) on the mean day; heaviest four months "
+                       f"{before:.0f} → {after:.0f} kW; heaviest fifth of days −{A['peak_cut_kw_top20']:.0f} kW ({A['peak_cut_pct_top20']:.0f} %)",
+             value=A["peak_cut_kw_mean"], unit="kW", label="SIMULATED_EXECUTION"),
+        dict(item="Energy used in solar hours", deck=f"+{D['per_dt']['into_solar_kwh_day']} kWh/day",
+             prototype=f"+{A['into_solar_kwh_day_mean']:.0f} kWh/day into solar hours; {A['shifted_kwh_day_mean']:.0f} kWh/day moved out of 18-23 h "
+                       "(much of it to the night: EVs)", value=A["into_solar_kwh_day_mean"], unit="kWh/day", label="SIMULATED_EXECUTION"),
+        dict(item="DISCOM power-purchase saving", deck=f"₹{D['per_dt']['discom_saving_rs_yr'] / 1e5:.2f} lakh/yr (₹5 spread × 300 days)",
+             prototype=f"₹{A['saving_iex_rs_yr'] / 1e5:.2f} lakh/yr at real IEX 2024 prices (₹{A['saving_5spread_rs_300d'] / 1e5:.2f} lakh by the "
+                       f"slide's ₹5 × 300-day method); ₹{A['discom_net_after_tod_rs_yr'] / 1e5:.2f} lakh after the households' ToD discount",
+             value=A["saving_iex_rs_yr"], unit="₹/yr", label="REAL_PUBLIC prices · SIMULATED_EXECUTION"),
+        dict(item="Payback", deck=f"~{D['per_dt']['payback_months']} months on ₹{D['per_dt']['hardware_rs'] / 1e5:.1f} lakh hardware",
+             prototype=f"{A['payback_months_5spread_300d']:.0f} months by the slide's method; EV-first kit ₹{ek['kit']['capex_rs'] / 1e5:.2f} lakh: "
+                       f"{ek['payback_months_bottom_up']:.0f} months before the SuryaSetu fee, {ek['payback_months_after_fee']:.0f} after a "
+                       f"{ek['fee_share'] * 100:.0f} % fee", value=ek["payback_months_bottom_up"], unit="months", label="ASSUMED device prices"),
+        dict(item="Transformer overload", deck="—",
+             prototype=f"highest loading {A['max_loading_base_pct']:.0f} % → {A['max_loading_ss_pct']:.0f} % of nameplate; hours above nameplate "
+                       f"{A['hours100_base_yr']:.1f} → {A['hours100_ss_yr']:.1f} per year", value=A["max_loading_ss_pct"], unit="%",
+             label="SIMULATED_EXECUTION"),
+        dict(item="Households", deck="—", prototype=f"₹{A['household_saving_rs_yr_total']:,.0f}/yr across {meta['homes']} homes "
+             f"(about ₹{A['household_saving_rs_yr_total'] / meta['homes']:,.0f} each) from the ToD discount on the use they move",
+             value=A["household_saving_rs_yr_total"], unit="₹/yr", label="SIMULATED_EXECUTION"),
+    ]
+    pick = lambda key: next((v for k, v in status.items() if key in k), "")
+    for r, key in zip(per_dt, ("less evening peak", "110 kWh/day", "₹1.65 lakh", "Payback", "\0", "\0")):
+        r["status"] = pick(key) if key != "\0" else "NEW"
+    N = D["national"]["dts"]
+    national = [
+        dict(item="Evening peak flexibility", deck=f"{D['national']['evening_flex_gw']} GW", prototype=f"{sc['evening_flex_gw']:.1f} GW "
+             f"({sc['evening_flex_gw_summer']:.1f} GW April–September)", value=sc["evening_flex_gw"], unit="GW"),
+        dict(item="Energy moved into solar hours", deck=f"{D['national']['solar_twh_yr']} TWh/yr", prototype=f"{sc['solar_twh_yr']:.1f} TWh/yr "
+             f"({sc['shifted_twh_yr']:.1f} TWh/yr moved out of the evening)", value=sc["solar_twh_yr"], unit="TWh/yr"),
+        dict(item="DISCOM power-purchase saving", deck=f"₹{D['national']['discom_saving_cr_yr']:,} cr/yr",
+             prototype=f"₹{sc['discom_saving_cr_yr_iex']:,.0f} cr/yr at real IEX 2024 prices (₹{sc['discom_saving_cr_yr_5spread']:,.0f} cr at ₹5 spread)",
+             value=sc["discom_saving_cr_yr_iex"], unit="₹ cr/yr"),
+        dict(item="CO₂ (hourly-intensity view, not 'avoided')", deck=f"~{D['national']['co2_mt_yr']:g} Mt/yr at {D['national']['co2_factor_t_mwh']} t/MWh on every shifted kWh",
+             prototype=(f"~{A['co2_mt_1lakh_grid_mix']:.2f} Mt/yr: each moved kWh valued at the Grid-India intensity of its 15-min block "
+                        "(evening ~0.74, midday ~0.53, night ~0.76 t/MWh)" if co2_dt is not None else "—"),
+             value=A.get("co2_mt_1lakh_grid_mix"), unit="Mt/yr"),
+    ]
+    for r, key in zip(national, ("4.5 GW", "3.3 TWh", "₹1,650 cr", "3 Mt")):
+        r["status"] = pick(key)
+    out = dict(
+        available=True, run_id=run_id,
+        banner="REAL HOUSEHOLD METERS · REAL WEATHER AND PRICES · SIMULATED CONTROL",
+        scale=dict(dts=N, rule=f"per-transformer year result × {N:,} transformers (the deck's scale), linear (A-IMP-01)",
+                   label="ASSUMED (scale-up arithmetic)"),
+        transformer=dict(id="DT #4417", rating_kva=250, homes=meta["homes"], real_meters=meta["provenance"]["real_meters"],
+                         repeats=meta["provenance"]["repeats"], days=A["days"], generated=meta["generated"],
+                         ev_homes=meta["provenance"]["ev_homes"], pv_homes=meta["provenance"]["pv_homes"], inputs=meta["inputs"],
+                         peak_before_kw=before, peak_after_kw=after, peak_note="mean daily peak of the four heaviest months of the replay"),
+        deck=D, per_dt=per_dt, national=national,
+        co2=dict(per_dt_t_yr=co2_dt, national_mt_yr=A.get("co2_mt_1lakh_grid_mix"), deck_method_mt_yr=sc["co2_mt_yr_upper"],
+                 label="REAL_PUBLIC intensity (Grid-India mix) on SIMULATED_EXECUTION shifts",
+                 note=("A shift moves energy; it avoids none. This view values each moved kWh at the difference in grid intensity between "
+                       "the block it left and the block it went to (A-IMP-02). Moving use to midday lowers it; moving EV charging to late "
+                       "night can raise it. It is never called CO₂ saved; the avoided-energy CO₂ stays separate. The slide's method "
+                       "(0.92 t/MWh on every shifted kWh) is withdrawn.")),
+        pilot=None if not pilot else dict(deck=D["pilot"], dts=pilot["total"]["dts"], homes=pilot["total"]["homes"], evs=pilot["total"]["evs"],
+                                          kit_rs=pilot["total"]["ev_kit_rs"], saving_rs_yr=pilot["total"]["saving_rs_yr"],
+                                          overloaded_without=pilot["total"]["overloaded_without"], overloaded_with=pilot["total"]["overloaded_with"],
+                                          note="10 more transformers (100-400 kVA, 5-30 % EV homes), 12 real days each × 365/12"),
+        spread_check=_iex_june_2025(),
+        context=[dict(fact=a, source=b, label="SOURCED (deck, not checked by the prototype)") for a, b in D["context"]],
+        mvp=dict(twin="built: DT #4417 with real meters, real weather and real prices", relay="not done: the live relay on a real load "
+                 "needs real hardware (WP8, awaiting the owner's go-ahead)"),
+        claims_status=status,
+        provenance=dict(meters="REAL_PUBLIC: CEEW smart meters, Mathura and Bareilly, 2020 (repeats of real meters fill the DT)",
+                        weather="REAL_PUBLIC: NASA POWER", prices="REAL_PUBLIC: IEX DAM 2024 (analysis only: POC licence)",
+                        evs_pv="SYNTHETIC: modelled EVs and rooftop PV", control="SIMULATED_EXECUTION",
+                        scale="ASSUMED: × 1 lakh transformers (A-IMP-01)", grid_mix="REAL_PUBLIC: Grid-India 15-min mix (A-IMP-02)",
+                        files=list(IMPACT_FILES), command="python run_prototype.py && python claims.py"))
+    return out

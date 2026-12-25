@@ -9,7 +9,7 @@ const {kvs, money, pct, spin, runBadge, on} = U;
 
 /* ------------------------------------------------------------------ navigation */
 U.NAV300.econ = [["overview", "Portfolio overview"], ["consumer", "Consumer economics"], ["discom", "DISCOM business case"], ["aggregator", "Aggregator economics"],
-  ["system", "Whole-system economics"], ["assumptions", "Assumptions & evidence"], ["original", "Original case"], ["sensitivity", "Participation & availability"], ["portfolio", "Package method (before)"]];
+  ["system", "Whole-system economics"], ["assumptions", "Assumptions & evidence"], ["original", "Original case"], ["slide9", "Transformer → national (slide 9)"], ["sensitivity", "Participation & availability"], ["portfolio", "Package method (before)"]];
 if (on && on()) SS.NAV.econ = U.NAV300.econ;
 
 /* ------------------------------------------------------------------ shared state and calls */

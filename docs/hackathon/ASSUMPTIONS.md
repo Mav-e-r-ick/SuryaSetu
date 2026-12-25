@@ -2,9 +2,9 @@
 
 # Assumptions
 
-All 112 rows of [`data/catalogue/ASSUMPTIONS_REGISTER.csv`](../../data/catalogue/ASSUMPTIONS_REGISTER.csv), the single register every stage writes to. A number in the product or the backtest that is not read from an official tariff order, a public dataset or the Surya300 package comes from one of these rows.
+All 114 rows of [`data/catalogue/ASSUMPTIONS_REGISTER.csv`](../../data/catalogue/ASSUMPTIONS_REGISTER.csv), the single register every stage writes to. A number in the product or the backtest that is not read from an official tariff order, a public dataset or the Surya300 package comes from one of these rows.
 
-By provenance label (first word of the classification): ASSUMED 65, SYNTHETIC 20, other wording (modelling choices, owner inputs) 14, REAL_PUBLIC 9, SIMULATED_EXECUTION 4.
+By provenance label (first word of the classification): ASSUMED 67, SYNTHETIC 20, other wording (modelling choices, owner inputs) 14, REAL_PUBLIC 9, SIMULATED_EXECUTION 4.
 
 Rows owned by stages 11A-11D and other earlier stages are from the platform demonstrator. The hackathon real-proof build added the WP rows.
 
@@ -102,6 +102,13 @@ Rows owned by stages 11A-11D and other earlier stages are from the platform demo
 | A-BT-17 | What is planned at the backtest home and plant | only the package's eligible job (home: EV charger 3.3 kW, 6.6 kWh a job day, through the product EV model with plug-in 10:00 and departure 08:00; plant: the 400 kW, 2 h packing block); every device the package locks stays in the base load. Home: SITE-035, no rooftop solar and no battery | - | WP11 backtests | ASSUMED (scope) | Surya300 equipment eligibility (No dispatch / No permission to interrupt for the rest); a home battery is not backtested because how it runs without SuryaSetu is not modelled; a home with solar is not because export settlement is not in the tariff schedule (A-TAR-04) | n/a |
 | A-BT-18 | Packing-block window and product buffers | one 2 h block at 400 kW starting between 10:00 and 14:00 (package earliest_hour and last_start_hour); buffers not modelled in the plan | h | WP11 plant backtest | ASSUMED (from the package) | Surya300 METHODS.md: production 90 t/h, packing 82 t/h + 96 t/h while the block runs, dispatch 90 t/h, both 1,000 t buffers start and end each day at 500 t: for any start in the window both stay between 388 t and 676 t, so the buffer limit never binds; process loads never move | n/a |
 | A-BT-19 | Device-meter verification (IPMVP Option B) for one shifted device | device sub-meter accuracy +-1 % (one systematic error per replicate, uniform); usual start drawn from the baseline-year device log; the rest of the site unaffected by the move | % | WP11 home and plant backtests | ASSUMED | Accuracy class 1 energy meter (IEC 62053-21); the OCPP charge point reports its own MeterValues; the packing line needs a sub-meter. Used because the measure (about 1 % of the home bill) is far below the whole-meter model error (daily CV(RMSE) about 20 % for the home) | n/a |
+
+## WP12 (2)
+
+| Id | Parameter | Value | Units | Applies to | Classification | Basis or source | Sensitivity |
+|---|---|---|---|---|---|---|---|
+| A-IMP-01 | National scale of the transformer result | per-transformer year result (DT #4417, 250 kVA, 251 homes) x 1,00,000 transformers, linear | transformers | Economics: transformer -> national (slide 9) | ASSUMED (scale-up arithmetic) | The submitted deck's slide 9 scale (1 lakh transformers). The owner asked for the nationwide view next to the transformer (25 Dec 2026), which relaxes the build rule against national scale-up numbers for this one screen only | n/a |
+| A-IMP-02 | CO2 of moved energy (hourly-intensity view) | each moved kWh valued at the Grid-India 15-min grid intensity of the block it left minus the block it went to | t CO2/MWh | Economics: transformer -> national (slide 9) | ASSUMED (method) on REAL_PUBLIC mix | Grid-India daily PSP generation mix (github.com/krish-exe/Indian-Energy-Generation-Observatory, no licence file: re-source from Grid-India before publishing); evening ~0.74, midday ~0.53, night ~0.76 t/MWh; average, not marginal, intensity | n/a |
 
 ## 11A (3)
 
