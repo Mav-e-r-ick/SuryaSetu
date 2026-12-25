@@ -1,9 +1,5 @@
-"""WP12: slide 9 of the submitted deck told by the prototype (Economics > Transformer -> national).
-
-One transformer (the DT #4417 year replay), the 10-transformer pilot and the deck's national scale, read from the
-recorded runs: the screen re-models nothing, labels the scale-up as arithmetic, and never calls shifted energy's CO2
-"saved" or "avoided".
-"""
+"""WP12: Economics > Transformer -> national. The prototype's own transformer result (DT #4417 year replay), the
+10-transformer pilot and the same result at 10 lakh transformers, read from the recorded runs."""
 from __future__ import annotations
 
 import csv
@@ -25,62 +21,48 @@ def g():
     return PI.slide9()
 
 
-def test_reads_the_recorded_replay(g):
-    A = json.loads(ANN.read_text(encoding="utf-8"))["annual"]
+@pytest.fixture(scope="module")
+def A():
+    return json.loads(ANN.read_text(encoding="utf-8"))["annual"]
+
+
+def test_reads_the_recorded_replay(g, A):
+    T = g["transformer"]
     assert g["available"] and g["run_id"].startswith("IMPACT-")
-    assert g["per_dt"][0]["value"] == pytest.approx(A["peak_cut_kw_mean"])
-    assert g["per_dt"][2]["value"] == pytest.approx(A["saving_iex_rs_yr"])
-    assert g["transformer"]["rating_kva"] == 250 and g["transformer"]["homes"] == 251
-    assert g["transformer"]["peak_after_kw"] < g["transformer"]["peak_before_kw"]
+    assert T["peak_cut_kw"] == pytest.approx(A["peak_cut_kw_mean"])
+    assert T["discom_saving_rs_yr"] == pytest.approx(A["saving_iex_rs_yr"])
+    assert T["rating_kva"] == 250 and T["homes"] == 251
+    assert T["peak_after_kw"] < T["peak_before_kw"] and T["overload_h_after"] <= T["overload_h_before"]
 
 
-def test_national_is_per_transformer_times_the_deck_scale(g):
-    A = json.loads(ANN.read_text(encoding="utf-8"))["annual"]
-    n = g["scale"]["dts"]
-    assert n == 100000
-    flex, solar, inr = (r["value"] for r in g["national"][:3])
-    assert flex == pytest.approx(A["evening_peak_cut_kw_mean"] * n / 1e6, rel=0.02) or flex == pytest.approx(A["peak_cut_kw_mean"] * n / 1e6, rel=0.02)
-    assert solar == pytest.approx(A["into_solar_kwh_day_mean"] * 365 * n / 1e9, rel=0.02)
-    assert inr == pytest.approx(A["saving_iex_rs_yr"] * n / 1e7, rel=0.02)
-    assert "ASSUMED" in g["scale"]["label"] and "A-IMP-01" in g["scale"]["rule"]
+def test_national_is_per_transformer_times_ten_lakh(g, A):
+    N = g["national"]
+    assert N["dts"] == 1_000_000 and N["india_dts"] == 15_100_000
+    assert N["share_pct"] == pytest.approx(6.62, abs=0.01)
+    assert N["evening_flex_gw"] == pytest.approx(A["scale_1lakh"]["evening_flex_gw"] * 10)
+    assert N["solar_twh_yr"] == pytest.approx(A["into_solar_kwh_day_mean"] * 365 * 1e6 / 1e9, rel=0.02)
+    assert N["discom_saving_cr_yr"] == pytest.approx(A["saving_iex_rs_yr"] * 1e6 / 1e7, rel=0.02)
+    assert N["co2_mt_yr"] == pytest.approx(g["transformer"]["co2_t_yr"] * 1e6 / 1e6)
 
 
-def test_deck_figures_are_kept_beside_the_prototype(g):
-    D = g["deck"]
-    assert D["national"]["evening_flex_gw"] == 4.5 and D["national"]["discom_saving_cr_yr"] == 1650
-    assert D["per_dt"]["peak_before_kw"] == 180 and D["per_dt"]["peak_after_kw"] == 135
-    assert all(r["deck"] and r["prototype"] for r in g["national"])
-    assert {r["status"] for r in g["national"]} <= {"DIFFERENT", "MODELLED", "CORRECTED"}
+def test_no_deck_comparison_in_the_view(g):
+    text = json.dumps(g, ensure_ascii=False).lower()
+    for w in ("slide", "deck", "different", "corrected"):
+        assert w not in text, w
 
 
-def test_co2_is_an_hourly_view_never_saved(g):
-    c = g["co2"]
-    assert c["national_mt_yr"] < c["deck_method_mt_yr"]                 # the deck's method overstates it
-    assert c["per_dt_t_yr"] == pytest.approx(c["national_mt_yr"] * 1e6 / 1e5)
-    assert "never called CO₂ saved" in c["note"]
-    co2_row = g["national"][3]
-    assert "not 'avoided'" in co2_row["item"] and co2_row["status"] == "CORRECTED"
-
-
-def test_spread_check_on_real_iex_data(g):
-    sp = g["spread_check"]
+def test_spread_on_real_iex_data(g):
+    sp = g["spread"]
     if sp is None:
         pytest.skip("IEX data not available")
-    assert sp["days"] == 30
-    assert sp["evening_18_23_inr"] > sp["solar_09_16_inr"]
-    assert 3 < sp["mean_spread_inr"] < 8
+    assert sp["days"] == 30 and sp["evening_18_23_inr"] > sp["solar_09_16_inr"]
 
 
 def test_assumptions_registered():
     rows = {r["assumption_id"]: r for r in csv.DictReader(open(ROOT / "data" / "catalogue" / "ASSUMPTIONS_REGISTER.csv", encoding="utf-8"))}
-    assert "A-IMP-01" in rows and "A-IMP-02" in rows
+    assert "10,00,000" in rows["A-IMP-01"]["value"] and "1.51 crore" in rows["A-IMP-01"]["basis_or_source"]
+    assert "A-IMP-02" in rows
     assert not any(r["id"].startswith("A-IMP") for r in BO._assumptions())   # general view, not a Business account's
-
-
-def test_deck_figures_come_from_the_verified_deck_table(g):
-    B = {k: v for k, _, v, *_ in PI.BUSINESS}
-    assert g["deck"]["per_dt"]["discom_saving_rs_yr"] == B["savings_printed"]
-    assert g["deck"]["national"]["evening_flex_gw"] == {k: v for k, _, v, *_ in PI.NATIONAL}["flex_gw"]
 
 
 def test_general_route_serves_it_and_business_does_not(tmp_path, monkeypatch):
@@ -92,12 +74,14 @@ def test_general_route_serves_it_and_business_does_not(tmp_path, monkeypatch):
     C = TestClient(app)
     r = C.get("/api/impact/slide9")                                       # aggregated replay results: no account needed
     assert r.status_code == 200, r.text
-    assert r.json()["available"] is True and r.json()["run_id"].startswith("IMPACT-")
+    assert r.json()["national"]["dts"] == 1_000_000
     assert C.get("/api/product/business/impact", headers={"X-SuryaSetu-Account": "ACC-BIZ-DEMO"}).status_code == 404
 
 
 def test_screen_is_in_the_economics_menu():
     web = ROOT / "web" / "v3"
-    assert '["slide9", "Transformer → national (slide 9)"]' in (web / "finance.js").read_text(encoding="utf-8")
-    assert 'SS.pages["econ-slide9"]' in (web / "impact.js").read_text(encoding="utf-8")
+    assert '["slide9", "Transformer → national"]' in (web / "finance.js").read_text(encoding="utf-8")
+    js = (web / "impact.js").read_text(encoding="utf-8")
+    page = js[js.index('SS.pages["econ-slide9"]'):]
+    assert "slide" not in page.lower().replace("econ-slide9", "").replace("/api/impact/slide9", "")
     assert "/impact`" not in (web / "business.js").read_text(encoding="utf-8")

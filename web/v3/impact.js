@@ -335,56 +335,31 @@ SS.pages["impact-pitch"] = async el => {
     ${P.context.map(c => `<tr><td class="l">${esc(c.text)}</td><td>${esc(c.figure)}</td><td>${esc(c.date)}</td><td>${c.slide}</td><td class="l small">${esc(c.source)}</td></tr>`).join("")}</table></div>
     <p class="small muted">Historical framing as submitted. These are not refreshed or independently verified current data.</p></div>`;
 };
-/* ============================== SLIDE 9: ONE TRANSFORMER -> THE COUNTRY ============================== */
-const ST9 = {DIFFERENT:"DIFFERENT", CORRECTED:"DIFFERENT", MODELLED:"VERIFIED", NEW:"NOTC"};
+/* ============================== ONE TRANSFORMER -> THE COUNTRY (Economics) ============================== */
 /* shown in the top-level Economics area (finance.js U.NAV300.econ): it does not depend on the selected network or run */
 if (!document.getElementById("econ-slide9")){ const s9 = document.createElement("section"); s9.className = "page"; s9.id = "econ-slide9"; document.querySelector("main").appendChild(s9); }
 SS.pages["econ-slide9"] = async el => {
   loading(el); const g = await SS.api("/api/impact/slide9");
   if (!g.available){ el.innerHTML = `<div class="note warn">${esc(g.note)}</div>`; return; }
-  const T = g.transformer, D = g.deck, c = g.co2, pl = g.pilot, sp = g.spread_check, nat = g.national;
-  const chip = s => s ? `<span class="status ${ST9[s] || "NOTC"}">${esc(s === "NEW" ? "NOT ON THE SLIDE" : s)}</span>` : "";
-  const big = [[nat[0], "Evening peak flexibility", `${fmt(nat[0].value, 1)} GW`, `slide: ${D.national.evening_flex_gw} GW`],
-               [nat[1], "Moved into solar hours", `${fmt(nat[1].value, 1)} TWh/yr`, `slide: ${D.national.solar_twh_yr} TWh/yr`],
-               [nat[2], "DISCOM power-purchase saving", `₹${fmt(nat[2].value)} cr/yr`, `slide: ₹${fmt(D.national.discom_saving_cr_yr)} cr/yr`],
-               [nat[3], "CO₂, hourly-intensity view", `~${fmt(c.national_mt_yr, 2)} Mt/yr`, `slide: ~${D.national.co2_mt_yr} Mt (method withdrawn)`]];
-  const mx = Math.max(D.per_dt.peak_before_kw, T.peak_before_kw);
-  const bar = (v, col) => `<div style="text-align:center"><b>${fmt(v)}</b><div style="height:${Math.round(v / mx * 150)}px;width:64px;background:${col};border-radius:4px 4px 0 0;margin-top:4px"></div></div>`;
-  const pair = (n, b0, b1, col) => `<div style="text-align:center"><div style="display:flex;gap:6px;align-items:flex-end">${bar(b0, "#d6dbe0")}${bar(b1, col)}</div><div class="small mt"><b>${n}</b> · before / after, kW</div></div>`;
-  el.innerHTML = `${title("One transformer, the pilot, the country", "Slide 9 of the submitted deck, told by the prototype: each slide figure next to what the prototype measures")}
-  <div class="note info mb"><b>${esc(T.id)}</b> · ${T.rating_kva} kVA · ${T.homes} homes · run <code>${esc(g.run_id)}</code> · ${ev("MODELLED_FROM_REAL_INPUTS")}
-    ${T.real_meters} real CEEW household meters (${T.repeats} repeats fill the transformer), real NASA POWER weather and real IEX 2024 prices over ${T.days} real days of 2020;
-    EVs (${T.ev_homes} homes) and rooftop PV (${T.pv_homes}) are modelled; control is simulated, not a field deployment.</div>
-  <div class="panel mb"><h3>At ${fmt(g.scale.dts)} transformers <span class="badge s">SCALE-UP ARITHMETIC</span></h3>
-    <div class="kpis">${big.map(([r, l, v, n]) => `<div class="kpi grn"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n} ${chip(r.status)}</div></div>`).join("")}</div>
-    <p class="small muted" style="margin:0">${esc(g.scale.rule)}. Not a forecast: real transformers differ in size, homes, EVs, AC share, tariffs and prices.</p></div>
+  const T = g.transformer, N = g.national, pl = g.pilot, sp = g.spread, lakh = v => `₹${fmt(v / 1e5, 2)} lakh`;
+  const kpi = (l, v, n) => `<div class="kpi grn"><div class="l">${l}</div><div class="v">${v}</div>${n ? `<div class="n">${n}</div>` : ""}</div>`;
+  const mx = T.peak_before_kw, bar = (v, col) => `<div style="text-align:center"><b>${fmt(v)}</b><div style="height:${Math.round(v / mx * 150)}px;width:72px;background:${col};border-radius:4px 4px 0 0;margin-top:4px"></div></div>`;
+  el.innerHTML = `${title("One transformer to the country", `${esc(T.id)} · ${T.rating_kva} kVA · ${T.homes} homes · ${T.real_meters} real household meters, real weather and IEX prices · control simulated`)}
+  <div class="panel mb"><h3>At ${fmt(N.dts / 1e5)} lakh transformers</h3>
+    <div class="kpis">${kpi("Evening peak flexibility", `${fmt(N.evening_flex_gw, 1)} GW`)}${kpi("Moved into solar hours", `${fmt(N.solar_twh_yr, 1)} TWh/yr`)}
+      ${kpi("DISCOM power-purchase saving", `₹${fmt(N.discom_saving_cr_yr)} cr/yr`)}${N.co2_mt_yr === null ? "" : kpi("CO₂, hourly grid intensity", `${fmt(N.co2_mt_yr, 1)} Mt/yr`)}</div>
+    <p class="small muted" style="margin:0">${fmt(N.share_pct, 1)} % of India's ${fmt(N.india_dts / 1e7, 2)} crore distribution transformers (${esc(N.source)}), each behaving like ${esc(T.id)}.</p></div>
   <div class="grid g2 mb">
-    <div class="panel"><h3>Per transformer · evening peak before → after</h3>
-      <div style="display:flex;gap:36px;align-items:flex-end;justify-content:center;min-height:200px">${pair("Slide", D.per_dt.peak_before_kw, D.per_dt.peak_after_kw, "#8a9099")}${pair("Prototype", T.peak_before_kw, T.peak_after_kw, C.green || "#1f7a4d")}</div>
-      <p class="small muted">Prototype: ${esc(T.peak_note)}; on the mean day the cut is ${fmt(g.per_dt[0].value)} kW.</p></div>
-    <div class="panel"><h3>The price spread the saving rests on <span class="badge g">REAL · IEX DAM</span></h3>${sp ? `<div class="kv small">
-      <div>Solar hours 09–16 h, June 2025</div><div>₹${fmt(sp.solar_09_16_inr, 2)}/kWh</div><div>Evening 18–23 h, June 2025</div><div>₹${fmt(sp.evening_18_23_inr, 2)}/kWh</div>
-      <div>Mean spread (slide: ₹5 "conservative")</div><div><b>₹${fmt(sp.mean_spread_inr, 2)}</b></div><div>Mean daily high–low gap (slide: ₹7.5 "observed")</div><div>₹${fmt(sp.mean_daily_max_min_inr, 2)}</div></div>
-      <p class="small muted">${sp.days} days. IEX data is used for analysis only (proof-of-concept licence).</p>` : `<span class="badge n">NOT COMPUTED</span> IEX data not available.`}</div></div>
-  <div class="panel mb"><h3>Per transformer, line by line</h3><div class="scroll"><table><tr><th>What</th><th>Slide</th><th>Prototype</th><th>Status</th></tr>
-    ${g.per_dt.map(r => `<tr><td class="l"><b>${esc(r.item)}</b></td><td class="l small">${esc(r.deck)}</td><td class="l small">${esc(r.prototype)}</td><td>${chip(r.status)}</td></tr>`).join("")}</table></div>
-    <p class="small muted">Slide model: ${esc(D.model)}.</p></div>
-  <div class="panel mb"><h3>Nationwide, line by line</h3><div class="scroll"><table><tr><th>What</th><th>Slide</th><th>Prototype × ${fmt(g.scale.dts)}</th><th>Status</th></tr>
-    ${nat.map(r => `<tr><td class="l"><b>${esc(r.item)}</b></td><td class="l small">${esc(r.deck)}</td><td class="l small">${esc(r.prototype)}</td><td>${chip(r.status)}</td></tr>`).join("")}</table></div></div>
-  <div class="grid g2 mb">
-    <div class="panel"><h3>CO₂ of moved energy <span class="badge b">TIME-SPECIFIC GRID FACTOR</span></h3><div class="kpis">
-      <div class="kpi"><div class="l">Per transformer</div><div class="v">${c.per_dt_t_yr === null ? "—" : fmt(c.per_dt_t_yr, 1) + " t/yr"}</div></div>
-      <div class="kpi"><div class="l">At 1 lakh transformers</div><div class="v">${c.national_mt_yr === null ? "—" : fmt(c.national_mt_yr, 2) + " Mt/yr"}</div></div>
-      <div class="kpi"><div class="l">Slide's method (withdrawn)</div><div class="v">${fmt(c.deck_method_mt_yr, 1)} Mt/yr</div></div></div>
-      <p class="small">${esc(c.note)}</p></div>
-    <div class="panel"><h3>Pilot: 10 transformers</h3>${pl ? `<div class="kv small">
-      <div>Slide</div><div>${pl.deck.dts} DTs · ~${fmt(pl.deck.homes)} homes · ~₹${fmt(pl.deck.hardware_rs / 1e5, 1)} lakh hardware · ~₹${fmt(pl.deck.saving_rs_yr / 1e5, 1)} lakh/yr</div>
-      <div>Prototype</div><div>${pl.dts} transformers · ${fmt(pl.homes)} real homes · ${pl.evs} EVs · EV-first kit ₹${fmt(pl.kit_rs / 1e5, 1)} lakh · <b>₹${fmt(pl.saving_rs_yr / 1e5, 1)} lakh/yr</b> at real IEX prices</div>
-      <div>Overloaded on the worst real day</div><div>${pl.overloaded_without} without SuryaSetu → ${pl.overloaded_with} with it</div></div>
-      <p class="small muted">${esc(pl.note)}</p>` : `<span class="badge n">NOT COMPUTED</span>`}
-      <p class="small"><b>MVP:</b> twin ${esc(g.mvp.twin)}; live relay ${esc(g.mvp.relay)}.</p></div></div>
-  <div class="panel"><h3>Context on the slide <span class="badge n">SOURCED, NOT CHECKED</span></h3><ul class="small">${g.context.map(x => `<li>${esc(x.fact)} — ${esc(x.source)}</li>`).join("")}</ul>
-    <p class="small muted">Reproduce: <code>${esc(g.provenance.command)}</code> · files ${esc(g.provenance.files.join(", "))}. The scale-up and the CO₂ method are registered as A-IMP-01 and A-IMP-02.</p></div>`;
+    <div class="panel"><h3>Evening peak, kW</h3>
+      <div style="display:flex;gap:10px;align-items:flex-end;justify-content:center;min-height:190px">${bar(T.peak_before_kw, "#d6dbe0")}${bar(T.peak_after_kw, "#1f7a4d")}</div>
+      <div style="display:flex;gap:10px;justify-content:center" class="small"><span style="width:72px;text-align:center">Before</span><span style="width:72px;text-align:center">After</span></div></div>
+    <div class="panel"><h3>Per transformer</h3><div class="kpis">
+      ${kpi("Evening peak", `−${fmt(T.peak_cut_pct)} %`, `−${fmt(T.peak_cut_kw)} kW`)}${kpi("Used in solar hours", `+${fmt(T.into_solar_kwh_day)} kWh/day`)}
+      ${kpi("DISCOM saving", `${lakh(T.discom_saving_rs_yr)}/yr`)}${kpi("Payback", `${fmt(T.payback_months)} months`, `${lakh(T.kit_rs)} kit`)}
+      ${kpi("Hours above rating", `${fmt(T.overload_h_before, 1)} → ${fmt(T.overload_h_after, 1)}/yr`)}${sp ? kpi("Evening − solar price", `₹${fmt(sp.mean_spread_inr, 2)}/kWh`, "IEX, June 2025") : ""}</div></div></div>
+  ${pl ? `<div class="panel"><h3>Pilot: ${pl.dts} transformers</h3><div class="kpis">
+    ${kpi("Homes", fmt(pl.homes))}${kpi("Hardware", lakh(pl.kit_rs))}${kpi("DISCOM saving", `${lakh(pl.saving_rs_yr)}/yr`)}
+    ${kpi("Overloaded on the worst day", `${pl.overloaded_without} → ${pl.overloaded_with}`)}</div></div>` : ""}`;
 };
 
 })();

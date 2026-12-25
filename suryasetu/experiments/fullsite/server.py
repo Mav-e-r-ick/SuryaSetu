@@ -354,8 +354,8 @@ def price_context():
 
 @app.get("/api/impact/slide9")
 def impact_slide9():
-    """Slide 9 told by the prototype: one transformer (DT #4417 year replay), the 10-transformer pilot and the deck's
-    national scale, each beside the deck's figure. Aggregated replay results; no customer data."""
+    """One transformer (DT #4417 year replay), the 10-transformer pilot and the same result at 10 lakh transformers.
+    Aggregated replay results; no customer data."""
     return PI.slide9()
 
 

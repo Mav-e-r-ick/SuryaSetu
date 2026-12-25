@@ -1,40 +1,20 @@
-# WP12 · Grid impact: slide 9 of the deck in the prototype
+# WP12 · One transformer to the country
 
-The console's top-level **Economics** area has a **Transformer → national (slide 9)** page (`#econ/slide9`, API
-`GET /api/impact/slide9`, code `suryasetu/experiments/fullsite/pitch.py` `slide9()`). It is a general view, not part of a
-Business account: it reads aggregated replay results and no customer data, so it needs no sign-in, like the other
-impact pages. The deck's figures come from the pitch module's verified deck table (each quote checked against the deck). It shows slide 9 of the submitted deck ("₹1.2 lakh per transformer, paid back in
-about nine months") next to what the prototype measures. It reads the recorded runs (`results/p_annual.json`,
-`p_pilot.json`, `claims.json`, from `python run_prototype.py && python claims.py`) and re-models nothing.
+The console's top-level **Economics** area has a **Transformer → national** page (`#econ/slide9`, API
+`GET /api/impact/slide9`, code `suryasetu/experiments/fullsite/pitch.py` `slide9()`). It is a general view: it reads
+aggregated replay results (`results/p_annual.json`, `p_pilot.json`, from `python run_prototype.py`) and no customer
+data, so it needs no sign-in.
 
-## What it shows
+| Level | Result |
+|---|---|
+| One transformer (DT #4417, 250 kVA, 251 homes; 84 real CEEW meters, NASA POWER weather, IEX 2024 prices, control simulated) | evening peak 171 → 154 kW in the heaviest months (−19 kW, −19 % on the mean day); +42 kWh/day used in solar hours; DISCOM power-purchase saving ₹1.39 lakh/yr; payback 14 months on a ₹0.68 lakh EV-first kit; hours above rating 1.8 → 0 a year |
+| Pilot (10 transformers) | 2,561 homes, ₹7.46 lakh hardware, ₹13.74 lakh/yr; overloaded transformers on the worst day 3 → 0 |
+| 10 lakh transformers | 19.2 GW evening flexibility, 15.4 TWh/yr into solar hours, ₹13,868 cr/yr power-purchase saving, 2.5 Mt/yr CO₂ at hourly grid intensity |
 
-| Level | Slide | Prototype |
-|---|---|---|
-| One transformer (DT #4417, 250 kVA) | 180 → 135 kW evening peak, +110 kWh/day in solar hours, ₹1.65 lakh/yr, ~9 months payback | the year replay on 251 homes (84 real CEEW meters and repeats), real NASA POWER weather, real IEX 2024 prices: −19 kW (19 %) on the mean day, +42 kWh/day into solar hours, ₹1.39 lakh/yr at real prices, 13 months by the slide's method; overload hours 1.8 → 0 a year |
-| Pilot (10 transformers) | ~1,500 homes, ~₹12 lakh hardware, ~₹16.5 lakh/yr | 2,561 real homes, EV-first kit ₹7.5 lakh, ₹13.7 lakh/yr; 3 transformers over nameplate on their worst day without SuryaSetu, 0 with it |
-| Nationwide (1 lakh transformers) | 4.5 GW, 3.3 TWh/yr, ₹1,650 cr/yr, ~3 Mt CO₂ | 1.9 GW, 1.5 TWh/yr, ₹1,387 cr/yr at real IEX prices, ~0.25 Mt CO₂ in the hourly-intensity view |
+**Scale (A-IMP-01).** 10 lakh transformers is 6.6 % of India's ~1.51 crore distribution transformers and under half of
+the 23.11 lakh urban ones (CEA metering-status report as on 31 March 2024, as reported by T&D India and Prayas Energy
+Group). The result is linear: each transformer is taken to behave like DT #4417, an urban 250 kVA transformer with
+15 % EV homes. Smaller rural transformers with fewer EVs would give less.
 
-The screen also checks the slide's price spread on the real IEX data: June 2025 averaged ₹1.62/kWh in solar hours and
-₹6.76/kWh in the evening, a mean spread of ₹5.14 (the slide's "conservative ₹5"); the mean daily high–low gap was
-₹7.60 (the slide's "₹7.5 observed").
-
-## How the national view is labelled
-
-- The owner asked for the nationwide impact (25 Dec 2026). It is the per-transformer year result × 1 lakh
-  transformers, linear: **scale-up arithmetic, not a forecast** (A-IMP-01). Real transformers differ in rating, homes,
-  EVs, AC share, tariffs and prices.
-- The slide's figure is kept beside each prototype figure with its claims-check status (`DIFFERENT`, `CORRECTED`).
-
-## CO₂
-
-A shift moves energy and avoids none, so the screen never calls it CO₂ saved. The separate hourly-intensity view
-values each moved kWh at the Grid-India 15-min intensity of the block it left minus the block it went to (A-IMP-02):
-evening ~0.74, midday ~0.53, night ~0.76 t/MWh. Moving use to midday lowers it; moving EV charging to late night can
-raise it. The slide's method (0.92 t/MWh on every shifted kWh, ~2.7 Mt by that method) is withdrawn.
-
-## Not built
-
-- The live relay on a real load (needs real hardware, WP8).
-- The slide's context facts (4.2 GW shortfall, 2.3 TWh curtailed, RDSS meter counts) are shown as sourced, not checked.
-  The "under 8 % of DT meters" line should be restated: CEA reports 42 % of transformers metered.
+**CO₂ (A-IMP-02).** A shift moves energy and avoids none. The CO₂ figure values each moved kWh at the Grid-India 15-min
+grid intensity of the block it left minus the block it went to; it is never called CO₂ saved.
