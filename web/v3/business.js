@@ -69,7 +69,7 @@ const C1 = "#257de0", C2 = "#f47230", C3 = "#00a37a", GRAY = "#9c9c9c";
 /* ------------------------------------------------------------------ navigation: real-proof tabs first, product tabs kept */
 const BIZ = U.NAV300.biz;
 const NEW = [["overview", "Overview"], ["billcheck", "Bill check"], ["tomorrow", "Tomorrow's plan"], ["approvals", "Approvals"], ["backtest", "Savings (12-month backtest)"],
-  ["provenance", "Real vs simulated"], ["devices", "Devices"]];
+  ["impact", "Grid impact: transformer → national"], ["provenance", "Real vs simulated"], ["devices", "Devices"]];
 const OLD = BIZ.filter(([k]) => !["overview"].includes(k)).map(([k, l]) => [k, {plan:"Product plan", savings:"Product savings", recommendations:"Product recommendations"}[k] || l]);
 BIZ.splice(0, BIZ.length, ...NEW, ...OLD);
 if (SS.NAV.biz && SS.NAV.biz !== BIZ) SS.NAV.biz = BIZ;
@@ -221,6 +221,38 @@ async function backtestView(body, acc, site, sid){
     <div class="pcard"><h3>Limits</h3><ul class="small">${s.limits.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="tiny muted">Reproduce: <code>${esc(s.command)}</code></div></div>`;
 }
 
+/* ================================================================== GRID IMPACT (slide 9: transformer -> pilot -> national) */
+const STATUS_C = {DIFFERENT:"warn", CORRECTED:"warn", MODELLED:"ok", VERIFIED:"ok", NEW:"mute"};
+async function impactView(body, acc, site, sid){
+  body.innerHTML = loading("loading the transformer year replay…");
+  const g = await api(`/impact`);
+  if (!g.available){ body.innerHTML = `${head("Grid impact", "", ["SIMULATED_EXECUTION"])}<div class="pcard">${esc(g.note)}</div>`; return; }
+  const T = g.transformer, D = g.deck, c = g.co2, pl = g.pilot, sp = g.spread_check;
+  const row = r => `<tr><td><b>${esc(r.item)}</b></td><td class="small">${esc(r.deck)}</td><td class="small">${esc(r.prototype)}</td><td>${r.status ? `<span class="stchip ${STATUS_C[r.status] || "mute"}">${esc(r.status === "NEW" ? "not on the slide" : r.status.toLowerCase())}</span>` : ""}</td></tr>`;
+  const bar = (v, max, col) => `<div style="height:${Math.round(v / max * 150)}px;background:${col};border-radius:4px 4px 0 0;width:72px;margin:0 auto"></div>`;
+  const mx = Math.max(D.per_dt.peak_before_kw, T.peak_before_kw);
+  body.innerHTML = `${head("Grid impact: one transformer, the pilot, the country", `${esc(T.id)} · ${T.rating_kva} kVA · ${T.homes} homes ${runTag(g.run_id)}`, ["REAL_PUBLIC", "SYNTHETIC", "SIMULATED_EXECUTION", "ASSUMED"])}
+    <div class="note">${ic("shield")} The slide's numbers (left) next to what the prototype measures (right). The transformer runs on ${T.real_meters} real CEEW household meters (${T.repeats} repeats fill it to ${T.homes} homes), real NASA POWER weather and real IEX 2024 prices, over ${T.days} real days of 2020; EVs (${T.ev_homes} homes) and rooftop PV (${T.pv_homes}) are modelled; control is simulated.</div>
+    <div class="pgrid2"><div class="pcard"><h3>Evening peak per transformer: before → after ${lab("SIMULATED_EXECUTION")}</h3>
+      <div style="display:flex;gap:28px;align-items:flex-end;justify-content:center;min-height:190px">
+        ${[["Slide", D.per_dt.peak_before_kw, D.per_dt.peak_after_kw, GRAY], ["Prototype", T.peak_before_kw, T.peak_after_kw, C3]].map(([n, b0, b1, col]) => `<div style="text-align:center"><div style="display:flex;gap:6px;align-items:flex-end"><div><b>${n0(b0)}</b>${bar(b0, mx, "#d6dbe0")}</div><div><b>${n0(b1)}</b>${bar(b1, mx, col)}</div></div><div class="small mt"><b>${n}</b> · before / after, kW</div></div>`).join("")}</div>
+      <div class="tiny muted">Prototype: ${esc(T.peak_note)}.</div></div>
+      <div class="pcard"><h3>The spread the saving rests on ${lab("REAL_PUBLIC", "IEX DAM")}</h3>${sp ? `<p class="small">June 2025, ${sp.days} days: solar hours (09-16 h) ₹${n0(sp.solar_09_16_inr, 2)}/kWh, evening (18-23 h) ₹${n0(sp.evening_18_23_inr, 2)}/kWh: a mean spread of <b>₹${n0(sp.mean_spread_inr, 2)}</b>; mean daily high-low gap ₹${n0(sp.mean_daily_max_min_inr, 2)}. The slide's ₹5 "conservative" spread matches the mean; its ₹7.5 "observed" matches the daily high-low gap.</p>` : "<p class='muted'>IEX data not available.</p>"}
+        <p class="tiny muted">IEX data is used for analysis only (proof-of-concept licence).</p></div></div>
+    <div class="pcard"><h3>Per transformer ${lab("SIMULATED_EXECUTION")}</h3><div class="scroll"><table class="ptable"><tr><th>What</th><th>Slide</th><th>Prototype</th><th>Status</th></tr>${g.per_dt.map(row).join("")}</table></div>
+      <div class="tiny muted">Slide model: ${esc(D.model)}.</div></div>
+    <div class="pcard"><h3>Nationwide, at ${n0(g.scale.dts)} transformers ${lab("ASSUMED", "SCALE-UP ARITHMETIC")}</h3><div class="scroll"><table class="ptable"><tr><th>What</th><th>Slide</th><th>Prototype × ${n0(g.scale.dts)}</th><th>Status</th></tr>${g.national.map(row).join("")}</table></div>
+      <div class="tiny muted">${esc(g.scale.rule)}. Not a forecast: real transformers differ in size, homes, EVs and tariffs.</div></div>
+    <div class="pgrid2"><div class="pcard"><h3>CO₂: hourly-intensity view ${lab("REAL_PUBLIC", "GRID-INDIA MIX")} ${lab("SIMULATED_EXECUTION")}</h3>
+      <div class="pmini wide">${[["Per transformer", c.per_dt_t_yr === null ? "—" : `${n0(c.per_dt_t_yr, 1)} t/yr`], ["At 1 lakh transformers", c.national_mt_yr === null ? "—" : `${n0(c.national_mt_yr, 2)} Mt/yr`], ["Slide's method (withdrawn)", `${n0(c.deck_method_mt_yr, 1)} Mt/yr`]].map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join("")}</div>
+      <p class="small">${esc(c.note)}</p></div>
+      <div class="pcard"><h3>Pilot: 10 transformers ${lab("SIMULATED_EXECUTION")}</h3>${pl ? `<p class="small">Slide: ${pl.deck.dts} DTs, ~${n0(pl.deck.homes)} homes, ~₹${n0(pl.deck.hardware_rs / 1e5, 1)} lakh hardware, ~₹${n0(pl.deck.saving_rs_yr / 1e5, 1)} lakh/yr.</p>
+        <p class="small">Prototype: ${pl.dts} transformers, ${n0(pl.homes)} real homes, ${pl.evs} EVs; EV-first kit ₹${n0(pl.kit_rs / 1e5, 1)} lakh; <b>₹${n0(pl.saving_rs_yr / 1e5, 1)} lakh/yr</b> at real IEX prices; on their worst real day ${pl.overloaded_without} transformers were above nameplate without SuryaSetu, ${pl.overloaded_with} with it.</p><p class="tiny muted">${esc(pl.note)}</p>` : "<p class='muted'>Not recorded.</p>"}
+        <p class="small"><b>MVP:</b> twin ${esc(g.mvp.twin)}; live relay ${esc(g.mvp.relay)}.</p></div></div>
+    <div class="pcard"><h3>Context on the slide ${lab("ASSUMED", "SOURCED, NOT CHECKED")}</h3><ul class="small">${g.context.map(x => `<li>${esc(x.fact)} — ${esc(x.source)}</li>`).join("")}</ul>
+      <div class="tiny muted">Reproduce: <code>${esc(g.provenance.command)}</code> · files ${esc(g.provenance.files.join(", "))}</div></div>`;
+}
+
 /* ================================================================== REAL VS SIMULATED */
 async function provView(body, acc, site, sid){
   if (!isRP(sid)) return needMall(body, sid);
@@ -273,6 +305,7 @@ P.reg("biz", "billcheck", guarded("Bill check", billView));
 P.reg("biz", "tomorrow", guarded("Tomorrow's plan", tomorrowView));
 P.reg("biz", "approvals", guarded("Approvals", approvalsView));
 P.reg("biz", "backtest", guarded("Savings (12-month backtest)", backtestView));
+P.reg("biz", "impact", guarded("Grid impact", impactView));
 P.reg("biz", "provenance", guarded("Real vs simulated", provView));
 P.reg("biz", "devices", guarded("Devices", devicesView));
 

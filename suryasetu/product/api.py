@@ -172,6 +172,14 @@ def business_session(request: Request):
                      provenance=dict(note="roles from suryasetu/platform/security.py")))
 
 
+@router.get("/business/impact")
+def business_impact(request: Request):
+    """Slide 9 told by the prototype: one transformer, the pilot and the national scale (aggregated, no customer data)."""
+    from ..s300 import business_ops as BO
+    _visible(request)
+    return _ret(BO.grid_impact())
+
+
 @router.get("/business/malls")
 def business_malls(request: Request):
     from ..s300 import business_plan as BP
