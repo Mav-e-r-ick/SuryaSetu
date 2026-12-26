@@ -9,11 +9,11 @@ const {kvs, money, pct, spin, runBadge, on} = U;
 
 /* ------------------------------------------------------------------ navigation */
 U.NAV300.econ = [["overview", "Portfolio overview"], ["consumer", "Consumer economics"], ["discom", "DISCOM business case"], ["aggregator", "Aggregator economics"],
-  ["system", "Whole-system economics"], ["assumptions", "Assumptions & evidence"], ["original", "Original case"], ["slide9", "Transformer → national"], ["sensitivity", "Participation & availability"], ["portfolio", "Package method (before)"]];
+  ["system", "Whole-system economics"], ["assumptions", "Assumptions & evidence"], ["slide9", "Transformer → national"], ["sensitivity", "Participation & availability"], ["portfolio", "Package method (before)"]];
 if (on && on()) SS.NAV.econ = U.NAV300.econ;
 
 /* ------------------------------------------------------------------ shared state and calls */
-S3.fin = S3.fin || {scenario:"A", case:"base", demand_charge:"package", assumptions:{}, contract:{}, custom:null, licence:240000, ci:{}};
+S3.fin = S3.fin || {scenario:"C", case:"base", demand_charge:"package", assumptions:{}, contract:{delivered_inr_kwh:3, customer_share:0.8} /* SuryaSetu contract: ₹3 per delivered kWh, 80 % to the sites that delivered */, custom:null, licence:240000, ci:{}};
 const F = S3.fin;
 const body = (extra = {}) => Object.assign({scenario:F.scenario, case:F.case, demand_charge:F.demand_charge, assumptions:F.assumptions, contract:F.contract}, F.custom ? {custom:F.custom} : {}, extra);
 const fpost = (path, b) => { const key = `fin:${path}:${JSON.stringify(b)}`; if (!S3.cache[key]) S3.cache[key] = SS.api(`/api/s300/finance/${path}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(b)}).catch(e => { delete S3.cache[key]; throw e; }); return S3.cache[key]; };
@@ -22,7 +22,7 @@ const reg = (key, fn) => { sec(key); U.wrap(key, U.P(fn)); };
 const CLS = {VERIFIED:"g", CALCULATED:"b", ASSUMED:"p", "NOT SUPPORTED":"n"};
 const cls = c => `<span class="pill ${CLS[c] || "n"}">${esc(c)}</span>`;
 const kindPill = k => `<span class="pill ${k === "transfer" ? "o" : "b"}">${k === "transfer" ? "TRANSFER" : "REAL"}</span>`;
-const SC = {A:["A · ToD tariff, ₹0 incentive", "CALCULATED · default"], B:["B · Flat retail tariff", "CONDITIONAL TARIFF SENSITIVITY"], C:["C · Contracted flexibility", "PROPOSED ARRANGEMENT"], D:["D · Custom tariff", "USER INPUT"]};
+const SC = {A:["A · Existing ToD tariff, no contract", "CALCULATED"], B:["B · Flat retail tariff", "CONDITIONAL TARIFF SENSITIVITY"], C:["C · SuryaSetu flexibility contract", "PROPOSED ARRANGEMENT · default"], D:["D · Custom tariff", "USER INPUT"]};
 const val = v => `<span class="${v < 0 ? "neg" : ""}">${money(v)}</span>`;
 const irrTxt = x => x.irr === null || x.irr === undefined ? `<span class="muted">—</span>` : pct(x.irr, 1);
 const pbTxt = x => x.payback_years ? `${fmt(x.payback_years, 1)} yr` : `<span class="muted">none</span>`;
@@ -35,7 +35,7 @@ function scenarioBar(el, extra = ""){
 }
 const scText = {A:"The existing package ToD tariff and demand charges; no consumer incentive. Consumers keep their bill savings; the DISCOM loses that revenue.",
   B:"A flat energy tariff (revenue-neutral for each site at the unmanaged baseline) with demand charges kept. A tariff sensitivity, not the base case. Caution: it keeps this run's physical shift, but under a flat tariff homes have no bill reason to shift.",
-  C:"The DISCOM buys an agreed evening flexibility service from the aggregator on settled, delivered kWh. A proposed commercial arrangement, not an existing tariff or regulation. Caution: with a flat retail tariff and no customer share, only C&I demand-charge savings motivate participants; delivery is assumed, not shown.",
+  C:"The DISCOM buys an agreed evening flexibility service from SuryaSetu on settled, delivered kWh (default terms: ₹3 per kWh delivered 17–22 h, 80 % passed to the homes and sites that delivered it). A proposed commercial arrangement, not an existing tariff or regulation. Caution: with a flat retail tariff and no customer share, only C&I demand-charge savings motivate participants; delivery is assumed, not shown.",
   D:"A user-entered time-block tariff, purchase cost, demand charge, fixed charge and export compensation. Consumer bills and DISCOM revenue are computed independently."};
 function bindBar(el){
   $$("[data-fs]", el).forEach(b => b.onclick = () => { F.scenario = b.dataset.fs; SS.render(); });
@@ -51,18 +51,18 @@ reg("econ-overview", async (el, r) => {
   const s = res.system;
   el.innerHTML = head(r, "Economics · portfolio overview", "Who gains, who pays, and whether the programme creates value once transfers between parties are removed. Every figure is computed from the active run by the financial engine.") +
     scenarioBar(el) +
-    `<div class="fcards">${card("Consumers", "bill savings − subscription − wear; hardware at enrolled sites")}${card("Aggregator", "subscriptions + service revenue − operating cost")}${card("DISCOM", "avoided purchase − lost revenue − costs")}${card("SLDC", "balancing value NOT SUPPORTED → costs only")}
+    `<div class="fcards">${card("Consumers", "bill savings − subscription − wear; hardware at enrolled sites")}${card("Aggregator", "subscriptions + service revenue − operating cost")}${card("DISCOM", "avoided purchase − flexibility payments − lost revenue − costs")}
       <div class="fcardx sys"><div class="l">Consolidated (transfers eliminated)</div><div class="v">${val(s.real_net_28d)}</div><div class="n">per 28 days · ${money(s.annual_conditional)}/yr conditional</div>
         <div class="tiny">NPV ${val(s.npv)} · IRR ${irrTxt(s)} · payback ${pbTxt(s)}</div><div class="tiny muted">transfers net to ${money(s.transfers_28d)}</div></div></div>
     <div class="note small">${esc(res.annualisation)}. Five-year cash flow at ${pct(res.assumptions.discount, 0)}. Evidence: delivery SIMULATED; prices, tariffs, fees and capital ASSUMED (package); nothing VERIFIED.</div>
     <div class="grid g2"><div class="panel"><h3>Investment and cash-flow summary</h3><table><tr><th>Party</th><th class="n">Capital</th><th class="n">Annual (conditional)</th><th class="n">Capital recovery /yr</th><th class="n">After recovery</th></tr>
-      ${res.accounts.map(x => `<tr><td>${x.party}</td><td class="n">${money(x.capital)}</td><td class="n">${val(x.annual_conditional)}</td><td class="n">${money(x.capital_recovery_year)}</td><td class="n">${val(x.annual_after_capital_recovery)}</td></tr>`).join("")}
+      ${res.accounts.filter(x => x.party !== "SLDC").map(x => `<tr><td>${x.party}</td><td class="n">${money(x.capital)}</td><td class="n">${val(x.annual_conditional)}</td><td class="n">${money(x.capital_recovery_year)}</td><td class="n">${val(x.annual_after_capital_recovery)}</td></tr>`).join("")}
       <tr class="tot"><td><b>Consolidated</b></td><td class="n">${money(s.capital)}</td><td class="n">${val(s.annual_conditional)}</td><td colspan="2" class="n">NPV ${val(s.npv)}</td></tr></table>
-      <div class="tiny muted">Capital recovery = capital × capital-recovery factor (${pct(res.assumptions.discount, 0)}, ${res.assumptions.years} yr).</div></div>
-      <div class="panel"><h3>DISCOM result by arrangement (28 days)</h3><div class="scroll"><table><tr><th>Arrangement</th><th>Status</th><th class="n">DISCOM</th><th class="n">Consumers</th><th class="n">Aggregator</th><th class="n">System (real)</th></tr>
+      <div class="tiny muted">The SLDC is not a paying party in the pilot; its integration cost is inside the consolidated total. Capital recovery = capital × capital-recovery factor (${pct(res.assumptions.discount, 0)}, ${res.assumptions.years} yr).</div></div>
+      <details class="panel"><summary><b>How each arrangement splits the value (28 days)</b></summary><div class="scroll"><table><tr><th>Arrangement</th><th>Status</th><th class="n">DISCOM</th><th class="n">Consumers</th><th class="n">Aggregator</th><th class="n">System (real)</th></tr>
         ${cmp.rows.map(x => `<tr${x.scenario === F.scenario ? ' class="hl"' : ""}><td class="l">${esc(x.label)}</td><td><span class="pill ${x.status === "CALCULATED" ? "b" : x.status === "SUPERSEDED" ? "n" : "p"}">${esc(x.status)}</span></td><td class="n">${val(x.DISCOM.net_28d)}</td><td class="n">${val(x.Consumers.net_28d)}</td><td class="n">${val(x.Aggregator.net_28d)}</td><td class="n">${val(x.system_real_28d)}</td></tr>`).join("")}</table></div>
-        <div class="tiny muted">Before: the Surya300 package method (₹0.5/kWh incentive, SLDC illustration) gives the DISCOM ${money(cmp.rows[0].DISCOM.net_28d)}. Only transfers differ between A, B and C, so the consolidated real value is the same.</div></div></div>
-    <div class="panel"><h3>Seven questions, answered from this run</h3><ol class="answers" id="qa"><li class="muted"><span class="spinner"></span> computing the go-to-market comparison…</li></ol></div>`;
+        <div class="tiny muted">Before: the Surya300 package method (₹0.5/kWh incentive, SLDC illustration) gives the DISCOM ${money(cmp.rows[0].DISCOM.net_28d)}. Only transfers differ between A, B and C, so the consolidated real value is the same.</div></details></div>
+    <details class="panel"><summary><b>Seven questions a reviewer will ask, answered from this run</b></summary><ol class="answers" id="qa"><li class="muted"><span class="spinner"></span> computing the go-to-market comparison…</li></ol></details>`;
   bindBar(el);
   const A = cmp.rows.find(x => x.scenario === "A"), B = cmp.rows.find(x => x.scenario === "B"), C = cmp.rows.find(x => x.scenario === "C"), P = cmp.rows[0];
   const it = (row, k) => (row.discom_items.find(i => i.key === k) || {}).value || 0;
@@ -149,7 +149,7 @@ reg("econ-discom", async (el, r) => {
   if ($("#cGo", el)){
     $("#cGo", el).onclick = () => { F.contract = {contracted_kw:+$("#cKw", el).value, availability_inr_kw_month:+$("#cAv", el).value, delivered_inr_kwh:+$("#cDe", el).value, penalty_inr_kwh:+$("#cPe", el).value,
       settlement_days:+$("#cSd", el).value, customer_share:+$("#cSh", el).value, tariff_basis:$("#cTb", el).value}; SS.render(); };
-    $("#cRe", el).onclick = () => { F.contract = {}; SS.render(); };
+    $("#cRe", el).onclick = () => { F.contract = {delivered_inr_kwh:3, customer_share:0.8}; SS.render(); };
   }
   if ($("#tGo", el)){
     $("#tGo", el).onclick = () => { const cu = JSON.parse(JSON.stringify(custom));

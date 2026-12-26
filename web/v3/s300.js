@@ -119,7 +119,8 @@ const sitePick = (id, list, val) => `<select id="${id}">${list.map(s => `<option
 
 /* ================================================================== OPERATIONS */
 wrap("ops-overview", P(async (el, r) => {
-  const [n, f, d] = await Promise.all([S3.c("network", "network"), S3.c("finance", "finance"), S3.c("discom", "discom")]);
+  const [n, f, d, fc] = await Promise.all([S3.c("network", "network"), S3.c("finance", "finance"), S3.c("discom", "discom"), SS.api("/api/s300/finance/evaluate", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({scenario:"C", case:"base", demand_charge:"package", assumptions:{}, contract:{delivered_inr_kwh:3, customer_share:0.8}})})]);
+  const fcD = fc.accounts.find(a => a.party === "DISCOM");
   const s = r.summary, grid = n.nodes.find(x => x.node_id === "GRID-001").run, st = S3.status;
   el.innerHTML = `<div class="pagehead"><h2>DISCOM operations · Surya Nagar 300</h2><p class="muted">300 hypothetical sites on one fictional distribution network: 280 homes, 10 malls, 9 offices and an integrated ammonia–urea fertiliser facility. Every figure below comes from run <code>${esc(r.run_id)}</code>.</p></div>
     ${runBadge(r)}<div class="note warn"><b>Hypothetical demonstration network.</b> Identities, coordinates and network relationships are fictional; profiles are synthetic; delivery is simulated; no DISCOM, SLDC or device is connected. Period: ${esc(st.period.start)} to ${esc(st.period.end)} (historical demonstration data, 15-minute intervals).</div>
@@ -128,7 +129,7 @@ wrap("ops-overview", P(async (el, r) => {
       SS.metric({l:"Rooftop PV (hypothetical)", b:d.solar.dc_kwp, unit:"kWp", d:1, note:`${d.solar.installations} installations · ${fmt(d.solar.ac_kw, 0)} kW AC`, cls:"sun"}),
       SS.metric({l:"Energy shifted (simulated)", b:s.delivered_kwh, unit:"kWh", d:0, note:`recovered ${fmt(s.recovery_kwh, 0)} kWh the same day`, cls:"good"}),
       SS.metric({l:"Grid peak (28 days)", b:grid.baseline_peak_kw, a:grid.planned_peak_kw, unit:"kW", d:0, delta:-grid.peak_reduction_kw, dd:"ok", note:"difference of two maxima at GRID-001"}),
-      SS.metric({l:"DISCOM net cash (28 d)", b:f.discom_explained.net_cash_28_days, unit:"₹", d:0, cls:f.discom_explained.net_cash_28_days < 0 ? "neg" : "", note:"before initial capital · see Stakeholder accounts"}),
+      SS.metric({l:"DISCOM gain (28 d)", b:fcD.net_28d, unit:"₹", d:0, cls:"good", note:`SuryaSetu flexibility contract · all parties ${rs(fc.system.real_net_28d, 0)} · see Economics`}),
       SS.metric({l:"Screened limits", b:s.alerts ? `${s.alerts} alerts` : "within limits", note:s.status})].join("")}</div>
     ${changeBox()}
     <div class="grid g2"><div class="panel"><h3>Flexibility funnel (whole network, 28 days)</h3>${funnelRows(d.funnel)}</div>
@@ -137,7 +138,7 @@ wrap("ops-overview", P(async (el, r) => {
       <div class="tiny muted mt">Loading against the stored firm capacity of each bank, feeder and station.</div></div></div>
     <div class="panel"><h3>Guided demonstrations</h3><div class="jgrid">${[["customer","home","Residential home","SITE-001 · EV charger · 2.5 kWp PV + 5 kWh battery"],["customer","commercial","Shopping mall","SITE-281 · EV chargers · 900 kWp PV"],
       ["customer","industrial","Ammonia–urea facility","SITE-300 · 33 kV · only downstream packing moves"],["ops","explorer","City & Grid Explorer","substation → feeder → bank → site"],
-      ["ops","transformer","Neighbourhood virtual battery","shared residential banks"],["impact","stakeholders","Stakeholder accounts","DISCOM −₹ result reproduced, not hard-coded"]].map(([a, p, t, s]) =>
+      ["ops","transformer","Neighbourhood virtual battery","shared residential banks"],["impact","stakeholders","Stakeholder accounts","who gains: DISCOM, consumers, SuryaSetu"]].map(([a, p, t, s]) =>
       `<a class="jcard" href="#${a}/${p}"><b>${t}</b><div class="small muted">${s}</div></a>`).join("")}</div></div>`;
   $$("[data-node]", el).forEach(t => t.onclick = () => openNode(t.dataset.node));
 }));

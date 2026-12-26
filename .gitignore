@@ -76,3 +76,6 @@ data/tariffs/orders/*.pdf
 
 # WP7 command logs from demo runs (tests write to a temp folder); the committed sample is added with -f
 results/hackathon/commands/*.jsonl
+
+# --- Prototype module runs (some hold CEEW-derived per-home results; regenerate with py -3 -m suryasetu.deck.<module>) ---
+outputs/

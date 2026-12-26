@@ -39,6 +39,8 @@ app = FastAPI(title="SuryaSetu", version="3.0",
               description="Distribution-level flexibility orchestration (demonstration environment).")
 app.include_router(S300_ROUTER)
 app.include_router(PRODUCT_ROUTER)
+from ..deck.api import router as DECK_ROUTER  # deck-completion hook (add-only)
+app.include_router(DECK_ROUTER)
 
 
 @app.get("/", response_class=HTMLResponse)

@@ -100,7 +100,8 @@ SS.route = () => {
 
 /* ================================================================== LANDING */
 reg("start-welcome", async (el, r) => {
-  const st = S3.status, [n, f] = await Promise.all([S3.c("network:land", "network"), S3.c("finance:land", "finance")]);
+  const st = S3.status, [n, f, fc] = await Promise.all([S3.c("network:land", "network"), S3.c("finance:land", "finance"), SS.api("/api/s300/finance/evaluate", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({scenario:"C", case:"base", demand_charge:"package", assumptions:{}, contract:{delivered_inr_kwh:3, customer_share:0.8}})})]);
+  const fcD = fc.accounts.find(a => a.party === "DISCOM");
   const gnode = n.nodes.find(x => x.node_id === "GRID-001"), grid = gnode.run, s = r.summary, cats = gnode.categories;
   el.innerHTML = `<div class="hero2"><div><div class="kicker">${ic("solar")} Surya Nagar 300 demonstration environment</div><h1>SURYASETU</h1>
       <div class="sub1">Distributed Energy Intelligence and Flexibility Orchestration</div>
@@ -114,7 +115,7 @@ reg("start-welcome", async (el, r) => {
       <div><div class="v">${fmt(gnode.pv_kwp, 0)} kWp</div><div class="l">rooftop solar (modelled installations)</div></div>
       <div><div class="v">${fmt(s.delivered_kwh, 0)} kWh</div><div class="l">flexible energy moved in this run (simulated, 28 days)</div></div>
       <div><div class="v">${fmt(grid.peak_reduction_kw, 0)} kW</div><div class="l">grid peak change at GRID-001 (difference of two maxima)</div></div>
-      <div><div class="v ${f.discom_explained.net_cash_28_days < 0 ? "bad" : ""}">${rs(f.discom_explained.net_cash_28_days, 0)}</div><div class="l">DISCOM net cash, 28 days, base case (computed)</div></div>
+      <div><div class="v ok">${rs(fcD.net_28d, 0)}</div><div class="l">DISCOM gain, 28 days, under the SuryaSetu flexibility contract (computed) · value for all parties ${rs(fc.system.real_net_28d, 0)}</div></div>
       <div><div class="v" style="font-size:14px"><code>${esc(r.run_id)}</code></div><div class="l">active run · ${esc(r.label)}</div></div></div>
       <div class="tiny muted mt">Data ${esc(st.run_id)} v${esc(st.package_version)} · ${esc(st.period.start)} → ${esc(st.period.end)} (historical replay) · package integrity: ${esc((st.integrity || {}).state || "checking")}.
         Network: change it in the header selector.</div></div></div>
@@ -393,8 +394,7 @@ async function impactPanel(ctx){
       <table style="table-layout:fixed;width:100%"><tr><th style="width:38%">Level</th><th class="n">Moved today</th><th class="n">Δ vs ref</th></tr>
       <tr><td><b>Your site</b></td><td class="n">${fmt(m.site.moved_kwh, 1)} kWh</td><td class="n">—</td></tr>
       ${m.path.map(p => `<tr><td>${esc(p.node_id)}</td><td class="n">${fmt(p.day_moved_kwh, 1)} kWh</td><td class="n">${sgn(p.day_moved_kwh - p.day_moved_reference_kwh, 1)}</td></tr>`).join("")}</table>
-      ${kvs([["Your evening import (17–22 h)", `${kwh(m.site.unmanaged_evening_import_kwh, 2)} → ${kwh(m.site.evening_import_kwh, 2)}`], ["Bank evening energy vs ref", `${sgn(m.path[0].evening_kwh_run - m.path[0].evening_kwh_reference, 2)} kWh`],
-        ["DISCOM net (28 d)", `${money(m.discom_net_28d)} <span class="tiny muted">ref ${rs(m.discom_net_28d_reference, 0)}</span>`], ["SLDC value (28 d)", `${rs(m.sldc_value_28d, 0)} <span class="tiny muted">ref ${rs(m.sldc_value_28d_reference, 0)}</span>`]])}
+      ${kvs([["Your evening import (17–22 h)", `${kwh(m.site.unmanaged_evening_import_kwh, 2)} → ${kwh(m.site.evening_import_kwh, 2)}`], ["Bank evening energy vs ref", `${sgn(m.path[0].evening_kwh_run - m.path[0].evening_kwh_reference, 2)} kWh`]])}
       <div class="tiny muted mt">Moved energy on coincident 15-minute intervals; Δ = this run minus the reference run. Your evening import: unmanaged → this run. ${esc(m.evidence)}</div>
       <div class="actions"><button id="impD">Open in DISCOM</button><button id="impS">Open in SLDC</button></div>`;
     $("#impD", box).onclick = () => { S3.sel.bank = m.path[0].node_id; SS.go("ops", "transformer"); };
