@@ -1,254 +1,332 @@
 # SuryaSetu
 
-**Distribution-level flexibility planning: moving flexible household and facility demand into solar hours within
-network limits.**
+**Every distribution transformer as a neighbourhood battery: SuryaSetu moves flexible demand (pumps, geysers, AC
+pre-cooling, EV charging, plant processes) into solar hours, transformer by transformer, within network limits.**
 
 Yuva Yodha Energy Tech Hackathon 2026 (Schneider Electric) · Challenge 03, Grid reliability · Team Aura, IIT Mandi
 
-> **Status.** SuryaSetu is a simulation and decision-support prototype. It runs on a **historical-data-driven
-> representative distribution-network simulation**: household loads are recorded CEEW smart-meter profiles, while the
-> network, appliances, participation, contracts and costs are modelled or assumed. It is not a real city or a DISCOM
-> network, it has no live connection or physical relay, and it has not been deployed. See
-> [`docs/submission/PROJECT_STATUS_REGISTER.md`](docs/submission/PROJECT_STATUS_REGISTER.md).
+> **Prototype.** Everything below is what the prototype shows. It runs on real public data (CEEW smart meters, NASA POWER
+> weather, IEX prices, the MERC tariff order) and on a hypothetical town, **Surya Nagar 300**, with synthetic sites and
+> **simulated execution**: no utility, SLDC or device is connected. A real deployment will give different numbers.
 
-## Hackathon real-proof build (Dec 2026)
+![SuryaSetu platform home](docs/screenshots/01_platform_home.png)
 
-**SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION.** The Business (mall) workspace, rebuilt so that every number can
-be traced:
-- **Tariff:** the official MERC TPC-D tariff order, cited by page and table. A worked bill is reproduced to the paisa.
-- **Optimiser:** one optimiser with a P90 demand guard.
-- **Forecasts:** P10 / P50 / P90, with coverage reported.
-- **Backtest:** 12 months with placebo-calibrated M&V. Shifted, avoided, demand and ToD effects are kept apart.
-- **Devices:** Modbus TCP and OCPP 1.6J, driven against local simulators, with a tested fail-safe.
-- **Roles:** an operator sees only its own mall; admin is read-only.
+---
 
-```
-run_hackathon.bat                       # Windows; or: py -3 tools/hackathon_demo.py
-py -3 tools/hackathon_demo.py --check   # end-to-end smoke test, incl. a live fail-safe
-```
+## Contents
 
-Start at [`docs/hackathon/README.md`](docs/hackathon/README.md). The other entry points:
-- [5-minute demo script](docs/hackathon/DEMO_SCRIPT.md);
-- [real vs simulated](docs/hackathon/REAL_VS_SIMULATED.md);
-- [backtest results](docs/hackathon/BACKTEST_RESULTS.md) (mall), [home](docs/hackathon/BACKTEST_HOME.md) and [plant](docs/hackathon/BACKTEST_INDUSTRY.md);
-- [home and plant (WP11)](docs/hackathon/WP11_HOME_INDUSTRY.md);
-- [assumptions](docs/hackathon/ASSUMPTIONS.md);
-- [limitations](docs/hackathon/LIMITATIONS.md).
+1. [The platforms: who uses what](#1-the-platforms-who-uses-what)
+2. [Screenshots](#2-screenshots)
+3. [Architecture](#3-architecture)
+4. [Set up and run](#4-set-up-and-run)
+   - [Hackathon real-proof build: SuryaSetu Business on its own](#hackathon-real-proof-build-suryasetu-business-on-its-own)
+5. [What the prototype shows](#5-what-the-prototype-shows)
+6. [Repository map](#6-repository-map)
+7. [Tests](#7-tests)
+8. [Evidence labels and limitations](#8-evidence-labels-and-limitations)
+9. [Documentation](#9-documentation)
 
-Headline (one synthetic mall, FY2025-26): verified saving ₹4.92 / ₹10.44 / ₹15.79 lakh (P10 / P50 / P90). The
-simulated true saving is ₹6.93 lakh (1.18 % of the bill), inside that range, and the placebo test passes. These are
-not measured savings of a real mall. Home, DISCOM and SLDC stay available under *Future modules*.
+---
 
-## Surya Nagar 300 (18 Dec 2026): the default demonstration network
+## 1. The platforms: who uses what
 
-The product now opens on **Surya Nagar 300**, a hypothetical network from the Surya300 data foundation:
+SuryaSetu is one product with a consumer side, a grid side and one engine between them. Every screen reads the same
+run, so a decision a household or a mall approves shows up on its transformer, feeder, substation, the DISCOM and the SLDC.
 
-- 280 homes, 10 malls and 9 offices;
-- one integrated ammonia–urea fertiliser facility;
-- 112 PV installations (18,059.5 kWp);
-- 3 stations, 11 feeders and 24 banks;
-- 15-minute data for 2–29 March 2026.
+| Platform | Who uses it | What it does | Where |
+|---|---|---|---|
+| **SuryaSetu platform** | everyone: the starting point | The town at a glance: the city network map, the active run, the guided demonstration and the way into every workspace | **Home** |
+| **SuryaSetu Home** | households | Live use and solar, tomorrow's plan ("charge your EV 10:00–14:00"), approve / modify / keep my schedule, devices, savings, reports | **Future modules → SuryaSetu Home** (`#home/today`) |
+| **SuryaSetu Business** | malls, offices, hotels, cold stores, plants (commercial & industrial) | Portfolio of sites, bill check on the real MERC tariff, tomorrow's plan, approvals, 12-month savings with M&V, real vs simulated, devices (Modbus, OCPP) | **SuryaSetu Business** (`#biz/overview`) |
+| **Consumer Portal: Residential, Commercial, Industrial** | one site of each kind in the town | Each site's workspace: energy flow, building systems or plant process, tomorrow's plan, recommendations with approval, an Energy Assistant that answers only from the site's own plan | **Consumer Portal** (`#customer/home`, `#customer/commercial`, `#customer/industrial`) |
+| **SuryaSetu Grid** | DISCOM engineer, lineman, household | DISCOM console (heat-map → alert → plan → dispatch → result → settlement), lineman work orders, DISCOM business case, transformer year, neighbourhood coordinator, EV coordinator, standards and edge, the household view with WhatsApp / IVR | **SuryaSetu Grid** (`#deck/overview`) |
+| **DISCOM Operations** | DISCOM planning | City & Grid Explorer, transformer, feeder, flexibility, demand and procurement, customer portfolio | **Future modules → DISCOM Operations** (`#ops/overview`) |
+| **SLDC System View** | state load despatch | Aggregated demand, net load and evening ramp, flexibility by portfolio; no household data | **Future modules → SLDC System View** (`#sldc/system`) |
+| **Economics** | DISCOM, investors, judges | Who gains: consumers, SuryaSetu, the DISCOM and the whole system, under the SuryaSetu flexibility contract | **Economics** (`#econ/overview`) |
+| **Planning & analysis, Live Simulation** | analysts | Scenarios and stress cases, flexible jobs, run batch, impact, renewable and market studies | header menus |
 
-**Windows:** double-click `run_surya300.bat`. It locates the Surya300 folder, or asks for it, then opens http://127.0.0.1:8097. You can also run it directly:
+**How SuryaSetu is sold.** The **DISCOM** is the paying customer: it buys delivered evening flexibility under the
+SuryaSetu flexibility contract (₹3 for each kWh removed from the 17:00–22:00 peak, settled weekly on the meters) and
+SuryaSetu passes 80 % of it to the homes and sites that delivered it. Malls, offices and plants can also subscribe to
+SuryaSetu Business for their own bill savings.
 
-```
-set SURYASETU_DATA_ROOT=C:\...\02_DATA_FOUNDATION\Surya300
-python -m suryasetu.v3
-```
+---
 
-How it works:
+## 2. Screenshots
 
-- **Read-only data.** The application reads the package read-only (DuckDB/Parquet). It executes new scenarios with the package's own documented method, which reproduces the stored run exactly (DISCOM −₹45,711.42 is computed, not hard-coded).
-- **One run end to end.** One run ID carries the result from site to bank, feeder, substation, DISCOM, SLDC and the stakeholder accounts.
-- **Earlier networks stay.** The Final city, V3.2 SS-A and the cement case are still available in the header's Network selector.
+### The city network: Surya Nagar 300
 
-Docs:
+The Home page draws the whole town: the 132 kV grid substation, 3 substations, 11 feeders, 24 transformers and all
+300 sites (280 homes in Garden colony, 10 malls and 9 offices in Central, a fertiliser plant in the Industrial area),
+with each transformer coloured by its loading, **without and with SuryaSetu**. Hover or tap any element for its figures.
 
-- [`docs/integration/HANDOVER.md`](docs/integration/HANDOVER.md)
-- [`docs/integration/STARTUP_GUIDE.md`](docs/integration/STARTUP_GUIDE.md)
-- [`docs/integration/SURYA300_INTEGRATION_AUDIT.md`](docs/integration/SURYA300_INTEGRATION_AUDIT.md)
+![City network map](docs/screenshots/02_city_network_map.png)
 
-## Platform demonstrator (Dec 2026)
+The **City & Grid Explorer** goes one level deeper: layers, a time slider and the details of every node.
 
-A working product layer built around the engine below:
+![City & Grid Explorer](docs/screenshots/03_city_grid_explorer.png)
 
-- six personas: household, commercial, industrial, DISCOM, SLDC, admin;
-- site onboarding and equipment registration;
-- a settlement-exact MILP scheduler;
-- recommendations with approvals and standing permissions;
-- an eight-step **simulated** automation pipeline;
-- DISCOM and SLDC (informational) views;
-- a DT-01 end-to-end run with 150 households modelled from the 84 real meters.
+### SuryaSetu Home (households)
 
-```
-python -m suryasetu.platform.demo      # end-to-end DT-01 run
-python -m suryasetu.platform.app       # http://127.0.0.1:8096  (or run_platform.bat / run_platform.sh)
-```
+![SuryaSetu Home](docs/screenshots/04_suryasetu_home.png)
 
-**Windows: double-click `run_v3.bat`** (finds Python, downloads the public data on first run, opens http://127.0.0.1:8097). Recovery notes: [`docs/recovery/HANDOVER.md`](docs/recovery/HANDOVER.md).
+### SuryaSetu Business (commercial and industrial sites)
 
-**V3.2 — the original proposition end to end:** every distribution transformer as a neighbourhood virtual battery.
-One integrated run coordinates 408 modelled homes plus the reference home on DT-01/02/03 (Final city LP, hard
-transformer and feeder limits), adds the mall and cement unit at their HT connections, and carries the result through
-feeders, substation, DISCOM, SLDC (informational) and a reconciled stakeholder ledger, with one run ID. Start with
-Simulation Studio › ★ Household → grid value. Notes: [`docs/v3_2/HANDOVER.md`](docs/v3_2/HANDOVER.md); audit:
-[`docs/v3_2/PRODUCT_INTEGRATION_AUDIT.md`](docs/v3_2/PRODUCT_INTEGRATION_AUDIT.md).
+The portfolio view covers the mall, the office and the fertiliser plant; each site has its bill check, plan and savings.
 
-**V3 (17 Dec 2026)**: one product at `python -m suryasetu.v3` (http://127.0.0.1:8097) in the SuryaSetu design system, with residential, 6 commercial and 6 industrial facility models built from a 54-entry equipment and process library, a multi-substation network view, six guided demonstration journeys, a forecast benchmark against simple baselines and a source register of Indian data. Handover: [`docs/v3/README.md`](docs/v3/README.md).
+![SuryaSetu Business](docs/screenshots/05_suryasetu_business.png)
 
-**V2 (17 Dec 2026)** adds a [Demo Studio](docs/v2/V2_DEMONSTRATION_GUIDE.md) at `/demo-studio` (one day, step by
-step, with weather, demand, approval, tariff and failure controls driving the real engines), a "Tomorrow" view with
-modify-time, a multi-DT DISCOM view on a three-DT feeder computed by the unchanged feeder engine, an MDMS adapter in
-demonstration mode, API keys, admin views and a pricing calculator with no built-in prices. V2 docs:
-[`docs/v2/README.md`](docs/v2/README.md).
+### Consumer Portal: commercial and industrial workspaces
 
-Documentation, limitations and the handover report: [`docs/platform/README.md`](docs/platform/README.md). The engine,
-the judge run and the stored results below are unchanged.
-
-## 1. The problem
-
-India increasingly has surplus solar power at midday and a shortage in the evening. On most days in the recorded IEX
-data, solar-hour prices are below evening prices. Residential distribution transformers and feeders peak in the evening
-and late at night, when air conditioners, pumps and EV chargers coincide. DISCOMs therefore buy expensive evening
-power, and local network assets run close to or above their ratings.
-
-## 2. The proposed solution
-
-Some equipment does not need to run at a fixed time: a pump can fill its tank earlier, an air conditioner can pre-cool
-within a comfort band, and an EV can charge at any time before departure. SuryaSetu does four things:
-- **identifies** this flexibility;
-- **recommends** schedules to customers;
-- **coordinates** the accepted schedules in one optimisation that respects every network limit;
-- **measures** the effect on the network, on procurement, on customers and on emissions.
-
-## 3. System architecture
-
-```
-Customers (modelled devices, decisions) ─┐
-Network (synthetic hierarchy, limits) ───┼─► Joint LP, feasibility first:  network → service → energy → cost
-Markets (IEX prices, assumed contracts) ─┘            │
-                                         Plan status (10 checks) · run ID
-                                                      │
-        FastAPI backend (suryasetu/experiments/fullsite/server.py) ──► website (web/suryasetu/)
-```
-
-Details: [`docs/API_AND_ARCHITECTURE.md`](docs/API_AND_ARCHITECTURE.md).
-
-## 4. Main capabilities
-
-| Capability | Where |
+| Commercial: a shopping mall moving its EV chargers into solar hours | Industrial: a fertiliser plant moving its packing line |
 |---|---|
-| Representative synthetic network: substation, 3 primary feeders, residential feeder, 408 homes, 5 facilities, BESS, restoration tie | Simulation Studio → City & Grid Explorer |
-| Joint optimisation of households, facilities and battery, standard or feasibility-first | Flexibility planner; Simulation Studio |
-| Ten-check plan status: FEASIBLE or NO FEASIBLE PLAN with a diagnostic | Customer & plan → Feasibility & plan |
-| Customer app for a modelled household: equipment, advice, accept / decline / another window, rewards | Customer & plan → Customer app |
-| DAM, G-DAM and RTM market position, renewable absorption, flexibility vs BESS | Renewable & market A–E |
-| Eleven non-delivery scenarios with network re-checks | Renewable & market E; DISCOM view |
-| Energy, network, economic, customer and carbon impact of the active run | Impact & performance |
-| Original pitch figures beside the evidence | Impact & performance → Original pitch vs evidence |
-| Recorded DT #4417 prototype replay (kept separate) | Operations, with the site selector |
+| ![Commercial workspace](docs/screenshots/06_commercial_workspace.png) | ![Industrial workspace](docs/screenshots/07_industrial_workspace.png) |
 
-## 5. Data sources
+### SuryaSetu Grid (DISCOM, lineman, household)
 
-| Data | Source | Class |
+| Overview: what one transformer gains | DISCOM console: heat-map and day-ahead overload alert |
+|---|---|
+| ![SuryaSetu Grid](docs/screenshots/09_suryasetu_grid.png) | ![DISCOM console](docs/screenshots/10_discom_console.png) |
+
+| Household view: Meena's plan, consent, one-tap override, WhatsApp / IVR | DISCOM operations overview |
+|---|---|
+| ![Household view](docs/screenshots/11_household_meena.png) | ![Operations overview](docs/screenshots/08_operations_overview.png) |
+
+### Economics and the SLDC
+
+| Economics: who gains under the SuryaSetu flexibility contract | SLDC System View: aggregated demand and evening ramp |
+|---|---|
+| ![Economics](docs/screenshots/12_economics.png) | ![SLDC view](docs/screenshots/13_sldc_view.png) |
+
+---
+
+## 3. Architecture
+
+```mermaid
+flowchart LR
+  subgraph CONSUMER["Consumer side"]
+    H["SuryaSetu Home<br/>households"]
+    B["SuryaSetu Business<br/>malls, offices, plants"]
+    CP["Consumer Portal<br/>residential / commercial / industrial"]
+    CH["WhatsApp / IVR<br/>simulated"]
+  end
+  subgraph CORE["SuryaSetu engine"]
+    F["Forecast<br/>P10 / P50 / P90, 96 blocks a day"]
+    O["Optimiser<br/>within comfort, process and network limits"]
+    C["Transformer coordinator<br/>no new peak on any bank"]
+    MV["M&V and settlement<br/>baseline + placebo, no-loss credit"]
+    R["Run record<br/>one run ID, evidence labels"]
+  end
+  subgraph GRID["Grid side"]
+    G["SuryaSetu Grid<br/>DISCOM console, lineman, business case"]
+    OP["DISCOM Operations<br/>City & Grid Explorer"]
+    S["SLDC System View<br/>aggregate only"]
+    E["Economics<br/>flexibility contract"]
+  end
+  subgraph FIELD["Field and standards (simulated locally)"]
+    M["Smart meters<br/>DLMS/COSEM, IS 15959 → MDMS"]
+    EV["EV chargers<br/>OCPP 1.6J"]
+    RL["Relays and edge gateway<br/>MQTT, ESP32 firmware, offline rules"]
+    AD["OpenADR 2.0b<br/>VTN → VENs"]
+    API["DER-group API<br/>OpenAPI, for ADMS / DERMS"]
+  end
+  subgraph DATA["Data"]
+    D1["Surya300 package<br/>DuckDB / Parquet, read-only"]
+    D2["CEEW meters, NASA POWER,<br/>IEX prices, MERC tariff"]
+  end
+  H -->|approve / modify / override| O
+  B -->|approve / modify| O
+  CP -->|approve / modify| O
+  CH -->|1 run now · 2 keep plan · 3 pause| O
+  D1 --> F
+  D2 --> F
+  F --> O --> C --> R
+  R --> G
+  R --> OP
+  R --> S
+  R --> E
+  C -->|dispatch| AD
+  C -->|dispatch| EV
+  C -->|dispatch| RL
+  M -->|interval data| MV
+  MV --> E
+  G <--> API
+```
+
+**How one decision travels.** A household or a mall reviews tomorrow's recommendation → approves, modifies or keeps
+its schedule → the engine re-plans every site on the network (a new run ID) → transformer, feeder and substation
+loading and the economics update → the DISCOM sees the result per transformer, the SLDC sees only the aggregate.
+
+**Backend and frontend.**
+- One FastAPI server, `python -m suryasetu.v3` (`suryasetu/v3/server.py`), serves the API and the single-page web app (`web/v3/`).
+- API groups: `/api/s300/*` for the Surya Nagar 300 network, sites, plans, recommendations and finance; `/api/deck/*` for SuryaSetu Grid, the household view and the DER-group API; `/api/product/*` for SuryaSetu Home and Business.
+- Roles: a household sees only its own home, a site operator only its own site, the DISCOM only its transformers; admin is read-only. Every household override is written to an audit log; consent is stored per purpose.
+
+---
+
+## 4. Set up and run
+
+### What you need
+
+1. **Python 3.11 or newer** (python.org; on Windows tick "Add python.exe to PATH").
+2. **This repository**: `git clone https://github.com/Mav-e-r-ick/SuryaSetu` and check out the `hackathon/real-proof` branch.
+3. **The Surya300 data folder**: the folder that contains `manifest.json` and `S300-28-balanced/suryasetu.duckdb`. It is
+   distributed with the submission, not in this repository. SuryaSetu only reads it.
+4. Optional: **the public data** (CEEW meters, NASA POWER, IEX, Grid-India) for the transformer studies and the earlier
+   networks. It is fetched by a script, not stored in the repository, for licence reasons.
+
+### Start (Windows)
+
+Double-click **`run_surya300.bat`**. It finds the Surya300 folder (or asks for it), installs the packages on the
+first run and opens **http://127.0.0.1:8097**. Or by hand:
+
+```powershell
+py -3 -m pip install -r requirements.txt
+$env:SURYASETU_DATA_ROOT = "C:\path\to\Surya300"
+py -3 -m suryasetu.v3
+```
+
+### Start (macOS / Linux)
+
+```bash
+python3 -m pip install -r requirements.txt
+export SURYASETU_DATA_ROOT=/path/to/Surya300
+./run_surya300.sh            # or: python3 -m suryasetu.v3
+```
+
+Then open **http://127.0.0.1:8097**. The app opens on **Surya Nagar 300**.
+
+### Where to click first
+
+1. **Home**: the town and the city network map; toggle *Without / With SuryaSetu*.
+2. **SuryaSetu Business**: the mall's bill check and 12-month savings; switch the site to the fertiliser plant.
+3. **Future modules → SuryaSetu Home**: a household's day and its EV recommendation.
+4. **Consumer Portal → Commercial / Industrial**: approve a recommendation and watch the run ID change.
+5. **SuryaSetu Grid**: choose *Viewing as → discom4417* for the DISCOM console and work orders, or *meena4417* for the
+   household view. These demonstration accounts are created when the server starts.
+6. **Economics**: who gains under the SuryaSetu flexibility contract.
+
+### Public data and the transformer studies (optional)
+
+```bash
+bash data/fetch_data.sh                 # Windows: data\fetch_data.ps1   → data/external/ (git-ignored)
+```
+
+The SuryaSetu Grid screens read module runs from `outputs/deck/` (git-ignored, because some runs hold per-home results
+derived from the CEEW meters). Create them once with the public data in place:
+
+```bash
+python -m suryasetu.deck.transformer_backtest   # DT #4417, one year, with M&V
+python -m suryasetu.deck.coordinator            # neighbourhood coordinator (Surya300 cluster)
+python -m suryasetu.deck.ev_coordinator         # EV hosting at 5 / 15 / 30 % over OCPP 1.6J
+python -m suryasetu.deck.battery                # optional shared battery
+python -m suryasetu.deck.backfeed               # LT backfeed and voltage screen
+python -m suryasetu.deck.dlms_sim               # DLMS/COSEM meters → MDMS
+python -m suryasetu.deck.openadr_e2e            # OpenADR 2.0b VTN → VENs
+python -m suryasetu.deck.edge_sim               # edge gateway with the cloud cut
+python -m suryasetu.deck.household              # the household view
+```
+
+Each run gets an ID from a hash of its inputs: the same inputs give the same ID.
+
+## Hackathon real-proof build: SuryaSetu Business on its own
+
+The mall, home and plant workspaces of SuryaSetu Business with their 12-month backtests, the bill check on the MERC
+tariff order and the device simulators (Modbus TCP, OCPP 1.6J):
+
+```powershell
+run_hackathon.bat                       # or: py -3 tools/hackathon_demo.py
+py -3 tools/hackathon_demo.py --check   # end-to-end smoke test, including a fail-safe
+```
+
+Guide: [`docs/hackathon/README.md`](docs/hackathon/README.md).
+
+---
+
+## 5. What the prototype shows
+
+All figures are simulated execution; the source run is named on each screen.
+
+| Where | Without SuryaSetu | With SuryaSetu |
 |---|---|---|
-| Household load, 84 meters, 2020, 15 min | CEEW smart-meter data, Mathura and Bareilly (Harvard Dataverse doi:10.7910/DVN/GOCHJH) | Recorded; CC0 1.0 (public domain), verified on Harvard Dataverse on 14 Dec 2026. As a privacy courtesy the website shows no single-household series in public-safe mode |
-| Weather | NASA POWER | Recorded (reanalysis) |
-| Market prices | IEX DAM, G-DAM, RTM, 2023–2025 | Recorded; curves kept internal |
-| Generation mix | Grid-India 15-minute data, 2025–2026 | Recorded |
-| Emission factor | CEA CO₂ baseline database v21, 0.710 tCO₂/MWh | Official statistic |
-| Network, appliances, participation, contracts, tariffs, costs | Project configuration | Synthetic or assumed |
+| Transformer DT #4417 (251 homes, one year): hours above 80 % of rating | 235 h | **80 h** |
+| DT #4417: insulation ageing (IEC 60076-7) | 213 h | **167 h** |
+| DT #4417: evening peak on alert days | 174 kW | **154 kW** |
+| DT #4417 with 30 % EVs: yearly peak | 216 kW, above rating for about 15 h | **180 kW, never above rating** |
+| Surya Nagar 300: town peak at the grid substation (28 days) | 31,924 kW | **31,249 kW** |
+| Surya Nagar 300: transformers whose own peak drops by more than 0.5 kW | — | **16 of 24** (the others unchanged) |
+| Each business optimising alone vs coordinated: new transformer peaks in 28 days | 359 | **0** |
+| Cloud cut on every alert day: evening peak held by the edge gateway | 174 kW | **155 kW** (154 kW with the cloud) |
 
-Inputs are joined by calendar date and are not contemporaneous. Full register:
-[`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md).
-
-## 6. Install and run
-
-```bash
-python -m pip install -r requirements.txt       # Python 3.10+
-bash data/fetch_data.sh                         # fetches the public data into data/external/ (git-ignored)
-python tools/fullsite_serve.py --public-safe    # then open http://127.0.0.1:8095
-```
-
-The third-party data are not redistributed in this repository, for licence reasons, and must be obtained with
-`data/fetch_data.sh`. The CEEW, IEX and Grid-India copies come from public GitHub repositories named in that script.
-Check each primary source's terms before publishing any figure derived from them.
-
-### Run it in the browser with GitHub Codespaces (no installation)
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Mav-e-r-ick/SuryaSetu)
-
-Click the button, then **Create codespace**. The first start installs the packages and fetches the public data (about
-5–10 minutes); the website then opens by itself on port 8095. If it does not, open the **Ports** tab and click the globe
-icon next to port 8095. Stop the codespace when you finish (GitHub → Codespaces → Stop) to save free hours.
-
-### Online demonstration
-
-The same website can run as a Hugging Face Space (free CPU tier). `deploy/huggingface/` holds the two files the Space
-needs; the Space clones this repository and fetches the public data when it builds. Allow a few minutes for the first
-build. It runs with `--public-safe`.
-
-## 7. Example demonstration
-
-1. **Customer & plan → Customer app → Start Stage 13 plan.** Runs the feasibility-first plan with 88 % of eligible homes
-   enrolled (an ASSUMED SCENARIO). Run `435bc0ee21aaf4c7`, FEASIBLE.
-2. **Advice → Water pump → Accept.** The backend re-optimises the whole site. Run `2bdbb2a7df23e367`, FEASIBLE.
-3. **Read the result on each page for the same run:**
-
-| Measure | Result |
+| Who | Gain under the SuryaSetu flexibility contract (Surya Nagar 300, 28 days) |
 |---|---|
-| FDR-01 overload | 93.3 → 0.0 kWh |
-| SS-1 evening peak | 1,776 → 1,629 kW |
-| Energy | 1,610 kWh shifted; net +1.7 kWh |
-| Procurement-cost reduction | ₹4,073/day |
-| Market-position benefit | ₹4,632/day (assumed portfolio) |
-| Carbon | +1.2 kg (average factor) or −147 kg CO₂/day (time-specific) |
+| DISCOM | **₹61,626** (₹8.0 lakh a year, payback 0.5 years) |
+| Homes and businesses | ₹78,907 |
+| SuryaSetu | ₹26,721 |
+| **Whole system** | **₹1,63,895** (₹21.4 lakh a year, 5-year NPV ₹34.7 lakh) |
 
-4. **DISCOM view → R25 or ACCEPT_FAIL.** With low delivery the overload returns: 65.6 kWh at R25, 93.3 kWh with
-   accept-but-fail.
+| Business site (12 months, real MERC tariff) | Simulated saving | Measured range (M&V, P10–P90) |
+|---|---|---|
+| Shopping mall SITE-281 | ₹6.93 lakh a year | ₹4.92 – ₹15.79 lakh |
+| Fertiliser plant SITE-300 | ₹26.8 lakh a year | ₹19.7 – ₹24.8 lakh |
 
-Script: [`docs/judge/JUDGE_DEMO_SCRIPT.md`](docs/judge/JUDGE_DEMO_SCRIPT.md). Backend-generated values:
-[`docs/judge/DEMO_RESULTS.md`](docs/judge/DEMO_RESULTS.md) (`python tools/judge_demo.py`).
+Annual figures from the 28-day replay are conditional (× 365 / 28), not a validated forecast.
 
-## 8. Tests
+---
+
+## 6. Repository map
+
+| Folder | What is in it |
+|---|---|
+| `suryasetu/v3/` | The product server (`python -m suryasetu.v3`), Surya Nagar 300 integration, finance engine |
+| `suryasetu/deck/` | SuryaSetu Grid modules: transformer backtest, coordinator, EV, battery, backfeed, DLMS, OpenADR, edge, household, DISCOM console, DER-group API |
+| `suryasetu/` (other) | Forecasting, optimisation, M&V, tariffs, security and roles, the earlier engines |
+| `web/v3/` | The web app: `core.js`, `s300.js`, `portal.js` (Home, Consumer Portal), `product.js` and `business.js` (SuryaSetu Home and Business), `deck_grid.js` (SuryaSetu Grid), `citymap.js` (city map), `finance.js` (Economics) |
+| `firmware/relay_esp32/` | ESP32 relay firmware (MQTT, local rules, override) |
+| `tools/` | Demo scripts, device simulators (Modbus BMS, OCPP charger), data tools |
+| `data/catalogue/` | Assumption registers and source catalogues |
+| `docs/` | Method, results, data provenance, limitations; `docs/deck/` for the SuryaSetu Grid modules; `docs/screenshots/` |
+| `tests/`, `experiments/` | The test suite |
+
+---
+
+## 7. Tests
 
 ```bash
-python -m pytest -q tests                        # full suite; needs data/external/
-python -m pytest -q tests/test_stage13.py        # customer feasibility
-python -m pytest -q tests/test_remarket.py       # renewable and market layer
+python -m pytest -q tests experiments -p no:cacheprovider    # full suite: 1,162 passed, 5 skipped (about 35 min)
+python -m pytest -q tests/test_deck_*.py                     # SuryaSetu Grid modules
 ```
 
-Browser tests need Playwright with Chromium (`pip install playwright && playwright install chromium`). Results of the
-release run are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+The full suite needs the Surya300 folder and the public data; the SuryaSetu Grid tests skip a study whose run is missing. Browser tests need Playwright with
+Chromium (`pip install playwright && playwright install chromium`).
 
-## 9. Known limitations
+---
 
-- The network is synthetic. No physical transformer is identified, and no household is mapped to a transformer.
-- The 84 CEEW profiles are repeated across homes. Appliance behaviour is modelled, not metered.
-- The demonstration's 88 % participation is an assumed scenario. Below it, FDR-01 still overloads.
-- One reference day, with prices from a different year. No annual value, NPV or trading profit is computed.
-- No AC power flow, voltage or protection model.
-- Carbon estimates are average-factor or time-specific, not marginal. Avoided curtailment is not computed.
-- The original pitch's per-transformer and national figures are hypotheses. See
-  [`docs/BUSINESS_CASE.md`](docs/BUSINESS_CASE.md).
+## 8. Evidence labels and limitations
 
-Full list: [`docs/ASSUMPTIONS_AND_LIMITATIONS.md`](docs/ASSUMPTIONS_AND_LIMITATIONS.md).
+Every number on screen carries one of four labels:
 
-## 10. Documentation
+| Label | Meaning |
+|---|---|
+| REAL_PUBLIC | from a public source: CEEW meters, NASA POWER, IEX, MERC tariff, CEA emission factor |
+| SYNTHETIC | modelled: the Surya300 sites, devices, EVs and the network |
+| SIMULATED_EXECUTION | what the plan does when run in simulation |
+| ASSUMED | a stated assumption, listed in the assumption registers |
+
+Rules the prototype keeps: shifted energy is not saved energy; a reduction in power-purchase cost is not DISCOM profit;
+network checks are active-power screens, not AC power flow. The SuryaSetu flexibility contract is a proposed
+arrangement, not a tariff in force. Full list: [`docs/ASSUMPTIONS_AND_LIMITATIONS.md`](docs/ASSUMPTIONS_AND_LIMITATIONS.md).
+
+---
+
+## 9. Documentation
 
 | Document | Content |
 |---|---|
-| [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) | Idea, evolution, architecture, current position |
-| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Households, network, flexibility, optimisation, procurement, renewables, participation, incentives, carbon |
-| [`docs/RESULTS_AND_FINDINGS.md`](docs/RESULTS_AND_FINDINGS.md) | Experiments, including negative results |
-| [`docs/BUSINESS_CASE.md`](docs/BUSINESS_CASE.md) | Original business case and the evidence since |
+| [`docs/integration/STARTUP_GUIDE.md`](docs/integration/STARTUP_GUIDE.md) | Detailed start-up options and the earlier networks |
+| [`docs/hackathon/README.md`](docs/hackathon/README.md) | SuryaSetu Business: demo script, real vs simulated, backtests |
+| [`docs/deck/`](docs/deck/) | SuryaSetu Grid modules: transformer year, neighbourhood, EV, battery, backfeed, DISCOM, standards, household, ESP32 flashing |
+| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Households, network, flexibility, optimisation, procurement, carbon |
 | [`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md) | Datasets, licences, periods, evidence classes |
-| [`docs/ASSUMPTIONS_AND_LIMITATIONS.md`](docs/ASSUMPTIONS_AND_LIMITATIONS.md) | Assumptions and unsupported capabilities |
-| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | Using the website |
-| [`docs/API_AND_ARCHITECTURE.md`](docs/API_AND_ARCHITECTURE.md) | Frontend, backend, endpoints, data flow |
-| [`docs/judge/`](docs/judge/) | Demonstration script, scenario, results, limitations, screenshots |
-| [`docs/submission/`](docs/submission/) | Status register, publication review, readiness report |
-| [`RELEASE_NOTES.md`](RELEASE_NOTES.md) | Submission version, tests, commits |
-| `docs/STAGE*.md` and other reports | Detailed stage reports, kept unchanged |
-| [`RESULTS.md`](RESULTS.md) | October 2026 prototype claims ledger (generated) |
-| [`docs/PROTOTYPE_README_OCT2026.md`](docs/PROTOTYPE_README_OCT2026.md) | The October 2026 prototype README (historical) |
+| [`docs/API_AND_ARCHITECTURE.md`](docs/API_AND_ARCHITECTURE.md) | Endpoints and data flow |
+| [`docs/README_HISTORY.md`](docs/README_HISTORY.md) | The earlier README: build history, earlier networks and demonstrators |

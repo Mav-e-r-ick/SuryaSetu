@@ -245,9 +245,6 @@ const disc = SS.pages["ops-discom"];
 SS.pages["ops-discom"] = async el => { await disc(el); if (!on()) return;
   try { const res = await fpost("evaluate", {scenario:"A"}); const d = acc(res, "DISCOM");
     if (!$(".finnote", el)) el.insertAdjacentHTML("afterbegin", `<div class="note finnote small"><b>SuryaSetu financial engine default</b> (ToD tariff, consumer incentive ₹0): DISCOM ${money(d.net_28d)} per 28 days. The ledger below is the Surya300 <b>package method</b> (₹0.5/kWh incentive) kept for reproduction. <a href="#econ/discom">Open the DISCOM business case →</a></div>`); } catch(e){} };
-const land = SS.pages["start-welcome"];
-SS.pages["start-welcome"] = async el => { await land(el); if (!on()) return;
-  try { const res = await fpost("evaluate", {scenario:"A"}); const d = acc(res, "DISCOM"), card = $(".envcard", el);
-    if (card && !$(".finline", card)) card.insertAdjacentHTML("beforeend", `<div class="finline small">Financial engine default (ToD, ₹0 incentive): DISCOM <b>${money(d.net_28d)}</b> per 28 days; consolidated real value <b>${money(res.system.real_net_28d)}</b>. The figure above is the package method with a ₹0.5/kWh incentive. <a href="#econ/overview">Economics →</a></div>`); } catch(e){} };
+/* the Home page shows the SuryaSetu flexibility contract figures directly (portal.js); no extra line here */
 S3.finEval = (rid) => fpost("evaluate", {scenario:"A"});
 })();
