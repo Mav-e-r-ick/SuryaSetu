@@ -188,11 +188,23 @@ async function standardsView(el){
       <p class="muted">Topics: ${rl.topics.map(t => `<code>${esc(t)}</code>`).join(" ")}. Firmware for an ESP32 relay is in firmware/relay_esp32.</p>`, "SIMULATED_EXECUTION")}`;
 }
 
+function evCards(v){
+  if (!v) return "";
+  const m = v.money, x = v.example;
+  return `${kpis([kpi("Meena earns, with her e-car", `${rs(m.per_day_inr, 0)} a day`, `${rs(m.per_month_inr, 0)} a month · ${rs(m.year_inr, 0)} a year`, v.labels.money),
+      kpi("Flexibility payment", `${rs(m.payment_year_inr, 0)} a year`, `${n(m.moved_out_of_peak_kwh_day, 1)} kWh a day moved out of 17:00–22:00, ₹3 × 80 %`, "SIMULATED_EXECUTION"),
+      kpi("Lower ToD bill", `${rs(m.bill_saving_year_inr + m.credit_year_inr, 0)} a year`, `car charged after the evening peak · AC and pump ${rs(m.ac_pump_year_inr, 0)}`, "SIMULATED_EXECUTION"),
+      kpi("Charge delivered by departure", `${n(100 * v.delivery.delivered_kwh / Math.max(v.delivery.need_kwh, 1e-9), 1)} %`, `of the energy she asked for, by the time she leaves (${v.delivery.short_days} short days)`, "SIMULATED_EXECUTION")])}
+    ${card(`Her e-car on ${esc(x.date)}: plugged in ${esc(v.car.plug_in)}, leaves ${esc(v.car.leaves)} · that day ${rs(x.money.total_inr, 0)}`,
+      chart([{name:"Charging as usual", data:x.usual_kw}, {name:"Charging with SuryaSetu", data:x.suryasetu_kw}]) + `<p class="muted">run ${esc(v.run_id)} · ${esc(v.money.note)} · ${esc(v.labels.car)}</p>`, "SIMULATED_EXECUTION")}`;
+}
 async function householdView(el){
   let h;
   try { h = await api("/household"); } catch(e){ refuse(el, "Household (Meena)", e, "Sign in as meena4417: a household sees only its own home; DISCOM and admin are refused."); return; }
   const m = h.money, d = h.day, ov = h.override_effect;
   el.innerHTML = `${head("Meena's home · DT #4417", `Real CEEW meter ${esc(h.meter)} (${esc(h.city)}) with synthetic devices`, ["REAL_PUBLIC", "SYNTHETIC", "SIMULATED_EXECUTION"], "Own home only")}${run(h.run_id)}
+    ${evCards(h.ev)}
+    ${h.ev ? `<h3 style="margin:14px 0 4px;font-size:15px">AC and pump on their own</h3>` : ""}
     ${kpis([kpi("Average per month, 2020", rs(m.per_month_inr, 2), esc(m.note), m.label), kpi("Year bill", `${rs(m.year_usual_inr, 2)} → ${rs(m.year_after_credit_inr, 2)}`, `no-loss credit ${rs(m.no_loss_credit_inr, 2)}`, m.label),
       kpi(`Event day ${d.date}`, `${rs(d.bill_usual_inr, 2)} → ${rs(d.bill_suryasetu_inr, 2)}`, "that day's bill", "SIMULATED_EXECUTION")])}
     ${card("Comfort rules", `<ul>${h.rules.map(r => `<li>${esc(r.en)} <span class="muted">· ${esc(r.hi)}</span></li>`).join("")}</ul>`, "ASSUMED")}

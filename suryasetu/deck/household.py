@@ -156,7 +156,8 @@ def view(token: str | None) -> dict:
     if f is None:
         raise FileNotFoundError("run py -3 -m suryasetu.deck.household first")
     st = C.jload(f / "statement.json")
-    return dict(st, consent=consents())
+    from . import household_ev as HEV
+    return dict(st, consent=consents(), ev=HEV.latest())   # her e-car year, if run (household_ev)
 
 
 def override(token: str | None, minutes: int = OVERRIDE_MIN) -> dict:

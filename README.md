@@ -176,6 +176,7 @@ python -m suryasetu.deck.dlms_sim               # DLMS/COSEM meters → MDMS
 python -m suryasetu.deck.openadr_e2e            # OpenADR 2.0b VTN → VENs
 python -m suryasetu.deck.edge_sim               # edge gateway with the cloud cut
 python -m suryasetu.deck.household              # the household view
+python -m suryasetu.deck.household_ev           # Meena with an e-car, every day of 2020
 ```
 
 Each run gets an ID from a hash of its inputs: the same inputs give the same ID.
@@ -208,6 +209,7 @@ All figures are simulated execution; the source run is named on each screen.
 | Surya Nagar 300: transformers whose own peak drops by more than 0.5 kW | — | **16 of 24** (the others unchanged) |
 | Each business optimising alone vs coordinated: new transformer peaks in 28 days | 359 | **0** |
 | Cloud cut on every alert day: evening peak held by the edge gateway | 174 kW | **155 kW** (154 kW with the cloud) |
+| Meena's home with an e-car (DT #4417, every day of 2020) | charges on arrival, in the evening peak | **₹17 a day (₹523 a month)**: 5.6 kWh a day moved out of 17:00–22:00, 98 % of the charge she asked for delivered by departure |
 
 | Who | Gain under the SuryaSetu flexibility contract (Surya Nagar 300, 28 days) |
 |---|---|
