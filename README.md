@@ -102,56 +102,7 @@ The portfolio view covers the mall, the office and the fertiliser plant; each si
 
 ## 3. Architecture
 
-```mermaid
-flowchart LR
-  subgraph CONSUMER["Consumer side"]
-    H["SuryaSetu Home<br/>households"]
-    B["SuryaSetu Business<br/>malls, offices, plants"]
-    CP["Consumer Portal<br/>residential / commercial / industrial"]
-    CH["WhatsApp / IVR<br/>simulated"]
-  end
-  subgraph CORE["SuryaSetu engine"]
-    F["Forecast<br/>P10 / P50 / P90, 96 blocks a day"]
-    O["Optimiser<br/>within comfort, process and network limits"]
-    C["Transformer coordinator<br/>no new peak on any bank"]
-    MV["M&V and settlement<br/>baseline + placebo, no-loss credit"]
-    R["Run record<br/>one run ID, evidence labels"]
-  end
-  subgraph GRID["Grid side"]
-    G["SuryaSetu Grid<br/>DISCOM console, lineman, business case"]
-    OP["DISCOM Operations<br/>City & Grid Explorer"]
-    S["SLDC System View<br/>aggregate only"]
-    E["Economics<br/>flexibility contract"]
-  end
-  subgraph FIELD["Field and standards (simulated locally)"]
-    M["Smart meters<br/>DLMS/COSEM, IS 15959 → MDMS"]
-    EV["EV chargers<br/>OCPP 1.6J"]
-    RL["Relays and edge gateway<br/>MQTT, ESP32 firmware, offline rules"]
-    AD["OpenADR 2.0b<br/>VTN → VENs"]
-    API["DER-group API<br/>OpenAPI, for ADMS / DERMS"]
-  end
-  subgraph DATA["Data"]
-    D1["Surya300 package<br/>DuckDB / Parquet, read-only"]
-    D2["CEEW meters, NASA POWER,<br/>IEX prices, MERC tariff"]
-  end
-  H -->|approve / modify / override| O
-  B -->|approve / modify| O
-  CP -->|approve / modify| O
-  CH -->|1 run now · 2 keep plan · 3 pause| O
-  D1 --> F
-  D2 --> F
-  F --> O --> C --> R
-  R --> G
-  R --> OP
-  R --> S
-  R --> E
-  C -->|dispatch| AD
-  C -->|dispatch| EV
-  C -->|dispatch| RL
-  M -->|interval data| MV
-  MV --> E
-  G <--> API
-```
+![SuryaSetu architecture](docs/screenshots/00_architecture.png)
 
 **How one decision travels.** A household or a mall reviews tomorrow's recommendation → approves, modifies or keeps
 its schedule → the engine re-plans every site on the network (a new run ID) → transformer, feeder and substation
