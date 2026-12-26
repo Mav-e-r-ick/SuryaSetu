@@ -277,7 +277,9 @@ arrangement, not a tariff in force. Full list: [`docs/ASSUMPTIONS_AND_LIMITATION
 | [`docs/integration/STARTUP_GUIDE.md`](docs/integration/STARTUP_GUIDE.md) | Detailed start-up options and the earlier networks |
 | [`docs/hackathon/README.md`](docs/hackathon/README.md) | SuryaSetu Business: demo script, real vs simulated, backtests |
 | [`docs/deck/`](docs/deck/) | SuryaSetu Grid modules: transformer year, neighbourhood, EV, battery, backfeed, DISCOM, standards, household, ESP32 flashing |
-| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Households, network, flexibility, optimisation, procurement, carbon |
+| [`docs/platform/FORECASTING_METHODOLOGY.md`](docs/platform/FORECASTING_METHODOLOGY.md) | How the P10 / P50 / P90 forecasts are made and tested |
+| [`docs/platform/OPTIMISATION_METHODOLOGY.md`](docs/platform/OPTIMISATION_METHODOLOGY.md) | The optimiser: comfort, process and network limits |
+| [`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`](docs/finance/FINANCIAL_MODEL_METHODOLOGY.md) | The financial engine behind Economics |
 | [`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md) | Datasets, licences, periods, evidence classes |
 | [`docs/API_AND_ARCHITECTURE.md`](docs/API_AND_ARCHITECTURE.md) | Endpoints and data flow |
 | [`docs/README_HISTORY.md`](docs/README_HISTORY.md) | The earlier README: build history, earlier networks and demonstrators |
