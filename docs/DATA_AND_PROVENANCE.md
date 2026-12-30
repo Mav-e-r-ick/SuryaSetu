@@ -36,6 +36,9 @@ it may be used, and how strongly it supports the results. Detailed registers rem
 
 | Input | Where defined | Class |
 |---|---|---|
+| Transformer DT #4417: 251 homes = the 84 CEEW meters once each + 167 reuses of the same meters 1–7 days earlier (readings not scaled or edited); 38 EV and 38 rooftop-PV homes assigned | `suryasetu/realdt.py` `build(assignment="cycle")`; counts in `results/p_annual.json` `meta.provenance` | SYNTHETIC assignment of REAL profiles |
+| Town Surya Nagar 300: 300 sites, 24 transformers, 11 feeders, 3 substations; demand, PV and weather profiles | the Surya300 package generator (seed 1729), read through `suryasetu/s300/` | SYNTHETIC (not derived from the CEEW meters) |
+| Mall and fertiliser plant | Surya300 sites; mall cooling model `suryasetu/sites/mall.py` on NASA POWER weather; 12-month backtest `suryasetu/backtest/` on the MERC tariff | SYNTHETIC sites, REAL_PUBLIC inputs |
 | Full-site network: SS-1, PF-1/2/3, FDR-01, transformers, HT connection, tie TIE-12, ratings | `cities/reference_city.json`, `feeders/s4b_head_tight.json` | SYNTHETIC / ASSUMED |
 | 408 homes on DT-01/02/03 (84 CEEW profiles repeated), 234 eligible | `feeders/s4b_head_tight.json` | SYNTHETIC assignment of REAL profiles |
 | Household devices: 173 AC, 185 pumps, 61 EVs, 61 rooftop PV systems (480 devices) | Engine 2 device models | SYNTHETIC / ASSUMED |

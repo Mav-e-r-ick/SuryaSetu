@@ -329,6 +329,20 @@ Every number on screen carries one of four labels:
 | SIMULATED_EXECUTION | what the plan does when run in simulation |
 | ASSUMED | a stated assumption, listed in the assumption registers |
 
+### Which data is real, and how the larger networks were built
+
+The public household dataset has **84 real smart meters** (CEEW, Mathura and Bareilly, 2020, 15-minute). Everything
+larger is built in one of three ways, each labelled:
+
+| Network | How it is built | Label |
+|---|---|---|
+| Transformer **DT #4417**, 251 homes | The 84 real meters, each used once; the other 167 homes reuse those meters on an earlier day (1–7 days back, picked at random), so each real meter appears about three times. Readings are never scaled or edited. EV and rooftop-solar ownership (15 % of homes each) is assigned. | REAL_PUBLIC profiles, SYNTHETIC assignment |
+| Town **Surya Nagar 300**, 300 sites on 24 transformers | Generated for the prototype with a fixed seed (1729): fictional sites, meters and network; synthetic demand, solar and weather. It is **not** made from the 84 meters and holds no real customer. It shows coordination across transformers, not measured savings. | SYNTHETIC |
+| The **mall** and the **fertiliser plant** | Sites of the synthetic town. The mall's cooling is a physical model (building and chiller) driven by real NASA POWER weather; both are billed for 12 months on the real MERC tariff | SYNTHETIC sites, REAL_PUBLIC inputs |
+
+Reusing a meter on another day keeps each home's real behaviour but correlates the copies, so the diversity of a real
+transformer may differ. The 10-transformer pilot measures it on real customers.
+
 Rules the prototype keeps: shifted energy is not saved energy; a reduction in power-purchase cost is not DISCOM profit;
 network checks are screens (active power, voltage drop, phase imbalance on an assumed phase assignment), not AC
 power flow, and protection is not modelled. The SuryaSetu flexibility contract is a proposed
