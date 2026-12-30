@@ -13,6 +13,7 @@ Then read the documents below in this order.
 | [`hackathon/README.md`](hackathon/README.md) | SuryaSetu Business on its own: demo script, what is real and what is simulated, 12-month backtests |
 | [`ASSUMPTIONS_AND_LIMITATIONS.md`](ASSUMPTIONS_AND_LIMITATIONS.md) | Every assumption and limitation in one place |
 | [`DATA_AND_PROVENANCE.md`](DATA_AND_PROVENANCE.md) | Datasets, licences, periods and evidence classes |
+| [`SYNTHETIC_DATA_METHOD.md`](SYNTHETIC_DATA_METHOD.md) | How the synthetic town and DT #4417 are generated: every equation, and the 36 checks that prove the stored data follows them |
 
 ## Methods
 

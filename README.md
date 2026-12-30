@@ -344,6 +344,9 @@ Reusing a meter on another day keeps each home's real behaviour but correlates t
 transformer may differ. The 10-transformer pilot measures it on real customers.
 
 How the synthetic town was generated, part by part: [`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md#how-the-synthetic-town-surya-nagar-300-was-generated).
+Every equation of both constructions, and a proof that the stored data follows them (36 of 36 checks, including a
+value-by-value regeneration from the seed): [`docs/SYNTHETIC_DATA_METHOD.md`](docs/SYNTHETIC_DATA_METHOD.md),
+run with `py -3 tools/verify_synthetic_data.py --check`.
 
 Rules the prototype keeps: shifted energy is not saved energy; a reduction in power-purchase cost is not DISCOM profit;
 network checks are screens (active power, voltage drop, phase imbalance on an assumed phase assignment), not AC

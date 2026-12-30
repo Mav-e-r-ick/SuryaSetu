@@ -70,6 +70,7 @@ the 28-day run. Nothing in it is measured, and it is not derived from the CEEW m
 Where a result needs real inputs, SuryaSetu replaces the package's: the mall's cooling runs on real NASA POWER
 weather, and the mall and plant bills use the real MERC tariff. Transformer DT #4417 does not use the generator: its
 251 homes are the 84 CEEW meters plus 167 reuses of the same meters 1–7 days earlier (`suryasetu/realdt.py`).
+Equations and proof: [`SYNTHETIC_DATA_METHOD.md`](SYNTHETIC_DATA_METHOD.md).
 
 ## 4. How data are joined
 
