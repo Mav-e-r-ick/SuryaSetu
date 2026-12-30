@@ -50,7 +50,6 @@ Audit documents:
 - [GAP_ANALYSIS](GAP_ANALYSIS.md)
 - [REUSE_MODIFY_BUILD_DECISIONS](REUSE_MODIFY_BUILD_DECISIONS.md)
 
-Handover: [HANDOVER_REPORT](HANDOVER_REPORT.md).
 
 - Diagrams: `diagrams/` (architecture, ER, data flow, journeys, automation state; Mermaid source and SVG/PNG).
 - Figures: `figures/` (regenerate with `python tools/platform_reports.py`).

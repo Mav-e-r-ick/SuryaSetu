@@ -15,7 +15,7 @@ The original `platform/demonstrator` history was built in a sandbox on top of `m
 
 Other facts about the base:
 
-- Repository folder: `C:\Users\mysti\Downloads\SuryaSetu_RealProof`.
+- Repository folder: the clone of this repository.
 - The import adds 498 files (+53,351 / −299 lines) against `main`. No file from `7dfc77f` is missing in the snapshot.
 - The intermediate commits (V3.1 → V3.2 → Surya300 → redesign → competition → finance → product, ending `c78ab9a` → `39d29da`) are **not** individually present. `git show --stat 39d29da` cannot be run. The product layer's own file list is in `docs/product/COMPONENT_INVENTORY.md`.
 
@@ -39,7 +39,7 @@ Data boundary:
   - `pymodbus` (WP7);
   - `ocpp` (WP7);
   - `hypothesis` (WP1 property tests; optional).
-- Surya300: `C:\Users\mysti\Downloads\Energy Dataset\Suryasetu Master\02_DATA_FOUNDATION\Surya300`, read-only. The checksum test is `tests/test_s300_experience.py::test_package_checksum_unchanged` (expected `fac23dc4…`).
+- Surya300: the unzipped `Surya300` folder (path in `surya300_path.txt`), read-only. The checksum test is `tests/test_s300_experience.py::test_package_checksum_unchanged` (expected `fac23dc4…`).
 
 ## 3. Test baseline
 
