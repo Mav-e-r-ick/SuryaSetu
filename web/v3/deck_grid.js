@@ -122,7 +122,10 @@ async function caseView(el){
     ${kpis([kpi("Recurring, claimable now (central)", rs(b.recurring_assumed_value_inr.central), `low ${rs(b.recurring_assumed_value_inr.low)} · high ${rs(b.recurring_assumed_value_inr.high)}`, "ASSUMED"),
       kpi("Recurring if the M&V verified (central)", rs(b.recurring_if_verified_inr.central), "not the case in A1", "ASSUMED"),
       kpi("Purchase spread, simulated", rs(sp.simulated_inr), `DISCOM keeps ${rs(sp.discom_net_simulated_inr)} after ToD and credits; M&V P50 ${rs(sp.verified_inr.p50)}`, sp.label),
-      kpi("Kit for this transformer", rs(b.kit.capex_inr), `${rs(b.kit.incentives_inr_yr)}/yr enrolment incentives`, "ASSUMED")])}
+      kpi("EV-first kit for this transformer", rs(b.kit.capex_inr), `${rs(b.kit.incentives_inr_yr)}/yr enrolment incentives`, "ASSUMED")])}
+    ${b.kit.cases ? card("Kit cost in two cases: devices supplied, or already owned by the homes", tbl(b.kit.cases, [["Kit", r => esc(r.kit)], ["Case", r => esc(r.case)], ["Devices", r => esc(r.devices)],
+      ["One-off", r => rs(r.capex_inr)], ["Incentives a year", r => rs(r.incentives_inr_yr)], ["DISCOM net a year before fee", r => r.net_before_fee_inr_yr == null ? "—" : rs(r.net_before_fee_inr_yr)],
+      ["Payback", r => r.payback_months == null ? "does not pay back" : `${r.payback_months.toFixed(1)} months`]]) + `<p class="muted">${esc(b.kit.note)}</p>`, "ASSUMED kit prices · SIMULATED saving") : ""}
     ${card(`Beside it: the Surya300 base case (${s3.days} days)`, `<p><b>DISCOM net ${rs(s3.discom_net_inr)}</b> ${run(s3.run_id)}</p>` + tbl(s3.bridge, [["Bridge item", r => esc(r.item)], ["₹", r => rs(r.inr)]]) + `<p class="muted">${esc(s3.note)}</p>`, s3.label)}
     <p class="muted">${esc(sp.note)}</p>`;
 }

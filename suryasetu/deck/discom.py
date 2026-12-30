@@ -209,11 +209,28 @@ def business_case() -> dict:
                          "to consumers is counted.")
     except Exception as ex:  # the package may be absent in a test environment
         s300 = dict(error=str(ex))
-    kit = EC.kit_cost(a1["transformer"]["provenance"]["ev_homes"], a1["transformer"]["provenance"]["ac_controllers"],
-                      a1["transformer"]["provenance"]["pump_relays"])
+    pv = a1["transformer"]["provenance"]
+    kit = EC.kit_cost(pv["ev_homes"], 0, 0)               # the EV-first kit the roll-out starts with
+    import json
+    ann = C.ROOT / "results" / "p_annual.json"
+    eco = json.loads(ann.read_text(encoding="utf-8")).get("economics", {}) if ann.exists() else {}
+    kit_cases = []
+    for name, devices, key, n_ac, n_pump in (("EV-first", f"{pv['ev_homes']} EV", "ev_only_kit", 0, 0),
+                                             ("Full", f"{pv['ev_homes']} EV + {pv['ac_controllers']} AC + {pv['pump_relays']} pump",
+                                              "full_kit", pv["ac_controllers"], pv["pump_relays"])):
+        for owned, case in ((False, "devices supplied"), (True, "devices already owned")):
+            k = EC.kit_cost(pv["ev_homes"], n_ac, n_pump, owned=owned)
+            e = eco.get(key + ("_owned" if owned else ""), {})
+            kit_cases.append(dict(kit=name, case=case, devices=devices, capex_inr=k["capex_rs"],
+                                  incentives_inr_yr=k["incentives_rs_yr"], net_before_fee_inr_yr=e.get("discom_net_before_fee_rs_yr"),
+                                  payback_months=e.get("payback_months_headline")))
     yearly = [it for it in items if it["unit"] == "per year"]
     total = {k: sum(it["value_inr"][k] for it in yearly if it.get("claimable", True)) for k in ("low", "central", "high")}
     if_verified = {k: sum(it["value_inr"][k] for it in yearly) for k in ("low", "central", "high")}
     return dict(transformer=DT_ID, run_id=a1["run_id"], items=items, purchase_spread=spread, surya300_base_case=s300,
-                recurring_assumed_value_inr=total, recurring_if_verified_inr=if_verified, kit=dict(capex_inr=kit["capex_rs"], incentives_inr_yr=kit["incentives_rs_yr"]),
+                recurring_assumed_value_inr=total, recurring_if_verified_inr=if_verified, kit=dict(capex_inr=kit["capex_rs"], incentives_inr_yr=kit["incentives_rs_yr"], cases=kit_cases,
+                         note="ASSUMED prices (suryasetu/economics.py); the saving is the same in both cases, only what is bought "
+                              "changes. Devices already owned: the home links its own connected EV charger, Wi-Fi AC or smart "
+                              "plug, and only the edge gateway is bought; that the maker's app accepts a schedule is checked "
+                              "in the pilot."),
                 per="one transformer (DT #4417), one year", label="ASSUMED values with ranges, beside simulated and verified figures")
