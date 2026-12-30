@@ -309,7 +309,7 @@ Full results: [`docs/competition/GRID_AND_ECONOMICS_CHECKS.md`](docs/competition
 ## 7. Tests
 
 ```bash
-python -m pytest -q tests experiments -p no:cacheprovider    # full suite: 1,162 passed, 5 skipped (about 35 min)
+python -m pytest -q tests experiments -p no:cacheprovider    # full suite: 1,173 passed, 5 skipped (30–60 min)
 python -m pytest -q tests/test_deck_*.py                     # SuryaSetu Grid modules
 ```
 
