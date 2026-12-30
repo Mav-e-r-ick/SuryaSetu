@@ -8,7 +8,7 @@ Written by `python tools/results_md.py` from `results/*.json`. Do not edit by ha
 
 Demo night 19 Jun 2020: 251 real homes, re-planned every 15 min. Day peak 188 → 179 kW (94% → 89% of rating); evening (18–23 h) peak cut 15 kW; 61 kWh out of 6–11 PM; insulation ageing −32%; DISCOM purchase saving ₹136/day, net of ToD and credits ₹44/day.
 
-Year (52 real days of 2020, re-plan 60 min): peak cut 19.2 kW mean (19%), 18.4 kW on the heaviest fifth; 42 kWh/day into solar hours; purchase saving ₹1.39 L/yr at real IEX 2024 prices, net of ToD and credits ₹1.04 L. EV-only kit ₹0.68 L: payback 14 months before the fee, 31 after it.
+Year (52 real days of 2020, re-plan 60 min): peak cut 19.2 kW mean (19%), 18.4 kW on the heaviest fifth; 42 kWh/day into solar hours; purchase saving ₹1.39 L/yr at real IEX 2024 prices, net of ToD and credits ₹1.04 L. EV-only kit ₹0.48 L: payback 10 months (SuryaSetu's fee starts once the kit is repaid; 22 if it ran from day one).
 
 | EV case | Mean peak cut on heaviest days | Worst loading without → with |
 |---|---|---|
@@ -53,7 +53,7 @@ Pilot cluster: 10 DTs, 2,561 real homes; above nameplate on their worst real day
 | DIFFERENT | ≈45 kW (≈25%) less evening peak per 250 kVA DT | 45 kW · 25% | Year on real data: −19 kW mean (19%), −18 kW (10%) on the heaviest fifth of days, 10% on the 16 days whose uncontrolled peak is ≥ 150 kW (ratio of mean peaks 16%); 19 Jun 2020: −9 kW (5%); with the shared battery −26 kW |
 | DIFFERENT | 110 kWh/day moved into solar hours | 110 kWh/day | Year mean: 42 kWh/day added in solar hours; 82 kWh/day out of 6–11 PM |
 | DIFFERENT | ₹1.65 lakh/yr DISCOM savings | ₹1.65 L/yr (₹5 spread × 300 days) | ₹5 spread × 300 days: ₹1.23 L; real IEX 2024 prices × 365 days: ₹1.39 L; net of the households' ToD discount and no-loss credits: ₹1.04 L (95% interval of the real-price figure ₹1.17–1.61 L). The ₹5 spread × 300 days is the deck's method; the real-price line is the one to quote |
-| DIFFERENT | Payback ≈9 months on ₹1.2 lakh hardware | ≈9 months | Deck method (₹1.2 L kit, ₹5 spread × 300 d): 13.0 months. Real-price waterfall, EV-only kit (₹0.68 L): gross ₹138k − ToD revenue ₹34k − credits ₹0k = verified ₹104k − incentives & cloud ₹46k → payback 14 months before the SuryaSetu fee, 31 months after a 30% fee. Full kit (260 devices, ₹3.89 L): does not pay back before fee, does not pay back after |
+| DIFFERENT | Payback ≈9 months on ₹1.2 lakh hardware | ≈9 months | Deck method (₹1.2 L kit, ₹5 spread × 300 d): 13.0 months. Real-price waterfall, EV-only kit (₹0.48 L): gross ₹138k − ToD revenue ₹34k − credits ₹0k = verified ₹104k − incentives & cloud ₹46k → payback 10 months, with SuryaSetu's 30% fee starting once the kit is repaid (22 months if it ran from day one). Full kit (260 devices, ₹3.36 L): does not pay back before fee, does not pay back after |
 | DIFFERENT | 4.5 GW of evening flexibility at 1 lakh DTs (> 4.2 GW shortfall) | 4.5 GW | 1.9 GW (year mean), 1.7 GW (Apr–Sep) |
 | DIFFERENT | 3.3 TWh/yr absorbed in solar hours (> 2.3 TWh curtailed) | 3.3 TWh/yr | 1.5 TWh/yr |
 | DIFFERENT | ₹1,650 cr/yr DISCOM savings at 1 lakh DTs | ₹1,650 cr | ₹1,493 cr (₹5 spread, 365 d); ₹1,387 cr (real IEX) |

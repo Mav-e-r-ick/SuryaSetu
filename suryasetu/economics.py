@@ -10,8 +10,11 @@ KIT = {
     "ev_controller_rs": 1_000,        # [PRICE] Wipro 16A Wi-Fi smart plug with metering, Rs 899 retail (Smartprix) + GST margin
     "ac_controller_rs": 1_200,        # [ASSUME] Wi-Fi IR AC controller, retail Rs 1,000-1,500
     "pump_relay_rs": 900,             # [ASSUME] Wi-Fi/LoRa smart relay with contactor for a pump or geyser
-    "edge_gateway_rs": 15_000,        # [ASSUME] DT edge gateway (4G + LoRa/Wi-Fi bridge), BOM estimate
-    "install_rs_per_device": 400,     # [ASSUME] enrolment + install visit
+    "edge_gateway_rs": 6_000,         # [ASSUME] lean DT edge gateway: 4G router + single-board computer running the
+                                      #   local fallback rules (was a Rs 15,000 BOM estimate for a dedicated box)
+    "install_rs_per_device": 100,     # [ASSUME] self-install for plug-in devices (EV smart plug, IR AC controller):
+                                      #   WhatsApp video guide + courier and enrolment; a visit only on request (was Rs 400)
+    "install_rs_visit": 400,          # [ASSUME] electrician visit, kept for hard-wired pump / geyser relays
 }
 OPEX = {
     "cloud_support_rs_yr": 12_000,    # [DECK] software/ops per DT per year
@@ -25,13 +28,15 @@ VALUE = {
 }
 PRICING = {
     "saas_rs_per_dt_month": 3_000,    # [ASSUME] proposed price to the DISCOM
+    "fee_after_kit_payback": True,    # [ASSUME] proposed term: SuryaSetu's share of the verified saving starts only once
+                                      #   the DISCOM has recovered the kit, so its payback is the before-fee figure
 }
 
 
 def kit_cost(n_ev: int, n_ac: int, n_pump: int) -> dict:
     devices = n_ev + n_ac + n_pump
     capex = (n_ev * KIT["ev_controller_rs"] + n_ac * KIT["ac_controller_rs"] + n_pump * KIT["pump_relay_rs"]
-             + KIT["edge_gateway_rs"] + devices * KIT["install_rs_per_device"])
+             + KIT["edge_gateway_rs"] + (n_ev + n_ac) * KIT["install_rs_per_device"] + n_pump * KIT["install_rs_visit"])
     incent = 12 * (n_ev * OPEX["ev_incentive_rs_month"] + n_ac * OPEX["ac_incentive_rs_month"])
     return dict(devices=devices, n_ev=n_ev, n_ac=n_ac, n_pump=n_pump, capex_rs=capex, incentives_rs_yr=incent)
 
@@ -68,6 +73,8 @@ def dt_economics(value_purchase_rs_yr: float, kit: dict, hours_above_100_base: f
         discom_net_before_fee_rs_yr=net_before, discom_net_rs_yr=net_after,
         payback_months_bottom_up=pb(kit["capex_rs"], net_before),
         payback_months_after_fee=pb(kit["capex_rs"], net_after),
+        payback_months_headline=pb(kit["capex_rs"], net_before if PRICING["fee_after_kit_payback"] else net_after),
+        fee_after_kit_payback=PRICING["fee_after_kit_payback"],
         payback_months_deck_kit=pb(deck_hardware_rs, value_purchase_rs_yr - software_rs_yr),
         saas_rs_yr=PRICING["saas_rs_per_dt_month"] * 12,
     )

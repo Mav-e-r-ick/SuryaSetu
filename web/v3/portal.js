@@ -60,11 +60,14 @@ const afterRun = r => { S3.prev = S3.run; S3.run = r; S3.cache = {}; SS.renderHe
 const N = U.NAV300, keep = {sim:N.sim, plan:N.plan, batch:N.batch, impact:N.impact, re:N.re, ev:N.ev};
 Object.keys(N).forEach(k => delete N[k]);
 Object.assign(N, {start:[["welcome","Welcome"]],
-  customer:[["home","Home"],["industry","Industry"],["commercial","Commercial"],["office","Office"]],
+  customer:[["commercial","Commercial"],["industry","Industry"],["office","Office"]],
   ops:[["overview","Overview"],["explorer","Network map"],["transformer","Transformers"],["feeder","Feeders"],["flex","Flexibility"],["demand","Demand & procurement"],["discom","Financial performance"],["portfolio","Customer portfolio"]],
   sldc:[["system","System overview"],["supply","Supply-mix scenario"],["flex","Aggregated flexibility"],["compare","Scenario comparison"]],
   integ:[["centre","Integration Centre"]]}, keep);
-const ALIAS = {"customer/sites":"ops/portfolio", "customer/industrial":"customer/industry", "customer/tomorrow":"customer/home", "ops/sldc":"sldc/system"};
+/* A modelled home of the network opens from DISCOM Operations (network map, customer portfolio); it is not a Consumer
+   Portal workspace: households use SuryaSetu Home. */
+SS.HIDDEN = Object.assign(SS.HIDDEN || {}, {"customer-home":1});
+const ALIAS = {"customer/sites":"ops/portfolio", "customer/industrial":"customer/industry", "customer/tomorrow":"customer/commercial", "ops/sldc":"sldc/system"};
 const PLAN_AREAS = ["sim","plan","batch","impact","re"];
 const LABELS = {s300:{customer:"Consumer Portal", ops:"DISCOM Operations"}, legacy:{customer:"Customer & Plan", ops:"Operations"}};
 function decorateAreas(){
@@ -119,20 +122,20 @@ reg("start-welcome", async (el, r) => {
       <div><div class="v" style="font-size:14px"><code>${esc(r.run_id)}</code></div><div class="l">active run · ${esc(r.label)}</div></div></div>
       <div class="tiny muted mt">Data ${esc(st.run_id)} v${esc(st.package_version)} · ${esc(st.period.start)} → ${esc(st.period.end)} (historical replay) · package integrity: ${esc((st.integrity || {}).state || "checking")}.
         Network: change it in the header selector.</div></div></div>
-    <div class="portals">${[["c","home","Consumer Portal","customer","home","Four facility workspaces with their own equipment, constraints and plans.",["Home · EV charging, pumps, solar, battery","Industry · ammonia–urea plant, protected process","Commercial mall · HVAC, chillers, EV chargers","Office · working hours, HVAC, water treatment"]],
+    <div class="portals">${[["c","mall","Consumer Portal","customer","commercial","Facility workspaces for businesses, with their own equipment, constraints and plans. Households use SuryaSetu Home.",["Commercial mall · EV chargers and chiller pre-cooling","Industry · fertiliser plant, packing line, protected process","Office · working hours, HVAC, water treatment","Annual savings on the real MERC tariff, as in SuryaSetu Business"]],
       ["d","discom","DISCOM Operations","ops","overview","Distribution network, flexibility portfolio, procurement context and programme economics.",["Network map: substation → feeder → transformer → site","Transformer loading and thermal screen","Available, approved, scheduled and simulated flexibility","Financial result, including the negative base case"]],
       ["s","sldc","SLDC System View","sldc","system","Aggregated system demand, net load, ramps and flexibility, with a labelled supply-mix scenario.",["Aggregate demand and uncertainty","Net load and evening ramp","Flexibility by portfolio","Scenario comparison; no site-level data"]]].map(([c, i, t, a, p, d, li]) =>
       `<a class="pcard" href="#${a}/${p}"><div class="pi ${c}">${ic(i, "lg")}</div><h3>${t}</h3><p>${d}</p><ul>${li.map(x => `<li>${x}</li>`).join("")}</ul><div class="go">Enter →</div></a>`).join("")}</div>
     <div class="panel"><h3>How one consumer decision reaches the electricity system</h3><div class="journey mt">${[
-      ["Consumer decision","A household reviews tomorrow's plan for its EV charger."], ["Recommendation","SuryaSetu proposes a solar-hour window and explains why."],
-      ["Approval","The household approves, modifies or rejects it."], ["Scheduling","The engine re-runs all 300 sites: a new run ID."],
+      ["Consumer decision","A plant reviews tomorrow's plan for its packing line."], ["Recommendation","SuryaSetu proposes a solar-hour window and explains why."],
+      ["Approval","The plant approves, modifies or rejects it."], ["Scheduling","The engine re-runs all 300 sites: a new run ID."],
       ["Distribution impact","Transformer, feeder and substation loading, and DISCOM economics, update."], ["System impact","The SLDC sees the aggregate change in demand, ramp and flexibility."]].map(([b, t]) => `<div class="st"><b>${b}</b>${t}</div>`).join("")}</div>
       <div class="tiny muted mt">Every portal shows the same run ID, its baseline, its inputs and its evidence class. Delivery is simulated; verified physical delivery is unavailable.</div></div>
     <div class="grid g3 mt"><a class="pcard" href="#integ/centre"><div class="pi d">${ic("plug", "lg")}</div><h3>Integration Centre</h3><p>Smart meters, EV chargers, DR, BMS, plant systems, DISCOM and SLDC pathways, with honest connection statuses.</p></a>
       <a class="pcard" href="#sim/scenario"><div class="pi s">${ic("gear", "lg")}</div><h3>Planning &amp; analysis</h3><p>Scenarios and stress cases, flexibility planner, Run Batch, impact and renewable studies.</p></a>
       <a class="pcard" href="#ev/data"><div class="pi c">${ic("shield", "lg")}</div><h3>Verification &amp; Evidence</h3><p>Data source integrity, engine reproduction proof, forecast benchmark and limitations.</p></a></div>`;
   $("#lgTour", el).onclick = () => Tour.start();
-  $("#lgCons", el).onclick = () => SS.go("customer", "home");
+  $("#lgCons", el).onclick = () => SS.go("customer", "commercial");
 });
 
 /* ================================================================== CONSUMER: facility workspace */
@@ -148,7 +151,7 @@ const facility = fac => async (el, r) => {
   const [s, d, rec] = await Promise.all([S3.c("site:" + sid, `site/${sid}`), S3.c(`sd:${sid}:${S3.sel.date}`, `site/${sid}/day?date=${S3.sel.date}`),
     S3.c(`rec:${sid}:${S3.sel.date}`, `recommendation/${sid}?date=${S3.sel.date}`)]);
   const m = s.site, list = dir.facilities[fac];
-  el.innerHTML = `<div class="fac-head"><div class="fac-id"><div class="badge-ic">${ic(FAC[fac].icon, "xl")}</div><div><div class="small muted">Consumer Portal · ${FAC[fac].title}</div>
+  el.innerHTML = `<div class="fac-head"><div class="fac-id"><div class="badge-ic">${ic(FAC[fac].icon, "xl")}</div><div><div class="small muted">${fac === "home" ? "DISCOM Operations · network site, modelled home" : "Consumer Portal · " + FAC[fac].title}</div>
       <h2>${esc(m.display)}</h2><div class="small muted">${esc(sid)} · ${esc(s.path.slice(1, 4).join(" › "))} · ${esc(s.status)}</div></div></div>
     <div class="fac-ctl"><label>Demonstration account<select id="fsel">${list.map(x => `<option value="${x.site_id}" ${x.site_id === sid ? "selected" : ""}>${x.site_id} · ${esc(x.display)} · ${esc(x.job)}${x.pv ? " · PV" : ""}${x.battery ? " · battery" : ""}</option>`).join("")}</select></label>
       <label>Replay day${dateSel("fdate", S3.sel.date)}</label><span class="pill b" title="Historical demonstration replay of 2–29 March 2026">HISTORICAL REPLAY</span></div></div>
@@ -175,14 +178,26 @@ const decide = async (ctx, action, hour) => {
   } catch(e){ toast(`<span style="color:#ffd2d2">Decision not applied: ${esc(e.message)}</span>`); SS.render(); }
 };
 
+/* SuryaSetu Business is the record for the malls and the plant: the 12-month backtest on the real MERC tariff.
+   The Consumer Portal shows the same figures for the same site; it does not price the site again. */
+const BIZ_SITES = new Set([...Array.from({length:10}, (_, i) => `SITE-${281 + i}`), "SITE-300"]);
+S3.bizrec = S3.bizrec || {};
+const bizRec = sid => !BIZ_SITES.has(sid) ? Promise.resolve(null) : (S3.bizrec[sid] || (S3.bizrec[sid] = SS.api(`/api/product/business/savings?site_id=${sid}`,
+  {headers:{"X-SuryaSetu-Account":(S3.prod && S3.prod.acc && S3.prod.acc.biz) || "ACC-BIZ-DEMO"}}).then(x => x && x.available ? x : null).catch(() => { delete S3.bizrec[sid]; return null; })));
+const lk = v => `₹${(v / 1e5).toLocaleString("en-IN", {maximumFractionDigits:2})} lakh`;
+// Headline saving: the lower of the simulated saving and the verified P50, so it never exceeds what M&V on the same data supports.
+const headSave = h => { const s = h.simulated_true_saving_inr, p = h.verified_saving_inr.p50;
+  return p < s ? {v:p, why:`verified P50 · simulated ${lk(s)} lies above the measured range`} : {v:s, why:"simulated · inside the measured range"}; };
+const openBiz = (sid, page) => { try { sessionStorage.setItem("ssBizSite", sid); } catch(e){} SS.go("biz", page || "backtest"); };
 /* ---------- tabs ---------- */
 const TAB = {};
 TAB.overview = async ({fac, sid, s, d, rec, main, r}) => {
+  const br = await bizRec(sid);
   const t = d.day_totals, pvk = d.pv_kw.reduce((a, b) => a + b, 0) / 4, dem = d.coordinated_kw.reduce((a, b) => a + b, 0) / 4;
   const ch = d.charge_kw.reduce((a, b) => a + b, 0) / 4, dis = d.discharge_kw.reduce((a, b) => a + b, 0) / 4, m = s.site;
   main.innerHTML = `<div class="kpis">${[["Consumption", kwh(dem, 1), "coordinated, this day", ""], ["Solar", s.pv.installed ? kwh(pvk, 1) : "no PV", s.pv.installed ? `${fmt(s.pv.dc_kwp, 1)} kWp system` : "", "sun"],
       ["Grid import", kwh(t.import_kwh, 1), `unmanaged ${kwh(t.baseline_import_kwh, 1)}`, "blu"], ["Export", kwh(t.export_kwh, 1), "to the grid", ""],
-      ["Bill (assumed tariff)", rs(t.bill_inr, 0), `unmanaged ${rs(t.baseline_bill_inr, 0)}`, "grn"], ["Plan status", stPill(rec.status), rec.delivery, ""]].map(([l, v, n, c]) =>
+      (br ? ["Saving a year · real MERC tariff", lk(headSave(br.headline).v), `12-month backtest · ${headSave(br.headline).why}`, "grn"] : ["Bill (assumed tariff)", rs(t.bill_inr, 0), `unmanaged ${rs(t.baseline_bill_inr, 0)}`, "grn"]), ["Plan status", stPill(rec.status), rec.delivery, ""]].map(([l, v, n, c]) =>
       `<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("")}</div>
     <div class="grid g2"><div class="panel flow"><h3>Energy flow, ${esc(d.date)} (simulated replay)</h3>${flowSvg(pvk, dem, t.import_kwh, t.export_kwh, ch, dis, FAC[fac].icon)}</div>
       <div class="panel"><h3>${ic("chat")} Next decision</h3><div class="rec-title">${esc(rec.title)}</div><div>${stPill(rec.status)} <span class="small muted">${esc(rec.status_note)}</span></div>
@@ -202,8 +217,8 @@ function facilityCard(fac, s, d){
     Only the downstream ${esc(j.equipment || "packing")} block (${fmt(j.rated_kw || 0, 0)} kW, ${fmt((j.duration_min || 0) / 60, 1)} h) may move, within product-buffer limits.</div>${kvs([["Supply", esc(s.path.slice(1, 4).join(" › "))], ["Contract limit", kw(m.limit_kw, 0)], ["Process equipment modelled", `${eq.length} assets, ${eq.filter(q => q.eligible).length} flexible`]])}</div>`; }
   const hrs = `${String(m.opening).padStart(2, "0")}:00–${String(m.closing).padStart(2, "0")}:00`;
   if (fac === "commercial") return `<div class="panel"><h3>${ic("mall")} Occupancy and comfort</h3>${kvs([["Opening hours", hrs], ["Floor area", `${fmt(m.area_m2, 0)} m²`], ["Design occupancy", fmt(m.occupants, 0)],
-    ["HVAC / chillers", "comfort-critical: not dispatched by the model"], ["Life safety", "protected"], ["Flexible job", `${esc(m.job)} · ${fmt(m.job_kw, 1)} kW`]])}
-    <div class="tiny muted mt">Comfort boundaries are protected by keeping HVAC out of the optimisation; no chiller setpoint is changed.</div></div>`;
+    ["Flexible loads", `${esc(m.job)} (${fmt(m.job_kw, 1)} kW) and chiller pre-cooling before opening`], ["Comfort", "pre-cooling stays within the comfort band during opening hours"], ["Life safety", "protected, never switched"]])}
+    <div class="tiny muted mt">The same loads, tariff and 12-month results as in SuryaSetu Business.</div></div>`;
   return `<div class="panel"><h3>${ic("office")} Working hours and occupancy</h3>${kvs([["Working hours", hrs], ["Occupancy assumption", `${fmt(m.occupants, 0)} people on working days`], ["Floor area", `${fmt(m.area_m2, 0)} m²`],
     ["HVAC", "comfort-critical in working hours: not dispatched"], ["Flexible job", `${esc(m.job)} · ${fmt(m.job_kw, 1)} kW`], ["Lighting", "modelled as a fixed load"]])}
     <div class="tiny muted mt">Office demand follows the working week; the History tab shows weekday and weekend profiles.</div></div>`;
@@ -313,6 +328,17 @@ TAB.recs = async (ctx) => {
   $("#raU", main).onclick = () => decide(ctx, "undo");
 };
 TAB.cost = async ({sid, s, d, main}) => {
+  const br = await bizRec(sid);
+  if (br){
+    const h = br.headline, v = h.verified_saving_inr, en = br.energy || {};
+    main.innerHTML = `<div class="kpis">${[["Saving a year", lk(headSave(h).v), `12-month backtest · ${headSave(h).why}`], ["Measured range (M&V)", `${lk(v.p10)} – ${lk(v.p90)}`, "P10 – P90 against the baseline year"],
+        ["Share of the bill", `${fmt(h.verified_saving_pct_of_baseline_bill.p50, 2)} %`, "P50 of the verified saving"], ["Placebo test", br.placebo && br.placebo.passed ? "passed" : "not passed", "the baseline finds no saving where none was made"]].map(([l, x, n]) => `<div class="kpi grn"><div class="l">${l}</div><div class="v">${x}</div><div class="n">${n}</div></div>`).join("")}</div>
+      <div class="panel"><h3>Where these figures come from</h3>${kvs([["Tariff", "Real MERC tariff order for TPC-D, applied line by line"], ["Period", `${esc(br.period.reporting_year)} against baseline ${esc(br.period.baseline_year)}`], ["Run", `<code>${esc(br.run_id || "")}</code>`]])}
+        <div class="tiny muted mt">These are the same figures as in SuryaSetu Business for ${esc(sid)}. The flexibility payment under the proposed contract is shown in Economics.</div>
+        <div class="actions"><button class="approve" id="goBiz">Open the bill check and savings in SuryaSetu Business</button></div></div>`;
+    $("#goBiz", main).onclick = () => openBiz(sid, "backtest");
+    return;
+  }
   const h = await S3.c("hist:" + sid, `site/${sid}/history`);
   main.innerHTML = `<div class="kpis">${[["Bill this day", `${rs(d.day_totals.baseline_bill_inr, 0)} → ${rs(d.day_totals.bill_inr, 0)}`], ["28-day bill", `${rs(h.unmanaged_bill_inr.reduce((a, b) => a + b, 0), 0)} → ${rs(h.bill_inr.reduce((a, b) => a + b, 0), 0)}`],
       ["Energy moved (28 d)", kwh(h.shifted_kwh.reduce((a, b) => a + b, 0), 1)]].map(([l, v]) => `<div class="kpi grn"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("")}</div>
@@ -526,15 +552,15 @@ reg("integ-centre", async (el, r) => {
 /* ================================================================== guided demonstration */
 const STEPS = [
   {t:"SuryaSetu landing page", p:"What the product does, the three portals and the active environment.", go:() => SS.go("start", "welcome")},
-  {t:"Enter the Consumer Portal", p:"Four facility workspaces: Home, Industry, Commercial and Office.", go:() => { S3.sel.tab.home = "overview"; SS.go("customer", "home"); }},
-  {t:"Select a household", p:"Demonstration account SITE-001 and its EV charger, on replay day 26 March 2026 (the package's own replay day).", go:() => { S3.sel.fac.home = "SITE-001"; S3.sel.date = "2026-03-26"; S3.sel.tab.home = "overview"; SS.go("customer", "home"); SS.render(); }},
-  {t:"View tomorrow's forecast", p:"Historical replay of the day-ahead forecast (demand bands, solar) for this home.", go:() => { S3.sel.tab.home = "tomorrow"; S3.sel.plan.mode = "replay"; SS.go("customer", "home"); SS.render(); }},
-  {t:"Ask the assistant", p:"The Energy Assistant answers from the computed plan only.", go:() => { S3.sel.tab.home = "recs"; SS.go("customer", "home"); SS.render(); setTimeout(() => ask({intent:"recommend"}, "What do you recommend?"), 900); }},
-  {t:"Approve the EV charging schedule", p:"Approval changes the scenario inputs; the engine re-runs all 300 sites and issues a new run ID.", act:"Approve now",
-    go:() => { S3.sel.tab.home = "recs"; SS.go("customer", "home"); SS.render(); },
-    run:async () => { const ctx = S3.fctx; if (ctx && ctx.sid === "SITE-001") await decide(ctx, "approve"); }},
-  {t:"Household impact", p:"Recommendations tab: status, current vs proposed, simulated money; System Impact panel on the right.", go:() => { S3.sel.tab.home = "recs"; SS.go("customer", "home"); SS.render(); }},
-  {t:"DISCOM: transformer and feeder", p:"BANK-001 (the home's transformer) shows the same run ID and the moved energy.", go:() => { S3.sel.bank = "BANK-001"; SS.go("ops", "transformer"); }},
+  {t:"Enter the Consumer Portal", p:"Facility workspaces for businesses: Commercial, Industry and Office. Households use SuryaSetu Home.", go:() => { S3.sel.tab.industry = "overview"; SS.go("customer", "industry"); }},
+  {t:"Select the fertiliser plant", p:"SITE-300 and its 400 kW packing line, on replay day 26 March 2026 (the package's own replay day).", go:() => { S3.sel.fac.industry = "SITE-300"; S3.sel.date = "2026-03-26"; S3.sel.tab.industry = "overview"; SS.go("customer", "industry"); SS.render(); }},
+  {t:"View tomorrow's forecast", p:"Historical replay of the day-ahead forecast (demand bands, solar) for the plant.", go:() => { S3.sel.tab.industry = "tomorrow"; S3.sel.plan.mode = "replay"; SS.go("customer", "industry"); SS.render(); }},
+  {t:"Ask the assistant", p:"The Energy Assistant answers from the computed plan only.", go:() => { S3.sel.tab.industry = "recs"; SS.go("customer", "industry"); SS.render(); setTimeout(() => ask({intent:"recommend"}, "What do you recommend?"), 900); }},
+  {t:"Approve the packing-line schedule", p:"Approval changes the scenario inputs; the engine re-runs all 300 sites and issues a new run ID.", act:"Approve now",
+    go:() => { S3.sel.tab.industry = "recs"; SS.go("customer", "industry"); SS.render(); },
+    run:async () => { const ctx = S3.fctx; if (ctx && ctx.sid === "SITE-300") await decide(ctx, "approve"); }},
+  {t:"Plant savings", p:"Cost & savings tab: the plant's 12-month saving on the real MERC tariff, the same figure as in SuryaSetu Business.", go:() => { S3.sel.tab.industry = "cost"; SS.go("customer", "industry"); SS.render(); }},
+  {t:"DISCOM: transformer and feeder", p:"BANK-024 (the plant's transformer) shows the same run ID and the moved energy.", go:() => { S3.sel.bank = "BANK-024"; SS.go("ops", "transformer"); }},
   {t:"SLDC: aggregated impact", p:"System demand, net load and ramps for the same run. No household data at this level.", go:() => SS.go("sldc", "system")},
   {t:"Compare scenarios", p:"Unmanaged, reference, plant opted out, all-override, low solar and the active run.", go:() => SS.go("sldc", "compare")},
   {t:"Commercial economics", p:"DISCOM financial performance: the base case is negative and the break-even need is shown.", go:() => SS.go("ops", "discom")},

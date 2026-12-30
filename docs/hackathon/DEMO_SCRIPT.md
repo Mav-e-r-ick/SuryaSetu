@@ -97,7 +97,7 @@ Then open **Real vs simulated**: one table of every input and its label.
 - **Site menu → SITE-300.** Bill check shows HT I Industry from the same order, including the bulk-consumption rebate. The October reference bill is ₹5,40,41,199.40.
 - **Tomorrow's plan.** The packing run moves from 18:00 to 14:00, inside the window the package allows.
 - **Approve as `plant300`.** The packing run becomes an operator instruction, because there is no PLC protocol. Nothing is sent to a device.
-- **Savings.** The plant saves ₹26.83 lakh, mostly demand charge. The whole-meter range is flagged as too narrow, and the device-meter result sits next to it.
+- **Savings.** The plant saves ₹22.2 lakh on the whole-meter M&V (P50; the simulation's own figure is ₹26.83 lakh, mostly demand charge). The whole-meter range is flagged as too narrow, and the device-meter result sits next to it.
 - **Site menu → SITE-035, with the Demo account.** Refused: a household opens only for its own householder. Switch *Viewing as* to `home035`.
 - **The home's plan and savings.** The EV charge moves into the solar-hours rebate, for about ₹924 a year (1.2 % of the bill). Whole-meter M&V says it cannot verify an effect this small. Say so plainly: this is the honest answer for a home with one EV and no solar.
 

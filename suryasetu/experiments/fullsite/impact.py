@@ -80,6 +80,25 @@ def _emissions(base, opt, ef, method, source, resolution):
                 direction="INCREASE" if o - b > 0.05 else "DECREASE" if o - b < -0.05 else "NO CHANGE")
 
 
+def _marginal(base, opt):
+    """Marginal CO2 and water of the load change, from hourly factors estimated on Grid-India's real 15-minute mix
+    (suryasetu.carbon_marginal). Two variants, because the evening margin is partly energy-limited hydro."""
+    try:
+        from ... import carbon_marginal as CM
+        r = CM.shift_impact((np.asarray(opt) - np.asarray(base)) * DT_H)
+    except Exception as e:                                   # factors file missing and no Grid-India data
+        return f"NOT_COMPUTED: {e}"
+    sr, ha = r["short_run"], r["hydro_adjusted"]
+    return dict(method="MARGINAL_ESTIMATE", change_kg=sr["t"] * 1000, range_kg=[sr["low_t"] * 1000, sr["high_t"] * 1000],
+                hydro_adjusted_kg=ha["t"] * 1000, hydro_adjusted_range_kg=[ha["low_t"] * 1000, ha["high_t"] * 1000],
+                water_m3=r["water_m3"], direction="INCREASE" if sr["t"] > 5e-5 else "DECREASE" if sr["t"] < -5e-5 else "NO CHANGE",
+                source="Hourly marginal factors estimated from Grid-India 15-min generation by source, Oct 2025 – Oct 2026 "
+                       "(regression on demand, solar and wind held fixed; bootstrap 5–95 %); ASSUMED coal 0.95, gas 0.45 tCO₂/MWh",
+                resolution="hour of day (marginal, not average)",
+                note="Short-run: hydro that follows the evening load counts as zero-carbon. Hydro-adjusted: water not used "
+                     "in the evening is used later and displaces coal then. Water: 3.5 m³/MWh of coal (MoEF&CC limit, ASSUMED).")
+
+
 def waterfall(steps):
     """steps: list of (label, kind, value) with kind in total | delta | subtotal | not_computed. Returns floating-bar
     positions so the chart only draws them."""
@@ -174,8 +193,8 @@ def fullsite(o, intensity=None, intensity_source=None):
     carbon = dict(average=avg, engine_change_kg=o["emissions"]["tco2_change"] * 1000,
                   statement=(f"Estimated emissions {'increase' if avg['change_kg'] > 0 else 'decrease'}: "
                              f"{avg['change_kg']:+.1f} kg CO₂/day using an average emissions factor. Marginal emissions "
-                             "impact not computed."),
-                  marginal="NOT_COMPUTED", curtailment="NOT_COMPUTED: no curtailment data; solar-hour alignment is not avoided curtailment",
+                             "impact: see the marginal estimate."),
+                  marginal=_marginal(b, x), curtailment="NOT_COMPUTED: no curtailment data; solar-hour alignment is not avoided curtailment",
                   measured="NOT_AVAILABLE")
     if intensity is not None:
         carbon["time_specific"] = _emissions(b, x, np.asarray(intensity), "TIME_SPECIFIC_GRID_FACTOR", intensity_source,
@@ -269,8 +288,8 @@ def dt4417(scen="suryasetu", public_safe=False):
     carbon = dict(time_specific=ts, average=avg, recorded_check_kg=-g["co2_avoided_t"] * 1000,
                   statement=(f"Time-specific estimate: {ts['change_kg']:+.1f} kg CO₂/day (average generation-mix intensity by "
                              f"15-min block). Average-factor indicative estimate: {avg['change_kg']:+.1f} kg CO₂/day. "
-                             "Marginal emissions impact not computed."),
-                  marginal="NOT_COMPUTED", curtailment="NOT_COMPUTED: no curtailment data", measured="NOT_AVAILABLE",
+                             "Marginal estimate: see below."),
+                  marginal=_marginal(b, x), curtailment="NOT_COMPUTED: no curtailment data", measured="NOT_AVAILABLE",
                   renewable_alignment=dict(daytime_share_of_import=[float(b[36:68].sum() / b.sum()), float(x[36:68].sum() / x.sum())],
                                            note="Alignment is not avoided curtailment."))
     fl = np.asarray(v["series"]["flexibility_kw"])

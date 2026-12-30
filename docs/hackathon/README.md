@@ -30,7 +30,7 @@ The 5-minute walkthrough is [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 | WP3 | Forecasting service P10/P50/P90 with no future leakage. 82.8 % P10-P90 coverage on 140 site-days, against 62.0 % for the 7-day mean. | `suryasetu/core/forecasting.py` | [WP3_FORECASTING.md](WP3_FORECASTING.md) |
 | WP4 | Mall HVAC model: RC zone, part-load chiller curve, comfort band, Mumbai NASA POWER weather | `suryasetu/sites/mall.py` | [WP4_MALL_MODEL.md](WP4_MALL_MODEL.md) |
 | WP5 | 12-month backtest with placebo-calibrated M&V. Shifted, avoided, demand, ToD and diesel are kept apart. | `suryasetu/backtest/`, `tools/backtest_year.py` | [WP5_BACKTEST.md](WP5_BACKTEST.md), [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) |
-| WP6 | Business screens: Bill check, Tomorrow's plan, Approvals, Savings, Real vs simulated, Devices. Every number carries a provenance label. Home, DISCOM and SLDC are under *Future modules*. | `web/v3/business.js` | `tests/test_business_screens.py` |
+| WP6 | Business screens: Bill check, Tomorrow's plan, Approvals, Savings, Real vs simulated, Devices. Every number carries a provenance label. DISCOM and SLDC control-room views are under *Operations & SLDC*; the analysis tools are under *Analysis tools*. | `web/v3/business.js` | `tests/test_business_screens.py` |
 | WP7 | Modbus TCP (building controller) and OCPP 1.6J (EV charging) adapters and simulators, with a two-sided fail-safe | `suryasetu/integrations/`, `tools/sim/` | [WP7_DEVICES.md](WP7_DEVICES.md) |
 | WP8 | Physical demo with real hardware: **not done**. It was optional, and real hardware needs the owner's go-ahead. | — | — |
 | WP9 | Platform roles on every Business route: the operator sees only its own mall, admin is read-only | `suryasetu/product/api.py`, `platform/security.py` | [WP9_SECURITY.md](WP9_SECURITY.md) |
@@ -70,7 +70,7 @@ Regenerate the generated files with `py -3 tools/hackathon_docs.py`. A test fail
 
 ## Rules this build kept
 
-- **Branch:** all work is on `hackathon/real-proof`. Nothing was pushed or deployed, and `main` is untouched.
+- **Branch:** the work was built on `hackathon/real-proof` and has since been merged into `main`, which is the only branch on GitHub. Nothing was deployed.
 - **Data:** only Surya300 (read-only, with its checksum test), the public datasets in `data/fetch_data.sh`, and official SERC tariff orders, each with its URL, order number, page and sha256. No other hackathon's data was opened.
 - **Engines:** one optimiser, one tariff engine, one approval service. Device commands pass the same gated steps as before.
 - **Assumptions:** every one is a row in `data/catalogue/ASSUMPTIONS_REGISTER.csv`.

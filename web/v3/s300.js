@@ -136,7 +136,7 @@ wrap("ops-overview", P(async (el, r) => {
       <div class="panel"><h3>Highest loading in this run</h3><div class="scroll"><table><tr><th>Node</th><th>Level</th><th class="n">Max loading</th><th class="n">Peak change</th><th class="n">Min headroom</th></tr>
       ${d.risk.slice(0, 8).map(x => `<tr class="click" data-node="${x.node_id}"><td><b>${x.node_id}</b></td><td>${x.level}</td><td class="n">${SS.bar(100 * x.run.max_loading)} ${pct(x.run.max_loading, 0)}</td><td class="n">${kw(-x.run.peak_reduction_kw, 1)}</td><td class="n">${fmt(x.run.min_headroom_kva, 0)} kVA</td></tr>`).join("")}</table></div>
       <div class="tiny muted mt">Loading against the stored firm capacity of each bank, feeder and station.</div></div></div>
-    <div class="panel"><h3>Guided demonstrations</h3><div class="jgrid">${[["customer","home","Residential home","SITE-001 · EV charger · 2.5 kWp PV + 5 kWh battery"],["customer","commercial","Shopping mall","SITE-281 · EV chargers · 900 kWp PV"],
+    <div class="panel"><h3>Guided demonstrations</h3><div class="jgrid">${[["home","meena","Meena's home (SuryaSetu Home)","DT #4417 · real CEEW meter · e-car charged after the evening peak"],["customer","commercial","Shopping mall","SITE-281 · EV chargers · 900 kWp PV"],
       ["customer","industrial","Ammonia–urea facility","SITE-300 · 33 kV · only downstream packing moves"],["ops","explorer","City & Grid Explorer","substation → feeder → bank → site"],
       ["ops","transformer","Neighbourhood virtual battery","shared residential banks"],["impact","stakeholders","Stakeholder accounts","who gains: DISCOM, consumers, SuryaSetu"]].map(([a, p, t, s]) =>
       `<a class="jcard" href="#${a}/${p}"><b>${t}</b><div class="small muted">${s}</div></a>`).join("")}</div></div>`;

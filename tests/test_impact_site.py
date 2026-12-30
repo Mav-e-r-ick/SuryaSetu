@@ -114,8 +114,14 @@ def test_carbon_methods(fs, run):
     c = fs["carbon"]
     assert c["average"]["change_kg"] == pytest.approx(run["emissions"]["tco2_change"] * 1000, abs=1e-3)
     assert c["average"]["change_kg"] == pytest.approx(41.3, abs=0.05) and c["average"]["direction"] == "INCREASE"
-    assert "+41.3 kg CO₂/day using an average emissions factor. Marginal emissions impact not computed." in c["statement"]
-    assert c["marginal"] == "NOT_COMPUTED" and c["curtailment"].startswith("NOT_COMPUTED")
+    assert "+41.3 kg CO₂/day using an average emissions factor. Marginal emissions impact: see the marginal estimate." in c["statement"]
+    assert c["curtailment"].startswith("NOT_COMPUTED")
+    from suryasetu import carbon_marginal as CM
+    b0, x0 = np.asarray(run["series"]["site_import_unmanaged_kw"]), np.asarray(run["series"]["site_import_optimised_kw"])
+    m = CM.shift_impact((x0 - b0) * 0.25)
+    assert c["marginal"]["method"] == "MARGINAL_ESTIMATE" and "not average" in c["marginal"]["resolution"]
+    assert c["marginal"]["change_kg"] == pytest.approx(m["short_run"]["t"] * 1000, abs=1e-6)
+    assert c["marginal"]["range_kg"][0] <= c["marginal"]["change_kg"] <= c["marginal"]["range_kg"][1]
     if isinstance(c["time_specific"], dict):
         from suryasetu import gridfeeds as GF
         ef = GF.intensity_for(6, 20); b, x = np.asarray(run["series"]["site_import_unmanaged_kw"]), np.asarray(run["series"]["site_import_optimised_kw"])

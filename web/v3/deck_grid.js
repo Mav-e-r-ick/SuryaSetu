@@ -1,5 +1,5 @@
 /* SuryaSetu Grid — the transformer-level screens (plugged in by one <script> tag in index.html).
-   One header button "SuryaSetu Grid" is added beside SuryaSetu Business; Business and Future modules are
+   One header button "SuryaSetu Grid" is added beside SuryaSetu Business; Business and the Operations & SLDC toggle are
    left as they are. Every number comes from /api/deck/* (outputs/deck runs) and carries its evidence label:
    REAL_PUBLIC, SYNTHETIC, SIMULATED_EXECUTION, ASSUMED. Figures are per transformer and per pilot cluster only. */
 "use strict";
@@ -8,7 +8,7 @@ const $ = SS.$, $$ = SS.$$, esc = SS.esc;
 const AREA = "deck";
 const NAV = [["overview", "Overview"], ["console", "DISCOM console"], ["lineman", "Lineman work orders"], ["case", "DISCOM business case"],
   ["transformer", "Transformer year"], ["network", "Neighbourhood · battery · backfeed"], ["ev", "EV coordinator"],
-  ["standards", "Standards & edge"], ["household", "Household (Meena)"]];
+  ["standards", "Standards & edge"]];
 /* s300.js rebuilds SS.NAV from its two tables when the network changes: register in both, as product.js does */
 SS.NAV[AREA] = NAV;
 const U0 = SS.S3 && SS.S3.ui;
@@ -17,7 +17,7 @@ if (U0 && U0.LEG && U0.LEG.nav) U0.LEG.nav[AREA] = NAV;
 
 /* ---------------- personas (demo users, platform/security.py roles) ---------------- */
 const PKEY = "ssDeckPersona";
-const PERS = [["", "Not signed in (open views)"], ["discom4417", "discom4417 · DISCOM engineer"], ["lineman4417", "lineman4417 · field crew"], ["meena4417", "meena4417 · Meena's home"]];
+const PERS = [["", "Not signed in (open views)"], ["discom4417", "discom4417 · DISCOM engineer"], ["lineman4417", "lineman4417 · field crew"]];
 const persona = () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || "null"); } catch(e){ return null; } };
 const api = (p, opt = {}) => { const ps = persona(); const h = Object.assign({"Content-Type":"application/json"}, opt.headers || {}); if (ps && ps.token) h.Authorization = `Bearer ${ps.token}`; return SS.api(`/api/deck${p}`, Object.assign({}, opt, {headers:h})); };
 const post = (p, b) => api(p, {method:"POST", body:JSON.stringify(b || {})});
@@ -198,7 +198,8 @@ function evCards(v){
     ${card(`Her e-car on ${esc(x.date)}: plugged in ${esc(v.car.plug_in)}, leaves ${esc(v.car.leaves)} · that day ${rs(x.money.total_inr, 0)}`,
       chart([{name:"Charging as usual", data:x.usual_kw}, {name:"Charging with SuryaSetu", data:x.suryasetu_kw}]) + `<p class="muted">run ${esc(v.run_id)} · ${esc(v.money.note)} · ${esc(v.labels.car)}</p>`, "SIMULATED_EXECUTION")}`;
 }
-async function householdView(el){
+async function householdView(el, A){
+  const {api, post} = A || {api:hapi, post:hpost};
   let h;
   try { h = await api("/household"); } catch(e){ refuse(el, "Household (Meena)", e, "Sign in as meena4417: a household sees only its own home; DISCOM and admin are refused."); return; }
   const m = h.money, d = h.day, ov = h.override_effect;
@@ -224,7 +225,16 @@ async function householdView(el){
 
 
 /* ---------------- registration ---------------- */
-const VIEWS = {overview, console:consoleView, lineman:linemanView, case:caseView, transformer:transformerView, network:networkView, ev:evView, standards:standardsView, household:householdView};
+const VIEWS = {overview, console:consoleView, lineman:linemanView, case:caseView, transformer:transformerView, network:networkView, ev:evView, standards:standardsView};
+/* Households live in SuryaSetu Home: the householder signs in as meena4417 there, with a token of its own (not the
+   Grid persona), and sees only her home. SuryaSetu Grid is for the DISCOM and its field crew. */
+const HKEY = "ssHomePersona";
+const htoken = async () => { let t = null; try { t = JSON.parse(sessionStorage.getItem(HKEY) || "null"); } catch(e){}
+  if (!t){ const r = await SS.api("/api/deck/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:"meena4417"})}); t = r.token; sessionStorage.setItem(HKEY, JSON.stringify(t)); }
+  return t; };
+const hapi = async (p, opt = {}) => SS.api(`/api/deck${p}`, Object.assign({}, opt, {headers:Object.assign({"Content-Type":"application/json", Authorization:`Bearer ${await htoken()}`}, opt.headers || {})}));
+const hpost = (p, b) => hapi(p, {method:"POST", body:JSON.stringify(b || {})});
+SS.meenaHome = async el => { await householdView(el, {api:hapi, post:hpost}); $$(".who", el).forEach(w => w.remove()); const a = $("#pAcc"); if (a) a.textContent = "Meena · householder, her own home only"; };
 const NEED = {console:"Sign in as discom4417 to see the DISCOM console.", lineman:"Sign in as lineman4417 or discom4417.", case:"Sign in as discom4417."};
 const ctx = () => { const bar = $("#ctxbar"), chip = $("#dsChip"); if (chip){ chip.className = "status-chip rec"; chip.textContent = "Prototype · simulated execution"; }
   if (bar) bar.innerHTML = `<span>Transformer <b>DT #4417</b> (250 kVA, 251 homes, 84 real CEEW meters, 2020 replay)</span><span>Cluster <b>Surya300 package</b> (SITE-281…290, 035, 300; synthetic)</span><span>Execution <b>simulated</b> · no equipment, head-end, VTN or broker contacted</span>`; };
@@ -233,11 +243,14 @@ Object.entries(VIEWS).forEach(([p, fn]) => {
   sec(`${AREA}-${p}`);
   SS.pages[`${AREA}-${p}`] = async el => { ctx(); wait(el); try { await fn(el); } catch(e){ refuse(el, SS.NAV[AREA].find(x => x[0] === p)[1], e, NEED[p]); } };
 });
+sec("deck-household"); SS.pages["deck-household"] = () => { setTimeout(() => { location.hash = "#home/meena"; }, 0); };
+const toHome = () => { if (/^#deck\/household/.test(location.hash)) location.replace("#home/meena"); };
+window.addEventListener("hashchange", toHome); toHome();
 function button(){
   const box = $("#areas"); if (!box || $('[data-area="deck"]', box)) return;
   const after = $('[data-area="biz"]', box) || $('[data-area="start"]', box) || $("button[data-area]", box);
   if (!after) return;
-  after.insertAdjacentHTML("afterend", `<button data-area="deck" class="deckbtn" title="DISCOM console, lineman, household, standards">SuryaSetu Grid</button>`);
+  after.insertAdjacentHTML("afterend", `<button data-area="deck" class="deckbtn" title="DISCOM console, lineman work orders, transformer results, standards">SuryaSetu Grid</button>`);
   $('[data-area="deck"]', box).onclick = () => SS.go(AREA, "overview");
 }
 const r0 = SS.route; SS.route = () => { try { button(); } catch(e){ console.error(e); } r0(); };

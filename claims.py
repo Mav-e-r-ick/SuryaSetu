@@ -184,10 +184,10 @@ def build():
             f"Deck method (₹1.2 L kit, ₹5 spread × 300 d): {pbd:.1f} months. Real-price waterfall, EV-only kit "
             f"(₹{ek['kit']['capex_rs'] / 1e5:.2f} L): gross ₹{ek['gross_rs_yr'] / 1e3:.0f}k − ToD revenue ₹{ek['tod_loss_rs_yr'] / 1e3:.0f}k − credits "
             f"₹{ek['credit_rs_yr'] / 1e3:.0f}k = verified ₹{ek['verified_saving_rs_yr'] / 1e3:.0f}k − incentives & cloud ₹{ek['opex_rs_yr'] / 1e3:.0f}k → "
-            f"payback {_m(ek['payback_months_bottom_up'])} before the SuryaSetu fee, {_m(ek['payback_months_after_fee'])} after a "
-            f"{ek['fee_share'] * 100:.0f}% fee. Full kit ({fk['kit']['devices']} devices, ₹{fk['kit']['capex_rs'] / 1e5:.2f} L): "
+            f"payback {_m(ek['payback_months_bottom_up'])}, with SuryaSetu's {ek['fee_share'] * 100:.0f}% fee starting once the kit is repaid "
+            f"({_m(ek['payback_months_after_fee'])} if it ran from day one). Full kit ({fk['kit']['devices']} devices, ₹{fk['kit']['capex_rs'] / 1e5:.2f} L): "
             f"{_m(fk['payback_months_bottom_up'])} before fee, {_m(fk['payback_months_after_fee'])} after",
-            "MODELLED" if ek["kit"]["capex_rs"] <= 1.2e5 and (ek["payback_months_after_fee"] or 99) <= 9.5 else "DIFFERENT",
+            "MODELLED" if ek["kit"]["capex_rs"] <= 1.2e5 and (ek.get("payback_months_headline", ek["payback_months_after_fee"]) or 99) <= 9.5 else "DIFFERENT",
             "suryasetu/economics.py: device prices tagged PRICE/ASSUME; real IEX 2024 savings. A ₹1.2 L budget buys the EV-first kit, "
             "which delivers most of the peak cut; controlling every AC and pump as well costs far more than it adds")
         add("Impact", "Slide 9 · description", "4.5 GW of evening flexibility at 1 lakh DTs (> 4.2 GW shortfall)", "4.5 GW",

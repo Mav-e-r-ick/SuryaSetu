@@ -94,7 +94,7 @@ SS.NAV = {
 SS.go = (area, page) => { location.hash = `${area}/${page}`; };
 SS.route = () => {
   const [a, p] = (location.hash.replace(/^#/, "") || "ops/overview").split("/");
-  const area = SS.NAV[a] ? a : "ops"; const page = SS.NAV[area].some(x => x[0] === p) ? p : SS.NAV[area][0][0];
+  const area = SS.NAV[a] ? a : "ops"; const page = SS.NAV[area].some(x => x[0] === p) || (SS.HIDDEN && SS.HIDDEN[`${area}-${p}`]) ? p : SS.NAV[area][0][0];   // HIDDEN: reachable by link, not listed in the menu
   SS.state.area = area; SS.state.page = page;
   SS.$$("#areas button").forEach(b => b.classList.toggle("on", b.dataset.area === area));
   SS.$("#subnav").innerHTML = SS.NAV[area].map(([k, l]) => `<a href="#${area}/${k}" class="${k === page ? "on" : ""}">${l}</a>`).join("");

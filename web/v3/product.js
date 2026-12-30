@@ -8,12 +8,12 @@ const {$, $$, fmt, esc} = SS;
 const S3 = SS.S3, U = S3.ui, ic = S3.ic;
 
 /* ------------------------------------------------------------------ navigation */
-const HOME = [["today", "Today"], ["energy", "My Energy"], ["plan", "My Plan"], ["devices", "My Devices"], ["savings", "Savings"], ["reports", "Reports"], ["settings", "Settings"], ["onboard", "Set up"]];
+const HOME = [["meena", "Meena's home"], ["today", "Today"], ["energy", "My Energy"], ["plan", "My Plan"], ["devices", "My Devices"], ["savings", "Savings"], ["reports", "Reports"], ["settings", "Settings"], ["onboard", "Set up"]];
 const BIZ = [["overview", "Overview"], ["performance", "Energy Performance"], ["plan", "Tomorrow's Plan"], ["equipment", "Equipment & Flexibility"], ["recommendations", "Recommendations"],
   ["savings", "Cost & Savings"], ["reports", "Reports"], ["settings", "Site Settings"], ["onboard", "Add a site"]];
 U.NAV300.home = HOME; U.NAV300.biz = BIZ; U.LEG.nav.home = HOME; U.LEG.nav.biz = BIZ;
 SS.NAV.home = HOME; SS.NAV.biz = BIZ;
-const ICON = {today:"home", energy:"sldc", plan:"play", devices:"plug", savings:"check", reports:"pkg", settings:"gear", onboard:"plug", overview:"office", performance:"sldc",
+const ICON = {meena:"home", today:"home", energy:"sldc", plan:"play", devices:"plug", savings:"check", reports:"pkg", settings:"gear", onboard:"plug", overview:"office", performance:"sldc",
   equipment:"plug", recommendations:"chat"};
 
 /* ------------------------------------------------------------------ account context */
@@ -54,7 +54,7 @@ async function shell(el, page, fn){
   $$("section.page").forEach(s => { if (s !== el && /^(home|biz)-/.test(s.id) && s.innerHTML) s.innerHTML = ""; });   // one product shell in the DOM: ids stay unique
   document.body.classList.add("product-mode", `pm-${k}`); document.body.classList.remove(`pm-${k === "home" ? "biz" : "home"}`);
   el.innerHTML = `<div class="pshell ${k}"><header class="phead"><div class="pbrand">${ic("solar", "lg")}<div><b>SuryaSetu ${k === "home" ? "Home" : "Business"}</b><span id="pAcc">…</span></div></div>
-      ${k === "biz" ? `<div class="pbanner" role="status">${ic("shield")}SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION</div>` : ""}
+      ${k === "biz" ? `<div class="pbanner" role="status">${ic("shield")}SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION</div>` : page === "meena" ? `<div class="pbanner" role="status">${ic("shield")}REAL CEEW METER · MODELLED E-CAR · SIMULATED EXECUTION</div>` : `<div class="pbanner" role="status">${ic("shield")}APP WALKTHROUGH · MODELLED HOME ON SURYA NAGAR 300 · Meena's results are on Meena's home</div>`}
       <div class="pctl" id="pCtl"></div><a class="pback" href="#start/welcome" title="Back to the SuryaSetu platform">Platform ›</a></header>
     <nav class="pnav" id="pNav">${nav.filter(n => n[0] !== "onboard" || page === "onboard").map(([p, l]) => `<a href="#${k}/${p}" class="${p === page ? "on" : ""}">${ic(ICON[p] || "gear")}<span>${l}</span></a>`).join("")}</nav>
     <div class="pbody" id="pBody">${loading()}</div>
@@ -474,6 +474,7 @@ function drawer(root, sid){
 }
 
 /* ------------------------------------------------------------------ register pages */
+reg("home", "meena", body => { const c = $("#pCtl"); if (c) c.innerHTML = `<span class="psitename">Meena's home · DT #4417 · real CEEW meter</span>`; return SS.meenaHome ? SS.meenaHome(body) : null; });
 reg("home", "today", todayView); reg("home", "energy", energyView); reg("home", "plan", planView); reg("home", "devices", devicesView);
 reg("home", "savings", savingsView); reg("home", "reports", reportsView); reg("home", "settings", settingsView); reg("home", "onboard", onboardView);
 reg("biz", "overview", overview); reg("biz", "performance", energyView); reg("biz", "plan", planView); reg("biz", "equipment", devicesView);
@@ -484,7 +485,7 @@ reg("biz", "savings", savingsView); reg("biz", "reports", reportsView); reg("biz
 /* ------------------------------------------------------------------ entry points from the platform */
 const land = SS.pages["start-welcome"];
 SS.pages["start-welcome"] = async el => { await land(el); if (!U.on() || $(".prodentry", el)) return;
-  const cta = $(".hero2 .cta", el); if (cta) cta.insertAdjacentHTML("beforeend", `<a class="btn-lg alt prodcta" href="#home/today">${ic("home")} SuryaSetu Home</a><a class="btn-lg alt prodcta" href="#biz/overview">${ic("office")} SuryaSetu Business</a>`);
-  const p = $(".hero2", el) || $(".portals", el); if (p) p.insertAdjacentHTML(p.classList.contains("hero2") ? "afterend" : "beforebegin", `<div class="prodentry"><a class="pcardx home" href="#home/today">${ic("home", "xl")}<div><h3>SuryaSetu Home</h3><p>For households: today's energy, tomorrow's plan for your EV, pump, AC and appliances, savings.</p></div><span>Open ›</span></a>
+  const cta = $(".hero2 .cta", el); if (cta) cta.insertAdjacentHTML("beforeend", `<a class="btn-lg alt prodcta" href="#home/meena">${ic("home")} SuryaSetu Home</a><a class="btn-lg alt prodcta" href="#biz/overview">${ic("office")} SuryaSetu Business</a>`);
+  const p = $(".hero2", el) || $(".portals", el); if (p) p.insertAdjacentHTML(p.classList.contains("hero2") ? "afterend" : "beforebegin", `<div class="prodentry"><a class="pcardx home" href="#home/meena">${ic("home", "xl")}<div><h3>SuryaSetu Home</h3><p>For households: Meena's home on a real smart meter, her e-car charged after the evening peak, her plan, consent and savings.</p></div><span>Open ›</span></a>
     <a class="pcardx biz" href="#biz/overview">${ic("office", "xl")}<div><h3>SuryaSetu Business</h3><p>For malls, offices, hotels, cold stores and plants: portfolio, equipment flexibility, operating plans, costs.</p></div><span>Open ›</span></a></div>`); };
 })();

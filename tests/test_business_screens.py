@@ -3,7 +3,7 @@
 Bill check (official order, line by line), tomorrow's plan (forecast bands, demand guard, reasons, P10/P50/P90 ₹),
 approvals (approve / modify / reject / standing permission through the one approval service), savings (the
 committed 12-month backtest), real vs simulated (a label on every input) and devices. Every response carries
-run_id and provenance; Home, DISCOM and SLDC stay in the UI under "Future modules"."""
+run_id and provenance; Home, DISCOM and SLDC stay in the UI ("Operations & SLDC" toggle)."""
 from __future__ import annotations
 
 import os
@@ -191,7 +191,9 @@ def test_ui_has_the_screens_banner_and_future_modules():
     for tab in ("billcheck", "tomorrow", "approvals", "backtest", "provenance", "devices"):
         assert f'P.reg("biz", "{tab}"' in js
     assert BANNER in js and BANNER in (WEB / "product.js").read_text(encoding="utf-8")
-    assert "Future modules" in js and '"home", "ops", "sldc"' in js
+    assert "Operations &amp; SLDC" in js and 'const FUT = ["ops", "sldc"];' in js   # control-room views behind one toggle
+    assert 'const TOOLS = ["customer", "sim", "plan", "batch", "re"];' in js and "Analysis tools" in js
+    assert 'SS.go("home", "meena")' in js                            # SuryaSetu Home is a main product, opening on Meena's home
     for label in LABELS:
         assert label in js
     prod = (WEB / "product.js").read_text(encoding="utf-8")

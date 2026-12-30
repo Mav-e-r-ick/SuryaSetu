@@ -55,8 +55,8 @@ def main():
                f"({A['peak_cut_pct_mean']:.0f}%), {A['peak_cut_kw_top20']:.1f} kW on the heaviest fifth; {A['into_solar_kwh_day_mean']:.0f} kWh/day into solar hours; "
                f"purchase saving {L(A['saving_iex_rs_yr'])}/yr at real IEX 2024 prices, net of ToD and credits {L(A['discom_net_after_tod_rs_yr'])}. "
                f"EV-only kit ₹{ek['kit']['capex_rs'] / 1e5:.2f} L: payback "
-               + (f"{ek['payback_months_bottom_up']:.0f}" if ek.get('payback_months_bottom_up') else "none") + " months before the fee, "
-               + (f"{ek['payback_months_after_fee']:.0f}" if ek.get('payback_months_after_fee') else "none") + " after it.", ""]
+               + (f"{ek['payback_months_bottom_up']:.0f}" if ek.get('payback_months_bottom_up') else "none") + " months (SuryaSetu's fee starts once the kit is repaid; "
+               + (f"{ek['payback_months_after_fee']:.0f}" if ek.get('payback_months_after_fee') else "none") + " if it ran from day one).", ""]
     if evh and evh.get("variants"):
         md += ["| EV case | Mean peak cut on heaviest days | Worst loading without → with |", "|---|---|---|"]
         md += [f"| {int(v['share'] * 100)}% · {v['variant']} | {v['peak_cut_kw_mean']:.1f} kW | {v['base_max_pct']:.0f}% → {v['ss_max_pct']:.0f}% |" for v in evh["variants"]]

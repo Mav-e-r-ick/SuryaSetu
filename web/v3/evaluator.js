@@ -320,13 +320,13 @@ reg("econ-sensitivity", async (el, r) => {
 
 /* ================================================================== TRUST: architecture, security, red team, roadmap */
 const CAPS = [
-  ["15-minute demand and solar forecasting", "IMPLEMENTED", "customer/home", "Package d50/pv50 forecasts per site; benchmark on Verification › Forecast."],
+  ["15-minute demand and solar forecasting", "IMPLEMENTED", "customer/industry", "Package d50/pv50 forecasts per site; benchmark on Verification › Forecast."],
   ["Uncertainty quantification", "IMPLEMENTED · UNCALIBRATED", "ops/demand", "d10/d90 (±22 %) and pv10/pv90 (−40/+35 %) bands; held-out coverage reported per category."],
   ["Asset-level flexibility inventory", "IMPLEMENTED", "customer/industry", "Equipment envelopes per site; one eligible job; critical loads locked."],
   ["Constraint-aware optimisation", "IMPLEMENTED", "live/sim", "Contract margin on the stressed forecast, opening hours, plant buffer 0–1000 t, whole-block within the day."],
   ["Rebound management", "MONITORED", "integ/redteam", "Rebound energy = moved energy; new peaks per bank counted. No per-bank rebound cap yet."],
   ["Conservative fallback schedules", "IMPLEMENTED", "sim/scenario", "Conservative policy; override / communication loss falls back to usual operation."],
-  ["Consumer consent and overrides", "IMPLEMENTED (DEMO)", "customer/home", "Approve, modify, reject, undo; opt-out and unavailability; deadline preference."],
+  ["Consumer consent and overrides", "IMPLEMENTED (DEMO)", "home/meena", "Approve, modify, reject, undo; opt-out and unavailability; deadline preference."],
   ["Transformer and feeder impact", "IMPLEMENTED", "ops/transformer", "Coincident 15-min aggregation with losses; thermal screen (ASSUMED proxy)."],
   ["Common scenario orchestration", "IMPLEMENTED", "live/sim", "Every change is an engine input → one run ID shared by all portals."],
   ["Measurement and verification", "DESIGN", "integ/roadmap", "Unmanaged baseline in simulation; metered M&V with a randomised holdout is a pilot deliverable."],

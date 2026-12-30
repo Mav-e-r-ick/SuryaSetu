@@ -179,7 +179,17 @@ def test_every_input_of_the_home_and_plant_has_a_label(C):
         assert any(x["id"] == "A-BT-17" for x in r["assumptions"])
 
 
-def test_ui_offers_the_home_and_plant():
-    js = (ROOT / "web" / "v3" / "business.js").read_text(encoding="utf-8")
-    for s in (HOME, PLANT, "home035", "plant300", "bizSite", "operator instruction"):
+def test_ui_offers_the_plant_and_keeps_households_in_suryasetu_home():
+    """One place per customer: malls and the plant in SuryaSetu Business (the Consumer Portal shows the same
+    12-month figures), the household in SuryaSetu Home, and SuryaSetu Grid for the DISCOM and its field crew."""
+    web = ROOT / "web" / "v3"
+    js = (web / "business.js").read_text(encoding="utf-8")
+    for s in (PLANT, "plant300", "bizSite", "operator instruction"):
         assert s in js, s
+    assert "const SITES = [...MALLS, PLANT];" in js and '["home035"' not in js
+    assert '["meena", "Meena\'s home"]' in (web / "product.js").read_text(encoding="utf-8")
+    grid = (web / "deck_grid.js").read_text(encoding="utf-8")
+    assert '["household", "Household (Meena)"]' not in grid and "SS.meenaHome" in grid
+    portal = (web / "portal.js").read_text(encoding="utf-8")
+    assert 'customer:[["commercial","Commercial"],["industry","Industry"],["office","Office"]]' in portal
+    assert "/api/product/business/savings" in portal and "not dispatched by the model" not in portal

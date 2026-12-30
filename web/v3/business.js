@@ -4,7 +4,7 @@
    Every number comes from /api/product/business/* and carries its provenance label:
    REAL_PUBLIC (official tariff order, NASA POWER, CEA, IEX), SYNTHETIC (Surya300 sites, forecasts),
    SIMULATED_EXECUTION (no real equipment), ASSUMED (registered in data/catalogue/ASSUMPTIONS_REGISTER.csv).
-   Home, DISCOM and SLDC views are kept and moved under "Future modules". */
+   Home, DISCOM and SLDC views are kept and moved under "Operations & SLDC". */
 "use strict";
 (() => {
 const {$, $$, fmt, esc} = SS;
@@ -13,7 +13,7 @@ if (!P || !P.reg) return;
 const BANNER = "SYNTHETIC SITE · REAL TARIFF · SIMULATED EXECUTION";
 const MALLS = Array.from({length:10}, (_, i) => `SITE-${281 + i}`);
 const HOME = "SITE-035", PLANT = "SITE-300";
-const SITES = [...MALLS, HOME, PLANT];
+const SITES = [...MALLS, PLANT];                 // households live in SuryaSetu Home, not here
 const NAMES = Object.assign(Object.fromEntries(MALLS.map(m => [m, `Mall · Modelled Mall ${m.slice(-3)} (Surya300, synthetic)`])),
   {[HOME]:"Home · Modelled Home 035, EV, 3-phase (Surya300, synthetic)", [PLANT]:"Industry · Modelled Fertiliser Plant 300 (Surya300, synthetic)"});
 const isRP = sid => SITES.includes(sid);
@@ -22,7 +22,7 @@ const noun = sid => sid === HOME ? "home" : sid === PLANT ? "plant" : "mall";
 /* which real-proof site the screens show: picked here, else the account's own site */
 const SKEY = "ssBizSite";
 const picked = () => { const v = sessionStorage.getItem(SKEY); return isRP(v) ? v : ""; };
-const siteBox = sid => `<label class="who" title="Real-proof sites: ten malls (HT II), one home (LT I (B)), one plant (HT I) — all Surya300, synthetic">Site <select id="bizSite" aria-label="Real-proof site">${[["Malls (HT II Commercial)", MALLS], ["Home (LT I (B) Residential)", [HOME]], ["Industry (HT I)", [PLANT]]].map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(x => `<option value="${x}" ${x === sid ? "selected" : ""}>${esc(x)} · ${esc(NAMES[x].split(" (")[0].replace(/^[^·]*· /, ""))}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+const siteBox = sid => `<label class="who" title="Real-proof sites: ten malls (HT II) and one plant (HT I), all Surya300, synthetic">Site <select id="bizSite" aria-label="Real-proof site">${[["Malls (HT II Commercial)", MALLS], ["Industry (HT I)", [PLANT]]].map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(x => `<option value="${x}" ${x === sid ? "selected" : ""}>${esc(x)} · ${esc(NAMES[x].split(" (")[0].replace(/^[^·]*· /, ""))}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
 let curSid = "";
 /* WP9 roles in the demo: who is looking. "Demo account" is the product account header (as before WP6); a persona
    signs in through POST /business/login and its bearer token then decides every request (platform/security.py). */
@@ -30,7 +30,7 @@ const PKEY = "ssBizPersona";
 const persona = () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || "null"); } catch(e){ return null; } };
 const api = (p, opt = {}) => { const ps = persona(); return P.api(`/business${p}`, ps && ps.token ? Object.assign({}, opt, {headers:Object.assign({}, opt.headers || {}, {Authorization:`Bearer ${ps.token}`})}) : opt); };
 const PERSONAS = [["", "Demo account (planning views)"], ...MALLS.map(m => [`mall${m.slice(-3)}`, `mall${m.slice(-3)}: ${m} operator`]),
-  ["home035", `home035: ${HOME} householder`], ["plant300", `plant300: ${PLANT} energy manager`], ["admin", "admin: platform, read-only"]];
+  ["plant300", `plant300: ${PLANT} energy manager`], ["admin", "admin: platform, read-only"]];
 const whoBox = () => { const ps = persona(); return `${curSid ? siteBox(curSid) : ""} <label class="who" title="WP9 roles: a customer sees and acts on its own site only; admin reads every mall and the plant (never a household) and controls nothing">Viewing as <select id="bizWho" aria-label="Viewing as">${PERSONAS.map(([u, t]) => `<option value="${u}" ${(ps ? ps.user : "") === u ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`; };
 document.addEventListener("change", ev => {
   if (!ev.target || ev.target.id !== "bizSite") return;
@@ -276,10 +276,11 @@ P.reg("biz", "backtest", guarded("Savings (12-month backtest)", backtestView));
 P.reg("biz", "provenance", guarded("Real vs simulated", provView));
 P.reg("biz", "devices", guarded("Devices", devicesView));
 
-/* ------------------------------------------------------------------ Future modules: Home, DISCOM and SLDC kept, moved here
+/* ------------------------------------------------------------------ Operations & SLDC and Analysis tools: kept views behind two toggles
    Same pattern as "Planning & analysis": a toggle that shows the kept area buttons inline. Nothing is deleted. */
-const FUT = ["home", "ops", "sldc"];
-let futOpen = false;
+const FUT = ["ops", "sldc"];
+const TOOLS = ["customer", "sim", "plan", "batch", "re"];      // analysis tools, behind one toggle: the header shows the three products, Impact and Evidence
+let futOpen = false, toolsOpen = false;
 function decorate(){
   const box = $("#areas"); if (!box) return;
   if (!$('[data-area="biz"]', box)){
@@ -290,20 +291,39 @@ function decorate(){
   $('[data-area="biz"]', box).classList.toggle("on", SS.state.area === "biz");
   if (!$("#futBtn", box)){
     const anchor = $('[data-area="integ"]', box) || $('[data-area="ev"]', box);
-    anchor.insertAdjacentHTML("beforebegin", `<button class="more" id="futBtn" type="button" title="Kept from the platform demonstrator; not part of the hackathon real-proof evidence">Future modules ▾</button><button data-area="home" class="fut">SuryaSetu Home</button>`);
+    anchor.insertAdjacentHTML("beforebegin", `<button class="more" id="futBtn" type="button" title="Control-room views on the platform demonstrator data; the transformer evidence is in SuryaSetu Grid">Operations &amp; SLDC ▾</button>`);
     const fb = $("#futBtn", box);
-    fb.after($('[data-area="home"]', box)); $('[data-area="home"]', box).after($('[data-area="ops"]', box)); $('[data-area="ops"]', box).after($('[data-area="sldc"]', box));
-    $('[data-area="home"]', box).onclick = () => SS.go("home", "today");
+    fb.after($('[data-area="ops"]', box)); $('[data-area="ops"]', box).after($('[data-area="sldc"]', box));
+    const hb = $('[data-area="home"]', box) || (() => { box.insertAdjacentHTML("beforeend", `<button data-area="home">SuryaSetu Home</button>`); return $('[data-area="home"]', box); })();
+    hb.textContent = "SuryaSetu Home"; hb.classList.remove("fut"); hb.hidden = false; $('[data-area="biz"]', box).before(hb);
+    hb.onclick = () => SS.go("home", "meena");
     fb.onclick = () => { futOpen = !futOpen; decorate(); };
   }
+  if (!$("#toolsBtn", box)){
+    const imp = $('[data-area="impact"]', box);
+    if (imp){
+      imp.insertAdjacentHTML("afterend", `<button class="more" id="toolsBtn" type="button" title="Customer planning, simulation, planner, batch runs, renewables and market">Analysis tools ▾</button>`);
+      const deck = $('[data-area="deck"]', box), home = $('[data-area="home"]', box);
+      if (deck && home) $('[data-area="biz"]', box).after(deck);
+      const tb = $("#toolsBtn", box); let last = tb;
+      TOOLS.forEach(a => { const b = $(`[data-area="${a}"]`, box); if (b){ last.after(b); last = b; } });
+      tb.onclick = () => { toolsOpen = !toolsOpen; decorate(); };
+    }
+  }
+  const mb = $("#moreBtn", box); if (mb) mb.hidden = true;
+  const imp = $('[data-area="impact"]', box); if (imp) imp.hidden = false;
+  const tl = TOOLS.includes(SS.state.area), topen = toolsOpen || tl;
+  TOOLS.forEach(a => { const b = $(`[data-area="${a}"]`, box); if (b){ b.hidden = !topen; b.classList.add("fut"); b.classList.toggle("on", SS.state.area === a); } });
+  if ($("#toolsBtn", box)) $("#toolsBtn", box).textContent = topen ? "Analysis tools ▴" : "Analysis tools ▾";
   const fut = FUT.includes(SS.state.area), open = futOpen || fut;
+  const hb = $('[data-area="home"]', box); if (hb) hb.classList.toggle("on", SS.state.area === "home");
   FUT.forEach(a => { const b = $(`[data-area="${a}"]`, box); if (b){ b.hidden = !open; b.classList.add("fut"); b.classList.toggle("on", SS.state.area === a); } });
-  $("#futBtn", box).textContent = open ? "Future modules ▴" : "Future modules ▾";
+  $("#futBtn", box).textContent = open ? "Operations & SLDC ▴" : "Operations & SLDC ▾";
   document.body.classList.toggle("future-module", fut);
   const fb = $("#futBanner");
   if (fut && !fb){
     const host = $(".pbody") || document.querySelector("main");
-    if (host) host.insertAdjacentHTML("afterbegin", `<div id="futBanner" class="futbanner">${ic("shield")} Future module — kept from the platform demonstrator, not part of the hackathon real-proof build. <a href="#biz/overview">Back to SuryaSetu Business</a></div>`);
+    if (host) host.insertAdjacentHTML("afterbegin", `<div id="futBanner" class="futbanner">${ic("shield")} Operations &amp; SLDC — control-room views on the platform demonstrator data. The transformer evidence (DISCOM console, lineman work orders, business case) is in <a href="#deck/overview">SuryaSetu Grid</a>.</div>`);
   }
   if (!fut && fb) fb.remove();
 }

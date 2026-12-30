@@ -243,7 +243,14 @@ SS.pages["impact-customer"] = async el => {
 
 /* ============================== CARBON ============================== */
 const METH = {MEASURED_SETTLED:["MEASURED / SETTLED EMISSIONS","g"], TIME_SPECIFIC_GRID_FACTOR:["TIME-SPECIFIC GRID-FACTOR ESTIMATE","b"],
-  AVERAGE_FACTOR:["AVERAGE-FACTOR INDICATIVE ESTIMATE","s"], NOT_COMPUTED:["NOT COMPUTED","n"]};
+  AVERAGE_FACTOR:["AVERAGE-FACTOR INDICATIVE ESTIMATE","s"], MARGINAL_ESTIMATE:["MARGINAL ESTIMATE · ESTIMATED","b"], NOT_COMPUTED:["NOT COMPUTED","n"]};
+const margCard = m => typeof m !== "object" ? `<div class="panel"><h3><span class="badge n">MARGINAL EMISSIONS</span></h3><p class="small">${esc(m)}</p></div>` :
+  `<div class="panel sunline"><h3><span class="badge b">${METH[m.method][0]}</span></h3>
+  <div class="kv"><div><b>Short-run marginal</b></div><div class="${m.change_kg > .05 ? "bad" : m.change_kg < -.05 ? "ok" : ""}"><b>${sgn(m.change_kg,1)} kg CO₂/day</b> (range ${sgn(m.range_kg[0],1)} to ${sgn(m.range_kg[1],1)})</div>
+  <div>Hydro-adjusted marginal</div><div class="${m.hydro_adjusted_kg > .05 ? "bad" : m.hydro_adjusted_kg < -.05 ? "ok" : ""}">${sgn(m.hydro_adjusted_kg,1)} kg CO₂/day (range ${sgn(m.hydro_adjusted_range_kg[0],1)} to ${sgn(m.hydro_adjusted_range_kg[1],1)})</div>
+  <div>Thermal-plant water</div><div>${sgn(m.water_m3,1)} m³/day</div>
+  <div>Factor source</div><div class="small">${esc(m.source)}</div><div>Resolution</div><div class="small">${esc(m.resolution)}</div></div>
+  <p class="small muted" style="margin:6px 0 0">${esc(m.note)} On India's grid today the midday margin is coal (≈0.78 tCO₂/MWh) and the evening margin is part hydro (≈0.57), so moving load out of the evening can raise short-run emissions.</p></div>`;
 const mcard = (x, lead) => `<div class="panel ${lead ? "sunline" : ""}"><h3><span class="badge ${METH[x.method][1]}">${METH[x.method][0]}</span></h3>
   <div class="kv"><div>Baseline emissions</div><div>${fmt(x.baseline_kg,0)} kg CO₂/day</div><div>Optimised emissions</div><div>${fmt(x.optimised_kg,0)} kg CO₂/day</div>
   <div><b>Net difference</b></div><div class="${x.change_kg > .05 ? "bad" : x.change_kg < -.05 ? "ok" : ""}"><b>${sgn(x.change_kg,1)} kg CO₂/day</b> (${x.direction.toLowerCase()})</div>
@@ -255,12 +262,16 @@ SS.pages["impact-carbon"] = async el => {
     <p class="small muted" style="margin:6px 0 0">ΔCO₂ = Σ P_import,opt·Δt·EF_t − Σ P_import,base·Δt·EF_t. Positive = emissions increased. Moving load into solar hours is not automatically a carbon saving.</p></div>
   <div class="grid g2">${I.dataset === "fullsite" ? mcard(c.average, true) + (ts ? mcard(ts) : `<div class="panel"><span class="badge n">NOT COMPUTED</span> ${esc(c.time_specific)}</div>`) : mcard(ts, true) + mcard(c.average)}</div>
   ${I.dataset === "fullsite" ? `<div class="note warn mt">The two methods give ${ts && Math.sign(ts.change_kg) !== Math.sign(c.average.change_kg) ? "<b>opposite signs</b>" : "different values"}: the average factor follows net energy only, while the
-    time-specific estimate weights each block by that block's average generation-mix intensity on the same calendar date of a different year (2026), with assumed per-source factors. Neither is a marginal estimate.</div>`
+    time-specific estimate weights each block by that block's average generation-mix intensity on the same calendar date of a different year (2026), with assumed per-source factors. Neither is a marginal estimate; the marginal estimate is below.</div>`
     : `<p class="small muted mt">Recorded run check: the prototype's own figure was ${sgn(c.recorded_check_kg,2)} kg/day for the SuryaSetu strategy.</p>`}
+  <div class="grid g2 mt">${margCard(c.marginal)}<div class="panel"><h3>What would make the shift lower-carbon</h3><ul class="small">
+    <li>Target blocks where solar is being curtailed: there the extra midday kWh is solar that would be lost, so its marginal CO₂ is near zero.</li>
+    <li>Avoid landing load at 05:00–09:00, where the hydro-adjusted margin is highest.</li>
+    <li>Measure it: the pilot logs each event's hour, so CO₂ is settled with the hourly marginal factor, not an average.</li></ul></div></div>
   <div class="grid g3 mt">
     <div class="panel"><h3>Evidence categories</h3><div class="kv small"><div><span class="badge g">MEASURED / SETTLED</span></div><div>not available</div>
       <div><span class="badge b">TIME-SPECIFIC GRID FACTOR</span></div><div>${ts ? "computed" : "not computed"}</div><div><span class="badge s">AVERAGE FACTOR</span></div><div>computed (indicative)</div>
-      <div><span class="badge n">MARGINAL EMISSIONS</span></div><div>NOT COMPUTED</div></div></div>
+      <div><span class="badge b">MARGINAL EMISSIONS</span></div><div>${typeof c.marginal === "object" ? "estimated (hourly, Grid-India)" : "not computed"}</div></div></div>
     <div class="panel"><h3>Renewable alignment</h3><div class="kv small"><div>Share of import in 09:00–17:00</div><div>${fmt(c.renewable_alignment.daytime_share_of_import[0]*100,1)} → ${fmt(c.renewable_alignment.daytime_share_of_import[1]*100,1)} %</div>
       ${c.renewable_alignment.pv_local_utilisation ? `<div>Local PV used on site</div><div>${fmt(c.renewable_alignment.pv_local_utilisation[0]*100,1)} → ${fmt(c.renewable_alignment.pv_local_utilisation[1]*100,1)} %</div>
         <div>PV generation (unchanged)</div><div>${fmt(c.renewable_alignment.pv_generation_kwh)} kWh</div>` : ""}</div>

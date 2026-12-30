@@ -7,8 +7,8 @@ data, so it needs no sign-in.
 
 | Level | Result |
 |---|---|
-| One transformer (DT #4417, 250 kVA, 251 homes; 84 real CEEW meters, NASA POWER weather, IEX 2024 prices, control simulated) | evening peak 171 → 154 kW in the heaviest months (−19 kW, −19 % on the mean day); +42 kWh/day used in solar hours; DISCOM power-purchase saving ₹1.39 lakh/yr; payback 14 months on a ₹0.68 lakh EV-first kit; hours above rating 1.8 → 0 a year |
-| Pilot (10 transformers) | 2,561 homes, ₹7.46 lakh hardware, ₹13.74 lakh/yr; overloaded transformers on the worst day 3 → 0 |
+| One transformer (DT #4417, 250 kVA, 251 homes; 84 real CEEW meters, NASA POWER weather, IEX 2024 prices, control simulated) | evening peak 171 → 154 kW in the heaviest months (−19 kW, −19 % on the mean day); +42 kWh/day used in solar hours; DISCOM power-purchase saving ₹1.39 lakh/yr; payback 10 months on a ₹0.48 lakh EV-first kit (SuryaSetu's fee starts once the kit is repaid); hours above rating 1.8 → 0 a year |
+| Pilot (10 transformers) | 2,561 homes, ₹5.29 lakh hardware, ₹13.74 lakh/yr; overloaded transformers on the worst day 3 → 0 |
 | 10 lakh transformers | 19.2 GW evening flexibility, 15.4 TWh/yr into solar hours, ₹13,868 cr/yr power-purchase saving, 2.5 Mt/yr CO₂ at hourly grid intensity |
 
 **Scale (A-IMP-01).** 10 lakh transformers is 6.6 % of India's ~1.51 crore distribution transformers and under half of
