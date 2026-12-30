@@ -72,4 +72,4 @@ consistent pages. Its classification is **historical-data-driven representative 
 - transformer-side loading for calibration;
 - the price spread over a full year.
 
-`docs/submission/PROJECT_STATUS_REGISTER.md` gives the authoritative status of each capability.
+The README's limitations section and `docs/competition/` give the current status of each capability and its evidence.

@@ -80,5 +80,5 @@ results/hackathon/commands/*.jsonl
 # --- Prototype module runs (some hold CEEW-derived per-home results; regenerate with py -3 -m suryasetu.deck.<module>) ---
 outputs/
 
-# judges data package (upload to Drive; never commit)
-docs/submission/Surya300_for_judges.zip
+# submission material (form answers, video, deck, data package) stays on the team's computers
+docs/submission/
