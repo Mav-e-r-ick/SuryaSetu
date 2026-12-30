@@ -351,4 +351,3 @@ arrangement, not a tariff in force. Full list: [`docs/ASSUMPTIONS_AND_LIMITATION
 | [`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`](docs/finance/FINANCIAL_MODEL_METHODOLOGY.md) | The financial engine behind Economics |
 | [`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md) | Datasets, licences, periods, evidence classes |
 | [`docs/API_AND_ARCHITECTURE.md`](docs/API_AND_ARCHITECTURE.md) | Endpoints and data flow |
-| [`docs/README_HISTORY.md`](docs/README_HISTORY.md) | The earlier README: build history, earlier networks and demonstrators |
