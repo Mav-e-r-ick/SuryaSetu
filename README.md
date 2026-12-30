@@ -343,6 +343,8 @@ larger is built in one of three ways, each labelled:
 Reusing a meter on another day keeps each home's real behaviour but correlates the copies, so the diversity of a real
 transformer may differ. The 10-transformer pilot measures it on real customers.
 
+How the synthetic town was generated, part by part: [`docs/DATA_AND_PROVENANCE.md`](docs/DATA_AND_PROVENANCE.md#how-the-synthetic-town-surya-nagar-300-was-generated).
+
 Rules the prototype keeps: shifted energy is not saved energy; a reduction in power-purchase cost is not DISCOM profit;
 network checks are screens (active power, voltage drop, phase imbalance on an assumed phase assignment), not AC
 power flow, and protection is not modelled. The SuryaSetu flexibility contract is a proposed

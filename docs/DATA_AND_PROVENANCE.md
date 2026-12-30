@@ -50,6 +50,27 @@ it may be used, and how strongly it supports the results. Detailed registers rem
 | Per-source emission factors for the time-specific method | `suryasetu/gridfeeds.py` | ASSUMED |
 | Participation shares (for example 40 %, 88 %) | run configuration | ASSUMED SCENARIO |
 
+### How the synthetic town Surya Nagar 300 was generated
+
+The town comes from the generator of the Surya300 data package (`scripts/build.py`, method notes in `METHODS.md` and
+`DATA.md` inside the package; download link in the [README](../README.md#4-set-up-and-run)). It uses a fixed random
+seed (1729), so a rerun gives the same town. Runs start on 2 March 2026 and cover 7, 28 and 365 days; the app uses
+the 28-day run. Nothing in it is measured, and it is not derived from the CEEW meters.
+
+| Part | How it is generated | Label |
+|---|---|---|
+| Sites and network | 280 homes, 10 malls, 9 offices and 1 fertiliser plant with invented codes on a fictional coordinate plane. 132 kV supply, 3 substations, 11 radial feeders, 24 transformers; homes 28 to a transformer. Transformer sizes are chosen by rule from the simulated peak, plus 15 % growth and a 10 % starting and harmonic allowance, rounded up to a standard size (63 or 100 kVA for homes) | HYPOTHETICAL identity, MODELLED ratings |
+| Household demand, 15-minute | Household size, appliance ownership, occupancy hours and smooth morning and evening peaks, plus correlated random variation | SYNTHETIC |
+| Mall and office demand | Floor area, opening hours, weekends, holidays, cooling response to temperature, plus autocorrelated noise | SYNTHETIC |
+| Fertiliser plant | Steady-state utility and inventory model at 1,224 t/day ammonia and 90 t/h urea; energy intensities from public IEA, Fertilizers Europe and German Environment Agency references. Only a 400 kW packing job can move; synthesis, compressors and cooling stay locked | MODELLED |
+| Rooftop solar | Panels sized from roof area (500 W each); output from pvlib clear-sky irradiance, cloud attenuation, cell temperature and the PVWatts model | SYNTHETIC |
+| Weather and forecast | Paired synthetic draws for a fixed reference climate, so the forecast error is consistent with the weather; no live or archived forecast | SIMULATED |
+| Tariffs and money | Assumed scenario rates (+₹3/kWh at 17:00–22:00, −₹1 at 10:00–16:00, export ₹3) | ASSUMED |
+
+Where a result needs real inputs, SuryaSetu replaces the package's: the mall's cooling runs on real NASA POWER
+weather, and the mall and plant bills use the real MERC tariff. Transformer DT #4417 does not use the generator: its
+251 homes are the 84 CEEW meters plus 167 reuses of the same meters 1–7 days earlier (`suryasetu/realdt.py`).
+
 ## 4. How data are joined
 
 Loads, weather, prices and generation mix are matched **by calendar date**: a 2020 load day is priced with 2025 prices
