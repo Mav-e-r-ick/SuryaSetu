@@ -44,9 +44,9 @@ Bills by quarter of the year's usual bill on DT #4417 (run `BT-DT4417-3CE7AFE74A
 | Homes by usual bill | Homes | Median usual bill a year | Unchanged | Lower bill | Higher bill before credit | Mean change | Mean no-loss credit |
 |---|---|---|---|---|---|---|---|
 | lowest quarter | 63 | ₹4,329 | 63 | 0 | 0 | ₹0 | ₹0 |
-| second | 63 | ₹9,754 | 41 | 10 | 12 | ₹-21 | ₹1 |
-| third | 62 | ₹18,418 | 10 | 11 | 41 | ₹-32 | ₹8 |
-| highest quarter | 63 | ₹30,277 | 0 | 24 | 39 | ₹-55 | ₹16 |
+| second | 63 | ₹9,754 | 41 | 10 | 12 | −₹21 | ₹1 |
+| third | 62 | ₹18,418 | 10 | 11 | 41 | −₹32 | ₹8 |
+| highest quarter | 63 | ₹30,277 | 0 | 24 | 39 | −₹55 | ₹16 |
 
 The lowest-bill quarter has no enrolled device, so its bill does not change: SuryaSetu never costs a home that cannot move load. Every home that ends a month worse off is topped up by the no-loss credit (107 homes, ₹1,582 in the year).
 
@@ -75,12 +75,29 @@ Operations: the lineman works from SuryaSetu Grid work orders (pre-peak checks, 
 | Hardware and installation (one-off) | ₹47,800 | ₹3.36 lakh |
 | Incentives and operations a year | ₹46,200 | ₹1.11 lakh |
 | DISCOM purchase saving a year | ₹1.38 lakh | ₹1.39 lakh |
-| DISCOM net a year, after ToD revenue given up and SuryaSetu's fee | **₹26,405** | **₹-38,220** |
+| DISCOM net a year, after ToD revenue given up and SuryaSetu's fee | **₹26,405** | **−₹38,220** |
 | DISCOM payback | **10 months**: SuryaSetu's fee starts once the kit is repaid (22 months if the fee ran from day one) | does not pay back |
 
 Kit prices (ASSUMED, `suryasetu/economics.py`): EV smart plug ₹1,000; plug-in devices are self-installed with a video guide, ₹100 for courier and enrolment, a visit only on request; hard-wired pump and geyser relays keep a ₹400 electrician visit; the edge gateway is a 4G router with a single-board computer running the fallback rules, ₹6,000. The simulated savings above are unchanged by the kit prices (`tools/reprice_kit.py` redoes only the cost arithmetic).
 
 The full kit does not pay on this transformer: its AC incentives and 114 relays cost more than the extra evening kWh they move. So the roll-out starts EV-first and adds pump, geyser and AC devices only where a transformer's own figures show they pay. A pump or geyser relay costs ₹1,300 installed (₹900 relay + ₹400 visit, ASSUMED). The town's package assumes ₹2,200 of hardware per home; the two are different assumptions and both are shown.
+
+**Two cases for the devices in the homes.** The saving is the same in both, because the same devices are controlled; only what has to be bought changes:
+
+- **Case 1, devices supplied:** the homes have no connected device, so SuryaSetu supplies the controllers and the DISCOM pays for them (the tables above).
+- **Case 2, devices already owned:** the homes already have connected devices (an EV charger with OCPP or app control, a Wi-Fi AC, a smart plug or relay) and link them in the app with consent; only the transformer's edge gateway is bought (₹6,000, ASSUMED). This needs the device maker's app or interface to accept a schedule, which is ASSUMED and checked device by device in the pilot.
+
+| | Case 1: devices supplied | Case 2: devices already owned |
+|---|---|---|
+| EV-first kit, one-off | ₹47,800 | ₹6,000 |
+| EV-first, DISCOM net a year before SuryaSetu's fee | ₹57,522 | ₹57,522 |
+| EV-first, DISCOM payback | **10.0 months** | **1.3 months** |
+| Full kit, one-off | ₹3.36 lakh | ₹6,000 |
+| Full kit, DISCOM net a year before SuryaSetu's fee | −₹7,028 | −₹7,028 |
+| Full kit, DISCOM payback | does not pay back | does not pay back |
+| 10-transformer pilot, EV-first kit | ₹5.29 lakh | ₹60,000 |
+
+The full kit does not pay back even when the homes already own every device: its yearly incentives (₹99,000, of which ₹64,800 for 108 AC homes) cost more than the ₹1,010 a year of purchase saving the AC and pump devices add on top of the EVs. So the hardware is not what makes AC and pumps unprofitable on DT #4417; the small amount of evening energy they move is.
 
 **Who pays for the kit, what comes back, and when** (simulated savings; kit and site hardware ASSUMED):
 

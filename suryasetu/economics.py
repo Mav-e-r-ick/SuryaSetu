@@ -15,6 +15,9 @@ KIT = {
     "install_rs_per_device": 100,     # [ASSUME] self-install for plug-in devices (EV smart plug, IR AC controller):
                                       #   WhatsApp video guide + courier and enrolment; a visit only on request (was Rs 400)
     "install_rs_visit": 400,          # [ASSUME] electrician visit, kept for hard-wired pump / geyser relays
+    "enrol_owned_rs": 0,              # [ASSUME] case "devices already owned": the home's own connected device (an EV
+                                      #   charger with OCPP or app control, a Wi-Fi AC, an existing smart plug or relay)
+                                      #   is linked in the app with consent; no hardware, courier or visit
 }
 OPEX = {
     "cloud_support_rs_yr": 12_000,    # [DECK] software/ops per DT per year
@@ -33,12 +36,19 @@ PRICING = {
 }
 
 
-def kit_cost(n_ev: int, n_ac: int, n_pump: int) -> dict:
+def kit_cost(n_ev: int, n_ac: int, n_pump: int, owned: bool = False) -> dict:
+    """One-off kit for one transformer. owned=False: SuryaSetu supplies every controller (the DISCOM pays).
+    owned=True: the homes already have connected devices, so only the transformer's edge gateway is bought.
+    Incentives to enrolled homes are paid in both cases."""
     devices = n_ev + n_ac + n_pump
-    capex = (n_ev * KIT["ev_controller_rs"] + n_ac * KIT["ac_controller_rs"] + n_pump * KIT["pump_relay_rs"]
-             + KIT["edge_gateway_rs"] + (n_ev + n_ac) * KIT["install_rs_per_device"] + n_pump * KIT["install_rs_visit"])
+    if owned:
+        capex = KIT["edge_gateway_rs"] + devices * KIT["enrol_owned_rs"]
+    else:
+        capex = (n_ev * KIT["ev_controller_rs"] + n_ac * KIT["ac_controller_rs"] + n_pump * KIT["pump_relay_rs"]
+                 + KIT["edge_gateway_rs"] + (n_ev + n_ac) * KIT["install_rs_per_device"] + n_pump * KIT["install_rs_visit"])
     incent = 12 * (n_ev * OPEX["ev_incentive_rs_month"] + n_ac * OPEX["ac_incentive_rs_month"])
-    return dict(devices=devices, n_ev=n_ev, n_ac=n_ac, n_pump=n_pump, capex_rs=capex, incentives_rs_yr=incent)
+    return dict(devices=devices, n_ev=n_ev, n_ac=n_ac, n_pump=n_pump, capex_rs=capex, incentives_rs_yr=incent,
+                devices_owned=owned)
 
 
 def dt_economics(value_purchase_rs_yr: float, kit: dict, hours_above_100_base: float, max_loading_ss_pct: float,

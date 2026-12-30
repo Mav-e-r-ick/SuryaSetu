@@ -26,11 +26,11 @@ Pilot cluster: 10 DTs, 2,561 real homes; above nameplate on their worst real day
 
 | Status | Claim | Deck | Prototype |
 |---|---|---|---|
-| SOURCED | Midday price fell to ₹1.85/unit on 3 May 2026 | ₹1.85 | Real IEX snapshot 24 May 2026: midday 1.38–3.29 ₹/kWh |
+| SOURCED | Midday price fell to ₹1.85/unit on 3 May 2026 | ₹1.85 | Real IEX snapshot 24 May 2026: midday 1.47–2.96 ₹/kWh |
 | SOURCED | 4.2 GW short at 10:39 PM on 25 Apr 2026 | 4.2 GW | DT #4417's real homes also peak late: 00:00 on the demo day |
 | SOURCED | 2.3 TWh of solar curtailed | 2.3 TWh (2025) | — |
 | SOURCED | Midday–evening price gap tripled since 2019, ₹2.5 → ₹7.5/kWh | ₹2.5 → ₹7.5 (June 2019 → June 2025) | Real IEX DAM, evening (18–23 h) minus midday (10–16 h), yearly mean: 2023 ₹3.29, 2024 ₹3.71, 2025 ₹4.95 |
-| VERIFIED | Evening units bought at ₹9–10 | ₹9–10 | Real IEX 24 May 2026: 19 of 24 blocks from 18:00 at ≥ ₹9 (cap ₹10). Not every day: the 2025 evening average was ₹7.11, and the demo date in 2025 peaked at ₹3.83 |
+| VERIFIED | Evening units bought at ₹9–10 | ₹9–10 | Real IEX 24 May 2026: 20 of 24 blocks from 18:00 at ≥ ₹9 (cap ₹10). Not every day: the 2025 evening average was ₹7.11, and the demo date in 2025 peaked at ₹3.79 |
 | SOURCED | 27.9 GW new coal proposals in 2025; 107 GW in pre-construction | 27.9 / 107 GW | — |
 | SOURCED | 50 lakh rooftop-solar homes | 50 lakh | 38 of 251 homes on DT #4417 have modelled 3 kWp rooftop PV (real irradiance) |
 | SOURCED | 1.3 million DT failures a year | 1.3 M | — |
@@ -67,7 +67,7 @@ Pilot cluster: 10 DTs, 2,561 real homes; above nameplate on their worst real day
 | MODELLED | Falls back to local rules when offline | local rules | 19 Jun 2020: −11 kW with no cloud; year mean −16 kW |
 | PARTIAL | DISCOMs pay per verified kW; households pay nothing | business model | SIMULATED, not field-validated. Transformer-level M&V (Stage 1 event-day baseline) is eligible only for events committed day-ahead with a recorded forecast. In simulation a 20-day random campaign recovers the 15.6 kW evening reduction with +1.9 kW bias, 90% interval 5.0 kW wide, 90.7% coverage; with day-ahead forecast selection +1.4 kW bias, 96% coverage. Intraday-triggered (-3.2 kW, 50%) and realised-peak-selected events (-9.7 kW, 0%) are not certified. Same-day adjustments are not used for settlement. Household holdout is a proposed pilot method. A single day cannot be certified at transformer level |
 | _previously PARTIAL_ | _(revised 2026-11-29)_ | | _Previously reported: M&V against a deployable regression baseline (the forecaster's P50): verification error -24% vs the replayed counterfactual. Why revised: Stage 1: a P50 forecast is not a regression baseline and max-to-max comparison is biased. Stage 3.5: transformer-level estimates are biased when event days are chosen on same-day or realised load, so eligibility is restricted to day-ahead committed events (docs/CLAIMS_REVISION_LOG.md)_ |
-| DIFFERENT | Pilot: 10 DTs, ~1,500 homes, ~₹12 L hardware, ~₹16.5 L/yr savings | 10 DTs · ₹12 L · ₹16.5 L/yr | 10 more transformers (100–400 kVA, 5–30% EV homes), 2,561 real homes: on their worst real day 3 were above nameplate without SuryaSetu, 0 with it; ₹13.7 L/yr at real IEX prices on an EV-first kit of ₹7.5 L |
+| DIFFERENT | Pilot: 10 DTs, ~1,500 homes, ~₹12 L hardware, ~₹16.5 L/yr savings | 10 DTs · ₹12 L · ₹16.5 L/yr | 10 more transformers (100–400 kVA, 5–30% EV homes), 2,561 real homes: on their worst real day 3 were above nameplate without SuryaSetu, 0 with it; ₹13.7 L/yr at real IEX prices on an EV-first kit of ₹5.3 L |
 | PARTIAL | MVP: digital twin of one DT and 150 homes, plus a live relay on a real load | twin + live relay | DT #4417 running on 251 real homes' meters, real weather and real prices; relay firmware and MQTT replay ready |
 | VERIFIED | Per-transformer forecast with uncertainty bands | 96 blocks | 19 Jun 2020: error 6%, P10–P90 covered 77% of blocks (target 80%); backtest on DT #4417, Jun–Dec 2020: 10% error, 79% coverage, peak hour within 1 h on 79% of days, with forecast (not measured) weather |
 | DIFFERENT | 0.3 kW shiftable evening load per home (0.74 kWh/day) | 0.3 kW/home | Measured in real UP homes: AC + pump/geyser-type spikes 0.42–0.48 kWh/home/day in summer evenings, and it can move only a little (pre-cooling decays ~20%/h); EV charging closes the gap |

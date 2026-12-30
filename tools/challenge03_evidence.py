@@ -46,9 +46,10 @@ def _one(pattern: str) -> Path:
 
 def rs(x: float) -> str:
     x = float(x)
-    if abs(x) >= 1e5:
-        return f"₹{x / 1e5:.2f} lakh"
-    return f"₹{x:,.0f}"
+    sign, x = ("−" if x < 0 else ""), abs(x)
+    if x >= 1e5:
+        return f"{sign}₹{x / 1e5:.2f} lakh"
+    return f"{sign}₹{x:,.0f}"
 
 
 def reliability() -> dict:
@@ -125,6 +126,7 @@ def economics() -> dict:
     from suryasetu.experiments.fullsite import impact as IM
     day = IM.dt4417("suryasetu", public_safe=True)["carbon"]["time_specific"]["change_kg"]
     return dict(full=a["economics"]["full_kit"], ev=a["economics"]["ev_only_kit"], annual=a["annual"],
+                full_owned=a["economics"]["full_kit_owned"], ev_owned=a["economics"]["ev_only_kit_owned"],
                 kit_full=kit_cost(pv["ev_homes"], pv["ac_controllers"], pv["pump_relays"]), kit_ev=kit_cost(pv["ev_homes"], 0, 0),
                 pump_installed=KIT["pump_relay_rs"] + KIT["install_rs_visit"], co2_day_kg=day,
                 pilot=json.loads((ROOT / "results" / "p_pilot.json").read_text(encoding="utf-8"))["total"])
@@ -226,12 +228,35 @@ def build() -> str:
       f"transformer's own figures show they pay. A pump or geyser relay costs {rs(E['pump_installed'])} installed "
       f"(₹{KIT['pump_relay_rs']:,} relay + ₹{KIT['install_rs_visit']:,} visit, ASSUMED). The town's package assumes "
       f"{rs(T['capital']) if T else '₹2,200'} of hardware per home; the two are different assumptions and both are shown.\n")
+    vo, fo, P = E["ev_owned"], E["full_owned"], E["pilot"]
+    pbm = lambda x: "does not pay back" if x["payback_months_headline"] is None else f"**{x['payback_months_headline']:.1f} months**"
+    w("**Two cases for the devices in the homes.** The saving is the same in both, because the same devices are "
+      "controlled; only what has to be bought changes:\n")
+    w("- **Case 1, devices supplied:** the homes have no connected device, so SuryaSetu supplies the controllers and the "
+      "DISCOM pays for them (the tables above).")
+    w("- **Case 2, devices already owned:** the homes already have connected devices (an EV charger with OCPP or app "
+      "control, a Wi-Fi AC, a smart plug or relay) and link them in the app with consent; only the transformer's edge "
+      f"gateway is bought (₹{KIT['edge_gateway_rs']:,}, ASSUMED). This needs the device maker's app or interface to accept "
+      "a schedule, which is ASSUMED and checked device by device in the pilot.\n")
+    w("| | Case 1: devices supplied | Case 2: devices already owned |")
+    w("|---|---|---|")
+    w(f"| EV-first kit, one-off | {rs(E['kit_ev']['capex_rs'])} | {rs(vo['kit']['capex_rs'])} |")
+    w(f"| EV-first, DISCOM net a year before SuryaSetu's fee | {rs(v['discom_net_before_fee_rs_yr'])} | {rs(vo['discom_net_before_fee_rs_yr'])} |")
+    w(f"| EV-first, DISCOM payback | {pbm(v)} | {pbm(vo)} |")
+    w(f"| Full kit, one-off | {rs(E['kit_full']['capex_rs'])} | {rs(fo['kit']['capex_rs'])} |")
+    w(f"| Full kit, DISCOM net a year before SuryaSetu's fee | {rs(f['discom_net_before_fee_rs_yr'])} | {rs(fo['discom_net_before_fee_rs_yr'])} |")
+    w(f"| Full kit, DISCOM payback | {pbm(f)} | {pbm(fo)} |")
+    w(f"| 10-transformer pilot, EV-first kit | {rs(P['ev_kit_rs'])} | {rs(P['ev_kit_owned_rs'])} |\n")
+    w(f"The full kit does not pay back even when the homes already own every device: its yearly incentives "
+      f"({rs(E['kit_full']['incentives_rs_yr'])}, of which {rs(12 * OPEX['ac_incentive_rs_month'] * E['kit_full']['n_ac'])} for "
+      f"{E['kit_full']['n_ac']} AC homes) cost more than the {rs(f['value_purchase_rs_yr'] - v['value_purchase_rs_yr'])} a year "
+      "of purchase saving the AC and pump devices add on top of the EVs. So the hardware is not what makes AC and pumps "
+      "unprofitable on DT #4417; the small amount of evening energy they move is.\n")
     hh_yr = v["tod_loss_rs_yr"] / E["kit_ev"]["n_ev"] + 12 * OPEX["ev_incentive_rs_month"]
     plug = KIT["ev_controller_rs"] + KIT["install_rs_per_device"]
     from suryasetu.s300.finance import REG
     mall_fee, plant_fee = REG["fee_mall_day"][0] * 365, REG["fee_plant_day"][0] * 365
     mall_pb, plant_pb = 180_000 / (692_914 - mall_fee) * 12, 800_000 / (2_220_000 - plant_fee) * 12
-    P = E["pilot"]
     w("**Who pays for the kit, what comes back, and when** (simulated savings; kit and site hardware ASSUMED):\n")
     w("| Buyer | Pays up front | Gets back a year | Payback |")
     w("|---|---|---|---|")

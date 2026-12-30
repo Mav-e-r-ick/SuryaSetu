@@ -5,7 +5,7 @@
    "where": "Slide 2 \u00b7 description",
    "claim": "Midday price fell to \u20b91.85/unit on 3 May 2026",
    "deck": "\u20b91.85",
-   "prototype": "Real IEX snapshot 24 May 2026: midday 1.38\u20133.29 \u20b9/kWh",
+   "prototype": "Real IEX snapshot 24 May 2026: midday 1.47\u20132.96 \u20b9/kWh",
    "status": "SOURCED",
    "evidence": "Business Standard / Grid-India (deck); consistent with the real 24 May 2026 IEX snapshot"
   },
@@ -41,7 +41,7 @@
    "where": "Description",
    "claim": "Evening units bought at \u20b99\u201310",
    "deck": "\u20b99\u201310",
-   "prototype": "Real IEX 24 May 2026: 19 of 24 blocks from 18:00 at \u2265 \u20b99 (cap \u20b910). Not every day: the 2025 evening average was \u20b97.11, and the demo date in 2025 peaked at \u20b93.83",
+   "prototype": "Real IEX 24 May 2026: 20 of 24 blocks from 18:00 at \u2265 \u20b99 (cap \u20b910). Not every day: the 2025 evening average was \u20b97.11, and the demo date in 2025 peaked at \u20b93.79",
    "status": "VERIFIED",
    "evidence": "IEX DAM (real)"
   },
@@ -248,7 +248,7 @@
    "where": "Slide 9 \u00b7 description",
    "claim": "Payback \u22489 months on \u20b91.2 lakh hardware",
    "deck": "\u22489 months",
-   "prototype": "Deck method (\u20b91.2 L kit, \u20b95 spread \u00d7 300 d): 13.0 months. Real-price waterfall, EV-only kit (\u20b90.68 L): gross \u20b9138k \u2212 ToD revenue \u20b934k \u2212 credits \u20b90k = verified \u20b9104k \u2212 incentives & cloud \u20b946k \u2192 payback 14 months before the SuryaSetu fee, 31 months after a 30% fee. Full kit (260 devices, \u20b93.89 L): does not pay back before fee, does not pay back after",
+   "prototype": "Deck method (\u20b91.2 L kit, \u20b95 spread \u00d7 300 d): 13.0 months. Real-price waterfall, EV-only kit (\u20b90.48 L): gross \u20b9138k \u2212 ToD revenue \u20b934k \u2212 credits \u20b90k = verified \u20b9104k \u2212 incentives & cloud \u20b946k \u2192 payback 10 months, with SuryaSetu's 30% fee starting once the kit is repaid (22 months if it ran from day one). Full kit (260 devices, \u20b93.36 L): does not pay back before fee, does not pay back after",
    "status": "DIFFERENT",
    "evidence": "suryasetu/economics.py: device prices tagged PRICE/ASSUME; real IEX 2024 savings. A \u20b91.2 L budget buys the EV-first kit, which delivers most of the peak cut; controlling every AC and pump as well costs far more than it adds"
   },
@@ -373,7 +373,7 @@
    "where": "Slide 9",
    "claim": "Pilot: 10 DTs, ~1,500 homes, ~\u20b912 L hardware, ~\u20b916.5 L/yr savings",
    "deck": "10 DTs \u00b7 \u20b912 L \u00b7 \u20b916.5 L/yr",
-   "prototype": "10 more transformers (100\u2013400 kVA, 5\u201330% EV homes), 2,561 real homes: on their worst real day 3 were above nameplate without SuryaSetu, 0 with it; \u20b913.7 L/yr at real IEX prices on an EV-first kit of \u20b97.5 L",
+   "prototype": "10 more transformers (100\u2013400 kVA, 5\u201330% EV homes), 2,561 real homes: on their worst real day 3 were above nameplate without SuryaSetu, 0 with it; \u20b913.7 L/yr at real IEX prices on an EV-first kit of \u20b95.3 L",
    "status": "DIFFERENT",
    "evidence": "run_prototype.py --stage pilot; 12 real days per DT x 365/12"
   },

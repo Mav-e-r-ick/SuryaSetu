@@ -24,21 +24,28 @@ RES = ROOT / "results"
 def annual(a: dict) -> dict:
     g, pv = a["annual"], a["meta"]["provenance"]
     old = a["economics"]
-    full = kit_cost(pv["ev_homes"], pv["ac_controllers"], pv["pump_relays"])
-    evk = kit_cost(pv["ev_homes"], 0, 0)
     relief_full = old["full_kit"]["value_dfpo_upside_rs_yr"] / 2_000
     relief_ev = old["ev_only_kit"]["value_dfpo_upside_rs_yr"] / 2_000
-    return dict(
-        full_kit=dt_economics(g["saving_iex_rs_yr"], full, g["hours100_base_yr"], g["max_loading_ss_pct"], relief_full,
-                              tod_loss_rs_yr=g["household_saving_rs_yr_total"], credit_rs_yr=g["no_loss_credit_rs_yr"]),
-        ev_only_kit=dt_economics(g["evonly_saving_iex_rs_yr"], evk, g["hours100_base_yr"], g["max_loading_evonly_pct"], relief_ev,
-                                 tod_loss_rs_yr=g["evonly_hh_saving_rs_yr"], credit_rs_yr=g["evonly_no_loss_credit_rs_yr"]))
+    out = {}
+    for owned, tag in ((False, ""), (True, "_owned")):    # devices supplied by SuryaSetu / already in the homes
+        full = kit_cost(pv["ev_homes"], pv["ac_controllers"], pv["pump_relays"], owned=owned)
+        evk = kit_cost(pv["ev_homes"], 0, 0, owned=owned)
+        out["full_kit" + tag] = dt_economics(g["saving_iex_rs_yr"], full, g["hours100_base_yr"], g["max_loading_ss_pct"],
+                                             relief_full, tod_loss_rs_yr=g["household_saving_rs_yr_total"],
+                                             credit_rs_yr=g["no_loss_credit_rs_yr"])
+        out["ev_only_kit" + tag] = dt_economics(g["evonly_saving_iex_rs_yr"], evk, g["hours100_base_yr"],
+                                                g["max_loading_evonly_pct"], relief_ev,
+                                                tod_loss_rs_yr=g["evonly_hh_saving_rs_yr"],
+                                                credit_rs_yr=g["evonly_no_loss_credit_rs_yr"])
+    return out
 
 
 def pilot(p: dict) -> dict:
     for d in p["dts"]:
         d["ev_kit_rs"] = kit_cost(d["devices"]["ev"], 0, 0)["capex_rs"]
+        d["ev_kit_owned_rs"] = kit_cost(d["devices"]["ev"], 0, 0, owned=True)["capex_rs"]
     p["total"]["ev_kit_rs"] = sum(d["ev_kit_rs"] for d in p["dts"])
+    p["total"]["ev_kit_owned_rs"] = sum(d["ev_kit_owned_rs"] for d in p["dts"])
     return p
 
 
@@ -59,6 +66,11 @@ def main(check: bool) -> int:
     print(f"EV-first kit Rs {e['kit']['capex_rs']:,}: payback {e['payback_months_headline']:.1f} months "
           f"(fee from day one {e['payback_months_after_fee']:.1f}); full kit Rs {f['kit']['capex_rs']:,}; "
           f"pilot kit Rs {p2['total']['ev_kit_rs']:,}")
+    for k in ("ev_only_kit_owned", "full_kit_owned"):
+        o = a2["economics"][k]
+        pb = o["payback_months_headline"]
+        print(f"devices already owned, {k}: Rs {o['kit']['capex_rs']:,}, net before fee Rs {o['discom_net_before_fee_rs_yr']:,.0f}, "
+              f"payback {'none' if pb is None else f'{pb:.1f} months'}; pilot Rs {p2['total']['ev_kit_owned_rs']:,}")
     return 0
 
 
