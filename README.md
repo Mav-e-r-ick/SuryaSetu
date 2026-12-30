@@ -301,7 +301,7 @@ Full results: [`docs/competition/GRID_AND_ECONOMICS_CHECKS.md`](docs/competition
 | `firmware/relay_esp32/` | ESP32 relay firmware (MQTT, local rules, override) |
 | `tools/` | Demo scripts, device simulators (Modbus BMS, OCPP charger), data tools |
 | `data/catalogue/` | Assumption registers and source catalogues |
-| `docs/` | Method, results, data provenance, limitations; `docs/deck/` for the SuryaSetu Grid modules; `docs/screenshots/` |
+| `docs/` | Evidence, methods, data provenance and limitations, indexed in [`docs/README.md`](docs/README.md); `docs/deck/` for the SuryaSetu Grid modules; `docs/screenshots/` |
 | `tests/`, `experiments/` | The test suite |
 
 ---
@@ -340,6 +340,7 @@ arrangement, not a tariff in force. Full list: [`docs/ASSUMPTIONS_AND_LIMITATION
 
 | Document | Content |
 |---|---|
+| [`docs/README.md`](docs/README.md) | Index of the documentation: what to read first, methods, and the engineering record |
 | [`docs/integration/STARTUP_GUIDE.md`](docs/integration/STARTUP_GUIDE.md) | Detailed start-up options and the earlier networks |
 | [`docs/competition/CHALLENGE_03_EVIDENCE.md`](docs/competition/CHALLENGE_03_EVIDENCE.md) | Challenge 03: outage minutes against a baseline, low-income homes, ownership and O&M, unit economics, sustainability ledger |
 | [`docs/competition/GRID_AND_ECONOMICS_CHECKS.md`](docs/competition/GRID_AND_ECONOMICS_CHECKS.md) | Voltage drop, phase imbalance, rebound cap, plan vs plant, kW per event and baselines, outage-rule ranges, contract rate band, price risk, shared storage break-even, losses, diesel and embodied carbon |

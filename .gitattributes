@@ -1,0 +1,10 @@
+# Same bytes on every platform: several tests check SHA-256 hashes of reviewed code and outputs.
+* text=auto eol=lf
+
+# Windows scripts need CRLF to run reliably in cmd and PowerShell.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Stored as written; kept byte-for-byte.
+data/catalogue/DATA_SOURCE_REGISTER.csv -text
