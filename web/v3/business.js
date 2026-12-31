@@ -183,6 +183,12 @@ async function approvalsView(body, acc, site, sid){
 const cmdTable = cs => cs && cs.length ? `<div class="scroll"><table class="ptable"><tr><th>When</th><th>Asset</th><th>Type</th><th>Status</th><th class="n">Attempts</th><th>Mode</th></tr>${cs.map(c => `<tr><td class="small">${new Date(c.created_at * 1000).toLocaleString()}</td><td>${esc(c.asset_id)}</td><td>${esc((c.json || {}).type || "—")}</td><td>${esc(c.status)}</td><td class="n">${c.attempts}</td><td>${esc(c.execution_mode)}</td></tr>`).join("")}</table></div>` : `<p class="muted">No commands yet.</p>`;
 
 /* ================================================================== SAVINGS (12-month backtest) */
+/* What the site buys, in two cases: SuryaSetu is software plus one data gateway; site hardware only where systems need connecting */
+const pbTxt = m => m === null || m === undefined ? "does not pay back" : m < 1 ? (d => `about ${d} day${d === 1 ? "" : "s"}`)(Math.max(1, Math.round(m * 30.4))) : `about ${Math.round(m)} months`;
+const costsCard = c => `<div class="pcard"><h3>What it costs: two cases ${lab("ASSUMED", "PRICES")} ${lab("SIMULATED_EXECUTION", "SAVING")}</h3>
+  <div class="scroll"><table class="ptable"><tr><th>Case</th><th>What is bought</th><th class="n">One-off</th><th class="n">Subscription a year</th><th class="n">Saving a year</th><th class="n">Net a year</th><th class="n">Payback</th></tr>
+  ${c.cases.map(r => `<tr><td><b>${esc(r.case)}</b></td><td class="small">${esc(r.bought)}</td><td class="n">${money(r.capex_inr)}</td><td class="n">${money(r.subscription_inr_yr)}</td><td class="n">${money(r.saving_inr_yr)}</td><td class="n">${money(r.net_inr_yr)}</td><td class="n"><b>${pbTxt(r.payback_months)}</b></td></tr>`).join("")}</table></div>
+  <div class="tiny muted">Saving: ${esc(c.saving_basis)}. ${esc(c.note)}</div></div>`;
 const chart = (s, name) => (s.charts || []).find(x => x.split("?")[0].endsWith(name)) || "";
 async function backtestView(body, acc, site, sid){
   if (!isRP(sid)) return needMall(body, sid);
@@ -195,6 +201,7 @@ async function backtestView(body, acc, site, sid){
     <div class="pmini wide">${[["Verified saving P10", lakh(v.p10)], ["P50", lakh(v.p50)], ["P90", lakh(v.p90)], ["P50 as % of the bill", `${n0(pct.p50, 2)} %`],
       ["Simulated true saving", `${lakh(h.simulated_true_saving_inr)} ${h.true_inside_verified_range ? "✓ inside range" : "outside range"}`], ["Placebo test", pl.passed ? "passed" : "FAILED"]].map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join("")}</div>
     <div class="tiny muted mb">${esc(h.wording)} Estimator: ${esc(h.estimator)}; uncalibrated ${lakh(h.uncalibrated_saving_inr.p50)} (P50).</div>
+    ${s.costs ? costsCard(s.costs) : ""}
     ${(s.mv_warnings || []).length ? `<div class="note warn">${ic("shield")} <b>Whole-meter warnings</b> (raised from data a pilot also has):<ul class="small">${s.mv_warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
     ${s.option_b ? `<div class="pcard"><h3>Device-meter verification (IPMVP Option B) ${lab("SIMULATED_EXECUTION", "DEVICE METER")} ${lab("ASSUMED", "A-BT-19")}</h3>
       <div class="pmini wide">${[["Device-meter saving P10", money(s.option_b.total_inr.p10)], ["P50", money(s.option_b.total_inr.p50)], ["P90", money(s.option_b.total_inr.p90)],

@@ -339,6 +339,32 @@ def tomorrow(site_id: str, date: str = "2026-03-20") -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- savings (backtest)
+def site_costs(kind: str, headline: dict) -> dict:
+    """What the site buys, in two cases, against the saving it keeps (all prices ASSUMED).
+
+    SuryaSetu sells software; the only hardware it needs is a data gateway at the site. Case 1: the site's chillers,
+    chargers and building systems are already connected, so it buys the gateway and the subscription. Case 2: they
+    need connecting, so it also pays the Surya300 package's site hardware. The saving is the same in both cases; the
+    figure used is the lower of the verified P50 and the simulated true saving, as in the deck and the evidence page."""
+    from ..economics import KIT
+    from .finance import REG, SITE_CAPEX
+    key = "Fertiliser" if kind.startswith("Fert") else kind if kind in SITE_CAPEX else "Mall"
+    fee = REG[{"Mall": "fee_mall_day", "Office": "fee_office_day", "Fertiliser": "fee_plant_day"}.get(key, "fee_mall_day")][0] * 365
+    saving = min(headline["verified_saving_inr"]["p50"], headline["simulated_true_saving_inr"])
+    net = saving - fee
+    gw, hw = float(KIT["edge_gateway_rs"]), float(SITE_CAPEX[key])
+
+    def case(name, what, capex):
+        return dict(case=name, bought=what, capex_inr=capex, subscription_inr_yr=round(fee, 0), saving_inr_yr=round(saving, 0),
+                    net_inr_yr=round(net, 0), payback_months=None if net <= 0 else capex / net * 12)
+    return dict(label="ASSUMED", saving_basis="lower of the verified P50 and the simulated true saving",
+                cases=[case("Systems already connected", "software subscription + data gateway", gw),
+                       case("Systems need connecting", "software subscription + site hardware, gateway included", hw)],
+                note="SuryaSetu supplies software and one data gateway; where the site's systems are not yet connected, the "
+                     "site buys the integration hardware from vendors. Hardware is the Surya300 package's per-site "
+                     "assumption; the gateway is suryasetu/economics.py. The saving is the same in both cases.")
+
+
 def savings(site_id: str) -> dict:
     folder, st = backtest_run(site_id)
     if folder is None:
@@ -362,7 +388,7 @@ def savings(site_id: str) -> dict:
                 discom_procurement_view=st["discom_procurement_view"], limits=st["limits"],
                 monthly=mon[[c for c in cols if c in mon.columns]].to_dict(orient="records"),
                 charts=[f"/api/product/business/backtest/{st['run_id']}/charts/{c}" for c in charts],
-                command=st["command"],
+                command=st["command"], costs=site_costs(st["site"].get("kind", "Mall"), st["headline"]),
                 sensitivity=None if sens is None else dict(
                     run_id=sens["run_id"], note="usual control starts cooling 1 h before opening (A-BT-14)",
                     verified_saving_inr=sens["headline"]["verified_saving_inr"],

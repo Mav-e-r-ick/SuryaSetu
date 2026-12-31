@@ -37,8 +37,9 @@ PRICING = {
 
 
 def kit_cost(n_ev: int, n_ac: int, n_pump: int, owned: bool = False) -> dict:
-    """One-off kit for one transformer. owned=False: SuryaSetu supplies every controller (the DISCOM pays).
-    owned=True: the homes already have connected devices, so only the transformer's edge gateway is bought.
+    """One-off purchase for one transformer. owned=False: the homes' loads need connecting, so the DISCOM buys the
+    connection devices from a vendor (to SuryaSetu's specification) as well as the data gateway.
+    owned=True: the homes already have connected devices, so only the transformer's data gateway is bought.
     Incentives to enrolled homes are paid in both cases."""
     devices = n_ev + n_ac + n_pump
     if owned:
