@@ -38,7 +38,7 @@ The largest household gain belongs to a home with an e-car, because e-car chargi
 | Home | Cash gain | What else it gets | Source |
 |---|---|---|---|
 | Meena, Bareilly, with an e-car | ₹523 a month under the flexibility contract | charging done by her departure time | real CEEW meter, run `HHEV-*` |
-| Low-income home, water pump only, no solar (the lowest-demand 23 of the town's 93 pump-only homes) | ₹14 in 28 days on the town tariff; at most ₹20 more under the contract | ₹0 hardware (the relay is lent), a bill that cannot rise (no-loss credit), and the transformer's 31 fewer outage minutes a year | Surya300 replay `S300R-reference` |
+| Low-income home, water pump only, no solar (the lowest-demand 23 of the town's 93 pump-only homes) | ₹14 in 28 days on the town tariff; at most ₹20 more under the contract | ₹0 hardware (its own pump; a relay, where needed, is bought by the DISCOM), a bill that cannot rise (no-loss credit), and the transformer's 31 fewer outage minutes a year | Surya300 replay `S300R-reference` |
 
 So the roll-out starts with e-car homes, where the kWh are, and offers low-income homes reliability and bill protection rather than a cash promise the numbers do not support.
 

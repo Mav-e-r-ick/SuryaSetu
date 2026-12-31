@@ -358,7 +358,7 @@ SS.pages["econ-slide9"] = async el => {
   el.innerHTML = `${title("One transformer to the country", `${esc(T.id)} · ${T.rating_kva} kVA · ${T.homes} homes · ${T.real_meters} real household meters, real weather and IEX prices · control simulated`)}
   <div class="panel mb"><h3>At ${fmt(N.dts / 1e5)} lakh transformers</h3>
     <div class="kpis">${kpi("Evening peak flexibility", `${fmt(N.evening_flex_gw, 1)} GW`)}${kpi("Moved into solar hours", `${fmt(N.solar_twh_yr, 1)} TWh/yr`)}
-      ${kpi("DISCOM power-purchase saving", `₹${fmt(N.discom_saving_cr_yr)} cr/yr`)}${N.co2_mt_yr === null ? "" : kpi("CO₂, hourly grid intensity", `${fmt(N.co2_mt_yr, 1)} Mt/yr`)}</div>
+      ${kpi("DISCOM power-purchase saving", `₹${fmt(N.discom_saving_cr_yr)} cr/yr`)}${N.co2_mt_yr === null ? "" : kpi("CO₂ claimed", "none", `average hourly grid intensity would give ${fmt(N.co2_mt_yr, 1)} Mt/yr; at hourly marginal factors shifting alone saves no CO₂ on today's grid, so none is claimed`)}</div>
     <p class="small muted" style="margin:0">${fmt(N.share_pct, 1)} % of India's ${fmt(N.india_dts / 1e7, 2)} crore distribution transformers (${esc(N.source)}), each behaving like ${esc(T.id)}.</p></div>
   <div class="grid g2 mb">
     <div class="panel"><h3>Evening peak, kW</h3>
@@ -366,10 +366,10 @@ SS.pages["econ-slide9"] = async el => {
       <div style="display:flex;gap:10px;justify-content:center" class="small"><span style="width:72px;text-align:center">Before</span><span style="width:72px;text-align:center">After</span></div></div>
     <div class="panel"><h3>Per transformer</h3><div class="kpis">
       ${kpi("Evening peak", `−${fmt(T.peak_cut_pct)} %`, `−${fmt(T.peak_cut_kw)} kW`)}${kpi("Used in solar hours", `+${fmt(T.into_solar_kwh_day)} kWh/day`)}
-      ${kpi("DISCOM saving", `${lakh(T.discom_saving_rs_yr)}/yr`)}${kpi("Payback", `${fmt(T.payback_months)} months`, `${lakh(T.kit_rs)} kit`)}
+      ${kpi("DISCOM saving", `${lakh(T.discom_saving_rs_yr)}/yr`)}${T.gateway_rs != null ? kpi("DISCOM payback", `${fmt(T.payback_months_gateway, 1)} months`, `₹${fmt(T.gateway_rs)} data gateway, devices already connected; ${fmt(T.payback_months)} months if smart plugs are bought (${lakh(T.kit_rs)})`) : kpi("Payback", `${fmt(T.payback_months)} months`, `${lakh(T.kit_rs)} kit`)}
       ${kpi("Hours above rating", `${fmt(T.overload_h_before, 1)} → ${fmt(T.overload_h_after, 1)}/yr`)}${sp ? kpi("Evening − solar price", `₹${fmt(sp.mean_spread_inr, 2)}/kWh`, "IEX, June 2025") : ""}</div></div></div>
   ${pl ? `<div class="panel"><h3>Pilot: ${pl.dts} transformers</h3><div class="kpis">
-    ${kpi("Homes", fmt(pl.homes))}${kpi("Hardware", lakh(pl.kit_rs))}${kpi("DISCOM saving", `${lakh(pl.saving_rs_yr)}/yr`)}
+    ${kpi("Homes", fmt(pl.homes))}${pl.gateway_rs != null ? kpi("Hardware", lakh(pl.gateway_rs), `data gateways; ${lakh(pl.kit_rs)} if smart plugs are bought`) : kpi("Hardware", lakh(pl.kit_rs))}${kpi("DISCOM saving", `${lakh(pl.saving_rs_yr)}/yr`)}
     ${kpi("Overloaded on the worst day", `${pl.overloaded_without} → ${pl.overloaded_with}`)}</div></div>` : ""}`;
 };
 

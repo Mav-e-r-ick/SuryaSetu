@@ -246,6 +246,7 @@ def slide9() -> dict:
         return dict(available=False, run_id=None, note="No transformer year replay recorded. Run: python run_prototype.py")
     A, E, meta = ann["annual"], ann["economics"], ann["meta"]
     sc, ek, pv = A["scale_1lakh"], E["ev_only_kit"], meta["provenance"]
+    eo = E.get("ev_only_kit_owned") or ek             # devices already connected: software + the data gateway only
     f = SCALE_DTS / 1e5                                  # scale_1lakh holds the per-DT result x 1 lakh
     mon = sorted(ann["monthly"].values(), key=lambda m: -m["base_peak"])[:4]                 # the four heaviest months
     before, after = float(np.mean([m["base_peak"] for m in mon])), float(np.mean([m["ss_peak"] for m in mon]))
@@ -259,6 +260,7 @@ def slide9() -> dict:
                          peak_cut_kw=A["peak_cut_kw_mean"], peak_cut_pct=A["peak_cut_pct_mean"],
                          into_solar_kwh_day=A["into_solar_kwh_day_mean"], discom_saving_rs_yr=A["saving_iex_rs_yr"],
                          kit_rs=ek["kit"]["capex_rs"], payback_months=ek["payback_months_bottom_up"],
+                         gateway_rs=eo["kit"]["capex_rs"], payback_months_gateway=eo["payback_months_headline"],
                          overload_h_before=A["hours100_base_yr"], overload_h_after=A["hours100_ss_yr"],
                          max_loading_before=A["max_loading_base_pct"], max_loading_after=A["max_loading_ss_pct"],
                          co2_t_yr=None if co2 is None else co2 * 1e6 / 1e5),
@@ -266,7 +268,8 @@ def slide9() -> dict:
                       evening_flex_gw=sc["evening_flex_gw"] * f, solar_twh_yr=sc["solar_twh_yr"] * f,
                       discom_saving_cr_yr=sc["discom_saving_cr_yr_iex"] * f, co2_mt_yr=None if co2 is None else co2 * f,
                       source="CEA, metering status as on 31 March 2024 (via T&D India and Prayas Energy Group)"),
-        pilot=None if not P else dict(dts=P["dts"], homes=P["homes"], evs=P["evs"], kit_rs=P["ev_kit_rs"], saving_rs_yr=P["saving_rs_yr"],
+        pilot=None if not P else dict(dts=P["dts"], homes=P["homes"], evs=P["evs"], kit_rs=P["ev_kit_rs"], gateway_rs=P.get("ev_kit_owned_rs"),
+                                      saving_rs_yr=P["saving_rs_yr"],
                                       overloaded_without=P["overloaded_without"], overloaded_with=P["overloaded_with"]),
         spread=_iex_june_2025(),
         provenance=dict(meters="REAL_PUBLIC: CEEW smart meters, 2020", weather="REAL_PUBLIC: NASA POWER",

@@ -136,7 +136,7 @@ def build() -> str:
         w("|---|---|---|---|")
         w("| Meena, Bareilly, with an e-car | ₹523 a month under the flexibility contract | charging done by her departure time | real CEEW meter, run `HHEV-*` |")
         w(f"| Low-income home, water pump only, no solar (the lowest-demand {H['n_low']} of the town's {H['n_pump']} pump-only homes) | ₹{H['net']:.0f} in 28 days on the town tariff; at most ₹20 more under the contract | "
-          f"₹0 hardware (the relay is lent), a bill that cannot rise (no-loss credit), and the transformer's {cen['saved']:.0f} fewer outage minutes a year | Surya300 replay `{H['run']}` |\n")
+          f"₹0 hardware (its own pump; a relay, where needed, is bought by the DISCOM), a bill that cannot rise (no-loss credit), and the transformer's {cen['saved']:.0f} fewer outage minutes a year | Surya300 replay `{H['run']}` |\n")
         w("So the roll-out starts with e-car homes, where the kWh are, and offers low-income homes reliability and bill protection rather "
           "than a cash promise the numbers do not support.\n")
 

@@ -193,80 +193,83 @@ def build() -> str:
           f"At ₹3/kWh with 80 % passed on, the flexibility contract would add at most {rs(T['shifted'] * 3 * 0.8)} in 28 days "
           f"(if every moved kWh left the 17:00–22:00 window).\n")
         w("This is small. A low-income home gains reliability (section 1) and loses nothing (no-loss credit), but it does not "
-          "earn much; the money is in EVs, AC pre-cooling and businesses. So the low-income home must not pay for its kit: "
-          "see the ownership model below.\n")
-    w("## 3. Ownership, operations and maintenance, with unit economics\n")
+          "earn much; the money is in EVs, AC pre-cooling and businesses. So the low-income home never pays for any hardware: "
+          "see section 3.\n")
+    w("## 3. What SuryaSetu sells, who owns what, and unit economics\n")
+    w("SuryaSetu is software: SuryaSetu Grid for the DISCOM, SuryaSetu Business for malls and plants, and SuryaSetu Home "
+      "with WhatsApp and IVR for households. Forecasting, planning, transformer coordination, approvals, measurement and "
+      "settlement all run in software. The only hardware is a small **data gateway** at each transformer or business site "
+      f"(₹{KIT['edge_gateway_rs']:,}, ASSUMED: a 4G router with a single-board computer). It collects the meter and device "
+      "data, and keeps the day's plan running if the cloud link drops. SuryaSetu supplies no devices. Every buyer is shown "
+      "in two cases:\n")
+    w("- **Case 1, devices already connected** (the headline): smart meters under RDSS, EV chargers with OCPP or app "
+      "control, Wi-Fi ACs, building management systems. The buyer pays for the software and one gateway.")
+    w("- **Case 2, devices need connecting:** the buyer also buys standard connection hardware from a vendor, to "
+      "SuryaSetu's specification (smart plug, IR AC controller, relay; ASSUMED prices), and has it installed. The saving is "
+      "the same in both cases, because the same loads are controlled. That a maker's app or charger accepts a schedule "
+      "is ASSUMED and checked device by device in the pilot.\n")
     w("| Asset or service | Owner | Who pays | Operated and maintained by |")
     w("|---|---|---|---|")
     w("| Smart meter (RDSS) | DISCOM, through its AMISP | already installed under RDSS | AMISP, under its service-level agreement |")
-    w("| Edge gateway at the transformer | DISCOM (a network asset) | DISCOM, from the contract saving | DISCOM lineman; SuryaSetu remote monitoring |")
-    w("| EV charge controller, AC controller | SuryaSetu, lent to the home | the DISCOM, up front, as part of the kit (counted in its payback below) | the home plugs it in (video guide); SuryaSetu field partner replaces it free on failure |")
-    w("| Pump or geyser relay in a low-income home | SuryaSetu, lent to the home | SuryaSetu and the DISCOM; the home pays nothing | SuryaSetu field partner |")
-    w("| Software, settlement, WhatsApp / IVR | SuryaSetu | DISCOM (₹3/kWh contract) and business subscriptions | SuryaSetu |")
-    w("| Building systems and plant processes | the business | the business, from its own bill saving | the business, with SuryaSetu Business |\n")
+    w(f"| Data gateway at the transformer | DISCOM (a network asset) | DISCOM, one-off ₹{KIT['edge_gateway_rs']:,} | DISCOM lineman; SuryaSetu remote monitoring |")
+    w(f"| Data gateway at a business site | the business | the business, one-off ₹{KIT['edge_gateway_rs']:,} | site staff; SuryaSetu remote monitoring |")
+    w("| Home devices: EV charger, AC, pump | the household | Case 1: already owned. Case 2: the DISCOM buys the connection hardware from a vendor; the home pays nothing | the owner; vendor warranty |")
+    w("| Building systems and plant processes | the business | Case 1: already in place. Case 2: the business pays its own integration | the business, with SuryaSetu Business |")
+    w("| Software, forecasting, coordination, settlement, WhatsApp / IVR | SuryaSetu | DISCOM (₹3/kWh contract) and business subscriptions | SuryaSetu |\n")
     w("Operations: the lineman works from SuryaSetu Grid work orders (pre-peak checks, meter gaps, backfeed checks); "
       "households and sites are supported over WhatsApp and IVR in Hindi and English; every override is logged and "
       "settled weekly on the meters. This table is the proposed model (ASSUMED), not a contract in force.\n")
     f, v, a = E["full"], E["ev"], E["annual"]
-    w("**Unit economics per transformer** (DT #4417, annual replay acting every sampled day, 52 days × 365/52, IEX 2024 prices; "
-      "`results/p_annual.json`; kit prices in `suryasetu/economics.py`):\n")
-    w("| | EV-first kit | Full kit |")
-    w("|---|---|---|")
-    w(f"| Devices | {E['kit_ev']['devices']} EV controllers | {E['kit_full']['n_ev']} EV + {E['kit_full']['n_ac']} AC controllers + {E['kit_full']['n_pump']} pump / geyser relays |")
-    w(f"| Hardware and installation (one-off) | {rs(E['kit_ev']['capex_rs'])} | {rs(E['kit_full']['capex_rs'])} |")
-    w(f"| Incentives and operations a year | {rs(v['opex_rs_yr'])} | {rs(f['opex_rs_yr'])} |")
-    w(f"| DISCOM purchase saving a year | {rs(v['value_purchase_rs_yr'])} | {rs(f['value_purchase_rs_yr'])} |")
-    w(f"| DISCOM net a year, after ToD revenue given up and SuryaSetu's fee | **{rs(v['discom_net_rs_yr'])}** | **{rs(f['discom_net_rs_yr'])}** |")
-    w(f"| DISCOM payback | **{v['payback_months_headline']:.0f} months**: SuryaSetu's fee starts once the kit is repaid ({v['payback_months_after_fee']:.0f} months if the fee ran from day one) | does not pay back |\n")
-    w(f"Kit prices (ASSUMED, `suryasetu/economics.py`): EV smart plug ₹{KIT['ev_controller_rs']:,}; plug-in devices are self-installed "
-      f"with a video guide, ₹{KIT['install_rs_per_device']:,} for courier and enrolment, a visit only on request; hard-wired pump and geyser "
-      f"relays keep a ₹{KIT['install_rs_visit']:,} electrician visit; the edge gateway is a 4G router with a single-board computer "
-      f"running the fallback rules, ₹{KIT['edge_gateway_rs']:,}. The simulated savings above are unchanged by the kit prices "
-      f"(`tools/reprice_kit.py` redoes only the cost arithmetic).\n")
-    w(f"The full kit does not pay on this transformer: its AC incentives and {E['kit_full']['n_pump']} relays cost more than the "
-      f"extra evening kWh they move. So the roll-out starts EV-first and adds pump, geyser and AC devices only where a "
-      f"transformer's own figures show they pay. A pump or geyser relay costs {rs(E['pump_installed'])} installed "
-      f"(₹{KIT['pump_relay_rs']:,} relay + ₹{KIT['install_rs_visit']:,} visit, ASSUMED). The town's package assumes "
-      f"{rs(T['capital']) if T else '₹2,200'} of hardware per home; the two are different assumptions and both are shown.\n")
     vo, fo, P = E["ev_owned"], E["full_owned"], E["pilot"]
-    pbm = lambda x: "does not pay back" if x["payback_months_headline"] is None else f"**{x['payback_months_headline']:.1f} months**"
-    w("**Two cases for the devices in the homes.** The saving is the same in both, because the same devices are "
-      "controlled; only what has to be bought changes:\n")
-    w("- **Case 1, devices supplied:** the homes have no connected device, so SuryaSetu supplies the controllers and the "
-      "DISCOM pays for them (the tables above).")
-    w("- **Case 2, devices already owned:** the homes already have connected devices (an EV charger with OCPP or app "
-      "control, a Wi-Fi AC, a smart plug or relay) and link them in the app with consent; only the transformer's edge "
-      f"gateway is bought (₹{KIT['edge_gateway_rs']:,}, ASSUMED). This needs the device maker's app or interface to accept "
-      "a schedule, which is ASSUMED and checked device by device in the pilot.\n")
-    w("| | Case 1: devices supplied | Case 2: devices already owned |")
+
+    def pbm(m):
+        if m is None:
+            return "does not pay back"
+        return "under 1 month" if m < 1 else f"{m:.1f} months" if m < 3 else f"{m:.0f} months"
+
+    w("**Unit economics per transformer** (DT #4417, annual replay acting every sampled day, 52 days × 365/52, IEX 2024 prices; "
+      "`results/p_annual.json`; prices in `suryasetu/economics.py`). EV charging first, the load that moves most:\n")
+    w("| DT #4417, EV homes enrolled | Case 1: devices already connected | Case 2: connection hardware bought |")
     w("|---|---|---|")
-    w(f"| EV-first kit, one-off | {rs(E['kit_ev']['capex_rs'])} | {rs(vo['kit']['capex_rs'])} |")
-    w(f"| EV-first, DISCOM net a year before SuryaSetu's fee | {rs(v['discom_net_before_fee_rs_yr'])} | {rs(vo['discom_net_before_fee_rs_yr'])} |")
-    w(f"| EV-first, DISCOM payback | {pbm(v)} | {pbm(vo)} |")
-    w(f"| Full kit, one-off | {rs(E['kit_full']['capex_rs'])} | {rs(fo['kit']['capex_rs'])} |")
-    w(f"| Full kit, DISCOM net a year before SuryaSetu's fee | {rs(f['discom_net_before_fee_rs_yr'])} | {rs(fo['discom_net_before_fee_rs_yr'])} |")
-    w(f"| Full kit, DISCOM payback | {pbm(f)} | {pbm(fo)} |")
-    w(f"| 10-transformer pilot, EV-first kit | {rs(P['ev_kit_rs'])} | {rs(P['ev_kit_owned_rs'])} |\n")
-    w(f"The full kit does not pay back even when the homes already own every device: its yearly incentives "
-      f"({rs(E['kit_full']['incentives_rs_yr'])}, of which {rs(12 * OPEX['ac_incentive_rs_month'] * E['kit_full']['n_ac'])} for "
-      f"{E['kit_full']['n_ac']} AC homes) cost more than the {rs(f['value_purchase_rs_yr'] - v['value_purchase_rs_yr'])} a year "
-      "of purchase saving the AC and pump devices add on top of the EVs. So the hardware is not what makes AC and pumps "
-      "unprofitable on DT #4417; the small amount of evening energy they move is.\n")
+    w(f"| Bought up front | data gateway {rs(vo['kit']['capex_rs'])} | gateway + {E['kit_ev']['n_ev']} smart plugs, self-installed: {rs(E['kit_ev']['capex_rs'])} |")
+    w(f"| Incentives and operations a year | {rs(vo['opex_rs_yr'])} | {rs(v['opex_rs_yr'])} |")
+    w(f"| DISCOM purchase saving a year | {rs(vo['value_purchase_rs_yr'])} | {rs(v['value_purchase_rs_yr'])} |")
+    w(f"| DISCOM net a year, before SuryaSetu's fee | {rs(vo['discom_net_before_fee_rs_yr'])} | {rs(v['discom_net_before_fee_rs_yr'])} |")
+    w(f"| DISCOM net a year, after SuryaSetu's fee | **{rs(vo['discom_net_rs_yr'])}** | **{rs(v['discom_net_rs_yr'])}** |")
+    w(f"| DISCOM payback (SuryaSetu's fee starts once the outlay is repaid) | **{pbm(vo['payback_months_headline'])}** | **{pbm(v['payback_months_headline'])}** ({pbm(v['payback_months_after_fee'])} if the fee ran from day one) |\n")
+    w(f"Case 2 prices (ASSUMED, `suryasetu/economics.py`): smart plug ₹{KIT['ev_controller_rs']:,}, self-installed with a video "
+      f"guide for ₹{KIT['install_rs_per_device']:,}; IR AC controller ₹{KIT['ac_controller_rs']:,}; pump or geyser relay "
+      f"₹{KIT['pump_relay_rs']:,} plus a ₹{KIT['install_rs_visit']:,} electrician visit. The simulated savings are unchanged by "
+      "these prices (`tools/reprice_kit.py` redoes only the cost arithmetic).\n")
+    w("**Adding AC and pumps** (all 260 flexible loads: "
+      f"{E['kit_full']['n_ev']} EV, {E['kit_full']['n_ac']} AC, {E['kit_full']['n_pump']} pump or geyser):\n")
+    w("| DT #4417, all flexible loads enrolled | Case 1: devices already connected | Case 2: connection hardware bought |")
+    w("|---|---|---|")
+    w(f"| Bought up front | {rs(fo['kit']['capex_rs'])} | {rs(E['kit_full']['capex_rs'])} |")
+    w(f"| Incentives and operations a year | {rs(fo['opex_rs_yr'])} | {rs(f['opex_rs_yr'])} |")
+    w(f"| DISCOM net a year, before SuryaSetu's fee | {rs(fo['discom_net_before_fee_rs_yr'])} | {rs(f['discom_net_before_fee_rs_yr'])} |")
+    w(f"| DISCOM payback | {pbm(fo['payback_months_headline'])} | {pbm(f['payback_months_headline'])} |\n")
+    w(f"AC and pumps do not pay on this transformer in either case: their yearly incentives "
+      f"({rs(12 * OPEX['ac_incentive_rs_month'] * E['kit_full']['n_ac'])} for {E['kit_full']['n_ac']} AC homes) cost more than the "
+      f"{rs(f['value_purchase_rs_yr'] - v['value_purchase_rs_yr'])} a year of purchase saving they add on top of the EVs, "
+      "because pre-cooling and short pump runs move little evening energy. So enrolment starts with EV owners and adds AC "
+      "and pumps only where a transformer's own figures show they pay. The town's package assumes "
+      f"{rs(T['capital']) if T else '₹2,200'} of hardware per home; that is a different assumption, shown for completeness.\n")
     hh_yr = v["tod_loss_rs_yr"] / E["kit_ev"]["n_ev"] + 12 * OPEX["ev_incentive_rs_month"]
-    plug = KIT["ev_controller_rs"] + KIT["install_rs_per_device"]
     from suryasetu.s300.finance import REG
     mall_fee, plant_fee = REG["fee_mall_day"][0] * 365, REG["fee_plant_day"][0] * 365
-    mall_pb, plant_pb = 180_000 / (692_914 - mall_fee) * 12, 800_000 / (2_220_000 - plant_fee) * 12
-    w("**Who pays for the kit, what comes back, and when** (simulated savings; kit and site hardware ASSUMED):\n")
-    w("| Buyer | Pays up front | Gets back a year | Payback |")
+    gw = KIT["edge_gateway_rs"]
+    mall_net, plant_net = 692_914 - mall_fee, 2_220_000 - plant_fee
+    w("**Who pays, what comes back, and when** (simulated savings; gateway, devices and site hardware ASSUMED):\n")
+    w("| Buyer | Gets back a year | Case 1: up front, payback | Case 2: up front, payback |")
     w("|---|---|---|---|")
-    w(f"| Household with an EV | ₹0 (the plug is lent) | {rs(hh_yr)} on DT #4417 (ToD saving + ₹{OPEX['ev_incentive_rs_month']} a month); ₹6,281 for Meena under the flexibility contract | immediate; a home that bought its own {rs(plug)} plug would recover it in {plug / hh_yr * 12:.0f} months ({plug / 6281 * 12:.0f} at Meena's rate) |")
-    w(f"| DISCOM, one transformer (DT #4417) | {rs(E['kit_ev']['capex_rs'])} EV-first kit | {rs(v['discom_net_before_fee_rs_yr'])} until repaid, then {rs(v['discom_net_rs_yr'])} after SuryaSetu's fee | **{v['payback_months_headline']:.0f} months** |")
-    w(f"| DISCOM, 10-transformer pilot | {rs(P['ev_kit_rs'])} EV-first kit ({P['evs']} EVs) | {rs(P['saving_rs_yr'])} purchase saving (before ToD revenue given up, incentives and fee) | {P['ev_kit_rs'] / P['saving_rs_yr'] * 12:.0f} months on the gross purchase saving; the net figure is per transformer, the row above |")
-    w(f"| Shopping mall SITE-281 | ₹1.8 lakh site hardware + {rs(mall_fee)} a year subscription | ₹6.93 lakh bill saving | **{mall_pb:.0f} months** ({180_000 / (492_000 - mall_fee) * 12:.0f} at the low end of the M&V range) |")
-    w(f"| Fertiliser plant SITE-300 | ₹8 lakh site hardware + {rs(plant_fee)} a year subscription | ₹22.2 lakh bill saving (verified P50) | **{plant_pb:.0f} months** |\n")
-    w("Site hardware and subscriptions are the Surya300 package's assumptions (`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`, "
-      "`suryasetu/s300/finance.py`). Every buyer recovers its outlay within a year.\n")
+    w(f"| Household with an EV | {rs(hh_yr)} on DT #4417 (ToD saving + ₹{OPEX['ev_incentive_rs_month']} a month); ₹6,281 for Meena under the flexibility contract | ₹0: uses its own charger; gains from the first month | ₹0: the DISCOM buys the plug; gains from the first month |")
+    w(f"| DISCOM, one transformer (DT #4417) | {rs(vo['discom_net_before_fee_rs_yr'])} until repaid, then {rs(vo['discom_net_rs_yr'])} after SuryaSetu's fee | {rs(vo['kit']['capex_rs'])} gateway, **{pbm(vo['payback_months_headline'])}** | {rs(E['kit_ev']['capex_rs'])}, **{pbm(v['payback_months_headline'])}** |")
+    w(f"| DISCOM, 10-transformer pilot ({P['evs']} EVs) | {rs(P['saving_rs_yr'])} purchase saving, before ToD revenue given up, incentives and fee | {rs(P['ev_kit_owned_rs'])}, {pbm(P['ev_kit_owned_rs'] / P['saving_rs_yr'] * 12)} on the gross saving | {rs(P['ev_kit_rs'])}, {pbm(P['ev_kit_rs'] / P['saving_rs_yr'] * 12)} on the gross saving |")
+    w(f"| Shopping mall SITE-281 | ₹6.93 lakh bill saving, less a {rs(mall_fee)} a year subscription | {rs(gw)} gateway, **{pbm(gw / mall_net * 12)}** | ₹1.8 lakh site hardware, **{pbm(180_000 / mall_net * 12)}** ({pbm(180_000 / (492_000 - mall_fee) * 12)} at the low end of the M&V range) |")
+    w(f"| Fertiliser plant SITE-300 | ₹22.2 lakh bill saving (verified P50), less a {rs(plant_fee)} a year subscription | {rs(gw)} gateway, **{pbm(gw / plant_net * 12)}** | ₹8 lakh site hardware, **{pbm(800_000 / plant_net * 12)}** |\n")
+    w("Case 2 site hardware and the subscriptions are the Surya300 package's assumptions (`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`, "
+      "`suryasetu/s300/finance.py`). Every buyer recovers its outlay within a year in both cases.\n")
     w("## 4. Sustainability ledger\n")
     w("| Item | Result | Basis |")
     w("|---|---|---|")
@@ -280,7 +283,7 @@ def build() -> str:
     w("## 5. Figures that appear in more than one form\n")
     w("| Figure | Values | Why they differ |")
     w("|---|---|---|")
-    w(f"| Kit per transformer | {rs(E['kit_ev']['capex_rs'])} and {rs(E['kit_full']['capex_rs'])} + {rs(E['kit_full']['incentives_rs_yr'])} a year | EV-first kit ({E['kit_ev']['devices']} devices) and full kit ({E['kit_full']['devices']} devices) |")
+    w(f"| Up front per transformer | {rs(KIT['edge_gateway_rs'])}, {rs(E['kit_ev']['capex_rs'])} and {rs(E['kit_full']['capex_rs'])} | the data gateway alone (devices already connected); gateway + {E['kit_ev']['devices']} smart plugs (EV homes, connection hardware bought); gateway + {E['kit_full']['devices']} connection devices (all flexible loads) |")
     w(f"| DT #4417 purchase saving a year | {rs(a['saving_iex_rs_yr'])} and {rs(R['bt_saving'])} | annual replay acting every sampled day, and the year backtest acting only on the 87 alert days |")
     w("| A household's gain | ₹523 a month and about ₹230 a month | Meena (real meter, e-car, paid under the flexibility contract) and the modelled solar-and-EV home in the SuryaSetu Home walkthrough (town tariff) |")
     w("| Fertiliser plant saving a year | ₹22.2 lakh (verified P50, range ₹19.7–24.8 lakh) and ₹26.8 lakh | the whole-meter M&V estimate, and the simulation's true value, which lies above that range (a device-meter check, the pilot's method, reads ₹26.6–27.0 lakh but recovers the truth by construction in a simulation). The headline is ₹22.2 lakh |")

@@ -52,64 +52,61 @@ The lowest-bill quarter has no enrolled device, so its bill does not change: Sur
 
 **A modelled low-income home in the town** (Surya300 28-day replay, run `S300R-reference`): the lowest-demand quarter of the 93 homes whose only flexible load is a water pump and that have no rooftop solar (23 homes). Median: 262 kWh in 28 days, a 0.6 kW pump, 8.4 kWh moved on 14 days, net gain ₹14 in 28 days on the package's assumed tariff and ₹2,200 of home hardware. At ₹3/kWh with 80 % passed on, the flexibility contract would add at most ₹20 in 28 days (if every moved kWh left the 17:00–22:00 window).
 
-This is small. A low-income home gains reliability (section 1) and loses nothing (no-loss credit), but it does not earn much; the money is in EVs, AC pre-cooling and businesses. So the low-income home must not pay for its kit: see the ownership model below.
+This is small. A low-income home gains reliability (section 1) and loses nothing (no-loss credit), but it does not earn much; the money is in EVs, AC pre-cooling and businesses. So the low-income home never pays for any hardware: see section 3.
 
-## 3. Ownership, operations and maintenance, with unit economics
+## 3. What SuryaSetu sells, who owns what, and unit economics
+
+SuryaSetu is software: SuryaSetu Grid for the DISCOM, SuryaSetu Business for malls and plants, and SuryaSetu Home with WhatsApp and IVR for households. Forecasting, planning, transformer coordination, approvals, measurement and settlement all run in software. The only hardware is a small **data gateway** at each transformer or business site (₹6,000, ASSUMED: a 4G router with a single-board computer). It collects the meter and device data, and keeps the day's plan running if the cloud link drops. SuryaSetu supplies no devices. Every buyer is shown in two cases:
+
+- **Case 1, devices already connected** (the headline): smart meters under RDSS, EV chargers with OCPP or app control, Wi-Fi ACs, building management systems. The buyer pays for the software and one gateway.
+- **Case 2, devices need connecting:** the buyer also buys standard connection hardware from a vendor, to SuryaSetu's specification (smart plug, IR AC controller, relay; ASSUMED prices), and has it installed. The saving is the same in both cases, because the same loads are controlled. That a maker's app or charger accepts a schedule is ASSUMED and checked device by device in the pilot.
 
 | Asset or service | Owner | Who pays | Operated and maintained by |
 |---|---|---|---|
 | Smart meter (RDSS) | DISCOM, through its AMISP | already installed under RDSS | AMISP, under its service-level agreement |
-| Edge gateway at the transformer | DISCOM (a network asset) | DISCOM, from the contract saving | DISCOM lineman; SuryaSetu remote monitoring |
-| EV charge controller, AC controller | SuryaSetu, lent to the home | the DISCOM, up front, as part of the kit (counted in its payback below) | the home plugs it in (video guide); SuryaSetu field partner replaces it free on failure |
-| Pump or geyser relay in a low-income home | SuryaSetu, lent to the home | SuryaSetu and the DISCOM; the home pays nothing | SuryaSetu field partner |
-| Software, settlement, WhatsApp / IVR | SuryaSetu | DISCOM (₹3/kWh contract) and business subscriptions | SuryaSetu |
-| Building systems and plant processes | the business | the business, from its own bill saving | the business, with SuryaSetu Business |
+| Data gateway at the transformer | DISCOM (a network asset) | DISCOM, one-off ₹6,000 | DISCOM lineman; SuryaSetu remote monitoring |
+| Data gateway at a business site | the business | the business, one-off ₹6,000 | site staff; SuryaSetu remote monitoring |
+| Home devices: EV charger, AC, pump | the household | Case 1: already owned. Case 2: the DISCOM buys the connection hardware from a vendor; the home pays nothing | the owner; vendor warranty |
+| Building systems and plant processes | the business | Case 1: already in place. Case 2: the business pays its own integration | the business, with SuryaSetu Business |
+| Software, forecasting, coordination, settlement, WhatsApp / IVR | SuryaSetu | DISCOM (₹3/kWh contract) and business subscriptions | SuryaSetu |
 
 Operations: the lineman works from SuryaSetu Grid work orders (pre-peak checks, meter gaps, backfeed checks); households and sites are supported over WhatsApp and IVR in Hindi and English; every override is logged and settled weekly on the meters. This table is the proposed model (ASSUMED), not a contract in force.
 
-**Unit economics per transformer** (DT #4417, annual replay acting every sampled day, 52 days × 365/52, IEX 2024 prices; `results/p_annual.json`; kit prices in `suryasetu/economics.py`):
+**Unit economics per transformer** (DT #4417, annual replay acting every sampled day, 52 days × 365/52, IEX 2024 prices; `results/p_annual.json`; prices in `suryasetu/economics.py`). EV charging first, the load that moves most:
 
-| | EV-first kit | Full kit |
+| DT #4417, EV homes enrolled | Case 1: devices already connected | Case 2: connection hardware bought |
 |---|---|---|
-| Devices | 38 EV controllers | 38 EV + 108 AC controllers + 114 pump / geyser relays |
-| Hardware and installation (one-off) | ₹47,800 | ₹3.36 lakh |
-| Incentives and operations a year | ₹46,200 | ₹1.11 lakh |
-| DISCOM purchase saving a year | ₹1.38 lakh | ₹1.39 lakh |
-| DISCOM net a year, after ToD revenue given up and SuryaSetu's fee | **₹26,405** | **−₹38,220** |
-| DISCOM payback | **10 months**: SuryaSetu's fee starts once the kit is repaid (22 months if the fee ran from day one) | does not pay back |
+| Bought up front | data gateway ₹6,000 | gateway + 38 smart plugs, self-installed: ₹47,800 |
+| Incentives and operations a year | ₹46,200 | ₹46,200 |
+| DISCOM purchase saving a year | ₹1.38 lakh | ₹1.38 lakh |
+| DISCOM net a year, before SuryaSetu's fee | ₹57,522 | ₹57,522 |
+| DISCOM net a year, after SuryaSetu's fee | **₹26,405** | **₹26,405** |
+| DISCOM payback (SuryaSetu's fee starts once the outlay is repaid) | **1.3 months** | **10 months** (22 months if the fee ran from day one) |
 
-Kit prices (ASSUMED, `suryasetu/economics.py`): EV smart plug ₹1,000; plug-in devices are self-installed with a video guide, ₹100 for courier and enrolment, a visit only on request; hard-wired pump and geyser relays keep a ₹400 electrician visit; the edge gateway is a 4G router with a single-board computer running the fallback rules, ₹6,000. The simulated savings above are unchanged by the kit prices (`tools/reprice_kit.py` redoes only the cost arithmetic).
+Case 2 prices (ASSUMED, `suryasetu/economics.py`): smart plug ₹1,000, self-installed with a video guide for ₹100; IR AC controller ₹1,200; pump or geyser relay ₹900 plus a ₹400 electrician visit. The simulated savings are unchanged by these prices (`tools/reprice_kit.py` redoes only the cost arithmetic).
 
-The full kit does not pay on this transformer: its AC incentives and 114 relays cost more than the extra evening kWh they move. So the roll-out starts EV-first and adds pump, geyser and AC devices only where a transformer's own figures show they pay. A pump or geyser relay costs ₹1,300 installed (₹900 relay + ₹400 visit, ASSUMED). The town's package assumes ₹2,200 of hardware per home; the two are different assumptions and both are shown.
+**Adding AC and pumps** (all 260 flexible loads: 38 EV, 108 AC, 114 pump or geyser):
 
-**Two cases for the devices in the homes.** The saving is the same in both, because the same devices are controlled; only what has to be bought changes:
-
-- **Case 1, devices supplied:** the homes have no connected device, so SuryaSetu supplies the controllers and the DISCOM pays for them (the tables above).
-- **Case 2, devices already owned:** the homes already have connected devices (an EV charger with OCPP or app control, a Wi-Fi AC, a smart plug or relay) and link them in the app with consent; only the transformer's edge gateway is bought (₹6,000, ASSUMED). This needs the device maker's app or interface to accept a schedule, which is ASSUMED and checked device by device in the pilot.
-
-| | Case 1: devices supplied | Case 2: devices already owned |
+| DT #4417, all flexible loads enrolled | Case 1: devices already connected | Case 2: connection hardware bought |
 |---|---|---|
-| EV-first kit, one-off | ₹47,800 | ₹6,000 |
-| EV-first, DISCOM net a year before SuryaSetu's fee | ₹57,522 | ₹57,522 |
-| EV-first, DISCOM payback | **10.0 months** | **1.3 months** |
-| Full kit, one-off | ₹3.36 lakh | ₹6,000 |
-| Full kit, DISCOM net a year before SuryaSetu's fee | −₹7,028 | −₹7,028 |
-| Full kit, DISCOM payback | does not pay back | does not pay back |
-| 10-transformer pilot, EV-first kit | ₹5.29 lakh | ₹60,000 |
+| Bought up front | ₹6,000 | ₹3.36 lakh |
+| Incentives and operations a year | ₹1.11 lakh | ₹1.11 lakh |
+| DISCOM net a year, before SuryaSetu's fee | −₹7,028 | −₹7,028 |
+| DISCOM payback | does not pay back | does not pay back |
 
-The full kit does not pay back even when the homes already own every device: its yearly incentives (₹99,000, of which ₹64,800 for 108 AC homes) cost more than the ₹1,010 a year of purchase saving the AC and pump devices add on top of the EVs. So the hardware is not what makes AC and pumps unprofitable on DT #4417; the small amount of evening energy they move is.
+AC and pumps do not pay on this transformer in either case: their yearly incentives (₹64,800 for 108 AC homes) cost more than the ₹1,010 a year of purchase saving they add on top of the EVs, because pre-cooling and short pump runs move little evening energy. So enrolment starts with EV owners and adds AC and pumps only where a transformer's own figures show they pay. The town's package assumes ₹2,200 of hardware per home; that is a different assumption, shown for completeness.
 
-**Who pays for the kit, what comes back, and when** (simulated savings; kit and site hardware ASSUMED):
+**Who pays, what comes back, and when** (simulated savings; gateway, devices and site hardware ASSUMED):
 
-| Buyer | Pays up front | Gets back a year | Payback |
+| Buyer | Gets back a year | Case 1: up front, payback | Case 2: up front, payback |
 |---|---|---|---|
-| Household with an EV | ₹0 (the plug is lent) | ₹1,793 on DT #4417 (ToD saving + ₹75 a month); ₹6,281 for Meena under the flexibility contract | immediate; a home that bought its own ₹1,100 plug would recover it in 7 months (2 at Meena's rate) |
-| DISCOM, one transformer (DT #4417) | ₹47,800 EV-first kit | ₹57,522 until repaid, then ₹26,405 after SuryaSetu's fee | **10 months** |
-| DISCOM, 10-transformer pilot | ₹5.29 lakh EV-first kit (426 EVs) | ₹13.74 lakh purchase saving (before ToD revenue given up, incentives and fee) | 5 months on the gross purchase saving; the net figure is per transformer, the row above |
-| Shopping mall SITE-281 | ₹1.8 lakh site hardware + ₹16,425 a year subscription | ₹6.93 lakh bill saving | **3 months** (5 at the low end of the M&V range) |
-| Fertiliser plant SITE-300 | ₹8 lakh site hardware + ₹1.17 lakh a year subscription | ₹22.2 lakh bill saving (verified P50) | **5 months** |
+| Household with an EV | ₹1,793 on DT #4417 (ToD saving + ₹75 a month); ₹6,281 for Meena under the flexibility contract | ₹0: uses its own charger; gains from the first month | ₹0: the DISCOM buys the plug; gains from the first month |
+| DISCOM, one transformer (DT #4417) | ₹57,522 until repaid, then ₹26,405 after SuryaSetu's fee | ₹6,000 gateway, **1.3 months** | ₹47,800, **10 months** |
+| DISCOM, 10-transformer pilot (426 EVs) | ₹13.74 lakh purchase saving, before ToD revenue given up, incentives and fee | ₹60,000, under 1 month on the gross saving | ₹5.29 lakh, 5 months on the gross saving |
+| Shopping mall SITE-281 | ₹6.93 lakh bill saving, less a ₹16,425 a year subscription | ₹6,000 gateway, **under 1 month** | ₹1.8 lakh site hardware, **3 months** (5 months at the low end of the M&V range) |
+| Fertiliser plant SITE-300 | ₹22.2 lakh bill saving (verified P50), less a ₹1.17 lakh a year subscription | ₹6,000 gateway, **under 1 month** | ₹8 lakh site hardware, **5 months** |
 
-Site hardware and subscriptions are the Surya300 package's assumptions (`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`, `suryasetu/s300/finance.py`). Every buyer recovers its outlay within a year.
+Case 2 site hardware and the subscriptions are the Surya300 package's assumptions (`docs/finance/FINANCIAL_MODEL_METHODOLOGY.md`, `suryasetu/s300/finance.py`). Every buyer recovers its outlay within a year in both cases.
 
 ## 4. Sustainability ledger
 
@@ -127,7 +124,7 @@ Site hardware and subscriptions are the Surya300 package's assumptions (`docs/fi
 
 | Figure | Values | Why they differ |
 |---|---|---|
-| Kit per transformer | ₹47,800 and ₹3.36 lakh + ₹99,000 a year | EV-first kit (38 devices) and full kit (260 devices) |
+| Up front per transformer | ₹6,000, ₹47,800 and ₹3.36 lakh | the data gateway alone (devices already connected); gateway + 38 smart plugs (EV homes, connection hardware bought); gateway + 260 connection devices (all flexible loads) |
 | DT #4417 purchase saving a year | ₹1.39 lakh and ₹50,920 | annual replay acting every sampled day, and the year backtest acting only on the 87 alert days |
 | A household's gain | ₹523 a month and about ₹230 a month | Meena (real meter, e-car, paid under the flexibility contract) and the modelled solar-and-EV home in the SuryaSetu Home walkthrough (town tariff) |
 | Fertiliser plant saving a year | ₹22.2 lakh (verified P50, range ₹19.7–24.8 lakh) and ₹26.8 lakh | the whole-meter M&V estimate, and the simulation's true value, which lies above that range (a device-meter check, the pilot's method, reads ₹26.6–27.0 lakh but recovers the truth by construction in a simulation). The headline is ₹22.2 lakh |
